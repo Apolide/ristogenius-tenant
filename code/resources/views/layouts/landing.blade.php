@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" class="h-full" dir="ltr" data-nav-layout="horizontal" data-nav-style="menu-click" data-menu-position="fixed">
+<html lang="{{ app()->getLocale() }}" class="h-full" dir="ltr" data-nav-layout="horizontal" data-nav-style="menu-click" data-menu-position="fixed">
 
     <head>
         <meta charset="UTF-8">

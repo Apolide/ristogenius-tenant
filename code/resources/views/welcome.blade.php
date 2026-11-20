@@ -23,10 +23,14 @@
             width: 125px;
             height: 125px;
         }
+
+        div#mission-cards div.box {
+            background-color: #c1d8ff;
+        }
     </style>
 
 
-    <!-- Start::Home Content -->
+    {{-- <!-- Start::Home Content --> --}}
     <div class="landing-banner" id="home">
         <section class="section !pt-[6rem]">
             <div class="container !pt-[5rem]">
@@ -35,8 +39,11 @@
                     <div>
                         <div class="py-4 mt-28 pb-4 text-center">
                             <div class="mb-3 flex justify-center">
-                                {{-- <h1 class="font-semibold text-fixed-white op-9">Risto Pilot</h1> --}}
-                                <a href="https://ristopilot.com"><img src="/assets/images/brand-logos/desktop-white-home.png" /></a>
+                                {{-- <h1 class="font-semibold text-fixed-white op-9">Risto Pilot</h1>
+                                    <a href="https://ristopilot.com"><img src="/assets/images/brand-logos/desktop-white-home.png" /></a>
+
+                                    --}}
+                                <img src="/assets/images/brand-logos/desktop-white-home.png" />
                             </div>
                         </div>
                         <div class="py-4 pb-4 text-center">
@@ -87,7 +94,7 @@
     </section> --}}
     <section id="video" class="section section-bg">
         <div class="container text-center">
-            <h2 class="font-semibold mb-4">App Gestione Ristorante</h2>
+            <h1 class="font-semibold mb-4">App Gestione Ristorante</h1>
             <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
                 <iframe
                         src="https://www.youtube.com/embed/videoseries?list=PLkdD53R2TKpv4AaUkRQdyZXbbVTxyKkBS"
@@ -110,7 +117,7 @@
                 <span class="landing-section-heading">Caratteristiche</span>
             </p>
             <div class="landing-title"></div>
-            <h3 class="font-semibold mb-2">Caratteristiche principali</h3>
+            <h2 class="font-semibold mb-2">App Ristorazione: caratteristiche principali</h2>
             <div class="row justify-content-center">
                 <div class="col-xl-7">
                     <p class="text-textmuted fs-15 mb-5 font-normal">
@@ -133,20 +140,20 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
-                                        <!-- Icona SVG per "Assistente AI" -->
+                                        {{-- <!-- Icona SVG per "Assistente AI" --> --}}
                                         <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
-                                            <!-- Cerchio principale -->
+                                            {{-- <!-- Cerchio principale --> --}}
                                             <circle cx="64" cy="64" r="63.5" fill="#9bf63c"></circle>
-                                            <!-- Forma di base per richiamare l’idea di IA/Chat -->
+                                            {{-- <!-- Forma di base per richiamare l’idea di IA/Chat --> --}}
                                             <path fill="#8E44AD" d="M20 38h88v36H80l-8 14 3-10H20z"></path>
-                                            <!-- Dettagli bianchi a contrasto, per richiamare "cloud" o "help" -->
+                                            {{-- <!-- Dettagli bianchi a contrasto, per richiamare "cloud" o "help" --> --}}
                                             <path fill="#FFF" d="M35 48h58v16H70l-4 7 1-5H35z"></path>
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
                                             Assistente AI
@@ -173,7 +180,7 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
                                         <svg width="50" class="inline-flex" height="50" xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 128 128" viewBox="0 0 128 128">
                                             <circle cx="64" cy="64" r="63.5" fill="#54C0EB"></circle>
@@ -199,14 +206,14 @@
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
                                             Gestione Clienti & Marketing
                                         </h5>
 
                                         <p class="mb-0 cursor-pointer">
-                                            Crea comunicazioni mirate, invia coupon e fidelizza i clienti in base alle lore recensioni e le loro preferenze.
+                                            Crea comunicazioni mirate, invia coupon e fidelizza i clienti in base alle loro recensioni e le loro preferenze.
                                         </p>
 
                                     </div>
@@ -227,7 +234,7 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
                                         <svg width="50" class="inline-flex" height="50" xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 128 128" viewBox="0 0 128 128">
                                             <circle cx="64" cy="64" r="63.5" fill="#54C0EB"></circle>
@@ -251,7 +258,7 @@
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
                                             Gestione Prenotazioni
@@ -268,7 +275,7 @@
                         </div>
 
                         <div class="xl:col-span-3 lg:col-span-6 md:col-span-6 sm:col-span-6 col-span-12 mb-4">
-                            <a href="/gestione-tavoli-sale-ristorante"
+                            <a href="/centralino-telefonico-prenotazioni-ristorante"
                                class="group block rounded-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
 
                                 <div class="card rounded-sm bg-white dark:bg-bodybg features main-features main-features-8
@@ -278,7 +285,7 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
                                         <svg width="50" class="inline-flex" height="50" xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 128 128" viewBox="0 0 128 128">
                                             <circle cx="64" cy="64" r="63.5" fill="#FFD05B"></circle>
@@ -301,14 +308,14 @@
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
-                                            Gestione Tavoli Intuitiva
+                                            Centralino Telefonico
                                         </h5>
 
                                         <p class="mb-0 cursor-pointer">
-                                            Configura sale e tavoli con facilità, ottimizzando lo spazio e migliorando l’organizzazione del servizio.
+                                            Con l'IVR non perdi nessuna chiamata e indirizzi i clienti ai form di prenotazione o al telefono.
                                         </p>
 
                                     </div>
@@ -328,7 +335,7 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
                                         <svg width="50" class="inline-flex" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
                                             <circle cx="64" cy="64" r="64" fill="#42A3DB"></circle>
@@ -348,7 +355,7 @@
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
                                             Lista Spesa Intelligente
@@ -375,24 +382,24 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
                                         <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
                                             <circle cx="64" cy="64" r="63.5" fill="#4CDBC4"></circle>
-                                            <!-- Sagoma di un carrello/clipboard -->
+                                            {{-- <!-- Sagoma di un carrello/clipboard --> --}}
                                             <path fill="#3BB39B" d="M30 40h68v38H30z"></path>
-                                            <!-- Dettagli bianchi -->
+                                            {{-- <!-- Dettagli bianchi --> --}}
                                             <path fill="#FFF" d="M38 46h52v26H38z"></path>
-                                            <!-- Icona check di conferma -->
+                                            {{-- <!-- Icona check di conferma --> --}}
                                             <path fill="#FF7058" d="M48 56h8v2h-8zM48 60h20v2H48zM72 56h8v2h-8z"></path>
                                             <path fill="#54C0EB" d="M52 66l4 4 12-12-2-2-10 10-2-2-2 2z"></path>
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
-                                            Calendario
+                                            Calendario con promemoria
                                         </h5>
 
                                         <p class="mb-0 cursor-pointer">
@@ -416,21 +423,21 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
                                         <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
                                             <circle cx="64" cy="64" r="63.5" fill="#FF7058"></circle>
-                                            <!-- Sagoma di un orologio -->
+                                            {{-- <!-- Sagoma di un orologio --> --}}
                                             <circle cx="64" cy="64" r="35" fill="#FFF"></circle>
-                                            <!-- Lancette -->
+                                            {{-- <!-- Lancette --> --}}
                                             <path fill="#FF7058" d="M64 35h4v28h-4z"></path>
                                             <path fill="#FF7058" d="M64 63l14 14-2.8 2.8-14-14z"></path>
-                                            <!-- Dettagli orologio -->
+                                            {{-- <!-- Dettagli orologio --> --}}
                                             <circle cx="64" cy="64" r="3" fill="#324A5E"></circle>
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
                                             Timbrature & Dipendenti
@@ -458,15 +465,15 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
-                                        <!-- Icona SVG per "Agenda Turni" -->
+                                        {{-- <!-- Icona SVG per "Agenda Turni" --> --}}
                                         <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
                                             <circle cx="64" cy="64" r="63.5" fill="#9aa9ad"></circle>
-                                            <!-- Layout di un calendario -->
+                                            {{-- <!-- Layout di un calendario --> --}}
                                             <rect x="30" y="40" width="68" height="48" fill="#FFF"></rect>
                                             <rect x="30" y="40" width="68" height="10" fill="#FF7058"></rect>
-                                            <!-- Alcuni quadratini come giorni -->
+                                            {{-- <!-- Alcuni quadratini come giorni --> --}}
                                             <rect x="38" y="54" width="10" height="10" fill="#FFD05B"></rect>
                                             <rect x="52" y="54" width="10" height="10" fill="#FFD05B"></rect>
                                             <rect x="66" y="54" width="10" height="10" fill="#FFD05B"></rect>
@@ -474,14 +481,14 @@
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
                                             Agenda Turni
                                         </h5>
 
                                         <p class="mb-0 cursor-pointer">
-                                            Pianifica i turni in modo flessibile, gestisci assegnazioni e sostituzioni in un’unica dashboard.
+                                            Pianifica ed invia i turni in modo flessibile, gestisci assegnazioni e sostituzioni in un’unica dashboard.
                                         </p>
 
                                     </div>
@@ -501,38 +508,38 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
-                                        <!-- Icona SVG per "Agenda Turni" -->
+                                        {{-- <!-- Icona SVG per "Agenda Turni" --> --}}
                                         <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
-                                            <!-- Sfondo circolare -->
+                                            {{-- <!-- Sfondo circolare --> --}}
                                             <circle cx="64" cy="64" r="63.5" fill="#2b7bd2"></circle>
 
-                                            <!-- Blocco-notes -->
+                                            {{-- <!-- Blocco-notes --> --}}
                                             <rect x="34" y="36" width="60" height="56" rx="4" fill="#FFFFFF"></rect>
-                                            <!-- Barra intestazione del blocco-notes -->
+                                            {{-- <!-- Barra intestazione del blocco-notes --> --}}
                                             <rect x="34" y="36" width="60" height="10" fill="#8CC152"></rect>
 
-                                            <!-- Righe delle comande -->
+                                            {{-- <!-- Righe delle comande --> --}}
                                             <rect x="42" y="54" width="32" height="6" fill="#8CC152"></rect>
                                             <rect x="42" y="68" width="32" height="6" fill="#8CC152"></rect>
                                             <rect x="42" y="82" width="32" height="6" fill="#8CC152"></rect>
 
-                                            <!-- Spunte di stato -->
+                                            {{-- <!-- Spunte di stato --> --}}
                                             <path d="M83 56 l5 5 l10 -10" stroke="#FF7058" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
                                             <path d="M83 70 l5 5 l10 -10" stroke="#FF7058" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
                                             <path d="M83 84 l5 5 l10 -10" stroke="#FF7058" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
                                             Comande e Cassa
                                         </h5>
 
                                         <p class="mb-0 cursor-pointer">
-                                            Crea le comande ai tavoli, controlla lo stato deile singole comande e verifica in cassa cosa si è consumato
+                                            Crea le comande ai tavoli, controlla lo stato delle singole comande e verifica in cassa cosa si è consumato
                                         </p>
 
                                     </div>
@@ -553,34 +560,34 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
-                                        <!-- Icona SVG per "Agenda Turni" -->
+                                        {{-- <!-- Icona SVG per "Agenda Turni" --> --}}
                                         <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
-                                            <!-- Sfondo circolare -->
+                                            {{-- <!-- Sfondo circolare --> --}}
                                             <circle cx="64" cy="64" r="63.5" fill="#E55E9C"></circle>
 
-                                            <!-- Smartphone -->
+                                            {{-- <!-- Smartphone --> --}}
                                             <rect x="44" y="30" width="40" height="68" rx="6" fill="#FFFFFF"></rect>
-                                            <!-- Altoparlante superiore -->
+                                            {{-- <!-- Altoparlante superiore --> --}}
                                             <rect x="58" y="34" width="12" height="2" fill="#B0B0B0"></rect>
 
-                                            <!-- QR code (tre quadrati guida + pattern) -->
-                                            <!-- Quadrati guida -->
+                                            {{-- <!-- QR code (tre quadrati guida + pattern) --> --}}
+                                            {{-- <!-- Quadrati guida --> --}}
                                             <rect x="50" y="36" width="10" height="10" fill="#FF7058"></rect>
                                             <rect x="68" y="36" width="10" height="10" fill="#FF7058"></rect>
                                             <rect x="50" y="64" width="10" height="10" fill="#FF7058"></rect>
-                                            <!-- Piccoli moduli -->
+                                            {{-- <!-- Piccoli moduli --> --}}
                                             <rect x="60" y="48" width="6" height="6" fill="#FFD05B"></rect>
                                             <rect x="74" y="52" width="6" height="6" fill="#FFD05B"></rect>
                                             <rect x="60" y="70" width="6" height="6" fill="#FFD05B"></rect>
 
-                                            <!-- Tasto home -->
+                                            {{-- <!-- Tasto home --> --}}
                                             <circle cx="64" cy="92" r="4" fill="#B0B0B0"></circle>
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
                                             Ordini dai Clienti
@@ -608,30 +615,30 @@
                                             hover:bg-gray-50 dark:hover:bg-bodybg/80
                                             cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
-                                        <!-- Icona SVG per "Agenda Turni" -->
+                                        {{-- <!-- Icona SVG per "Agenda Turni" --> --}}
                                         <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
-                                            <!-- Cerchio di sfondo -->
+                                            {{-- <!-- Cerchio di sfondo --> --}}
                                             <circle cx="64" cy="64" r="63.5" fill="#F19C65"></circle>
 
-                                            <!-- Monitor -->
+                                            {{-- <!-- Monitor --> --}}
                                             <rect x="28" y="36" width="72" height="48" rx="4" fill="#FFFFFF"></rect>
-                                            <!-- Barra superiore del monitor -->
+                                            {{-- <!-- Barra superiore del monitor --> --}}
                                             <rect x="28" y="36" width="72" height="10" fill="#FF7058"></rect>
 
-                                            <!-- Cartellini ordine (ticket) -->
+                                            {{-- <!-- Cartellini ordine (ticket) --> --}}
                                             <rect x="36" y="50" width="16" height="20" fill="#FFD05B"></rect>
                                             <rect x="56" y="50" width="16" height="20" fill="#FFD05B"></rect>
                                             <rect x="76" y="50" width="16" height="20" fill="#FFD05B"></rect>
 
-                                            <!-- Supporto del monitor -->
+                                            {{-- <!-- Supporto del monitor --> --}}
                                             <rect x="60" y="84" width="8" height="10" fill="#B0B0B0"></rect>
                                             <rect x="48" y="94" width="32" height="6" rx="3" fill="#B0B0B0"></rect>
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
                                             KDS
@@ -649,7 +656,7 @@
 
 
                         <div class="xl:col-span-3 lg:col-span-6 md:col-span-6 sm:col-span-6 col-span-12 mb-4">
-                            <a href="/centralino-telefonico-prenotazioni-ristorante"
+                            <a href="/gestione-tavoli-sale-ristorante"
                                class="group block rounded-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
 
                                 <div class="card rounded-sm bg-white dark:bg-bodybg features main-features main-features-8
@@ -659,7 +666,7 @@
                                                 hover:bg-gray-50 dark:hover:bg-bodybg/80
                                                 cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
                                         <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
                                             <circle cx="64" cy="64" r="63.5" fill="#67d3b3"></circle>
@@ -679,14 +686,14 @@
                                         </svg>
                                     </div>
 
-                                    <!-- Testo -->
+                                    {{-- <!-- Testo --> --}}
                                     <div>
                                         <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
-                                            Centralino Telefonico
+                                            Gestione Tavoli Sale
                                         </h5>
 
                                         <p class="mb-0 cursor-pointer">
-                                            Con l'IVR non perdi nessuna chiamata e indirizzi i clienti ai form di prenotazione o al telefono
+                                            Configura sale e tavoli con facilità, ottimizzando lo spazio e migliorando l’organizzazione del servizio.
                                         </p>
 
                                     </div>
@@ -707,34 +714,34 @@
                                                 hover:bg-gray-50 dark:hover:bg-bodybg/80
                                                 cursor-pointer">
 
-                                    <!-- Icona -->
+                                    {{-- <!-- Icona --> --}}
                                     <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
                                         <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-label="Takeaway e Consegna" role="img">
-                                            <!-- Sfondo -->
+                                            {{-- <!-- Sfondo --> --}}
                                             <circle cx="64" cy="64" r="63.5" fill="#77d436"></circle>
 
-                                            <!-- Borsa Takeaway -->
+                                            {{-- <!-- Borsa Takeaway --> --}}
                                             <rect x="24" y="50" width="40" height="44" rx="6" fill="#FFFFFF"></rect>
                                             <path d="M34 50c0-8 6-14 14-14s14 6 14 14" fill="none" stroke="#FF7058" stroke-width="4" stroke-linecap="round"></path>
                                             <rect x="24" y="58" width="40" height="8" rx="2" fill="#FF7058"></rect>
                                             <circle cx="36" cy="62" r="2" fill="#FFFFFF"></circle>
                                             <circle cx="52" cy="62" r="2" fill="#FFFFFF"></circle>
 
-                                            <!-- Carta di pagamento -->
+                                            {{-- <!-- Carta di pagamento --> --}}
                                             <rect x="30" y="72" width="28" height="16" rx="3" fill="#FFD05B"></rect>
                                             <rect x="30" y="76" width="28" height="3" rx="1.5" fill="#FFFFFF" opacity="0.9"></rect>
                                             <rect x="34" y="82" width="10" height="3" rx="1.5" fill="#FFFFFF" opacity="0.9"></rect>
 
-                                            <!-- Scooter consegna -->
+                                            {{-- <!-- Scooter consegna --> --}}
                                             <path d="M70 78h16c6 0 10-4 12-10l3-10h-14" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
                                             <path d="M87 58h16" fill="none" stroke="#FF7058" stroke-width="5" stroke-linecap="round"></path>
                                             <path d="M101 58l5 10" fill="none" stroke="#FF7058" stroke-width="5" stroke-linecap="round"></path>
 
-                                            <!-- Sella / corpo -->
+                                            {{-- <!-- Sella / corpo --> --}}
                                             <path d="M70 78c2-10 10-18 22-18" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
                                             <path d="M80 70h10" fill="none" stroke="#FFD05B" stroke-width="5" stroke-linecap="round"></path>
 
-                                            <!-- Ruote -->
+                                            {{-- <!-- Ruote --> --}}
                                             <circle cx="76" cy="88" r="7" fill="#FFFFFF"></circle>
                                             <circle cx="76" cy="88" r="3" fill="#6772E5"></circle>
 
@@ -952,6 +959,151 @@
                             </a>
                         </div>
 
+                        <div class="xl:col-span-3 lg:col-span-6 md:col-span-6 sm:col-span-6 col-span-12 mb-4">
+                            <a href="/registratore-telematico"
+                               class="group block rounded-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+
+                                <div class="card rounded-sm bg-white dark:bg-bodybg features main-features main-features-8
+                                                wow fadeInUp reveal revealleft p-6 active
+                                                transition-all duration-300 ease-out
+                                                hover:-translate-y-1 hover:shadow-xl
+                                                hover:bg-gray-50 dark:hover:bg-bodybg/80
+                                                cursor-pointer">
+
+                                    <!-- Icona -->
+                                    <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
+                                        <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-label="Cassa con Registratore Telematico e POS-RT" role="img">
+                                            <!-- Sfondo -->
+                                            <circle cx="64" cy="64" r="63.5" fill="#ab42b4"></circle>
+
+                                            <!-- Registratore Telematico / Cassa -->
+                                            <rect x="26" y="44" width="54" height="44" rx="8" fill="#FFFFFF"></rect>
+                                            <rect x="26" y="52" width="54" height="8" rx="2" fill="#FF7058"></rect>
+
+                                            <!-- Tastierino -->
+                                            <rect x="34" y="64" width="10" height="10" rx="2" fill="#FFD05B"></rect>
+                                            <rect x="46" y="64" width="10" height="10" rx="2" fill="#FFD05B"></rect>
+                                            <rect x="58" y="64" width="10" height="10" rx="2" fill="#FFD05B"></rect>
+                                            <rect x="34" y="76" width="10" height="10" rx="2" fill="#FFD05B"></rect>
+                                            <rect x="46" y="76" width="10" height="10" rx="2" fill="#FFD05B"></rect>
+                                            <rect x="58" y="76" width="10" height="10" rx="2" fill="#FFD05B"></rect>
+
+                                            <!-- Scontrino elettronico -->
+                                            <path d="M44 30h26v22l-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2V30z"
+                                                    fill="#FFFFFF" opacity="0.95"></path>
+                                            <rect x="48" y="36" width="18" height="4" rx="2" fill="#E9ECFF"></rect>
+                                            <rect x="48" y="44" width="14" height="4" rx="2" fill="#E9ECFF"></rect>
+
+                                            <!-- POS -->
+                                            <rect x="86" y="52" width="24" height="40" rx="6" fill="#FFFFFF"></rect>
+                                            <rect x="90" y="58" width="16" height="10" rx="2" fill="#E9ECFF"></rect>
+                                            <rect x="90" y="72" width="6" height="6" rx="1.5" fill="#FFD05B"></rect>
+                                            <rect x="98" y="72" width="6" height="6" rx="1.5" fill="#FFD05B"></rect>
+                                            <rect x="90" y="80" width="6" height="6" rx="1.5" fill="#FFD05B"></rect>
+                                            <rect x="98" y="80" width="6" height="6" rx="1.5" fill="#FFD05B"></rect>
+
+                                            <!-- Collegamento POS–RT -->
+                                            <path d="M80 70h6" stroke="#FF7058" stroke-width="4" stroke-linecap="round"></path>
+                                            <path d="M72 70h6" stroke="#FF7058" stroke-width="4" stroke-linecap="round" opacity="0.9"></path>
+                                            <path d="M82 64l6 6-6 6" fill="none" stroke="#FF7058" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                                            <!-- Cloud / invio corrispettivi -->
+                                            <path d="M92 34c-3.5 0-6.5 2-8 5-4.5.3-8 4-8 8.7 0 4.9 4 8.8 9 8.8h18c4.4 0 8-3.3 8-7.6 0-4-3.1-7.2-7.1-7.6-1.4-4-5-6.7-11-6.7z"
+                                                    fill="#FFFFFF" opacity="0.95"></path>
+                                            <path d="M94 46v10" stroke="#6772E5" stroke-width="4" stroke-linecap="round"></path>
+                                            <path d="M94 56l-5-5" stroke="#6772E5" stroke-width="4" stroke-linecap="round"></path>
+                                            <path d="M94 56l5-5" stroke="#6772E5" stroke-width="4" stroke-linecap="round"></path>
+
+                                            <!-- Check "tracciato" -->
+                                            <circle cx="36" cy="96" r="10" fill="#FFFFFF" opacity="0.95"></circle>
+                                            <path d="M32 96l3 3 7-8" fill="none" stroke="#FF7058" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        </svg>
+
+                                    </div>
+
+                                    <!-- Testo -->
+                                    <div>
+                                        <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
+                                            Registratore Telematico
+                                        </h5>
+
+                                        <p class="mb-0 cursor-pointer">
+                                            POS e Registratore Telematico lavorano insieme e lo scontrino elettronico è inviato in tempo reale all'Agenzia delle Entrate
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </a>
+                        </div>
+
+
+                        <div class="xl:col-span-3 lg:col-span-6 md:col-span-6 sm:col-span-6 col-span-12 mb-4">
+                            <a href="/gift-card"
+                               class="group block rounded-sm focus:outline-none focus:ring-2 focus:ring-indigo-600">
+
+                                <div class="card rounded-sm bg-white dark:bg-bodybg features main-features main-features-8
+                                                wow fadeInUp reveal revealleft p-6 active
+                                                transition-all duration-300 ease-out
+                                                hover:-translate-y-1 hover:shadow-xl
+                                                hover:bg-gray-50 dark:hover:bg-bodybg/80
+                                                cursor-pointer">
+
+                                    <!-- Icona -->
+                                    <div class="bg-img mb-3 transition-transform duration-300 group-hover:scale-105">
+                                        <svg width="50" height="50" class="inline-flex" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-label="Gift Card" role="img">
+                                            <!-- Sfondo -->
+                                            <circle cx="64" cy="64" r="63.5" fill="#67e5bb"></circle>
+
+                                            <!-- Gift Card -->
+                                            <rect x="26" y="48" width="76" height="44" rx="10" fill="#FFFFFF"></rect>
+                                            <rect x="26" y="56" width="76" height="8" rx="3" fill="#FF7058"></rect>
+
+                                            <!-- Chip (richiama anche card fisica) -->
+                                            <rect x="34" y="68" width="18" height="14" rx="3" fill="#FFD05B"></rect>
+                                            <path d="M37 71h12M37 75h12M43 68v14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.95"></path>
+
+                                            <!-- Icona regalo sulla card -->
+                                            <rect x="62" y="66" width="30" height="22" rx="5" fill="#E9ECFF"></rect>
+                                            <path d="M77 66v22" stroke="#6772E5" stroke-width="4" stroke-linecap="round"></path>
+                                            <path d="M62 76h30" stroke="#6772E5" stroke-width="4" stroke-linecap="round"></path>
+                                            <path d="M73 66c-4 0-7-2.6-7-6 0-2.6 2.1-4.8 4.8-4.8 2.4 0 4.2 1.6 5.5 3.6 1.3-2 3.1-3.6 5.5-3.6 2.7 0 4.8 2.2 4.8 4.8 0 3.4-3 6-7 6"
+                                                    fill="none" stroke="#FF7058" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                                            <!-- Smartphone (gift card digitale) -->
+                                            <rect x="86" y="30" width="26" height="42" rx="6" fill="#FFFFFF" opacity="0.95"></rect>
+                                            <rect x="90" y="36" width="18" height="26" rx="3" fill="#E9ECFF"></rect>
+                                            <circle cx="99" cy="66" r="2" fill="#6772E5"></circle>
+                                            <path d="M92 44h14" stroke="#FF7058" stroke-width="3" stroke-linecap="round"></path>
+                                            <path d="M92 50h10" stroke="#FF7058" stroke-width="3" stroke-linecap="round" opacity="0.9"></path>
+
+                                            <!-- Freccia "visita certa / ritorno" -->
+                                            <path d="M34 40c0-8 6.5-14.5 14.5-14.5S63 32 63 40" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
+                                            <path d="M63 40l-6-6" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            <path d="M63 40l6-6" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                                            <!-- Check (incasso subito / conferma) -->
+                                            <circle cx="44" cy="102" r="10" fill="#FFFFFF" opacity="0.95"></circle>
+                                            <path d="M40 102l3 3 7-8" fill="none" stroke="#FF7058" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        </svg>
+
+
+                                    </div>
+
+                                    <!-- Testo -->
+                                    <div>
+                                        <h5 class="font-bold text-gray-900 transition-colors duration-300 group-hover:text-indigo-600">
+                                            Gift Card
+                                        </h5>
+
+                                        <p class="mb-0 cursor-pointer">
+                                            Trasforma un regalo in una visita sicura: incassi subito, aumentando prenotazioni da nuovi clienti e ritorni nel tempo.
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </a>
+                        </div>
+
                     </div>
 
                 </div>
@@ -1021,14 +1173,14 @@
 
                         {{-- <div class="xxl:col-span-7 xl:col-span-7 lg:col-span-7 col-span-12 pt-5 pb-0 px-lg-2 px-5 text-start"> --}}
                             <h4 class="text-lg-start font-medium mb-4">Riduci i costi di gestione e massimizza la produttività</h4>
-                            <div class="grid grid-cols-12 md:gap-6">
+                            <div class="grid grid-cols-12 md:gap-6" id="mission-cards">
                                 <div class="xl:col-span-4 col-span-12">
                                     <div class="box">
                                         <img src="/assets/images/media/ristopilot-home-spesa.png" class="card-img-top" alt="Lista della spesa Risto Pilot">
                                         <div class="box-body">
                                             <h6 class="box-title font-semibold !text-[1rem]">Lista della Spesa automatica e condivisa
                                             </h6>
-                                            <p class="card-text mb-4 text-textmuted text-[1rem]">La tua lista della spesa giornaliera inviata in automatico ai fornitori, modificabile prima di ogni invio, e condivisibile
+                                            <p class="card-text mb-4 text-gray-700 text-[1rem]">La tua lista della spesa giornaliera inviata in automatico ai fornitori, modificabile prima di ogni invio, e condivisibile
                                                 con il tuo manager e i tuoi collaboratori.</p>
                                             {{-- <p class="card-text mb-0"><small>Last updated 3 mins
                                                     ago</small></p> --}}
@@ -1041,7 +1193,7 @@
                                         <div class="box-body">
                                             <h6 class="box-title font-semibold !text-[1rem]">Prodotti e fornitori facilmente gestibili
                                             </h6>
-                                            <p class="card-text mb-4 text-textmuted text-[1rem]">Crea la tua lista di fornitori da quelli nel nostro network. Aggiungi i fornitori alla tua lista privata e passa facilmente
+                                            <p class="card-text mb-4 text-gray-700 text-[1rem]">Crea la tua lista di fornitori da quelli nel nostro network. Aggiungi i fornitori alla tua lista privata e passa facilmente
                                                 da un fornitore
                                                 all’altro con un click</p>
                                             {{-- <p class="card-text mb-0"><small>Last updated 3 mins
@@ -1055,7 +1207,7 @@
                                         <div class="box-body">
                                             <h6 class="box-title font-semibold !text-[1rem]">Fidelizza i tuoi clienti in autonomia
                                             </h6>
-                                            <p class="card-text mb-4 text-textmuted text-[1rem]">Crea e gestisci in maniera intuitiva Coupon e messaggi di Marketing mirando solo ai clienti che ti interessano. Una volta
+                                            <p class="card-text mb-4 text-gray-700 text-[1rem]">Crea e gestisci in maniera intuitiva Coupon e messaggi di Marketing mirando solo ai clienti che ti interessano. Una volta
                                                 creata inviala direttamente tramite Risto Pilot.</p>
                                             {{-- <p class="card-text mb-0"><small>Last updated 3 mins
                                                     ago</small></p> --}}
@@ -2124,36 +2276,7 @@
         </div>
     </section>
 
-    <!-- <section class="section landing-footer text-white text-[0.813rem] opacity-[0.87]">
-        <div class="container">
-            <div class="grid grid-cols-12 gap-x-6">
-                <div class="col-span-2">
-                    <div class="px-6">
-                        <p class="font-semibold mb-4">
-                            <a href="/"><img src="/assets/images/brand-logos/desktop-white.png" alt=""></a>
-                        </p>
-                    </div>
-                </div>
-                <div class="col-span-10">
-                    <div class="px-6">
-                        <p class="mb-2 opacity-[0.6] font-normal">
-                            Risto Pilot: la soluzione completa per conquistare nuovi clienti, automatizzare il marketing e semplificare l'intera gestione del tuo ristorante.
-                        <p class="mb-0 opacity-[0.6] font-normal">
-                            Massimizza le tue vendite con un unico strumento.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
 
-    <div class="text-center landing-main-footer py-4 opacity-[0.87]">
-        <p class="text-[#8c9097] text-[0.9375rem]">Copyright © <span id="year"></span> <span class="!text-primary font-semibold text-white"><u>Ristopilot</u></span>.</p>
-        <p class="text-[#8c9097] text-[0.9375rem] pb-4">Progettato con <span class="fa fa-heart text-danger"></span> da <a href="https://webofficine.com"><b class="text-white">Web Officine</b></a></p>
-        <p class="text-[#8c9097] text-[0.9375rem] px-2">
-            Webofficine Srls P.Iva: 02613570973 REA: PO-621021 - Viale Guglielmo Marconi 50/15, Prato 59100.
-        </p>
-    </div>
 </div>
 
 <!-- Google tag (gtag.js) -->

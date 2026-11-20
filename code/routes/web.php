@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FeaturesController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LeadsController;
 use App\Http\Controllers\NotificationController;
@@ -64,11 +65,55 @@ use Illuminate\Support\HtmlString;
 */
 
 Route::domain(env('DOMAIN'))->group(function () {
-    Route::get('/', function () {
-        return view('welcome');
-    });
+    Route::redirect('/', '/it');
 
-    Route::get('/', fn () => view('welcome'));
+    Route::view('/it', 'welcome')
+        ->defaults('locale', 'it')
+        ->name('welcome-italian');
+
+    // International homepage and static feature pages.
+    Route::prefix('{locale}')
+        ->whereIn('locale', ['en', 'de'])
+        ->group(function () {
+            Route::get('/', fn (string $locale) => view("pages.$locale.welcome"))
+                ->name('welcome-home');
+
+            Route::get('/{featureshome}', [FeaturesController::class, 'featuresHome'])
+                ->whereIn('featureshome', ['features', 'funktionen'])
+                ->name('features-home');
+
+            Route::get('/{featureshome}/{feature}', [FeaturesController::class, 'featurePage'])
+                ->whereIn('featureshome', ['features', 'funktionen'])
+                ->name('feature-page');
+
+        });
+
+    Route::view('/caratteristiche', 'categories-home')->defaults('locale', 'it');
+
+    $italianFeaturePages = [
+        '/gestione-prenotazioni-ristorante' => 'modules.module-gestione-prenotazioni',
+        '/centralino-telefonico-prenotazioni-ristorante' => 'modules.module-centralino-elettronico',
+        '/gestione-clienti-e-marketing-ristorante' => 'modules.module-gestione-client-marketing',
+        '/assistente-ai-gestione-ristorante' => 'modules.module-intelligenza-artificiale',
+        '/gestione-tavoli-sale-ristorante' => 'modules.module-tavoli-sale',
+        '/lista-spesa-ristorante' => 'modules.module-lista-spesa',
+        '/calendario-ristorante' => 'modules.module-calendario-ristorante',
+        '/timbrature-personale-ristorante' => 'modules.module-timbrature-e-personale',
+        '/agenda-turni-ristorante' => 'modules.module-agenda-turni',
+        '/comande-e-cassa-ristorante' => 'modules.module-comande-cassa',
+        '/ordini-dai-clienti' => 'modules.module-ordini-dai-clienti',
+        '/kds' => 'modules.module-kds',
+        '/takeaway' => 'modules.module-takeaway',
+        '/fidelity-card' => 'modules.module-fidelity-card',
+        '/sondaggi' => 'modules.module-sondaggio',
+        '/statistiche' => 'modules.module-statistiche',
+        '/registratore-telematico' => 'modules.module-registratore-telematico',
+        '/gift-card' => 'modules.module-gift-card',
+    ];
+
+    foreach ($italianFeaturePages as $uri => $view) {
+        Route::view($uri, $view)->defaults('locale', 'it');
+    }
 
     Route::get('/privacy-policy', function (Request $request) {
         $language = strtolower((string) $request->query('language', app()->getLocale()));

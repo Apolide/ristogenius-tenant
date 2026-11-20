@@ -11,11 +11,17 @@ class SetUserLocale
 {
     public function handle(Request $request, Closure $next): Response
     {
+        $publicLocales = array_keys(config('locales'));
         $supported = array_keys(app(CustomerLanguageService::class)->backend());
         $fallback = app(CustomerLanguageService::class)->backendDefault();
-        $locale = strtolower((string) ($request->user()?->lang ?: $fallback));
+        $routeLocale = strtolower((string) $request->route('locale', ''));
+        $userLocale = strtolower((string) ($request->user()?->lang ?: $fallback));
 
-        app()->setLocale(in_array($locale, $supported, true) ? $locale : $fallback);
+        $locale = in_array($routeLocale, $publicLocales, true)
+            ? $routeLocale
+            : (in_array($userLocale, $supported, true) ? $userLocale : $fallback);
+
+        app()->setLocale($locale);
 
         return $next($request);
     }
