@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant loyalty card: automatic points and rewards for customers | Risto Pilot
+Restaurant loyalty card: automatic points and rewards for customers | Ristora.app
 @endsection
 
 @section('meta_description')
-Create your restaurant’s digital loyalty card and reward customers with points and prizes. With Risto Pilot, you build customer loyalty without complications, increase repeat visits, and strengthen your relationship with your customers.
+Create your restaurant’s digital loyalty card and reward customers with points and prizes. With Ristora.app, you build customer loyalty without complications, increase repeat visits, and strengthen your relationship with your customers.
 @endsection
 
 @section('og_title')
-Restaurant loyalty card: automatic points and rewards for customers | Risto Pilot
+Restaurant loyalty card: automatic points and rewards for customers | Ristora.app
 @endsection
 
 @section('og_description')
-Create your restaurant’s digital loyalty card and reward customers with points and prizes. With Risto Pilot, you build customer loyalty without complications, increase repeat visits, and strengthen your relationship with your customers.
+Create your restaurant’s digital loyalty card and reward customers with points and prizes. With Ristora.app, you build customer loyalty without complications, increase repeat visits, and strengthen your relationship with your customers.
 @endsection
 
 @section('meta_keywords')
@@ -122,7 +122,7 @@ restaurant loyalty card, restaurant digital loyalty card, restaurant points card
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          With Risto Pilot, the <strong>restaurant loyalty card</strong> is not “just one more card”: it is an integrated flow.
+          With Ristora.app, the <strong>restaurant loyalty card</strong> is not “just one more card”: it is an integrated flow.
           The customer has everything on their phone, while you have <strong>points, thresholds, messages, and tracking</strong> in a single suite.
           The result? More returns, more continuity, less improvisation 😄
         </p>
@@ -197,10 +197,10 @@ restaurant loyalty card, restaurant digital loyalty card, restaurant points card
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Risto Pilot restaurant loyalty card</h3>
+          <h3 class="font-semibold mb-4">Ristora.app restaurant loyalty card</h3>
           <h4 class="font-normal text-sm mb-4">The loyalty card managed through your application to bring back old customers and win over new ones.</h4>
           <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/fidelity-card/fidelity-card-infografica-funzionamento-ristopilot.jpg" alt="Infographic showing how the Risto Pilot restaurant loyalty card works">
+              <img src="/assets/images/media/modules/fidelity-card/fidelity-card-infografica-funzionamento-ristopilot.jpg" alt="Infographic showing how the Ristora.app restaurant loyalty card works">
           </div>
       </div>      
 
@@ -212,7 +212,7 @@ restaurant loyalty card, restaurant digital loyalty card, restaurant points card
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           An effective <strong>restaurant loyalty card</strong> is clear: few parameters, but chosen well.
-          In Risto Pilot you can set the rules according to your venue style and real margins.
+          In Ristora.app you can set the rules according to your venue style and real margins.
         </p>
 
         <ul class="mt-6 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">
@@ -292,7 +292,7 @@ restaurant loyalty card, restaurant digital loyalty card, restaurant points card
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           If you want a <strong>restaurant loyalty card</strong> that does not remain “just a nice idea,” but becomes a practical tool
-          to bring customers back, Risto Pilot is designed for exactly this: simple for the customer, sustainable for the restaurateur.
+          to bring customers back, Ristora.app is designed for exactly this: simple for the customer, sustainable for the restaurateur.
         </p>
       </div>
 

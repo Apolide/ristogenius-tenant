@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant marketing: manage customers and increase bookings | Risto Pilot
+Restaurant marketing: manage customers and increase bookings | Ristora.app
 @endsection
 
 @section('meta_description')
-Collect customer data and create targeted marketing campaigns to bring them back more often. With Risto Pilot, you can manage CRM, customer loyalty, and promotions in an easy and measurable way.
+Collect customer data and create targeted marketing campaigns to bring them back more often. With Ristora.app, you can manage CRM, customer loyalty, and promotions in an easy and measurable way.
 @endsection
 
 @section('og_title')
-Restaurant marketing: manage customers and increase bookings | Risto Pilot
+Restaurant marketing: manage customers and increase bookings | Ristora.app
 @endsection
 
 @section('og_description')
-Collect customer data and create targeted marketing campaigns to bring them back more often. With Risto Pilot, you can manage CRM, customer loyalty, and promotions in an easy and measurable way.
+Collect customer data and create targeted marketing campaigns to bring them back more often. With Ristora.app, you can manage CRM, customer loyalty, and promotions in an easy and measurable way.
 @endsection
 
 @section('meta_keywords')
@@ -118,7 +118,7 @@ restaurant customer management, restaurant marketing, restaurant marketing softw
                 </p>
 
                 <p class="mt-6 text-lg leading-8 text-gray-700">
-                    With Risto Pilot, <strong>restaurant customer management</strong> and <strong>in-app restaurant marketing</strong> work together:
+                    With Ristora.app, <strong>restaurant customer management</strong> and <strong>in-app restaurant marketing</strong> work together:
                     contacts enter in an organized way, consent is clear, and you can create campaigns via <strong>Email or Telegram</strong>, add <strong>coupons</strong>, use <a href="/en/features/customer-surveys" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Customer Survey">post-service surveys</a> to improve reputation and loyalty, activate the <strong>electronic loyalty card</strong>, and measure what really works.
                     The result? <strong>Fewer empty tables</strong>, more returning customers, less wasted time. 😄
                 </p>
@@ -155,10 +155,10 @@ restaurant customer management, restaurant marketing, restaurant marketing softw
 
             <div class="container mt-4 text-center">
 
-                <h3 class="font-semibold mb-4">Infographic showing how Customer Management and Marketing works in the Risto Pilot app</h3>
+                <h3 class="font-semibold mb-4">Infographic showing how Customer Management and Marketing works in the Ristora.app app</h3>
                 <h4 class="font-normal text-sm mb-4">Set up and leverage customer responses to the automatic sending of Surveys, Coupons, Loyalty Cards, and welcome customers back when they return.</h4>
                 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-                    <img src="/assets/images/media/modules/gestione-clienti-marketing/gestione-clienti--e-marketing-ristoranti-con-ristopilot.jpg" alt="How customer management and restaurant marketing work with Risto Pilot">
+                    <img src="/assets/images/media/modules/gestione-clienti-marketing/gestione-clienti--e-marketing-ristoranti-con-ristopilot.jpg" alt="How customer management and restaurant marketing work with Ristora.app">
                 </div>
 
             </div>
@@ -176,7 +176,7 @@ restaurant customer management, restaurant marketing, restaurant marketing softw
                 </p>
 
                 <p class="mt-6 text-base leading-7 text-gray-700">
-                    The beauty is that you are not blasting everyone: with Risto Pilot’s <strong>restaurant marketing management</strong>, you can build communications
+                    The beauty is that you are not blasting everyone: with Ristora.app’s <strong>restaurant marketing management</strong>, you can build communications
                     that feel handwritten thanks to <strong>dynamic variables</strong>.
                     The result: a more human tone, a more credible message, and a higher chance that the customer will actually book. 🙂
                 </p>
@@ -198,7 +198,7 @@ restaurant customer management, restaurant marketing, restaurant marketing softw
                     </h3>
                     <p class="mt-3 text-base leading-7 text-gray-700">
                         Running campaigns without measuring is like changing the menu without listening to customers.
-                        Risto Pilot includes an analytics section that helps you understand campaign status: how many messages were sent, how many were read, and which communications
+                        Ristora.app includes an analytics section that helps you understand campaign status: how many messages were sent, how many were read, and which communications
                         are delivering the best results, so you can <a href="/en/features/statistics" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistics and reports">measure what really works</a> over time without having to guess.
                     </p>
                 </div>
@@ -247,7 +247,7 @@ restaurant customer management, restaurant marketing, restaurant marketing softw
                             <!-- Immagine -->
                             <img
                                 src="/assets/images/media/modules/gestione-clienti-marketing/sondaggio-ristopilot-invito-cliente-a-compilare-sondaggio-per-clienti-e-marketing-ristorante.jpg"
-                                alt="Automatic WhatsApp survey request to the customer from Risto Pilot"
+                                alt="Automatic WhatsApp survey request to the customer from Ristora.app"
                                 class="w-80 max-w-sm h-auto object-contain"
                             />
 
@@ -279,7 +279,7 @@ restaurant customer management, restaurant marketing, restaurant marketing softw
                         <!-- Testo -->
                         <div class="md:w-7/12">
                             <p class="mt-6 text-base leading-7 text-gray-700">
-                                The electronic <a href="/en/features/loyalty-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Risto Pilot electronic loyalty card">Loyalty Card</a> is the most direct tool for turning a
+                                The electronic <a href="/en/features/loyalty-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Ristora.app electronic loyalty card">Loyalty Card</a> is the most direct tool for turning a
                                 “satisfied” customer into a “regular” customer. We are not talking about random discounts, but about a clear and
                                 motivating mechanism: the customer accumulates points and sees that coming back is worthwhile. You, on the other hand, have an organized
                                 and automated system that <strong>rewards frequency</strong> without making your life complicated.
@@ -381,7 +381,7 @@ restaurant customer management, restaurant marketing, restaurant marketing softw
                     <div class="md:w-7/12">
                         <p class="mt-6 text-base leading-7 text-gray-700">
                             <strong>Restaurant customer management</strong> works when data comes in effortlessly.
-                            Contacts can be collected automatically from <a href="/en/features/bookings" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Digital booking agenda in the Risto Pilot app">Booking Management</a>, loyalty programs, coupons, surveys, and online forms.
+                            Contacts can be collected automatically from <a href="/en/features/bookings" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Digital booking agenda in the Ristora.app app">Booking Management</a>, loyalty programs, coupons, surveys, and online forms.
                             This way, the customer database grows naturally, while you simply do your job: welcome guests and serve them well.
                         </p>
 
@@ -402,7 +402,7 @@ restaurant customer management, restaurant marketing, restaurant marketing softw
                         <!-- Immagine -->
                         <img
                             src="/assets/images/media/modules/gestione-clienti-marketing/dettaglio-lista-prenotazioni-ristorante-accettate-e-pax-per-slot-orario-del-giorno-ristopilot.jpg"
-                            alt="Risto Pilot restaurant booking app detail, accepted booking list and pax by time slot"
+                            alt="Ristora.app restaurant booking app detail, accepted booking list and pax by time slot"
                             class="w-auto max-w-sm h-auto object-contain"
                         />
 

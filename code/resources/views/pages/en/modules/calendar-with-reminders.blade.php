@@ -1,7 +1,7 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant calendar: events, deadlines, and automatic reminders | Risto Pilot
+Restaurant calendar: events, deadlines, and automatic reminders | Ristora.app
 @endsection
 
 @section('meta_description')
@@ -9,7 +9,7 @@ Organize your venue’s events and deadlines in a single calendar and receive au
 @endsection
 
 @section('og_title')
-Restaurant calendar: events, deadlines, and automatic reminders | Risto Pilot
+Restaurant calendar: events, deadlines, and automatic reminders | Ristora.app
 @endsection
 
 @section('og_description')
@@ -123,7 +123,7 @@ restaurant calendar, restaurant management calendar, online restaurant calendar,
           </p>
 
           <p class="mt-6 text-lg leading-8 text-gray-700">
-            With the <strong>restaurant Calendar with automatic reminders</strong> from Risto Pilot, you create events and deadlines, assign them (also to the team)
+            With the <strong>restaurant Calendar with automatic reminders</strong> from Ristora.app, you create events and deadlines, assign them (also to the team)
             and receive notifications <strong>in the app or via WhatsApp</strong> on the day of the activity and <strong>1 hour before</strong>.
             The result? Fewer forgotten tasks, more operational order, and clearer responsibilities. 😄
           </p>
@@ -204,7 +204,7 @@ restaurant calendar, restaurant management calendar, online restaurant calendar,
             <h3 class="font-semibold mb-4">Restaurant deadlines and events calendar</h3>
             <h4 class="font-normal text-sm mb-4">Never miss important deadlines and events for you and your collaborators again.</h4>
             <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-                <img src="/assets/images/media/modules/calendario/pagina-calendario-ristorante-infografica.jpg" alt="Infographic of the restaurant calendar page in Risto Pilot">
+                <img src="/assets/images/media/modules/calendario/pagina-calendario-ristorante-infografica.jpg" alt="Infographic of the restaurant calendar page in Ristora.app">
             </div>
         </div>
 
@@ -262,7 +262,7 @@ restaurant calendar, restaurant management calendar, online restaurant calendar,
                 Restaurant calendar with automatic reminders: dining room, reputation, and administration 💼⭐
               </h3>
               <ul class="mt-3 list-disc space-y-2 pl-6 text-base leading-7 text-gray-700">
-                <li>Pre-service briefing (<a href="/en/features/bookings" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Booking Agenda in the Risto Pilot app">bookings</a>, allergens, off-menu items) – every service.</li>
+                <li>Pre-service briefing (<a href="/en/features/bookings" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Booking Agenda in the Ristora.app app">bookings</a>, allergens, off-menu items) – every service.</li>
                 <li>Review and response monitoring – daily/weekly (or post-service feedback collection with <a href="/en/features/customer-surveys" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Customer Survey">Customer Survey</a>).</li>
                 <li>Recurring payments (rent, utilities, supplier shopping list) – monthly.</li>
                 <li>Tax deadlines and F24 (accountant, VAT, social security, etc.) – annual calendar with advance reminders.</li>

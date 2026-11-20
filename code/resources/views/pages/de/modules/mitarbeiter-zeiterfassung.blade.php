@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Zeiterfassung für Restaurantpersonal: Anwesenheiten und Arbeitszeiten immer klar | Risto Pilot
+Zeiterfassung für Restaurantpersonal: Anwesenheiten und Arbeitszeiten immer klar | Ristora.app
 @endsection
 
 @section('meta_description')
-Verwalten Sie Zeiterfassungen, Anwesenheiten und Arbeitszeiten Ihres Personals einfach und präzise. Mit Risto Pilot kontrollieren Sie Kommen und Gehen, reduzieren Fehler und erhalten nützliche Daten für Schichtplanung und Personalkosten – ganz ohne Papier und Verwirrung.
+Verwalten Sie Zeiterfassungen, Anwesenheiten und Arbeitszeiten Ihres Personals einfach und präzise. Mit Ristora.app kontrollieren Sie Kommen und Gehen, reduzieren Fehler und erhalten nützliche Daten für Schichtplanung und Personalkosten – ganz ohne Papier und Verwirrung.
 @endsection
 
 @section('og_title')
-Zeiterfassung für Restaurantpersonal: Anwesenheiten und Arbeitszeiten immer klar | Risto Pilot
+Zeiterfassung für Restaurantpersonal: Anwesenheiten und Arbeitszeiten immer klar | Ristora.app
 @endsection
 
 @section('og_description')
-Verwalten Sie Zeiterfassungen, Anwesenheiten und Arbeitszeiten Ihres Personals einfach und präzise. Mit Risto Pilot kontrollieren Sie Kommen und Gehen, reduzieren Fehler und erhalten nützliche Daten für Schichtplanung und Personalkosten – ganz ohne Papier und Verwirrung.
+Verwalten Sie Zeiterfassungen, Anwesenheiten und Arbeitszeiten Ihres Personals einfach und präzise. Mit Ristora.app kontrollieren Sie Kommen und Gehen, reduzieren Fehler und erhalten nützliche Daten für Schichtplanung und Personalkosten – ganz ohne Papier und Verwirrung.
 @endsection
 
 @section('meta_keywords')
@@ -119,7 +119,7 @@ restaurant tischverwaltung, restaurant gastraumverwaltung, restaurant tischplan,
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Mit <strong>Zeiterfassungs- und Personalverwaltung</strong> von Risto Pilot erfasst du Anwesenheiten digital (QR-Code),
+          Mit <strong>Zeiterfassungs- und Personalverwaltung</strong> von Ristora.app erfasst du Anwesenheiten digital (QR-Code),
           findest alle geleisteten Stunden im <strong>Stundenregister (Timesheet)</strong>, berechnest Beträge und erstellst klare Berichte,
           bis hin zum <strong>Excel-Export</strong> für den Berater. Das Ergebnis? Weniger Chaos, mehr Kontrolle und weniger Diskussionen „aus dem Gedächtnis“. 🙂
         </p>

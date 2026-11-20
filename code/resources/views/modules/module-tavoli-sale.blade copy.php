@@ -93,7 +93,7 @@ Gestione Tavoli e Sala Ristorante, Intuitiva e Facile
                 </h1>
 
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-                    Scopri come configurare sale e tavoli in maniera intuitiva e organizza il servizio con Risto Pilot (da ogni device) 🗺️🍽️
+                    Scopri come configurare sale e tavoli in maniera intuitiva e organizza il servizio con Ristora.app (da ogni device) 🗺️🍽️
                 </h2>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -102,7 +102,7 @@ Gestione Tavoli e Sala Ristorante, Intuitiva e Facile
                 </p>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
-                    Con la <strong>Gestione Tavoli e Sale ristorante</strong> di Risto Pilot costruisci una mappa precisa, aggiornata e facile da usare:
+                    Con la <strong>Gestione Tavoli e Sale ristorante</strong> di Ristora.app costruisci una mappa precisa, aggiornata e facile da usare:
                     ogni tavolo ha la sua sala, la sua capienza e la sua posizione. Il risultato è semplice da vedere: più ordine, più velocità, meno errori. ✅
                 </p>
 
@@ -148,7 +148,7 @@ Gestione Tavoli e Sala Ristorante, Intuitiva e Facile
             </h2>
 
             <p class="mt-4 text-base leading-7 text-gray-700">
-                La <strong>Gestione Tavoli e Sale ristorante</strong> parte sempre dalle sale. Risto Pilot ti permette di definire le sale con i campi essenziali:
+                La <strong>Gestione Tavoli e Sale ristorante</strong> parte sempre dalle sale. Ristora.app ti permette di definire le sale con i campi essenziali:
                 <strong>nome</strong> e <strong>capienza</strong>. Niente fronzoli inutili: le informazioni che servono davvero per lavorare bene.
             </p>
 
@@ -172,7 +172,7 @@ Gestione Tavoli e Sala Ristorante, Intuitiva e Facile
             </h2>
 
             <p class="mt-4 text-base leading-7 text-gray-700">
-                Ogni tavolo non è solo “un numero”: è un elemento operativo. In Risto Pilot, nella <strong>Gestione grafica sale e tavoli ristorante</strong>,
+                Ogni tavolo non è solo “un numero”: è un elemento operativo. In Ristora.app, nella <strong>Gestione grafica sale e tavoli ristorante</strong>,
                 puoi definire per ogni tavolo i campi chiave:
                 <strong>sala di appartenenza</strong> (room), <strong>nome</strong>, <strong>pax min</strong>, <strong>pax max</strong>,
                 <strong>posizione</strong> (coordinate), e <strong>forma</strong> (quadrato, rettangolare, circolare).
@@ -355,7 +355,7 @@ Gestione Tavoli e Sala Ristorante, Intuitiva e Facile
                 <div class="col-span-10">
                     <div class="px-6">
                         <p class="mb-2 opacity-[0.6] font-normal">
-                            Risto Pilot: la soluzione completa per conquistare nuovi clienti, automatizzare il marketing e semplificare l'intera gestione del tuo ristorante.
+                            Ristora.app: la soluzione completa per conquistare nuovi clienti, automatizzare il marketing e semplificare l'intera gestione del tuo ristorante.
                         <p class="mb-0 opacity-[0.6] font-normal">
                             Massimizza le tue vendite con un unico strumento.
                         </p>

@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant gift cards: upfront revenue and returning customers | Risto Pilot
+Restaurant gift cards: upfront revenue and returning customers | Ristora.app
 @endsection
 
 @section('meta_description')
-Activate Gift Cards for your restaurant with Risto Pilot: sell them online or at the register, get paid immediately, and bring new customers to your tables. Simple credit management, smooth checkout use, and more bookings over time.
+Activate Gift Cards for your restaurant with Ristora.app: sell them online or at the register, get paid immediately, and bring new customers to your tables. Simple credit management, smooth checkout use, and more bookings over time.
 @endsection
 
 @section('og_title')
-Restaurant gift cards: upfront revenue and returning customers | Risto Pilot
+Restaurant gift cards: upfront revenue and returning customers | Ristora.app
 @endsection
 
 @section('og_description')
-With Risto Pilot Gift Cards, you turn a gift into a guaranteed visit to your restaurant. Sell online or at the register, keep credit always tracked, and attract more customers ready to spend and come back.
+With Ristora.app Gift Cards, you turn a gift into a guaranteed visit to your restaurant. Sell online or at the register, keep credit always tracked, and attract more customers ready to spend and come back.
 @endsection
 
 @section('meta_keywords')
@@ -109,7 +109,7 @@ restaurant gift cards, restaurant gift vouchers, digital restaurant gift cards, 
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          With RistoPilot, you create an <strong>electronic gift card</strong> that brings in new guests, provides advance cash flow, and helps you
+          With Ristora, you create an <strong>electronic gift card</strong> that brings in new guests, provides advance cash flow, and helps you
           fill your venue at the right times, without going crazy between screenshots, scattered codes, and “I’ll forward it when I find it.”
         </p>
 
@@ -172,10 +172,10 @@ restaurant gift cards, restaurant gift vouchers, digital restaurant gift cards, 
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Risto Pilot electronic Gift Card</h3>
+          <h3 class="font-semibold mb-4">Ristora.app electronic Gift Card</h3>
           <h4 class="font-normal text-sm mb-4">The electronic gift card can be purchased and paid for directly by customers: you will get paid immediately and welcome new customers later.</h4>
           <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/gift-card/gift-card-ristorante-infografica-flow-ristopilot.jpg" alt="Risto Pilot restaurant gift card flow infographic">
+              <img src="/assets/images/media/modules/gift-card/gift-card-ristorante-infografica-flow-ristopilot.jpg" alt="Ristora.app restaurant gift card flow infographic">
           </div>
       </div> 
 
@@ -187,7 +187,7 @@ restaurant gift cards, restaurant gift vouchers, digital restaurant gift cards, 
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           After purchase, the <strong>electronic gift card</strong> must be clear and “distraction-proof.”
-          For this reason, RistoPilot automatically sends the key communications via WhatsApp:
+          For this reason, Ristora automatically sends the key communications via WhatsApp:
           <strong>confirmation</strong>, <strong>voucher ready</strong>, <strong>always recoverable link</strong>.
         </p>
 
@@ -223,7 +223,7 @@ restaurant gift cards, restaurant gift vouchers, digital restaurant gift cards, 
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           When the recipient arrives at your restaurant, the <strong>Gift Card for restaurants</strong> must be
-          easy to verify and close correctly. In the RistoPilot management software, the gift card is tracked,
+          easy to verify and close correctly. In the Ristora management software, the gift card is tracked,
           with status and details, so you always know whether it is available or already used.
         </p>
 
@@ -283,7 +283,7 @@ restaurant gift cards, restaurant gift vouchers, digital restaurant gift cards, 
       <!-- SUMMARY -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          Restaurant Gift Card: in summary, what you get with RistoPilot ✅
+          Restaurant Gift Card: in summary, what you get with Ristora ✅
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">

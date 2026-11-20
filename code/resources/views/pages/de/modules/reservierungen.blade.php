@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant-Reservierungsmanagement: online und telefonisch, weniger No-Shows | Risto Pilot
+Restaurant-Reservierungsmanagement: online und telefonisch, weniger No-Shows | Ristora.app
 @endsection
 
 @section('meta_description')
-Verwalten Sie Reservierungen einfach und professionell: Tische, Zeiten und Kundenanfragen immer unter Kontrolle. Mit Risto Pilot reduzieren Sie Chaos, vermeiden Fehler und verringern No-Shows.
+Verwalten Sie Reservierungen einfach und professionell: Tische, Zeiten und Kundenanfragen immer unter Kontrolle. Mit Ristora.app reduzieren Sie Chaos, vermeiden Fehler und verringern No-Shows.
 @endsection
 
 @section('og_title')
-Restaurant-Reservierungsmanagement: online und telefonisch, weniger No-Shows | Risto Pilot
+Restaurant-Reservierungsmanagement: online und telefonisch, weniger No-Shows | Ristora.app
 @endsection
 
 @section('og_description')
-Verwalten Sie Reservierungen einfach und professionell: Tische, Zeiten und Kundenanfragen immer unter Kontrolle. Mit Risto Pilot reduzieren Sie Chaos, vermeiden Fehler und verringern No-Shows.
+Verwalten Sie Reservierungen einfach und professionell: Tische, Zeiten und Kundenanfragen immer unter Kontrolle. Mit Ristora.app reduzieren Sie Chaos, vermeiden Fehler und verringern No-Shows.
 @endsection
 
 @section('meta_keywords')
@@ -122,7 +122,7 @@ restaurant reservierungsmanagement, restaurant reservierungssoftware, online res
                 </p>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
-                    Mit Risto Pilot wird die <strong>Restaurant-Reservierungsverwaltung</strong> zu einem vollständigen System:
+                    Mit Ristora.app wird die <strong>Restaurant-Reservierungsverwaltung</strong> zu einem vollständigen System:
                     <strong>Reservierungsformulare</strong> und die Telefonnummer der <strong><a href="/de/funktionen/telefonanlage-mit-automatische-reservierungen" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Telefonzentrale">Telefonzentrale</a></strong>, die überall geteilt werden können, intelligente Kundenprofilierung,
                     operative Benachrichtigungen und ein Ablauf, der es dem Kunden ermöglicht, <strong>zu ändern oder zu stornieren</strong>, ohne ein „Pingpong“ aus Nachrichten.
                     Das Ergebnis? Weniger Chaos, weniger No-Shows, mehr Kontrolle.
@@ -150,16 +150,16 @@ restaurant reservierungsmanagement, restaurant reservierungssoftware, online res
                 <p class="mt-4 text-base leading-7 text-gray-700">
                     Ein modernes System für den <strong>Reservierungskalender eines Restaurants</strong> macht zwei Dinge gut:
                     <strong>Es macht das Reservieren einfach</strong> (für den Kunden) und <strong>es macht die Verwaltung einfach</strong> (für das Restaurant).
-                    Genau hier setzt der Ansatz von Risto Pilot an: eine einzige Steuerzentrale für Reservierungen, Kalender und operative Kommunikation.
+                    Genau hier setzt der Ansatz von Ristora.app an: eine einzige Steuerzentrale für Reservierungen, Kalender und operative Kommunikation.
                 </p>
             </div>
 
             <div class="container mt-4 text-center">
 
-                <h3 class="font-semibold mb-4">Automatische Restaurant-Reservierungsverwaltung mit der Risto-Pilot-App</h3>
-                <h4 class="font-normal text-sm mb-4">Erhalte automatisch mehr Reservierungen mit <strong>80 % weniger Anrufen</strong>, dank der <a href="/de/funktionen/telefonanlage-mit-automatische-reservierungen" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Reservierungen mit der Risto-Pilot-Telefonzentrale">Telefonzentrale</a>, und gewinne dabei Kundendaten, die jederzeit eingesehen werden können.</h4>
+                <h3 class="font-semibold mb-4">Automatische Restaurant-Reservierungsverwaltung mit der Ristora.app-App</h3>
+                <h4 class="font-normal text-sm mb-4">Erhalte automatisch mehr Reservierungen mit <strong>80 % weniger Anrufen</strong>, dank der <a href="/de/funktionen/telefonanlage-mit-automatische-reservierungen" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Reservierungen mit der Ristora.app-Telefonzentrale">Telefonzentrale</a>, und gewinne dabei Kundendaten, die jederzeit eingesehen werden können.</h4>
                 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-                    <img src="/assets/images/media/modules/gestione-prenotazioni/infografica-gestione-prenotazioni-ristoranti-app-ristopilot.jpg" alt="Infografik zur automatischen Restaurant-Reservierungsverwaltung mit der Risto-Pilot-App">
+                    <img src="/assets/images/media/modules/gestione-prenotazioni/infografica-gestione-prenotazioni-ristoranti-app-ristopilot.jpg" alt="Infografik zur automatischen Restaurant-Reservierungsverwaltung mit der Ristora.app-App">
                 </div>
 
             </div>
@@ -176,7 +176,7 @@ restaurant reservierungsmanagement, restaurant reservierungssoftware, online res
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Mit Risto Pilot sind <strong>Online-Restaurantreservierungen</strong> kein „separater Teil“:
+                    Mit Ristora.app sind <strong>Online-Restaurantreservierungen</strong> kein „separater Teil“:
                     Sie landen direkt im elektronischen Kalender des Restaurants, mit dem das Team jeden Tag arbeitet.
                 </p>
             </div>
@@ -225,7 +225,7 @@ restaurant reservierungsmanagement, restaurant reservierungssoftware, online res
                     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
                         <iframe
                                 src="https://www.youtube.com/embed/Ng6npCmn3wE"
-                                title="Wie man Reservierungen mit Risto Pilot verwaltet"
+                                title="Wie man Reservierungen mit Ristora.app verwaltet"
                                 frameborder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen
@@ -269,7 +269,7 @@ restaurant reservierungsmanagement, restaurant reservierungssoftware, online res
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Mit Risto Pilot werden <strong>Restaurant-Reservierungen aus dem Internet</strong> Teil desselben operativen Ablaufs:
+                    Mit Ristora.app werden <strong>Restaurant-Reservierungen aus dem Internet</strong> Teil desselben operativen Ablaufs:
                     Klick, Formular, Anfrage im Kalender, Benachrichtigung ans Team. Keine Sprünge, kein „Wo haben wir das notiert?“.
                 </p>
             </div>
@@ -280,7 +280,7 @@ restaurant reservierungsmanagement, restaurant reservierungssoftware, online res
                 </h2>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Jede Anfrage erreicht das Personal klar und deutlich: über die <strong>Risto-Pilot-App</strong>, <strong>WhatsApp</strong> oder <strong>Telegram</strong>.
+                    Jede Anfrage erreicht das Personal klar und deutlich: über die <strong>Ristora.app-App</strong>, <strong>WhatsApp</strong> oder <strong>Telegram</strong>.
                     Mit einem Klick wird die Reservierung geöffnet, der Kundenverlauf geprüft und entschieden:
                     <strong>annehmen</strong>, <strong>ändern</strong> oder <strong>ablehnen</strong>.
                 </p>
@@ -318,7 +318,7 @@ restaurant reservierungsmanagement, restaurant reservierungssoftware, online res
                 <p class="mt-4 text-base leading-7 text-gray-700">
                     Gute Verwaltung bedeutet nicht: „mehr Reservierungen annehmen und dann sehen wir weiter“.
                     Es bedeutet, die Plätze gut zu verteilen, unbeherrschbare Spitzen zu vermeiden und den Service zu schützen.
-                    Mit Risto Pilot kannst du <strong>buchbare Plätze für jedes Zeitfenster der Woche</strong> konfigurieren:
+                    Mit Ristora.app kannst du <strong>buchbare Plätze für jedes Zeitfenster der Woche</strong> konfigurieren:
                     So vermeidest du Overbooking und machst den Gastraum besser planbar.
                 </p>
 
@@ -532,7 +532,7 @@ restaurant reservierungsmanagement, restaurant reservierungssoftware, online res
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    <strong>👉 Teste Risto Pilot jetzt:</strong> Die verfügbaren Testversionen sind begrenzt.
+                    <strong>👉 Teste Ristora.app jetzt:</strong> Die verfügbaren Testversionen sind begrenzt.
                     Wenn du dir einen Testzugang sichern willst, tu es jetzt und bring Ordnung in deine Reservierungen, bevor der nächste „Kampfservice“ beginnt. 😄
                 </p>
 

@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Lista spesa ristorante: organizza acquisti e riduci sprechi | Risto Pilot
+Lista spesa ristorante: organizza acquisti e riduci sprechi | Ristora.app
 @endsection
 
 @section('meta_description')
-Crea e gestisci la lista spesa del ristorante in modo ordinato e condiviso. Con Risto Pilot eviti dimenticanze, riduci sprechi e tieni sotto controllo gli acquisti, migliorando organizzazione e lavoro in cucina.
+Crea e gestisci la lista spesa del ristorante in modo ordinato e condiviso. Con Ristora.app eviti dimenticanze, riduci sprechi e tieni sotto controllo gli acquisti, migliorando organizzazione e lavoro in cucina.
 @endsection
 
 @section('og_title')
-Lista spesa ristorante: organizza acquisti e riduci sprechi | Risto Pilot
+Lista spesa ristorante: organizza acquisti e riduci sprechi | Ristora.app
 @endsection
 
 @section('og_description')
-Crea e gestisci la lista spesa del ristorante in modo ordinato e condiviso. Con Risto Pilot eviti dimenticanze, riduci sprechi e tieni sotto controllo gli acquisti, migliorando organizzazione e lavoro in cucina.
+Crea e gestisci la lista spesa del ristorante in modo ordinato e condiviso. Con Ristora.app eviti dimenticanze, riduci sprechi e tieni sotto controllo gli acquisti, migliorando organizzazione e lavoro in cucina.
 @endsection
 
 @section('meta_keywords')
@@ -107,7 +107,7 @@ lista spesa ristorante, lista spesa ristorante digitale, gestione lista spesa ri
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-            Scopri come fare ordini ai fornitori, confrontare i prezzi e fare acquisti intelligenti con Risto Pilot 🛒📦
+            Scopri come fare ordini ai fornitori, confrontare i prezzi e fare acquisti intelligenti con Ristora.app 🛒📦
         </h2>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -116,7 +116,7 @@ lista spesa ristorante, lista spesa ristorante digitale, gestione lista spesa ri
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Con la <strong>Gestione Lista Spesa ristorante</strong> di Risto Pilot lavori in stile marketplace: cerchi i prodotti, li aggiungi al carrello,
+          Con la <strong>Gestione Lista Spesa ristorante</strong> di Ristora.app lavori in stile marketplace: cerchi i prodotti, li aggiungi al carrello,
           modifichi quantità in un attimo e poi <strong>generi automaticamente gli ordini suddivisi per fornitore</strong>.
           Ogni fornitore riceve il suo ordine in modo chiaro e tracciabile, e tu hai sempre lo storico sotto controllo (utile anche in <a href="/statistiche" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistiche">statistiche e report</a>).
           Risultato? Più controllo, meno dimenticanze, meno errori. ✅
@@ -209,7 +209,7 @@ lista spesa ristorante, lista spesa ristorante digitale, gestione lista spesa ri
                             <!-- Immagine -->
                             <img
                                 src="assets/images/media/modules/lista-spesa/ristopilot-calendario-tempi-ordini-consegne-fornitori-lista-spesa.jpg"
-                                alt="WhatsApp automatico richiesta sondaggio al cliente Risto Pilot"
+                                alt="WhatsApp automatico richiesta sondaggio al cliente Ristora.app"
                                 class="w-80 max-w-sm h-auto object-contain"
                             />
 
@@ -260,7 +260,7 @@ lista spesa ristorante, lista spesa ristorante digitale, gestione lista spesa ri
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Gestione Ordini ai Fornitori con Lista Spesa Ristopilot</h3>
+          <h3 class="font-semibold mb-4">Gestione Ordini ai Fornitori con Lista Spesa Ristora.app</h3>
           <h4 class="font-normal text-sm mb-4">Permetti acquisti al tuo personale per reperire velocemente i prodotti mancanti, informa automaticamente i fornitori per non trovarti mai senza il prodotto per il tuo ristorante</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
               <img src="assets/images/media/modules/lista-spesa/lista-della-spesa-ristorante-ristopilot-infografica.jpg">
@@ -331,7 +331,7 @@ lista spesa ristorante, lista spesa ristorante digitale, gestione lista spesa ri
             <p class="mt-4 text-base leading-7 text-gray-700">
               In più, ogni fornitore riceve automaticamente:
               <strong>un messaggio WhatsApp</strong> al numero dedicato agli ordini e <strong>una email</strong> all’indirizzo configurato per gli ordini ricevuti,
-              con il <strong>link diretto</strong> alla pagina ordine su Risto Pilot.
+              con il <strong>link diretto</strong> alla pagina ordine su Ristora.app.
             </p>
           </div>
           

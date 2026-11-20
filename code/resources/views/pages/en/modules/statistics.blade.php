@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant statistics: bookings, customers, revenue, marketing | Risto Pilot
+Restaurant statistics: bookings, customers, revenue, marketing | Ristora.app
 @endsection
 
 @section('meta_description')
-Monitor your restaurant’s performance with clear statistics: bookings, customers, performance, marketing, and trends by day and time slot. With Risto Pilot, you turn data into better decisions and more profitable management.
+Monitor your restaurant’s performance with clear statistics: bookings, customers, performance, marketing, and trends by day and time slot. With Ristora.app, you turn data into better decisions and more profitable management.
 @endsection
 
 @section('og_title')
-Restaurant statistics: bookings, customers, revenue, marketing | Risto Pilot
+Restaurant statistics: bookings, customers, revenue, marketing | Ristora.app
 @endsection
 
 @section('og_description')
-Monitor your restaurant’s performance with clear statistics: bookings, customers, performance, marketing, and trends by day and time slot. With Risto Pilot, you turn data into better decisions and more profitable management.
+Monitor your restaurant’s performance with clear statistics: bookings, customers, performance, marketing, and trends by day and time slot. With Ristora.app, you turn data into better decisions and more profitable management.
 @endsection
 
 @section('meta_keywords')
@@ -112,13 +112,13 @@ restaurant statistics, restaurant reports, restaurant sales analysis, restaurant
                 </h1>
 
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-                    Analyze reports, metrics, and charts in a single dashboard with Risto Pilot 📊
+                    Analyze reports, metrics, and charts in a single dashboard with Ristora.app 📊
                 </h2>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
                     If you run a restaurant, you already know that “going by gut feeling” is expensive: an understaffed shift, a dining room
                     full at the wrong time, or a slow day you could fill empty time slots with a targeted campaign (see <a href="/en/features/customers-management-and-marketing" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Customer Management &amp; Marketing">Customer Management &amp; Marketing</a>).
-                    With Risto Pilot’s <strong>restaurant analytics</strong>, you have clear <strong>statistics and reports</strong>
+                    With Ristora.app’s <strong>restaurant analytics</strong>, you have clear <strong>statistics and reports</strong>
                     that can be consulted in just a few clicks, directly from the app.
                 </p>
 
@@ -159,7 +159,7 @@ restaurant statistics, restaurant reports, restaurant sales analysis, restaurant
                 </ul>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    In Risto Pilot, <strong>restaurant statistics analysis</strong> is designed to be read quickly:
+                    In Ristora.app, <strong>restaurant statistics analysis</strong> is designed to be read quickly:
                     fewer “consultant-style” charts, more indicators that are useful for making practical decisions for <a href="/en/features/tables-and-rooms-management" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Restaurant Table &amp; Room Management">tables and dining rooms</a>, in the kitchen and at the cash register (and to connect sales and revenue coming from <a href="/en/features/orders-and-cash-register" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Orders and Cash Register">Orders and Cash Register</a>).
                 </p>
             </div>
@@ -168,7 +168,7 @@ restaurant statistics, restaurant reports, restaurant sales analysis, restaurant
                 <h3 class="font-semibold mb-4">Restaurant statistics</h3>
                 <h4 class="font-normal text-sm mb-4">Clearly see what has happened over time so you can make informed and productive decisions.</h4>
                 <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-                    <img src="/assets/images/media/modules/statistiche/statistiche-ristorante-app-ristopilot-infografica.jpg" alt="Restaurant statistics infographic in the Risto Pilot app">
+                    <img src="/assets/images/media/modules/statistiche/statistiche-ristorante-app-ristopilot-infografica.jpg" alt="Restaurant statistics infographic in the Ristora.app app">
                 </div>
             </div>
 
@@ -179,7 +179,7 @@ restaurant statistics, restaurant reports, restaurant sales analysis, restaurant
                 </h2>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    The <a href="/en/features/bookings" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Digital Reservations Agenda in the Risto Pilot app">reservations</a> section helps you read the flow clearly. Not just “how many reservations,”
+                    The <a href="/en/features/bookings" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Digital Reservations Agenda in the Ristora.app app">reservations</a> section helps you read the flow clearly. Not just “how many reservations,”
                     but <strong>how</strong> they arrive, <strong>when</strong> they arrive, and <strong>what quality</strong> they have.
                     This way you can set smarter rules and reduce gaps and unmanageable peaks.
                 </p>
@@ -437,7 +437,7 @@ restaurant statistics, restaurant reports, restaurant sales analysis, restaurant
             <div class="mx-auto pb-6 mt-10 max-w-3xl text-center sm:mt-20">
                 <h3 class="text-xl font-semibold text-gray-900">✅ Want to see your restaurant’s Statistics in action?</h3>
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Try Risto Pilot with a guided demo: we will show you how to read trends, performance, and marketing
+                    Try Ristora.app with a guided demo: we will show you how to read trends, performance, and marketing
                     in a single dashboard and how to turn numbers into practical choices.
                 </p>
 

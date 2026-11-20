@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Dienstplan-Software für Restaurants: planen und versenden über ein Dashboard | Risto Pilot
+Dienstplan-Software für Restaurants: planen und versenden über ein Dashboard | Ristora.app
 @endsection
 
 @section('meta_description')
-Planen Sie die Dienstpläne Ihres Personals einfach und flexibel: Einsätze, Vertretungen und Abdeckungen jederzeit unter Kontrolle – in einem einzigen Dashboard. Mit dem Risto Pilot Schichtplaner reduzieren Sie Fehler, Stress und Zeitverlust.
+Planen Sie die Dienstpläne Ihres Personals einfach und flexibel: Einsätze, Vertretungen und Abdeckungen jederzeit unter Kontrolle – in einem einzigen Dashboard. Mit dem Ristora.app Schichtplaner reduzieren Sie Fehler, Stress und Zeitverlust.
 @endsection
 
 @section('og_title')
-Dienstplan-Software für Restaurants: planen und versenden über ein Dashboard | Risto Pilot
+Dienstplan-Software für Restaurants: planen und versenden über ein Dashboard | Ristora.app
 @endsection
 
 @section('og_description')
-Planen Sie die Dienstpläne Ihres Personals einfach und flexibel: Einsätze, Vertretungen und Abdeckungen jederzeit unter Kontrolle – in einem einzigen Dashboard. Mit dem Risto Pilot Schichtplaner reduzieren Sie Fehler, Stress und Zeitverlust.
+Planen Sie die Dienstpläne Ihres Personals einfach und flexibel: Einsätze, Vertretungen und Abdeckungen jederzeit unter Kontrolle – in einem einzigen Dashboard. Mit dem Ristora.app Schichtplaner reduzieren Sie Fehler, Stress und Zeitverlust.
 @endsection
 
 @section('meta_keywords')
@@ -119,11 +119,11 @@ restaurant dienstplan, dienstplan software restaurant, personaldienstplan restau
         <p class="mt-4 text-lg leading-8 text-gray-700">
           Schichten sind nicht „nur eine Tabelle“: Sie bedeuten Organisation, mehr Ruhe im Team und einen Service, der ohne Reibungen startet.
           Das Problem beginnt, wenn die Schichten auf Tabellen, Chats und Last-Minute-Änderungen verteilt sind: Man verliert Zeit und es entsteht Verwirrung.
-          Mit Risto Pilot kannst du die Schichten mit den tatsächlichen Stunden aus <a href="/de/funktionen/mitarbeiter-zeiterfassung" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Zeiterfassung Mitarbeiter">Zeiterfassung Mitarbeiter</a> vergleichen.
+          Mit Ristora.app kannst du die Schichten mit den tatsächlichen Stunden aus <a href="/de/funktionen/mitarbeiter-zeiterfassung" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Zeiterfassung Mitarbeiter">Zeiterfassung Mitarbeiter</a> vergleichen.
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Mit der <strong>Schichtverwaltung für Restaurantpersonal</strong> von Risto Pilot erstellst du die Woche flexibel,
+          Mit der <strong>Schichtverwaltung für Restaurantpersonal</strong> von Ristora.app erstellst du die Woche flexibel,
           filterst nach Abteilung, weist Zeiten und Rollen zu und kannst anschließend <strong>eine Schichtbenachrichtigung senden</strong> an diejenigen, die sie erhalten sollen.
           Das Ergebnis? Klare Dienstplanung, weniger „Nachrichten-Salven“ und mehr Kontrolle in einem einzigen Dashboard. 🙂
         </p>
@@ -163,7 +163,7 @@ restaurant dienstplan, dienstplan software restaurant, personaldienstplan restau
           <h3 class="font-semibold mb-4">Personaleinsatzplanung</h3>
           <h4 class="font-normal text-sm mb-4">Konfiguriere die Schichten der Woche schnell und intuitiv; sende sie automatisch an jede Person; alles aus einer einzigen App</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/agenda-turni-personale/gestione-turnazione-personale-ristorante-infografica-ristopilot.jpg" alt="Infografik zur Personaleinsatzplanung im Restaurant mit Risto Pilot">
+              <img src="/assets/images/media/modules/agenda-turni-personale/gestione-turnazione-personale-ristorante-infografica-ristopilot.jpg" alt="Infografik zur Personaleinsatzplanung im Restaurant mit Ristora.app">
           </div>
         </div>
 

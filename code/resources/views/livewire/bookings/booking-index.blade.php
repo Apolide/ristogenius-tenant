@@ -1,4 +1,4 @@
-<div class="content"><div class="main-content">
+<div class="content ristora-bookings"><div class="main-content">
     <style>:is(.dark .booking-table-badge){color:#f8fafc!important}</style>
     <div class="flex items-center justify-between mb-6 page-header-breadcrumb">
         <div><h5 class="page-title text-[1.3125rem] font-medium">{{ __('bookings.title') }}</h5></div>
@@ -55,10 +55,10 @@
             <button wire:click="selectMeal('pranzo')" class="ti-btn h-12 {{ $meal === 'pranzo' ? 'ti-btn-primary' : 'ti-btn-light' }}">{{ __('bookings.lunch') }}</button>
             <button wire:click="selectMeal('cena')" class="ti-btn h-12 {{ $meal === 'cena' ? 'ti-btn-primary' : 'ti-btn-light' }}">{{ __('bookings.dinner') }}</button>
         </div>
-        <div class="flex flex-wrap gap-0 md:gap-2 mb-1">
-            <div class="px-1 md:px-3 py-2"><strong class="text-xs md:text-sm"><i class="las la-users"></i> {{ __('bookings.guest_count_label') }} {{ $totalPax }}</strong></div>
-            <div class="px-1 md:px-3 py-2"><strong class="text-xs md:text-sm"><i class="las la-users"></i> {{ __('bookings.arriving_label') }} {{ $arrivingPax }}</strong></div>
-            <div class="px-1 md:px-3 py-2"><strong class="text-xs md:text-sm"><i class="las la-users"></i> {{ __('bookings.serving_label') }} {{ $servingPax }}</strong></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-1 ristora-booking-kpis">
+            <div class="ristora-kpi px-3 py-3"><strong class="text-xs md:text-sm"><i class="las la-users"></i> {{ __('bookings.guest_count_label') }} {{ $totalPax }}</strong></div>
+            <div class="ristora-kpi px-3 py-3"><strong class="text-xs md:text-sm"><i class="las la-user-clock"></i> {{ __('bookings.arriving_label') }} {{ $arrivingPax }}</strong></div>
+            <div class="ristora-kpi px-3 py-3"><strong class="text-xs md:text-sm"><i class="las la-concierge-bell"></i> {{ __('bookings.serving_label') }} {{ $servingPax }}</strong></div>
         </div>
         <div class="table-responsive mt-4"><table class="table table-bordered whitespace-nowrap min-w-full"><thead><tr><th>{{ __('bookings.customer_booking') }}</th><th>{{ __('bookings.tables_stay') }}</th></tr></thead><tbody>
         @forelse($bookings as $booking)

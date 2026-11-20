@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant staff time tracking: attendance and schedules always clear | Risto Pilot
+Restaurant staff time tracking: attendance and schedules always clear | Ristora.app
 @endsection
 
 @section('meta_description')
-Manage staff clock-ins, attendance, and working hours simply and accurately. With Risto Pilot, you track check-ins and check-outs, reduce errors, and get useful data for shifts and labor costs, without paperwork and confusion.
+Manage staff clock-ins, attendance, and working hours simply and accurately. With Ristora.app, you track check-ins and check-outs, reduce errors, and get useful data for shifts and labor costs, without paperwork and confusion.
 @endsection
 
 @section('og_title')
-Restaurant staff time tracking: attendance and schedules always clear | Risto Pilot
+Restaurant staff time tracking: attendance and schedules always clear | Ristora.app
 @endsection
 
 @section('og_description')
-Manage staff clock-ins, attendance, and working hours simply and accurately. With Risto Pilot, you track check-ins and check-outs, reduce errors, and get useful data for shifts and labor costs, without paperwork and confusion.
+Manage staff clock-ins, attendance, and working hours simply and accurately. With Ristora.app, you track check-ins and check-outs, reduce errors, and get useful data for shifts and labor costs, without paperwork and confusion.
 @endsection
 
 @section('meta_keywords')
@@ -119,7 +119,7 @@ restaurant table management, restaurant dining room management, restaurant table
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          With Risto Pilot’s <strong>Time Tracking and Staff Management</strong>, you record attendance digitally (QR Code),
+          With Ristora.app’s <strong>Time Tracking and Staff Management</strong>, you record attendance digitally (QR Code),
           find all worked hours in the <strong>timesheet</strong>, calculate amounts and generate clear reports,
           up to <strong>Excel export</strong> ready to send to your payroll consultant. The result? Less chaos, more control, and fewer “from memory” discussions. 🙂
         </p>

@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Marketing ristorante: gestisci clienti e aumenta prenotazioni | Risto Pilot
+Marketing ristorante: gestisci clienti e aumenta prenotazioni | Ristora.app
 @endsection
 
 @section('meta_description')
-Raccogli i dati dei clienti e crea campagne marketing mirate per farli tornare più spesso. Con Risto Pilot gestisci CRM, fidelizzazione e promozioni, in modo facile e misurabile.
+Raccogli i dati dei clienti e crea campagne marketing mirate per farli tornare più spesso. Con Ristora.app gestisci CRM, fidelizzazione e promozioni, in modo facile e misurabile.
 @endsection
 
 @section('og_title')
-Marketing ristorante: gestisci clienti e aumenta prenotazioni | Risto Pilot
+Marketing ristorante: gestisci clienti e aumenta prenotazioni | Ristora.app
 @endsection
 
 @section('og_description')
-Raccogli i dati dei clienti e crea campagne marketing mirate per farli tornare più spesso. Con Risto Pilot gestisci CRM, fidelizzazione e promozioni, in modo facile e misurabile.
+Raccogli i dati dei clienti e crea campagne marketing mirate per farli tornare più spesso. Con Ristora.app gestisci CRM, fidelizzazione e promozioni, in modo facile e misurabile.
 @endsection
 
 @section('meta_keywords')
@@ -113,7 +113,7 @@ gestione clienti ristorante, marketing ristorante, software marketing ristorante
                 </p>
 
                 <p class="mt-6 text-lg leading-8 text-gray-700">
-                    Con Risto Pilot, la <strong>gestione clienti ristorante</strong> e il <strong>marketing ristorante in app</strong> lavorano insieme:
+                    Con Ristora.app, la <strong>gestione clienti ristorante</strong> e il <strong>marketing ristorante in app</strong> lavorano insieme:
                     i contatti entrano in modo ordinato, i consensi sono chiari, e tu puoi creare campagne via <strong>Email o Telegram</strong>, aggiungere <strong>coupon</strong>, usare i  <a href="/sondaggi" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Sondaggio Clienti">Sondaggi post-servizio</a> per migliorare reputazione e fidelizzazione, attivare la <strong>fidelity card elettronica</strong> e misurare cosa funziona davvero.
                     Risultato? <strong>Meno tavoli vuoti</strong>, più ritorni, meno tempo perso. 😄
                 </p>
@@ -150,7 +150,7 @@ gestione clienti ristorante, marketing ristorante, software marketing ristorante
 
             <div class="container mt-4 text-center">
     
-                <h3 class="font-semibold mb-4">Infografica funzionamento Gestione Clienti e Marketing in app Risto Pilot</h3>
+                <h3 class="font-semibold mb-4">Infografica funzionamento Gestione Clienti e Marketing in app Ristora.app</h3>
                 <h4 class="font-normal text-sm mb-4">Configura e sfrutta la risposta dei clienti all'invio automatico di Sondaggi, Coupon, Fidelity Card e accogli i clienti al loro ritorno.</h4>
                 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
                     <img src="assets/images/media/modules/gestione-clienti-marketing/gestione-clienti--e-marketing-ristoranti-con-ristopilot.jpg">
@@ -171,7 +171,7 @@ gestione clienti ristorante, marketing ristorante, software marketing ristorante
                 </p>
 
                 <p class="mt-6 text-base leading-7 text-gray-700">
-                    Il bello è che non stai sparando nel mucchio: con la <strong>gestione marketing ristorante</strong> di Risto Pilot puoi costruire comunicazioni
+                    Il bello è che non stai sparando nel mucchio: con la <strong>gestione marketing ristorante</strong> di Ristora.app puoi costruire comunicazioni
                     che sembrano scritte a mano grazie a <strong>variabili dinamiche</strong>.
                     Risultato: tono più umano, messaggio più credibile, più probabilità che il cliente prenoti davvero. 🙂
                 </p>
@@ -193,7 +193,7 @@ gestione clienti ristorante, marketing ristorante, software marketing ristorante
                     </h3>
                     <p class="mt-3 text-base leading-7 text-gray-700">
                         Fare campagne senza misurare è come cambiare il menù senza ascoltare i clienti.
-                        Risto Pilot include una sezione analisi che ti aiuta a capire lo stato delle campagne: quanti messaggi inviati, quanti letti e quali comunicazioni
+                        Ristora.app include una sezione analisi che ti aiuta a capire lo stato delle campagne: quanti messaggi inviati, quanti letti e quali comunicazioni
                         stanno portando i risultati migliori, così potrai <a href="/statistiche" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistiche e report">misurare cosa funziona davvero</a> nel tempo senza dover ipotizzare.
                     </p>
                 </div>
@@ -242,7 +242,7 @@ gestione clienti ristorante, marketing ristorante, software marketing ristorante
                             <!-- Immagine -->
                             <img
                                 src="assets/images/media/modules/gestione-clienti-marketing/sondaggio-ristopilot-invito-cliente-a-compilare-sondaggio-per-clienti-e-marketing-ristorante.jpg"
-                                alt="WhatsApp automatico richiesta sondaggio al cliente Risto Pilot"
+                                alt="WhatsApp automatico richiesta sondaggio al cliente Ristora.app"
                                 class="w-80 max-w-sm h-auto object-contain"
                             />
 
@@ -274,7 +274,7 @@ gestione clienti ristorante, marketing ristorante, software marketing ristorante
                         <!-- Testo -->
                         <div class="md:w-7/12">
                             <p class="mt-6 text-base leading-7 text-gray-700">
-                                La <a href="/fidelity-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Fidelity Card elettronica Risto Pilot">Fidelity Card</a> elettronica è lo strumento più diretto per trasformare un cliente
+                                La <a href="/fidelity-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Fidelity Card elettronica Ristora.app">Fidelity Card</a> elettronica è lo strumento più diretto per trasformare un cliente
                                 “soddisfatto” in un cliente “abituale”. Non parliamo di sconti casuali, ma di un meccanismo chiaro e
                                 motivante: il cliente accumula punti e vede che tornare conviene. Tu, invece, hai un sistema ordinato
                                 e automatizzato che <strong>premia la frequenza</strong> senza complicarti la vita.
@@ -376,7 +376,7 @@ gestione clienti ristorante, marketing ristorante, software marketing ristorante
                     <div class="md:w-7/12">
                         <p class="mt-6 text-base leading-7 text-gray-700">
                             La <strong>gestione clienti ristorante</strong> funziona quando i dati arrivano senza fatica.
-                            I contatti possono essere raccolti automaticamente dalla <a href="/gestione-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Agenda digitale delle Prenotazioni in app Risto Pilot">Gestione Prenotazioni</a>, programmi di fidelizzazione, coupon, sondaggi e moduli online.
+                            I contatti possono essere raccolti automaticamente dalla <a href="/gestione-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Agenda digitale delle Prenotazioni in app Ristora.app">Gestione Prenotazioni</a>, programmi di fidelizzazione, coupon, sondaggi e moduli online.
                             Così l’anagrafica cresce in modo naturale, mentre tu fai semplicemente il tuo lavoro: accogliere e servire bene.
                         </p>
 

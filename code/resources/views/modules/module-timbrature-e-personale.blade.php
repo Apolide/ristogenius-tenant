@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Timbrature personale ristorante: presenze e orari sempre chiari | Risto Pilot
+Timbrature personale ristorante: presenze e orari sempre chiari | Ristora.app
 @endsection
 
 @section('meta_description')
-Gestisci timbrature, presenze e orari del personale in modo semplice e preciso. Con Risto Pilot controlli entrate/uscite, riduci errori e hai dati utili per turni e costo del lavoro, senza fogli e confusione.
+Gestisci timbrature, presenze e orari del personale in modo semplice e preciso. Con Ristora.app controlli entrate/uscite, riduci errori e hai dati utili per turni e costo del lavoro, senza fogli e confusione.
 @endsection
 
 @section('og_title')
-Timbrature personale ristorante: presenze e orari sempre chiari | Risto Pilot
+Timbrature personale ristorante: presenze e orari sempre chiari | Ristora.app
 @endsection
 
 @section('og_description')
-Gestisci timbrature, presenze e orari del personale in modo semplice e preciso. Con Risto Pilot controlli entrate/uscite, riduci errori e hai dati utili per turni e costo del lavoro, senza fogli e confusione.
+Gestisci timbrature, presenze e orari del personale in modo semplice e preciso. Con Ristora.app controlli entrate/uscite, riduci errori e hai dati utili per turni e costo del lavoro, senza fogli e confusione.
 @endsection
 
 @section('meta_keywords')
@@ -114,7 +114,7 @@ gestione tavoli ristorante, gestione sale ristorante, pianta tavoli ristorante, 
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Con <strong>Gestione Timbrature e Personale</strong> di Risto Pilot registri le presenze in modo digitale (QR Code),
+          Con <strong>Gestione Timbrature e Personale</strong> di Ristora.app registri le presenze in modo digitale (QR Code),
           trovi tutte le ore lavorate nel <strong>registro ore (Timesheet)</strong>, calcoli importi e generi report chiari,
           fino all’<strong>esportazione Excel</strong> da inviare al consulente. Risultato? Meno caos, più controllo e meno discussioni “a memoria”. 🙂
         </p>

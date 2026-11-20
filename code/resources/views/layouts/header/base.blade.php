@@ -6,12 +6,12 @@
           <!-- Start::header-element -->
           <div class="header-element">
             <div class="horizontal-logo">
-              <a href="/" class="header-logo">
-                <img src="/assets/images/brand-logos/desktop-logo.png" alt="logo" class="desktop-logo">
-                <img src="/assets/images/brand-logos/toggle-logo.png" alt="logo" class="toggle-logo">
-                <img src="/assets/images/brand-logos/desktop-dark.png" alt="logo" class="desktop-dark">
-                <img src="/assets/images/brand-logos/toggle-dark.png" alt="logo" class="toggle-dark">
-                <img src="/assets/images/brand-logos/desktop-white.png" alt="logo" class="desktop-white">
+              <a href="/manage" class="header-logo" aria-label="Ristora.app">
+                <img src="/assets/ristora/logos/logo-primary.svg" alt="Ristora.app" class="desktop-logo">
+                <img src="/assets/ristora/logos/symbol-primary.svg" alt="" class="toggle-logo">
+                <img src="/assets/ristora/logos/logo-on-dark.svg" alt="Ristora.app" class="desktop-dark">
+                <img src="/assets/ristora/logos/symbol-on-dark.svg" alt="" class="toggle-dark">
+                <img src="/assets/ristora/logos/logo-on-dark.svg" alt="Ristora.app" class="desktop-white">
               </a>
             </div>
           </div>

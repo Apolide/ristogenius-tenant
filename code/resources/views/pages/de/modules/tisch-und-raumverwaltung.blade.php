@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Tisch- und Raumverwaltung im Restaurant: interaktiver Tischplan | Risto Pilot
+Tisch- und Raumverwaltung im Restaurant: interaktiver Tischplan | Ristora.app
 @endsection
 
 @section('meta_description')
-Verwalten Sie die Tische und Räume Ihres Restaurants mit einem klaren digitalen Tischplan: Reservierungen, Belegungszeiten und Gedecke immer unter Kontrolle. Mit Risto Pilot organisieren Sie den Gastraum reibungslos, reduzieren Fehler und verbessern das Kundenerlebnis.
+Verwalten Sie die Tische und Räume Ihres Restaurants mit einem klaren digitalen Tischplan: Reservierungen, Belegungszeiten und Gedecke immer unter Kontrolle. Mit Ristora.app organisieren Sie den Gastraum reibungslos, reduzieren Fehler und verbessern das Kundenerlebnis.
 @endsection
 
 @section('og_title')
-Tisch- und Raumverwaltung im Restaurant: interaktiver Tischplan | Risto Pilot
+Tisch- und Raumverwaltung im Restaurant: interaktiver Tischplan | Ristora.app
 @endsection
 
 @section('og_description')
-Verwalten Sie die Tische und Räume Ihres Restaurants mit einem klaren digitalen Tischplan: Reservierungen, Belegungszeiten und Gedecke immer unter Kontrolle. Mit Risto Pilot organisieren Sie den Gastraum reibungslos, reduzieren Fehler und verbessern das Kundenerlebnis.
+Verwalten Sie die Tische und Räume Ihres Restaurants mit einem klaren digitalen Tischplan: Reservierungen, Belegungszeiten und Gedecke immer unter Kontrolle. Mit Ristora.app organisieren Sie den Gastraum reibungslos, reduzieren Fehler und verbessern das Kundenerlebnis.
 @endsection
 
 @section('meta_keywords')
@@ -115,7 +115,7 @@ tischverwaltung restaurant, raumverwaltung restaurant, tischplan restaurant, dig
             </h1>
 
             <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-                Entdecke, wie du Räume und Tische intuitiv konfigurierst und den Service mit Risto Pilot organisierst (von jedem Gerät aus) 🗺️🍽️
+                Entdecke, wie du Räume und Tische intuitiv konfigurierst und den Service mit Ristora.app organisierst (von jedem Gerät aus) 🗺️🍽️
             </h2>
 
             <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -125,7 +125,7 @@ tischverwaltung restaurant, raumverwaltung restaurant, tischplan restaurant, dig
             </p>
 
             <p class="mt-4 text-lg leading-8 text-gray-700">
-                Mit der <strong>Restaurant Tisch- und Raumverwaltung</strong> von Risto Pilot erstellst du eine präzise,
+                Mit der <strong>Restaurant Tisch- und Raumverwaltung</strong> von Ristora.app erstellst du eine präzise,
                 aktuelle und leicht nutzbare Karte: Jeder Tisch hat seinen Raum, seine Kapazität und seine Position.
                 Das Ergebnis ist leicht zu erkennen: mehr Ordnung, mehr Geschwindigkeit, weniger Fehler. ✅
                 Wenn der Tischplan klar ist, laufen auch Bestellung und Rechnung besser mit <a href="/de/funktionen/bestellungen-und-kassensystem" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Bestellungen und Kasse">Bestellungen und Kasse</a>.
@@ -176,7 +176,7 @@ tischverwaltung restaurant, raumverwaltung restaurant, tischplan restaurant, dig
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">
-            Die <strong>Restaurant Tisch- und Raumverwaltung</strong> beginnt immer mit den Räumen. Risto Pilot ermöglicht es dir,
+            Die <strong>Restaurant Tisch- und Raumverwaltung</strong> beginnt immer mit den Räumen. Ristora.app ermöglicht es dir,
             Räume mit den wesentlichen Feldern zu definieren: <strong>Name</strong> und <strong>Kapazität</strong>.
             Kein unnötiger Schnickschnack: nur die Informationen, die du wirklich brauchst, um gut zu arbeiten.
         </p>
@@ -201,7 +201,7 @@ tischverwaltung restaurant, raumverwaltung restaurant, tischplan restaurant, dig
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">
-            Jeder Tisch ist nicht nur „eine Nummer“: Er ist ein operatives Element. In Risto Pilot kannst du in der <strong>grafischen Raum- und Tischverwaltung für Restaurants</strong>
+            Jeder Tisch ist nicht nur „eine Nummer“: Er ist ein operatives Element. In Ristora.app kannst du in der <strong>grafischen Raum- und Tischverwaltung für Restaurants</strong>
             für jeden Tisch die wichtigsten Felder definieren: <strong>zugehöriger Raum</strong> (room), <strong>Name</strong>, <strong>min. Pax</strong>, <strong>max. Pax</strong>,
             <strong>Position</strong> (Koordinaten) und <strong>Form</strong> (quadratisch, rechteckig, rund).
         </p>

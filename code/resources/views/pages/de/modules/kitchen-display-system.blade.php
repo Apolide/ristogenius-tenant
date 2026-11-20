@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant-KDS: Küchenbestellungen auf dem Bildschirm, unter Kontrolle | Risto Pilot
+Restaurant-KDS: Küchenbestellungen auf dem Bildschirm, unter Kontrolle | Ristora.app
 @endsection
 
 @section('meta_description')
-Digitalisieren Sie Ihre Küche mit dem Risto Pilot KDS: Bestellungen erscheinen live auf dem Bildschirm, mit klaren Prioritäten und weniger Fehlern. Besserer Service und eine reibungslosere Kommunikation zwischen Service und Küche bei kürzeren Wartezeiten.
+Digitalisieren Sie Ihre Küche mit dem Ristora.app KDS: Bestellungen erscheinen live auf dem Bildschirm, mit klaren Prioritäten und weniger Fehlern. Besserer Service und eine reibungslosere Kommunikation zwischen Service und Küche bei kürzeren Wartezeiten.
 @endsection
 
 @section('og_title')
-Restaurant-KDS: Küchenbestellungen auf dem Bildschirm, unter Kontrolle | Risto Pilot
+Restaurant-KDS: Küchenbestellungen auf dem Bildschirm, unter Kontrolle | Ristora.app
 @endsection
 
 @section('og_description')
-Digitalisieren Sie Ihre Küche mit dem Risto Pilot KDS: Bestellungen erscheinen live auf dem Bildschirm, mit klaren Prioritäten und weniger Fehlern. Besserer Service und eine reibungslosere Kommunikation zwischen Service und Küche bei kürzeren Wartezeiten.
+Digitalisieren Sie Ihre Küche mit dem Ristora.app KDS: Bestellungen erscheinen live auf dem Bildschirm, mit klaren Prioritäten und weniger Fehlern. Besserer Service und eine reibungslosere Kommunikation zwischen Service und Küche bei kürzeren Wartezeiten.
 @endsection
 
 @section('meta_keywords')
@@ -112,7 +112,7 @@ restaurant kds, kds für restaurants, kitchen display system restaurant, küchen
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-          So senden Sie Bestellungen in Echtzeit an die Bereiche Ihres Restaurants (Küche, Pizzeria, Bar) mit Risto Pilot 🍽️⚡
+          So senden Sie Bestellungen in Echtzeit an die Bereiche Ihres Restaurants (Küche, Pizzeria, Bar) mit Ristora.app 🍽️⚡
         </h2>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -121,7 +121,7 @@ restaurant kds, kds für restaurants, kitchen display system restaurant, küchen
           nach Bearbeitungsstatus organisiert.
         </p>
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Mit dem <strong>KDS für Restaurantbereiche</strong> von Risto Pilot kommunizieren Küche und Service besser: Die Bereiche sehen,
+          Mit dem <strong>KDS für Restaurantbereiche</strong> von Ristora.app kommunizieren Küche und Service besser: Die Bereiche sehen,
           was zu tun ist, wann es zu tun ist und was bereits fertig ist. Und Sie haben mehr Kontrolle, weniger Verwirrung und einen reibungsloseren Service. ✅
         </p>
       </div>
@@ -148,7 +148,7 @@ restaurant kds, kds für restaurants, kitchen display system restaurant, küchen
       <!-- SEZIONE: COME FUNZIONA IN RISTOPILOT -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          KDS für Restaurantbereiche: So funktioniert der Bestellfluss → Produktion (in Risto Pilot) 🔁
+          KDS für Restaurantbereiche: So funktioniert der Bestellfluss → Produktion (in Ristora.app) 🔁
         </h2>
         <p class="mt-4 text-base leading-7 text-gray-700">
           Der Ablauf ist linear und vor allem wiederholbar (und genau das macht einen Service auch an vollen Abenden „stabil“):
@@ -179,7 +179,7 @@ restaurant kds, kds für restaurants, kitchen display system restaurant, küchen
           <h3 class="font-semibold mb-4">Kitchen Display System für Ihr Restaurant</h3>
           <h4 class="font-normal text-sm mb-4">Bestellungen und Kundenbestellungen gelangen direkt in den Produktionsbereich (die Bestellungen der Kellner und die Bestellungen der Kunden kommen aus dem Ablauf von <a href="/de/funktionen/bestellungen-und-kassensystem" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Bestellungen und Kasse">Bestellungen und Kasse</a> und landen sofort im KDS.), wodurch die Abläufe schlanker werden und das Personal weniger Zeit verschwendet</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/kds-ristorante/kds-ristorante-ristopilot-infografica.jpg" alt="Infografik zum Restaurant-KDS von Risto Pilot">
+              <img src="/assets/images/media/modules/kds-ristorante/kds-ristorante-ristopilot-infografica.jpg" alt="Infografik zum Restaurant-KDS von Ristora.app">
           </div>
       </div> 
 
@@ -233,7 +233,7 @@ restaurant kds, kds für restaurants, kitchen display system restaurant, küchen
         </h2>
         <p class="mt-4 text-base leading-7 text-gray-700">
           In Lokalen mit mehreren Bereichen besteht immer dasselbe Risiko: „Alles kommt bei allen an“ und niemand weiß, was wirklich für ihn bestimmt ist.
-          Mit Risto Pilot können Sie <strong>separate KDS für Restaurantbereiche</strong> haben: Jeder Bereich erhält seine eigenen Gänge,
+          Mit Ristora.app können Sie <strong>separate KDS für Restaurantbereiche</strong> haben: Jeder Bereich erhält seine eigenen Gänge,
           mit Kontext (Tisch/Saal) und Zeiten.
         </p>
         <ul class="mt-6 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">

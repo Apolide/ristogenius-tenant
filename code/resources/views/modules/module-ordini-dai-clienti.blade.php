@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Ordini clienti ristorante: self order QR code, meno errori | Risto Pilot
+Ordini clienti ristorante: self order QR code, meno errori | Ristora.app
 @endsection
 
 @section('meta_description')
-Fai ordinare i clienti in autonomia dal tavolo: meno attese, meno errori e servizio più fluido. Con Risto Pilot hai ordini integrati con cucina e cassa, anche con sala affollata.
+Fai ordinare i clienti in autonomia dal tavolo: meno attese, meno errori e servizio più fluido. Con Ristora.app hai ordini integrati con cucina e cassa, anche con sala affollata.
 @endsection
 
 @section('og_title')
-Ordini clienti ristorante: self order QR code, meno errori | Risto Pilot
+Ordini clienti ristorante: self order QR code, meno errori | Ristora.app
 @endsection
 
 @section('og_description')
-Fai ordinare i clienti in autonomia dal tavolo: meno attese, meno errori e servizio più fluido. Con Risto Pilot hai ordini integrati con cucina e cassa, anche con sala affollata.
+Fai ordinare i clienti in autonomia dal tavolo: meno attese, meno errori e servizio più fluido. Con Ristora.app hai ordini integrati con cucina e cassa, anche con sala affollata.
 @endsection
 
 @section('meta_keywords')
@@ -115,7 +115,7 @@ ordini dai clienti, ordini clienti ristorante, ordini dal tavolo ristorante, sel
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Con gli <strong>Ordini Clienti al tavolo ristorante</strong> di Risto Pilot, il cliente inquadra un QR Code,
+          Con gli <strong>Ordini Clienti al tavolo ristorante</strong> di Ristora.app, il cliente inquadra un QR Code,
           sfoglia il <strong>menù digitale</strong>, ordina in autonomia e l’ordine entra nel tuo flusso operativo
           <strong>come una comanda</strong>: reparti produttivi e cassa lo ricevono in modo ordinato.
           Risultato? <strong>Meno attese</strong>, <strong>meno errori</strong>, <strong>più ritmo</strong>. ✅
@@ -159,7 +159,7 @@ ordini dai clienti, ordini clienti ristorante, ordini dal tavolo ristorante, sel
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">
-          Risto Pilot ti permette di attivare gli <strong>Ordini Clienti al tavolo ristorante</strong> per una sala specifica.
+          Ristora.app ti permette di attivare gli <strong>Ordini Clienti al tavolo ristorante</strong> per una sala specifica.
           Così puoi decidere dove ha senso usarli (ad esempio una sala interna, un dehor, una zona eventi) e dove preferisci lavorare in modo tradizionale.
         </p>
 
@@ -256,7 +256,7 @@ ordini dai clienti, ordini clienti ristorante, ordini dal tavolo ristorante, sel
               Ordini Clienti in app: stampanti WiFi per reparti e cassa (se preferisci la carta) 📶🧾
             </h3>
             <p class="mt-3 text-base leading-7 text-gray-700">
-              Se vuoi, ogni reparto produttivo può avere la sua <strong>stampante WiFi</strong> collegata a Risto Pilot:
+              Se vuoi, ogni reparto produttivo può avere la sua <strong>stampante WiFi</strong> collegata a Ristora.app:
               quando l’ordine viene inviato, la comanda può essere stampata automaticamente <strong>solo sul reparto corretto</strong>
               (cucina, pizzeria, bar), con note e quantità. È comodo quando il team è abituato al cartaceo o vuoi un doppio controllo.
             </p>

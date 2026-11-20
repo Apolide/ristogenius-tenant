@@ -19,6 +19,8 @@ class PublicLandingPagesTest extends TestCase
             ->assertViewIs($view)
             ->assertSee('lang="'.$locale.'"', false)
             ->assertSee('id="locale"', false)
+            ->assertSee('/assets/ristora/logos/logo-primary.svg', false)
+            ->assertSee('/assets/ristora/icons/favicon.svg', false)
             ->assertSee($expectedText);
     }
 
@@ -43,6 +45,7 @@ class PublicLandingPagesTest extends TestCase
             ->assertViewIs($view)
             ->assertSee('lang="'.$locale.'"', false)
             ->assertSee('id="locale"', false)
+            ->assertSee('/assets/ristora/logos/logo-primary.svg', false)
             ->assertSee($navigationLabel);
     }
 
@@ -66,6 +69,7 @@ class PublicLandingPagesTest extends TestCase
             ->assertOk()
             ->assertViewIs($view)
             ->assertSee('lang="'.$locale.'"', false)
+            ->assertSee('/assets/ristora/logos/logo-primary.svg', false)
             ->assertSee($expectedText);
     }
 

@@ -1,7 +1,7 @@
 @extends('layouts.landing')
 
 @section('title')
-Registratore telematico ristorante 2026: POS-RT e scontrino | Risto Pilot
+Registratore telematico ristorante 2026: POS-RT e scontrino | Ristora.app
 @endsection
 
 @section('meta_description')
@@ -9,7 +9,7 @@ Adegua la cassa del ristorante al 2026: registratore telematico, scontrino elett
 @endsection
 
 @section('og_title')
-Registratore telematico ristorante 2026: POS-RT e scontrino | Risto Pilot
+Registratore telematico ristorante 2026: POS-RT e scontrino | Ristora.app
 @endsection
 
 @section('og_description')
@@ -116,7 +116,7 @@ registratore telematico ristorante, scontrino elettronico ristorante, scontrino 
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Con RistoPilot unisci <strong>comande, cassa e documento commerciale</strong> in un flusso unico: prendi l’ordine, chiudi il conto, gestisci i pagamenti
+          Con Ristora unisci <strong>comande, cassa e documento commerciale</strong> in un flusso unico: prendi l’ordine, chiudi il conto, gestisci i pagamenti
           e generi i documenti fiscali in modo ordinato, tracciabile e pronto per la trasmissione dei corrispettivi.
           Risultato? Meno errori, meno passaggi manuali, più tempo per il servizio. 😄
         </p>
@@ -222,7 +222,7 @@ registratore telematico ristorante, scontrino elettronico ristorante, scontrino 
       <div class="container mt-4 text-center">
         <h3 class="font-semibold mb-4">Cassa Ristorante con Registratore Telematico e Scontrino Elettronico</h3>
         <h4 class="font-normal text-sm mb-4">
-          La cassa elettronica Risto Pilot ti permette di emettere Scontrini Elettronici direttamente dal tuo tablet e di inviare i corrispettivi in tempo reale all'Agenzia delle Entrate.
+          La cassa elettronica Ristora.app ti permette di emettere Scontrini Elettronici direttamente dal tuo tablet e di inviare i corrispettivi in tempo reale all'Agenzia delle Entrate.
         </h4>
         <div class="relative overflow-hidden max-w-full bg-black">
           <img src="assets/images/media/modules/registratore-telematico-cassa/registratore-telematico-ristorante-infografica-flow-ristopilot.jpg" alt="Infografica flusso cassa con registratore telematico e POS integrati">
@@ -232,11 +232,11 @@ registratore telematico ristorante, scontrino elettronico ristorante, scontrino 
       <!-- SEZIONE: RISTOPILOT + INTEGRAZIONE -->
       <div class="mx-auto mt-10 sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          Scontrino Telematico con RistoPilot: comande, pagamenti e documenti fiscali nello stesso flusso 🧾⚡
+          Scontrino Telematico con Ristora: comande, pagamenti e documenti fiscali nello stesso flusso 🧾⚡
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">
-          La forza di RistoPilot è l’integrazione: non stai “aggiungendo” un pezzo fiscale a un gestionale qualsiasi, stai usando una suite in cui
+          La forza di Ristora è l’integrazione: non stai “aggiungendo” un pezzo fiscale a un gestionale qualsiasi, stai usando una suite in cui
           l'operatività di sala è integrata, con
           <strong><a href="/comande-e-cassa-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Vedi come interagiscono Comande e Cassa">comande e cassa</a></strong>
           che si parlano davvero.
@@ -372,7 +372,7 @@ registratore telematico ristorante, scontrino elettronico ristorante, scontrino 
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">
-          Per la parte fiscale, RistoPilot può appoggiarsi a un’integrazione con un provider specializzato nello <strong>scontrino elettronico</strong>
+          Per la parte fiscale, Ristora può appoggiarsi a un’integrazione con un provider specializzato nello <strong>scontrino elettronico</strong>
           e nei <strong>corrispettivi</strong>, progettata per rispettare requisiti di sicurezza e immutabilità dei dati previsti dagli standard più recenti.
           Questo significa meno complessità “dietro le quinte” e più serenità operativa per te.
         </p>

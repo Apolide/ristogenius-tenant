@@ -55,6 +55,13 @@ module.exports = {
     },
     extend: {
       colors: {
+        'rs-primary': 'var(--rs-primary)',
+        'rs-accent': 'var(--rs-accent)',
+        'rs-canvas': 'var(--rs-canvas)',
+        'rs-surface': 'var(--rs-surface)',
+        'rs-text': 'var(--rs-text)',
+        'rs-muted': 'var(--rs-muted)',
+        'rs-border': 'var(--rs-border)',
         gray: {  
           100: "#f9fafb",
           200: "#f2f4f5",
@@ -134,7 +141,19 @@ module.exports = {
       boxShadow: {
         defaultshadow:"-8px 12px 18px 0 #dadee8",
         pageshadow: "0 0 1rem rgba(0,0,0,0.1)",
-        darkpageshadow: "0 0 1rem rgba(255,255,255,0.1)"
+        darkpageshadow: "0 0 1rem rgba(255,255,255,0.1)",
+        'rs-card': 'var(--rs-shadow-card)',
+        'rs-float': 'var(--rs-shadow-float)'
+      },
+      borderRadius: {
+        'rs-sm': 'var(--rs-radius-sm)',
+        'rs-md': 'var(--rs-radius-md)',
+        'rs-card': 'var(--rs-radius-card)',
+        'rs-lg': 'var(--rs-radius-lg)'
+      },
+      fontFamily: {
+        'rs-heading': ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        'rs-body': ['Inter', 'system-ui', 'sans-serif']
       },
       backgroundImage: {
         instagram:

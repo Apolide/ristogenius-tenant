@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Fidelity card ristorante: punti e premi automatici per clienti | Risto Pilot
+Fidelity card ristorante: punti e premi automatici per clienti | Ristora.app
 @endsection
 
 @section('meta_description')
-Crea la fidelity card digitale del tuo ristorante e premia i clienti con punti e premi. Con Risto Pilot fidelizzi senza complicationi con più ritorni e un rapporto più forte con i tuoi clienti.
+Crea la fidelity card digitale del tuo ristorante e premia i clienti con punti e premi. Con Ristora.app fidelizzi senza complicationi con più ritorni e un rapporto più forte con i tuoi clienti.
 @endsection
 
 @section('og_title')
-Fidelity card ristorante: punti e premi automatici per clienti | Risto Pilot
+Fidelity card ristorante: punti e premi automatici per clienti | Ristora.app
 @endsection
 
 @section('og_description')
-Crea la fidelity card digitale del tuo ristorante e premia i clienti con punti e premi. Con Risto Pilot fidelizzi senza complicationi con più ritorni e un rapporto più forte con i tuoi clienti.
+Crea la fidelity card digitale del tuo ristorante e premia i clienti con punti e premi. Con Ristora.app fidelizzi senza complicationi con più ritorni e un rapporto più forte con i tuoi clienti.
 @endsection
 
 @section('meta_keywords')
@@ -117,7 +117,7 @@ fidelity card ristorante, fidelity card digitale ristorante, tessera punti risto
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Con Risto Pilot la <strong>carta fedeltà ristorante</strong> non è “una tessera in più”: è un flusso integrato.
+          Con Ristora.app la <strong>carta fedeltà ristorante</strong> non è “una tessera in più”: è un flusso integrato.
           Il cliente ha tutto sul telefono, tu hai <strong>punti, soglie, messaggi e tracciamento</strong> in un’unica suite.
           Risultato? Più ritorni, più continuità, meno improvvisazione 😄
         </p>
@@ -192,7 +192,7 @@ fidelity card ristorante, fidelity card digitale ristorante, tessera punti risto
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Fidelity Card ristorante Risto Pilot</h3>
+          <h3 class="font-semibold mb-4">Fidelity Card ristorante Ristora.app</h3>
           <h4 class="font-normal text-sm mb-4">La carta fedeltà gestibila dalla tua applicazione per rivedere vecchi clienti e conquistarne di nuovi.</h4>
           <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
               <img src="assets/images/media/modules/fidelity-card/fidelity-card-infografica-funzionamento-ristopilot.jpg">
@@ -207,7 +207,7 @@ fidelity card ristorante, fidelity card digitale ristorante, tessera punti risto
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Una <strong>carta fedeltà ristorante</strong> efficace è chiara: pochi parametri, ma scelti bene.
-          In Risto Pilot puoi impostare le regole in base al tuo stile di locale e ai margini reali.
+          In Ristora.app puoi impostare le regole in base al tuo stile di locale e ai margini reali.
         </p>
 
         <ul class="mt-6 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">
@@ -287,7 +287,7 @@ fidelity card ristorante, fidelity card digitale ristorante, tessera punti risto
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Se vuoi una <strong>Fidelity Card ristorante</strong> che non resti “una bella idea”, ma diventi uno strumento pratico
-          per far tornare i clienti, Risto Pilot è progettato per questo: semplice per il cliente, sostenibile per il ristoratore.
+          per far tornare i clienti, Ristora.app è progettato per questo: semplice per il cliente, sostenibile per il ristoratore.
         </p>
       </div>
 

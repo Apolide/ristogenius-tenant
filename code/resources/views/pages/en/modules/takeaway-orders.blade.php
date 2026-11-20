@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant takeaway: manage pickup and delivery with precision | Risto Pilot
+Restaurant takeaway: manage pickup and delivery with precision | Ristora.app
 @endsection
 
 @section('meta_description')
-Manage takeaway and pickup in an organized way: receive orders, coordinate timing and preparation, and reduce errors. With Risto Pilot, you manage the order flow without stress and improve service even during peak hours.
+Manage takeaway and pickup in an organized way: receive orders, coordinate timing and preparation, and reduce errors. With Ristora.app, you manage the order flow without stress and improve service even during peak hours.
 @endsection
 
 @section('og_title')
-Restaurant takeaway: manage pickup and delivery with precision | Risto Pilot
+Restaurant takeaway: manage pickup and delivery with precision | Ristora.app
 @endsection
 
 @section('og_description')
-Manage takeaway and pickup in an organized way: receive orders, coordinate timing and preparation, and reduce errors. With Risto Pilot, you manage the order flow without stress and improve service even during peak hours.
+Manage takeaway and pickup in an organized way: receive orders, coordinate timing and preparation, and reduce errors. With Ristora.app, you manage the order flow without stress and improve service even during peak hours.
 @endsection
 
 @section('meta_keywords')
@@ -112,11 +112,11 @@ restaurant takeaway, restaurant takeaway management, restaurant pickup managemen
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-            Discover how easy it is to independently manage online orders, takeaway, or home deliveries with Risto Pilot 🛵📦
+            Discover how easy it is to independently manage online orders, takeaway, or home deliveries with Ristora.app 🛵📦
         </h2>
         <p class="mt-4 text-lg leading-8 text-gray-700">
           If <strong>restaurant takeaway</strong> has now become a second dining room, you need a system that does not add chaos.
-          With Risto Pilot you can manage <strong>restaurant takeaway</strong>, <strong>restaurant home delivery</strong>, and
+          With Ristora.app you can manage <strong>restaurant takeaway</strong>, <strong>restaurant home delivery</strong>, and
           <strong>takeaway orders</strong> with clear rules, controlled timing, and an integrated flow with <a href="/en/features/orders-and-cash-register" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Orders and Checkout">Orders and Checkout</a>.
         </p>
 
@@ -178,7 +178,7 @@ restaurant takeaway, restaurant takeaway management, restaurant pickup managemen
           <h3 class="font-semibold mb-4">Takeaway and restaurant delivery orders</h3>
           <h4 class="font-normal text-sm mb-4">The customer orders and pays, and you receive notifications directly in the app and on WhatsApp, the departments receive tickets at the right time, on the <a href="/en/features/kitchen-display-system" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="KDS">KDS</a> (with touchscreen monitors showing kitchen tickets) or Wi-Fi printer, and the customer receives the order when requested.</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/takeaway/takeaway-ristorante-ristopilot-infografica-funzionamento.jpg" alt="Restaurant takeaway and delivery order workflow infographic Risto Pilot">
+              <img src="/assets/images/media/modules/takeaway/takeaway-ristorante-ristopilot-infografica-funzionamento.jpg" alt="Restaurant takeaway and delivery order workflow infographic Ristora.app">
           </div>
       </div>
       
@@ -232,7 +232,7 @@ restaurant takeaway, restaurant takeaway management, restaurant pickup managemen
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           The point is not “having takeaway.” The point is <strong>managing it well</strong>.
-          With Risto Pilot you set the service rules and then work with a simple routine:
+          With Ristora.app you set the service rules and then work with a simple routine:
           orders come in, staff prepare them, checkout handles them, and you have everything tracked.
         </p>
 
@@ -275,7 +275,7 @@ restaurant takeaway, restaurant takeaway management, restaurant pickup managemen
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           The difference between “takeaway that works” and “takeaway that eats you alive” lies in the rules.
-          Risto Pilot lets you configure settings in a practical way, so your day remains predictable.
+          Ristora.app lets you configure settings in a practical way, so your day remains predictable.
         </p>
 
         <div class="mt-8 rounded-2xl border border-gray-200 bg-gray-50 p-6">
@@ -305,9 +305,9 @@ restaurant takeaway, restaurant takeaway management, restaurant pickup managemen
 
       <div class="container mt-4 text-center">
           <h3 class="font-semibold mb-4">Takeaway Order Optimization</h3>
-          <h4 class="font-normal text-sm mb-4">With Risto Pilot takeaway you can easily manage orders coming from different sources and correctly communicate the order status to staff and customer.</h4>
+          <h4 class="font-normal text-sm mb-4">With Ristora.app takeaway you can easily manage orders coming from different sources and correctly communicate the order status to staff and customer.</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/takeaway/takeaway-ristorante-ottimizzazione-ordini-ristopilot-infografica.jpg" alt="Restaurant takeaway order optimization infographic Risto Pilot">
+              <img src="/assets/images/media/modules/takeaway/takeaway-ristorante-ottimizzazione-ordini-ristopilot-infografica.jpg" alt="Restaurant takeaway order optimization infographic Ristora.app">
           </div>
       </div>
 
@@ -319,7 +319,7 @@ restaurant takeaway, restaurant takeaway management, restaurant pickup managemen
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Some customers want to pay right away. Others prefer to pay on delivery or at pickup.
-          With Risto Pilot you can manage both options: <strong>online card payment</strong> or <strong>cash payment</strong>, and when you close the order, if needed, you can also generate the correct fiscal document with the <a href="/registratore-telematico" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Telematic Cash Register">Telematic Cash Register</a>.
+          With Ristora.app you can manage both options: <strong>online card payment</strong> or <strong>cash payment</strong>, and when you close the order, if needed, you can also generate the correct fiscal document with the <a href="/registratore-telematico" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Telematic Cash Register">Telematic Cash Register</a>.
         </p>
 
         <p class="mt-4 text-base leading-7 text-gray-700">
@@ -335,7 +335,7 @@ restaurant takeaway, restaurant takeaway management, restaurant pickup managemen
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           When the order comes in, it must become operational within seconds.
-          Risto Pilot keeps the flow organized: <strong>restaurant takeaway</strong> does not live “outside” the management system,
+          Ristora.app keeps the flow organized: <strong>restaurant takeaway</strong> does not live “outside” the management system,
           but within the same logic you use to manage service, departments, and payments.
         </p>
 
@@ -408,7 +408,7 @@ restaurant takeaway, restaurant takeaway management, restaurant pickup managemen
       <!-- SEZIONE: In sintesi -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          Restaurant takeaway with Risto Pilot: in summary
+          Restaurant takeaway with Ristora.app: in summary
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">

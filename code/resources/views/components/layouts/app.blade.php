@@ -5,12 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Page Title' }}</title>
+    <title>{{ ($title ?? null) ? $title.' · Ristora.app' : 'Ristora.app' }}</title>
     {{-- <meta name="description" content="A Tailwind CSS admin template is a pre-designed web page for an admin dashboard. Optimizing it for SEO includes using meta descriptions and ensuring it's responsive and fast-loading.">
     <meta name="keywords" content="dashboard,admin dashboard,template dashboard,html,html dashboard,admin dashboard template,admin template,tailwind ui,admin panel,html and css,html admin template,tailwind framework,html css javascript,tailwind css dashboard,dashboard html css,admin,template admin panel,dashboard html template"> --}}
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="/assets/images/brand-logos/favicon.ico">
+    <meta name="theme-color" content="#0B5E66">
+    <link rel="icon" type="image/svg+xml" href="/assets/ristora/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/ristora/icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/ristora/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
 
     <!-- Main JS -->
     @if (request()->is('manage') || request()->is('manage/*'))
@@ -38,7 +42,7 @@
     @livewireStyles
 </head>
 
-<body>
+<body class="ristora-manage">
 
     
    

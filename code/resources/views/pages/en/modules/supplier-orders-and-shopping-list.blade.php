@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant shopping list: organize purchases and reduce waste | Risto Pilot
+Restaurant shopping list: organize purchases and reduce waste | Ristora.app
 @endsection
 
 @section('meta_description')
-Create and manage your restaurant shopping list in an organized and shared way. With Risto Pilot, you avoid oversights, reduce waste, and keep purchases under control, improving organization and kitchen workflow.
+Create and manage your restaurant shopping list in an organized and shared way. With Ristora.app, you avoid oversights, reduce waste, and keep purchases under control, improving organization and kitchen workflow.
 @endsection
 
 @section('og_title')
-Restaurant shopping list: organize purchases and reduce waste | Risto Pilot
+Restaurant shopping list: organize purchases and reduce waste | Ristora.app
 @endsection
 
 @section('og_description')
-Create and manage your restaurant shopping list in an organized and shared way. With Risto Pilot, you avoid oversights, reduce waste, and keep purchases under control, improving organization and kitchen workflow.
+Create and manage your restaurant shopping list in an organized and shared way. With Ristora.app, you avoid oversights, reduce waste, and keep purchases under control, improving organization and kitchen workflow.
 @endsection
 
 @section('meta_keywords')
@@ -112,7 +112,7 @@ restaurant shopping list, digital restaurant shopping list, restaurant shopping 
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-            Discover how to place supplier orders, compare prices, and make smarter purchases with Risto Pilot 🛒📦
+            Discover how to place supplier orders, compare prices, and make smarter purchases with Ristora.app 🛒📦
         </h2>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -121,7 +121,7 @@ restaurant shopping list, digital restaurant shopping list, restaurant shopping 
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          With Risto Pilot’s <strong>Restaurant Shopping List Management</strong>, you work marketplace-style: search for products, add them to the cart,
+          With Ristora.app’s <strong>Restaurant Shopping List Management</strong>, you work marketplace-style: search for products, add them to the cart,
           change quantities in a moment, and then <strong>automatically generate orders split by supplier</strong>.
           Each supplier receives their order clearly and with full traceability, and you always keep the order history under control (also useful in <a href="/en/features/statistics" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistics">statistics and reports</a>).
           The result? More control, fewer forgotten items, fewer mistakes. ✅
@@ -214,7 +214,7 @@ restaurant shopping list, digital restaurant shopping list, restaurant shopping 
                             <!-- Immagine -->
                             <img
                                 src="/assets/images/media/modules/lista-spesa/ristopilot-calendario-tempi-ordini-consegne-fornitori-lista-spesa.jpg"
-                                alt="Automatic WhatsApp survey request to the customer by Risto Pilot"
+                                alt="Automatic WhatsApp survey request to the customer by Ristora.app"
                                 class="w-80 max-w-sm h-auto object-contain"
                             />
 
@@ -265,7 +265,7 @@ restaurant shopping list, digital restaurant shopping list, restaurant shopping 
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Supplier Order Management with the RistoPilot Shopping List</h3>
+          <h3 class="font-semibold mb-4">Supplier Order Management with the Ristora Shopping List</h3>
           <h4 class="font-normal text-sm mb-4">Allow your staff to make purchases to quickly source missing products, automatically inform suppliers so you never run out of products for your restaurant</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
               <img src="/assets/images/media/modules/lista-spesa/lista-della-spesa-ristorante-ristopilot-infografica.jpg">
@@ -336,7 +336,7 @@ restaurant shopping list, digital restaurant shopping list, restaurant shopping 
             <p class="mt-4 text-base leading-7 text-gray-700">
               In addition, each supplier automatically receives:
               <strong>a WhatsApp message</strong> to the number dedicated to orders and <strong>an email</strong> to the address configured for received orders,
-              with the <strong>direct link</strong> to the order page on Risto Pilot.
+              with the <strong>direct link</strong> to the order page on Ristora.app.
             </p>
           </div>
 

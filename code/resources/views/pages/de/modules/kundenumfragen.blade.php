@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Kundenumfragen im Restaurant: Service und Bewertungen verbessern | Risto Pilot
+Kundenumfragen im Restaurant: Service und Bewertungen verbessern | Ristora.app
 @endsection
 
 @section('meta_description')
-Sammeln Sie echtes Feedback von Ihren Gästen mit digitalen Umfragen. Mit Risto Pilot erkennen Sie, was verbessert werden muss, steigern Zufriedenheit und Kundenbindung und verbessern Ihre Online-Bewertungen.
+Sammeln Sie echtes Feedback von Ihren Gästen mit digitalen Umfragen. Mit Ristora.app erkennen Sie, was verbessert werden muss, steigern Zufriedenheit und Kundenbindung und verbessern Ihre Online-Bewertungen.
 @endsection
 
 @section('og_title')
-Kundenumfragen im Restaurant: Service und Bewertungen verbessern | Risto Pilot
+Kundenumfragen im Restaurant: Service und Bewertungen verbessern | Ristora.app
 @endsection
 
 @section('og_description')
-Sammeln Sie echtes Feedback von Ihren Gästen mit digitalen Umfragen. Mit Risto Pilot erkennen Sie, was verbessert werden muss, steigern Zufriedenheit und Kundenbindung und verbessern Ihre Online-Bewertungen.
+Sammeln Sie echtes Feedback von Ihren Gästen mit digitalen Umfragen. Mit Ristora.app erkennen Sie, was verbessert werden muss, steigern Zufriedenheit und Kundenbindung und verbessern Ihre Online-Bewertungen.
 @endsection
 
 @section('meta_keywords')
@@ -111,7 +111,7 @@ restaurant umfragen, umfragen für restaurants, kundenfeedback restaurant, frage
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-          Sammle Feedback, reduziere negative Online-Bewertungen und steigere deine Reputation mit Risto Pilot ⭐️🛡️
+          Sammle Feedback, reduziere negative Online-Bewertungen und steigere deine Reputation mit Ristora.app ⭐️🛡️
         </h2>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -120,7 +120,7 @@ restaurant umfragen, umfragen für restaurants, kundenfeedback restaurant, frage
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Mit den <strong>Post-Service-Umfragen</strong> von Risto Pilot versendest du automatisch einen kurzen Fragebogen nach dem Besuch,
+          Mit den <strong>Post-Service-Umfragen</strong> von Ristora.app versendest du automatisch einen kurzen Fragebogen nach dem Besuch,
           misst die Stimmung, bedankst dich mit einem <strong>Gratis-Gutschein</strong> für die Teilnahme und bittest zufriedene Gäste,
           eine Bewertung auf den wichtigen Kanälen zu hinterlassen. Ergebnis? <strong>mehr Kontrolle, mehr Qualität, mehr Reputation</strong>. 😄
         </p>
@@ -188,7 +188,7 @@ restaurant umfragen, umfragen für restaurants, kundenfeedback restaurant, frage
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Eine gute <strong>Umfrage für Restaurantkunden</strong> muss nicht lang sein: Sie muss nützlich sein.
-          In Risto Pilot kannst du individuelle Fragen erstellen (Bewertungen, Schnellantworten, Freitext), um
+          In Ristora.app kannst du individuelle Fragen erstellen (Bewertungen, Schnellantworten, Freitext), um
           verschiedene Aspekte zu messen: Qualität des Essens, Schnelligkeit, Empfang, Sauberkeit, Serviceorganisation und jedes andere Element,
           das für dich entscheidend ist.
         </p>
@@ -207,7 +207,7 @@ restaurant umfragen, umfragen für restaurants, kundenfeedback restaurant, frage
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Das Ausfüllen einer Umfrage ist ein Entgegenkommen. Deshalb kannst du einen <strong>Gratis-Gutschein</strong> an die Teilnahme koppeln:
-          eine einfache Geste, die die Rücklaufquote erhöht und vor allem eine konkrete Brücke zum nächsten Besuch schafft (ideal mit der <a href="/de/funktionen/treuekarte" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Elektronische Fidelity Card von Risto Pilot">Fidelity Card</a>).
+          eine einfache Geste, die die Rücklaufquote erhöht und vor allem eine konkrete Brücke zum nächsten Besuch schafft (ideal mit der <a href="/de/funktionen/treuekarte" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Elektronische Fidelity Card von Ristora.app">Fidelity Card</a>).
           Der Gutschein ist kein „lautes Marketing“: Er ist ein sauberer, nützlicher und messbarer Dank.
         </p>
 
@@ -222,7 +222,7 @@ restaurant umfragen, umfragen für restaurants, kundenfeedback restaurant, frage
           <h3 class="font-semibold mb-4">Kundenumfrage für Restaurants</h3>
           <h4 class="font-normal text-sm mb-4">Sende nach dem Service eine Umfrage an deine Gäste, um Feedback zu sammeln und Bewertungen in sozialen Medien zu verbessern.</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/sondaggio-cliente/sondaggio-cliente-post-visita-infografica-ristopilot.jpg" alt="Infografik zur Kundenumfrage nach dem Besuch mit Risto Pilot">
+              <img src="/assets/images/media/modules/sondaggio-cliente/sondaggio-cliente-post-visita-infografica-ristopilot.jpg" alt="Infografik zur Kundenumfrage nach dem Besuch mit Ristora.app">
           </div>
       </div>
 

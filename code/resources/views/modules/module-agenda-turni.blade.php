@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Software turni ristorante: pianifica e invia da dashboard | Risto Pilot
+Software turni ristorante: pianifica e invia da dashboard | Ristora.app
 @endsection
 
 @section('meta_description')
-Pianifica i turni del personale in modo semplice e flessibile: assegnazioni, sostituzioni e coperture sempre sotto controllo in un’unica dashboard. Con Agenda Turni Risto Pilot riduci errori, stress e tempo perso.
+Pianifica i turni del personale in modo semplice e flessibile: assegnazioni, sostituzioni e coperture sempre sotto controllo in un’unica dashboard. Con Agenda Turni Ristora.app riduci errori, stress e tempo perso.
 @endsection
 
 @section('og_title')
-Software turni ristorante: pianifica e invia da dashboard | Risto Pilot
+Software turni ristorante: pianifica e invia da dashboard | Ristora.app
 @endsection
 
 @section('og_description')
-Pianifica i turni del personale in modo semplice e flessibile: assegnazioni, sostituzioni e coperture sempre sotto controllo in un’unica dashboard. Con Agenda Turni Risto Pilot riduci errori, stress e tempo perso.
+Pianifica i turni del personale in modo semplice e flessibile: assegnazioni, sostituzioni e coperture sempre sotto controllo in un’unica dashboard. Con Agenda Turni Ristora.app riduci errori, stress e tempo perso.
 @endsection
 
 @section('meta_keywords')
@@ -115,11 +115,11 @@ agenda turni ristorante, software turni ristorante, gestione turni personale ris
         <p class="mt-4 text-lg leading-8 text-gray-700">
           I turni non sono “solo una tabella”: sono organizzazione, serenità del team e servizio che parte senza intoppi.
           Il problema nasce quando i turni sono sparsi tra fogli, chat e modifiche dell’ultimo minuto: si perde tempo e si crea confusione.
-          Con Risto Pilot riuscirai a confrontare i turni con le ore reali di <a href="/timbrature-personale-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Timbrature Dipendenti">Timbrature Dipendenti</a>.
+          Con Ristora.app riuscirai a confrontare i turni con le ore reali di <a href="/timbrature-personale-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Timbrature Dipendenti">Timbrature Dipendenti</a>.
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Con <strong>Gestione turni personale ristorante</strong> di Risto Pilot costruisci la settimana in modo flessibile,
+          Con <strong>Gestione turni personale ristorante</strong> di Ristora.app costruisci la settimana in modo flessibile,
           filtrando per reparto, assegnando orari e ruoli, e poi puoi <strong>inviare una notifica turni</strong> a chi deve riceverla.
           Risultato? Turnazione chiara, meno messaggi “a raffica” e più controllo in una sola dashboard. 🙂
         </p>

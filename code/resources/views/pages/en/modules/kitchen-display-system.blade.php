@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant KDS: kitchen orders on screen, under control | Risto Pilot
+Restaurant KDS: kitchen orders on screen, under control | Ristora.app
 @endsection
 
 @section('meta_description')
-Digitize your kitchen with Risto Pilot KDS: orders arrive live on screen, with clear priorities and fewer errors. Better service and smoother front-of-house to kitchen communication with shorter wait times.
+Digitize your kitchen with Ristora.app KDS: orders arrive live on screen, with clear priorities and fewer errors. Better service and smoother front-of-house to kitchen communication with shorter wait times.
 @endsection
 
 @section('og_title')
-Restaurant KDS: kitchen orders on screen, under control | Risto Pilot
+Restaurant KDS: kitchen orders on screen, under control | Ristora.app
 @endsection
 
 @section('og_description')
-Digitize your kitchen with Risto Pilot KDS: orders arrive live on screen, with clear priorities and fewer errors. Better service and smoother front-of-house to kitchen communication with shorter wait times.
+Digitize your kitchen with Ristora.app KDS: orders arrive live on screen, with clear priorities and fewer errors. Better service and smoother front-of-house to kitchen communication with shorter wait times.
 @endsection
 
 @section('meta_keywords')
@@ -113,7 +113,7 @@ restaurant KDS, KDS for restaurants, restaurant kitchen display system, restaura
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-          How to send orders in real time to your restaurant departments (kitchen, pizzeria, bar) with Risto Pilot 🍽️⚡
+          How to send orders in real time to your restaurant departments (kitchen, pizzeria, bar) with Ristora.app 🍽️⚡
         </h2>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -122,7 +122,7 @@ restaurant KDS, KDS for restaurants, restaurant kitchen display system, restaura
           organizes them by preparation status.
         </p>
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          With <strong>KDS for restaurant departments</strong> by Risto Pilot, kitchen and floor staff communicate better: departments see
+          With <strong>KDS for restaurant departments</strong> by Ristora.app, kitchen and floor staff communicate better: departments see
           what to do, when to do it, and what is already ready. And you get more control, less confusion, and smoother service. ✅
         </p>
       </div>
@@ -149,7 +149,7 @@ restaurant KDS, KDS for restaurants, restaurant kitchen display system, restaura
       <!-- SEZIONE: COME FUNZIONA IN RISTOPILOT -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          KDS for restaurant departments: how the order → production flow works (in Risto Pilot) 🔁
+          KDS for restaurant departments: how the order → production flow works (in Ristora.app) 🔁
         </h2>
         <p class="mt-4 text-base leading-7 text-gray-700">
           The flow is linear, and above all repeatable (which is what makes service “solid” even on busy nights):
@@ -180,7 +180,7 @@ restaurant KDS, KDS for restaurants, restaurant kitchen display system, restaura
           <h3 class="font-semibold mb-4">Kitchen Display System for your restaurant</h3>
           <h4 class="font-normal text-sm mb-4">Orders and customer orders go directly to the production department (waiters’ orders and customer orders come from the <a href="/en/features/orders-and-cash-register" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Orders and Cash Register">Orders and Cash Register</a> flow and immediately end up on the KDS), streamlining operations and reducing time wasted by staff</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/kds-ristorante/kds-ristorante-ristopilot-infografica.jpg" alt="Infographic of the Risto Pilot restaurant KDS">
+              <img src="/assets/images/media/modules/kds-ristorante/kds-ristorante-ristopilot-infografica.jpg" alt="Infographic of the Ristora.app restaurant KDS">
           </div>
       </div> 
 
@@ -234,7 +234,7 @@ restaurant KDS, KDS for restaurants, restaurant kitchen display system, restaura
         </h2>
         <p class="mt-4 text-base leading-7 text-gray-700">
           In venues with multiple departments, the risk is always the same: “everything reaches everyone” and no one knows what is really theirs.
-          With Risto Pilot, you can have <strong>separate KDS systems for restaurant departments</strong>: each department receives its own courses,
+          With Ristora.app, you can have <strong>separate KDS systems for restaurant departments</strong>: each department receives its own courses,
           with context (table/dining room) and timing.
         </p>
         <ul class="mt-6 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">

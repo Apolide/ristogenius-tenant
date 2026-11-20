@@ -1,11 +1,11 @@
-<a href="/sondaggi" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Sondaggi post-servizio in app Risto Pilot">Sondaggi post-servizio</a>
+<a href="/sondaggi" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Sondaggi post-servizio in Ristora.app">Sondaggi post-servizio</a>
 
 
 
-<a href="/sondaggi" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Sondaggi post-servizio in app Risto Pilot">Fidelity Card</a>
+<a href="/sondaggi" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Sondaggi post-servizio in Ristora.app">Fidelity Card</a>
 
 
-<a href="/fidelity-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Fidelity Card elettronica Risto Pilot">Fidelity Card</a>
+<a href="/fidelity-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Fidelity Card elettronica Ristora.app">Fidelity Card</a>
 
 
 <a href="/statistiche" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistiche e report">misurare cosa funziona davvero</a>

@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Centralino prenotazioni ristorante: stop a chiamate perse | Risto Pilot
+Centralino prenotazioni ristorante: stop a chiamate perse | Ristora.app
 @endsection
 
 @section('meta_description')
-Gestisci telefonate e prenotazioni senza caos: il Centralino Risto Pilot aiuta il ristorante a non perdere richieste, registrare i dati del cliente e coordinare tavoli e disponibilità in modo rapido e professionale.
+Gestisci telefonate e prenotazioni senza caos: il Centralino Ristora.app aiuta il ristorante a non perdere richieste, registrare i dati del cliente e coordinare tavoli e disponibilità in modo rapido e professionale.
 @endsection
 
 @section('og_title')
-Centralino prenotazioni ristorante: stop a chiamate perse | Risto Pilot
+Centralino prenotazioni ristorante: stop a chiamate perse | Ristora.app
 @endsection
 
 @section('og_description')
-Gestisci telefonate e prenotazioni senza caos: il Centralino Risto Pilot aiuta il ristorante a non perdere richieste, registrare i dati del cliente e coordinare tavoli e disponibilità in modo rapido e professionale.
+Gestisci telefonate e prenotazioni senza caos: il Centralino Ristora.app aiuta il ristorante a non perdere richieste, registrare i dati del cliente e coordinare tavoli e disponibilità in modo rapido e professionale.
 @endsection
 
 @section('meta_keywords')
@@ -110,7 +110,7 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
                 </h1>
 
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-                    Scopri come intercettare più clienti e risparmiare tempo con l’innovativo sistema di prenotazioni ristoranti di Risto Pilot ☎️📲
+                    Scopri come intercettare più clienti e risparmiare tempo con l’innovativo sistema di prenotazioni ristoranti di Ristora.app ☎️📲
                 </h2>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -119,14 +119,14 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
                 </p>
     
                 <p class="mt-4 text-lg leading-8 text-gray-700">
-                    Con <strong>Risto Pilot</strong> puoi trasformare la classica chiamata in un processo moderno e automatico: <strong>Centralino Telefonico (IVR) + WhatsApp + agenda elettronica</strong>. Risultato? 📌 Più
+                    Con <strong>Ristora.app</strong> puoi trasformare la classica chiamata in un processo moderno e automatico: <strong>Centralino Telefonico (IVR) + WhatsApp + agenda elettronica</strong>. Risultato? 📌 Più
                     richieste intercettate, meno tempo al telefono, meno richieste perse e <a href="/gestione-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Agenda Prenotazioni">prenotazioni</a> ordinate dentro l’app, e contatti utili per far tornare i clienti con <a href="/gestione-clienti-e-marketing-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Gestione Clienti & Marketing">campagne mirate</a>.
                 </p>
     
                 <ul class="mt-8 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">
                     <li>✅ Il cliente sceglie: prenotare in autonomia o parlare con un operatore</li>
                     <li>✅ Prenotazioni, modifiche e disdette gestibili da WhatsApp</li>
-                    <li>✅ Notifiche al ristorante su app Risto Pilot, WhatsApp e/o Telegram</li>
+                    <li>✅ Notifiche al ristorante su app Ristora.app, WhatsApp e/o Telegram</li>
                     <li>✅ Agenda elettronica sempre aggiornata e consultabile dal team</li>
                     <li>✅ Meno no-show e più controllo su coperti e fasce orarie grazie a <a href="/statistiche" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistiche">statistiche e report</a></li>
                 </ul>
@@ -146,7 +146,7 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
     
                 <p class="mt-4 text-base leading-7 text-gray-700">
                     Il punto non è “fare più chiamate”. Il punto è <strong>trasformare ogni chiamata in un canale ordinato di prenotazione</strong>, senza far dipendere tutto dalla disponibilità del momento. È esattamente
-                    qui che entra in gioco il <strong>Centralino telefonico ristorante</strong> di Risto Pilot.
+                    qui che entra in gioco il <strong>Centralino telefonico ristorante</strong> di Ristora.app.
                 </p>
             </div>
     
@@ -154,7 +154,7 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
             <!-- SEZIONE 2 -->
             <div class="mx-auto mt-10 max-w-4xl sm:mt-16">
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-                    Centralino Telefonico Prenotazioni Ristorante: come funziona l’IVR di Risto Pilot 📞➡️📲
+                    Centralino Telefonico Prenotazioni Ristorante: come funziona l’IVR di Ristora.app 📞➡️📲
                 </h2>
     
                 <p class="mt-4 text-base leading-7 text-gray-700">
@@ -224,8 +224,8 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
                 </p>
     
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Con <strong>Prenotazioni Ristorante dal Centralino</strong> di Risto Pilot, ogni richiesta finisce nell’agenda elettronica: lo strumento di lavoro del personale. E il team riceve notifiche su <strong>app
-                        Risto Pilot</strong>, <strong>WhatsApp</strong> e/o <strong>Telegram</strong>, così non serve “stare davanti al telefono” per capire cosa sta succedendo.
+                    Con <strong>Prenotazioni Ristorante dal Centralino</strong> di Ristora.app, ogni richiesta finisce nell’agenda elettronica: lo strumento di lavoro del personale. E il team riceve notifiche su <strong>app
+                        Ristora.app</strong>, <strong>WhatsApp</strong> e/o <strong>Telegram</strong>, così non serve “stare davanti al telefono” per capire cosa sta succedendo.
                 </p>
     
                 <p class="mt-4 text-base leading-7 text-gray-700">
@@ -239,7 +239,7 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
                     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
                         <iframe
                                 src="https://www.youtube.com/embed/Ng6npCmn3wE"
-                                title="Come gestire le prenotazioni con Risto Pilot"
+                                title="Come gestire le prenotazioni con Ristora.app"
                                 frameborder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen
@@ -334,7 +334,7 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
                     <div class="mt-6 md:mt-0 md:w-1/3 flex justify-center">
                         <img
                             src="assets/images/media/modules/centralino-telefonico-prenotazioni/ristopilot-whatsapp-user-prenotazione-accettata-modificabile-in-autonomia.jpg"
-                            alt="Gestione Prenotazioni Cliente in Autonomia con Ristopilot WhatsApp Intefactive Messaging"
+                            alt="Gestione Prenotazioni Cliente in Autonomia con Ristora.app WhatsApp Intefactive Messaging"
                             class="max-w-full h-auto"
                         />
                     </div>
@@ -401,7 +401,7 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
                 </p>
     
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Con Risto Pilot, quando il cliente ha dato <strong>autorizzazione alle comunicazioni marketing</strong>, puoi usare quei dati per campagne intelligenti dentro l’app:
+                    Con Ristora.app, quando il cliente ha dato <strong>autorizzazione alle comunicazioni marketing</strong>, puoi usare quei dati per campagne intelligenti dentro l’app:
                 </p>
     
                 <ul class="mt-6 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">
@@ -431,7 +431,7 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
                     </p>
 
                     <p class="mt-4 text-base leading-7 text-gray-700">
-                        Con Risto Pilot, quando il cliente ha dato
+                        Con Ristora.app, quando il cliente ha dato
                         <strong>autorizzazione alle comunicazioni marketing</strong>,
                         puoi usare quei dati per campagne intelligenti dentro l’app:
                     </p>
@@ -452,7 +452,7 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
                 <div class="mt-6 md:mt-0 md:w-1/3 flex justify-center">
                     <img
                         src="assets/images/media/modules/centralino-telefonico-prenotazioni/ristopilot-centralino-telefonico-invio-messaggio-whatsapp-al-cliente-per-prenotare.jpg"
-                        alt="Centralino Telefonico Prenotazioni Ristorante da Risto Pilot, invio whatsapp al cliente per prenotare"
+                        alt="Centralino Telefonico Prenotazioni Ristorante da Ristora.app, invio whatsapp al cliente per prenotare"
                         class="max-w-full h-auto"
                     />
                 </div>
@@ -487,7 +487,7 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
                     <li><strong>Imposta il reindirizzamento</strong> verso l’operatore (numero scelto dal ristorante)</li>
                     <li><strong>Personalizza il messaggio WhatsApp</strong> e il link al form prenotazione</li>
                     <li><strong>Configura coperti e slot orari</strong> per evitare overbooking con la gestione <a href="/gestione-tavoli-sale-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Gestione Tavoli e Sale">tavoli e sale</a></li>
-                    <li><strong>Attiva notifiche</strong> su app Risto Pilot, WhatsApp e/o Telegram per il team</li>
+                    <li><strong>Attiva notifiche</strong> su app Ristora.app, WhatsApp e/o Telegram per il team</li>
                     <li><strong>Collega i form</strong> anche ai tuoi canali (Google, social, sito) per prenotazioni multicanale</li>
                 </ol>
     
@@ -620,7 +620,7 @@ centralino prenotazioni ristorante, centralino telefonico ristorante, gestione t
                 </p>
     
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    <strong>👉 Testa subito Risto Pilot:</strong> le versioni di test disponibili sono limitate.                    
+                    <strong>👉 Testa subito Ristora.app:</strong> le versioni di test disponibili sono limitate.
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">

@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant table and dining room management: interactive table layout | Risto Pilot
+Restaurant table and dining room management: interactive table layout | Ristora.app
 @endsection
 
 @section('meta_description')
-Manage your restaurant’s tables and dining rooms with a clear digital floor plan: bookings, shifts, and covers always under control. With Risto Pilot, you organize the dining area smoothly, reduce errors, and improve the customer experience.
+Manage your restaurant’s tables and dining rooms with a clear digital floor plan: bookings, shifts, and covers always under control. With Ristora.app, you organize the dining area smoothly, reduce errors, and improve the customer experience.
 @endsection
 
 @section('og_title')
-Restaurant table and dining room management: interactive table layout | Risto Pilot
+Restaurant table and dining room management: interactive table layout | Ristora.app
 @endsection
 
 @section('og_description')
-Manage your restaurant’s tables and dining rooms with a clear digital floor plan: bookings, shifts, and covers always under control. With Risto Pilot, you organize the dining area smoothly, reduce errors, and improve the customer experience.
+Manage your restaurant’s tables and dining rooms with a clear digital floor plan: bookings, shifts, and covers always under control. With Ristora.app, you organize the dining area smoothly, reduce errors, and improve the customer experience.
 @endsection
 
 @section('meta_keywords')
@@ -115,7 +115,7 @@ restaurant table management, restaurant dining room management, restaurant table
                 </h1>
 
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-                    Discover how to configure dining rooms and tables intuitively and organize service with Risto Pilot (from any device) 🗺️🍽️
+                    Discover how to configure dining rooms and tables intuitively and organize service with Ristora.app (from any device) 🗺️🍽️
                 </h2>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -124,7 +124,7 @@ restaurant table management, restaurant dining room management, restaurant table
                 </p>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
-                    With Risto Pilot’s <strong>restaurant Table and Dining Room Management</strong>, you build a precise, updated, and easy-to-use map:
+                    With Ristora.app’s <strong>restaurant Table and Dining Room Management</strong>, you build a precise, updated, and easy-to-use map:
                     each table has its dining room, its capacity, and its position. The result is easy to see: more order, more speed, fewer mistakes. ✅
                     When the table map is clear, ordering and billing also flow better with <a href="/en/features/orders-and-cash-register" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Orders and Checkout">Orders and Checkout</a>.
                 </p>
@@ -160,7 +160,7 @@ restaurant table management, restaurant dining room management, restaurant table
                 <h3 class="font-semibold mb-4">Intuitive Dining Room Management</h3>
                 <h4 class="font-normal text-sm mb-4">See table availability in real time for each time slot or the status of table <a href="/en/features/bookings" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Restaurant Reservation Agenda">reservations</a></h4>
                 <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-                    <img src="/assets/images/media/modules/gestione-sale-tavoli/gestione-sala-ristorante-vista-sala-con-tavoli-prenotati-app-ristopilot.jpg" alt="Restaurant dining room management, dining room view with reserved tables in the Risto Pilot app">
+                    <img src="/assets/images/media/modules/gestione-sale-tavoli/gestione-sala-ristorante-vista-sala-con-tavoli-prenotati-app-ristopilot.jpg" alt="Restaurant dining room management, dining room view with reserved tables in the Ristora.app app">
                 </div>
             </div>
             
@@ -171,7 +171,7 @@ restaurant table management, restaurant dining room management, restaurant table
             </h2>
 
             <p class="mt-4 text-base leading-7 text-gray-700">
-                <strong>Restaurant Table and Dining Room Management</strong> always starts with the rooms. Risto Pilot lets you define dining rooms with the essential fields:
+                <strong>Restaurant Table and Dining Room Management</strong> always starts with the rooms. Ristora.app lets you define dining rooms with the essential fields:
                 <strong>name</strong> and <strong>capacity</strong>. No unnecessary frills: just the information you really need to work well.
             </p>
 
@@ -195,7 +195,7 @@ restaurant table management, restaurant dining room management, restaurant table
             </h2>
 
             <p class="mt-4 text-base leading-7 text-gray-700">
-                Every table is not just “a number”: it is an operational element. In Risto Pilot, within the <strong>restaurant graphic dining room and table management</strong>,
+                Every table is not just “a number”: it is an operational element. In Ristora.app, within the <strong>restaurant graphic dining room and table management</strong>,
                 you can define the key fields for each table:
                 <strong>room</strong>, <strong>name</strong>, <strong>min pax</strong>, <strong>max pax</strong>,
                 <strong>position</strong> (coordinates), and <strong>shape</strong> (square, rectangular, circular).
@@ -307,7 +307,7 @@ restaurant table management, restaurant dining room management, restaurant table
                 <h3 class="font-semibold mb-4">Restaurant Dining Room and Table Management</h3>
                 <h4 class="font-normal text-sm mb-4">Quickly change the table layout in the dining room and make the changes immediately available to all staff.</h4>
                 <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-                    <img src="/assets/images/media/modules/gestione-sale-tavoli/gestione-sala-tavoli-ristorante-app-ristopilo-infografica.jpg" alt="Restaurant dining room and table management infographic in the Risto Pilot app">
+                    <img src="/assets/images/media/modules/gestione-sale-tavoli/gestione-sala-tavoli-ristorante-app-ristopilo-infografica.jpg" alt="Restaurant dining room and table management infographic in the Ristora.app app">
                 </div>
             </div>
             

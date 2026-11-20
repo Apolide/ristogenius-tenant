@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Sondaggi clienti ristorante: migliora servizio e recensioni | Risto Pilot
+Sondaggi clienti ristorante: migliora servizio e recensioni | Ristora.app
 @endsection
 
 @section('meta_description')
-Raccogli feedback reali dai tuoi clienti con sondaggi digitali. Con Risto Pilot capisci cosa migliorare, aumenti soddisfazione e fidelizzazione, migliorando le recensioni online.
+Raccogli feedback reali dai tuoi clienti con sondaggi digitali. Con Ristora.app capisci cosa migliorare, aumenti soddisfazione e fidelizzazione, migliorando le recensioni online.
 @endsection
 
 @section('og_title')
-Sondaggi clienti ristorante: migliora servizio e recensioni | Risto Pilot
+Sondaggi clienti ristorante: migliora servizio e recensioni | Ristora.app
 @endsection
 
 @section('og_description')
-Raccogli feedback reali dai tuoi clienti con sondaggi digitali. Con Risto Pilot capisci cosa migliorare, aumenti soddisfazione e fidelizzazione, migliorando le recensioni online.
+Raccogli feedback reali dai tuoi clienti con sondaggi digitali. Con Ristora.app capisci cosa migliorare, aumenti soddisfazione e fidelizzazione, migliorando le recensioni online.
 @endsection
 
 @section('meta_keywords')
@@ -107,7 +107,7 @@ sondaggi ristorante, sondaggi per ristoranti, feedback clienti ristorante, quest
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-          Raccogli feedback, riduci recensioni negative online e aumenta la tua reputazione con Risto Pilot ⭐️🛡️
+          Raccogli feedback, riduci recensioni negative online e aumenta la tua reputazione con Ristora.app ⭐️🛡️
         </h2>        
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -116,7 +116,7 @@ sondaggi ristorante, sondaggi per ristoranti, feedback clienti ristorante, quest
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Con i <strong>sondaggi post-servizio</strong> di Risto Pilot invii automaticamente un breve questionario dopo la visita,
+          Con i <strong>sondaggi post-servizio</strong> di Ristora.app invii automaticamente un breve questionario dopo la visita,
           misuri il sentiment, ringrazi con un <strong>coupon omaggio</strong> per la compilazione e, quando il cliente è soddisfatto,
           lo inviti a lasciare una recensione sui canali che contano. Risultato? <strong>più controllo, più qualità, più reputazione</strong>. 😄
         </p>
@@ -184,7 +184,7 @@ sondaggi ristorante, sondaggi per ristoranti, feedback clienti ristorante, quest
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Un buon <strong>sondaggio per cliente ristorante</strong> non deve essere lungo: deve essere utile.
-          In Risto Pilot puoi creare domande personalizzate (valutazioni, scelte rapide, risposte testuali) per misurare
+          In Ristora.app puoi creare domande personalizzate (valutazioni, scelte rapide, risposte testuali) per misurare
           aspetti diversi: qualità del cibo, velocità, accoglienza, pulizia, organizzazione del servizio, e qualsiasi elemento
           che per te è decisivo.
         </p>
@@ -203,7 +203,7 @@ sondaggi ristorante, sondaggi per ristoranti, feedback clienti ristorante, quest
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           La compilazione di un sondaggio è un favore. Per questo puoi abbinare un <strong>coupon omaggio</strong> al completamento:
-          un gesto semplice che aumenta le risposte e, soprattutto, crea un ponte concreto verso la visita successiva (ottimo con <a href="/fidelity-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Fidelity Card elettronica Risto Pilot">Fidelity Card</a>).
+          un gesto semplice che aumenta le risposte e, soprattutto, crea un ponte concreto verso la visita successiva (ottimo con <a href="/fidelity-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Fidelity Card elettronica Ristora.app">Fidelity Card</a>).
           Il coupon non è “marketing rumoroso”: è un ringraziamento pulito, utile, misurabile.
         </p>
 

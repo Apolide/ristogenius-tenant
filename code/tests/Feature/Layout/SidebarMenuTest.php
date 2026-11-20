@@ -27,6 +27,10 @@ class SidebarMenuTest extends TestCase
 
         $html = (string) $this->actingAs($admin)->view('layouts.sidebar.base');
 
+        $this->assertStringContainsString('/assets/ristora/logos/logo-primary.svg', $html);
+        $this->assertStringContainsString('/assets/ristora/logos/logo-on-dark.svg', $html);
+        $this->assertStringContainsString('aria-label="Ristora.app"', $html);
+
         foreach ([
             '/manage/bookings', '/manage/personnel', '/manage/personnel/permissions',
             '/manage/users/calendar', '/admin/calendar', '/manage/customers',

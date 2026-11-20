@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant reservation management: online and phone, fewer no-shows | Risto Pilot
+Restaurant reservation management: online and phone, fewer no-shows | Ristora.app
 @endsection
 
 @section('meta_description')
-Manage reservations simply and professionally: tables, time slots, and customer requests always under control. With Risto Pilot, you reduce chaos, avoid mistakes, and cut down on no-shows.
+Manage reservations simply and professionally: tables, time slots, and customer requests always under control. With Ristora.app, you reduce chaos, avoid mistakes, and cut down on no-shows.
 @endsection
 
 @section('og_title')
-Restaurant reservation management: online and phone, fewer no-shows | Risto Pilot
+Restaurant reservation management: online and phone, fewer no-shows | Ristora.app
 @endsection
 
 @section('og_description')
-Manage reservations simply and professionally: tables, time slots, and customer requests always under control. With Risto Pilot, you reduce chaos, avoid mistakes, and cut down on no-shows.
+Manage reservations simply and professionally: tables, time slots, and customer requests always under control. With Ristora.app, you reduce chaos, avoid mistakes, and cut down on no-shows.
 @endsection
 
 @section('meta_keywords')
@@ -125,7 +125,7 @@ restaurant reservation management, restaurant reservation software, online resta
                 </p>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
-                    With Risto Pilot, <strong>restaurant booking management</strong> becomes a complete system:
+                    With Ristora.app, <strong>restaurant booking management</strong> becomes a complete system:
                     <strong>Booking Forms</strong> and the <strong><a href="/en/features/phone-switchboard-for-automatic-reservations" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Telephone Switchboard">telephone switchboard</a></strong> can be shared anywhere, with intelligent customer profiling,
                     operational notifications, and a flow that allows customers to <strong>modify or cancel</strong> without “ping-pong” messaging.
                     The result? Less chaos, fewer no-shows, more control.
@@ -153,16 +153,16 @@ restaurant reservation management, restaurant reservation software, online resta
                 <p class="mt-4 text-base leading-7 text-gray-700">
                     A modern <strong>restaurant booking agenda</strong> system does two things well:
                     <strong>it makes booking easy</strong> (for the customer) and <strong>it makes management easy</strong> (for the restaurant).
-                    This is where Risto Pilot’s approach comes in: a single control center for bookings, the agenda, and operational communications.
+                    This is where Ristora.app’s approach comes in: a single control center for bookings, the agenda, and operational communications.
                 </p>
             </div>
 
             <div class="container mt-4 text-center">
 
-                <h3 class="font-semibold mb-4">Automatic restaurant booking management with the Risto Pilot app</h3>
-                <h4 class="font-normal text-sm mb-4">Receive more bookings automatically with <strong>80% fewer calls</strong>, thanks to the <a href="/en/features/phone-switchboard-for-automatic-reservations" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Bookings with the Risto Pilot Telephone Switchboard">telephone switchboard</a>, while obtaining customer data that can be consulted at any time.</h4>
+                <h3 class="font-semibold mb-4">Automatic restaurant booking management with the Ristora.app app</h3>
+                <h4 class="font-normal text-sm mb-4">Receive more bookings automatically with <strong>80% fewer calls</strong>, thanks to the <a href="/en/features/phone-switchboard-for-automatic-reservations" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Bookings with the Ristora.app Telephone Switchboard">telephone switchboard</a>, while obtaining customer data that can be consulted at any time.</h4>
                 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-                    <img src="/assets/images/media/modules/gestione-prenotazioni/infografica-gestione-prenotazioni-ristoranti-app-ristopilot.jpg" alt="Automatic restaurant booking management infographic with the Risto Pilot app">
+                    <img src="/assets/images/media/modules/gestione-prenotazioni/infografica-gestione-prenotazioni-ristoranti-app-ristopilot.jpg" alt="Automatic restaurant booking management infographic with the Ristora.app app">
                 </div>
 
             </div>
@@ -179,7 +179,7 @@ restaurant reservation management, restaurant reservation software, online resta
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    With Risto Pilot, <strong>Online Restaurant Bookings</strong> are not a “separate piece”:
+                    With Ristora.app, <strong>Online Restaurant Bookings</strong> are not a “separate piece”:
                     they go directly into the restaurant’s electronic agenda, where the team works every day.
                 </p>
             </div>
@@ -228,7 +228,7 @@ restaurant reservation management, restaurant reservation software, online resta
                     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
                         <iframe
                                 src="https://www.youtube.com/embed/Ng6npCmn3wE"
-                                title="How to manage bookings with Risto Pilot"
+                                title="How to manage bookings with Ristora.app"
                                 frameborder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen
@@ -272,7 +272,7 @@ restaurant reservation management, restaurant reservation software, online resta
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    With Risto Pilot, <strong>Restaurant Bookings from the Internet</strong> become part of the same operational flow:
+                    With Ristora.app, <strong>Restaurant Bookings from the Internet</strong> become part of the same operational flow:
                     click, form, request in the agenda, notification to the team. No gaps, no “where did we write it down?”.
                 </p>
             </div>
@@ -283,7 +283,7 @@ restaurant reservation management, restaurant reservation software, online resta
                 </h2>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Every request reaches the staff clearly: <strong>Risto Pilot app</strong>, <strong>WhatsApp</strong>, or <strong>Telegram</strong>.
+                    Every request reaches the staff clearly: <strong>Ristora.app app</strong>, <strong>WhatsApp</strong>, or <strong>Telegram</strong>.
                     In one click, the booking opens, the customer history is checked, and a decision is made:
                     <strong>accept</strong>, <strong>modify</strong>, or <strong>reject</strong>.
                 </p>
@@ -321,7 +321,7 @@ restaurant reservation management, restaurant reservation software, online resta
                 <p class="mt-4 text-base leading-7 text-gray-700">
                     Good management does not mean “taking more bookings and then seeing what happens.”
                     It means distributing covers well, avoiding unmanageable peaks, and protecting the service.
-                    With Risto Pilot, you can configure <strong>bookable seats for each weekly time slot</strong>:
+                    With Ristora.app, you can configure <strong>bookable seats for each weekly time slot</strong>:
                     this way, you avoid overbooking and make the dining room more predictable.
                 </p>
 
@@ -535,7 +535,7 @@ restaurant reservation management, restaurant reservation software, online resta
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    <strong>👉 Try Risto Pilot now:</strong> available trial versions are limited.
+                    <strong>👉 Try Ristora.app now:</strong> available trial versions are limited.
                     If you want to secure trial access, do it now and bring order to your bookings before the next “battle service.” 😄
                 </p>
 
