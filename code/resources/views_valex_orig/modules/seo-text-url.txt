@@ -1,0 +1,50 @@
+<a href="/sondaggi" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Sondaggi post-servizio in app Risto Pilot">Sondaggi post-servizio</a>
+
+
+
+<a href="/sondaggi" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Sondaggi post-servizio in app Risto Pilot">Fidelity Card</a>
+
+
+<a href="/fidelity-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Fidelity Card elettronica Risto Pilot">Fidelity Card</a>
+
+
+<a href="/statistiche" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistiche e report">misurare cosa funziona davvero</a>
+
+<a href="/calendario-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Calendario">Calendario</a>
+
+
+<a href="/centralino-telefonico-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Centralino Telefonico">Centralino Telefonico</a>
+
+<a href="/gestione-clienti-e-marketing-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Marketing automatico Clienti">Marketing automatico Clienti</a>
+
+<a href="/gestione-tavoli-sale-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Gestione Tavoli e Sale">tavoli e sale</a>
+
+<a href="/gestione-tavoli-sale-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Tavoli e Sale">sala</a>
+
+<a href="/gestione-clienti-e-marketing-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Gestione Clienti & Marketing">campagne mirate</a>
+
+<a href="/statistiche" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistiche">statistiche e report</a>
+
+<a href="/assistente-ai-gestione-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Assistente AI">Assistente AI</a>
+
+<a href="/timbrature-personale-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Timbrature Dipendenti">Timbrature Dipendenti</a>
+
+
+<a href="/agenda-turni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Gestione Turni del Personale">turni</a>
+
+<a href="/lista-spesa-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Lista Spesa Intelligente">Lista Spesa Intelligente</a>
+
+<a href="/ordini-dai-clienti" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Ordini dai clienti">ordini cliente da QR Code</a>
+
+<a href="/takeaway" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Ordini da Asporto e Consegna">Takeaway</a>
+
+<a href="/kds" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Kds">KDS</a>
+
+<a href="/comande-e-cassa-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Comande e Cassa">Comande e Cassa</a>
+
+
+<a href="/registratore-telematico" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Registratore Telematico">Registratore Telematico</a>
+
+
+<a href="/gestione-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Gestione Prenotazioni">Gestione Prenotazioni</a>
+
