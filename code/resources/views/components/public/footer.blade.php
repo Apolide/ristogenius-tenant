@@ -6,6 +6,6 @@
                     <span aria-hidden="true"> · </span>{{ $branding['address'] }}
                 @endif
             </span>
-            <a href="https://ristogenius.com" target="_blank" rel="noopener noreferrer">by <strong>RistoGenius</strong></a>
+            <a href="https://ristora.app" target="_blank" rel="noopener noreferrer">by <strong>Ristora.app</strong></a>
         </div>
     </footer>

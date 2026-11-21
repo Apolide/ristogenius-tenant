@@ -30,9 +30,15 @@
 <h2 class="font-semibold text-lg">{{ __('orders.editor.order') }}</h2>@if($order->status === 'open')<button class="ti-btn ti-btn-primary-full" wire:click="addCourse" wire:loading.attr="disabled"><i class="las la-plus" aria-hidden="true"></i> {{ __('orders.editor.add_course') }}</button>@endif
 </div>
 <form wire:submit="updateCovers" class="service-form-grid mt-3">
-<label>{{ __('orders.covers') }} <input aria-label="{{ __('orders.covers') }}" type="number" min="1" max="1000" style="width:80px" class="form-control" wire:model="covers" @disabled($order->status !== 'open')>
+<div class="o-line">
+<div class="o-row">
+<label>{{ __('orders.covers') }} 
+</div>
+<div class="o-row">
+<input aria-label="{{ __('orders.covers') }}" type="number" min="1" max="1000" style="width:80px" class="form-control" wire:model="covers" @disabled($order->status !== 'open')>
 </label>@if($order->status === 'open')<button class="ti-btn ti-btn-light"><i class="las la-sync" aria-hidden="true"></i> {{ __('cash_desk.reconciliation.refresh') }}</button>@endif
 <span class="o-muted">{{ number_format($order->cover_price_cents/100,2,',','.') }} {{ __('orders.editor.euros_per_person') }}</span>
+</div>
 </form>
 <div wire:poll.5s>
 @foreach($order->courses as $course)
