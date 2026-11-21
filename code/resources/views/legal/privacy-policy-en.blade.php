@@ -1,7 +1,7 @@
 <div class="h-screen w-full overflow-hidden bg-bodybg text-defaultsize">
     <!-- Titolo Header della sezione Privacy -->
     <header class="fixed inset-x-0 top-0 z-50 h-[68px] p-4 terms-heading-cover flex items-center text-white bg-primary h5 font-semibold mb-0 shadow-md">
-        <span>Risto Pilot Privacy Policy</span>
+        <span>RISTORA Privacy Policy</span>
         <button type="button" onclick="window.close()" class="ms-auto inline-flex h-9 w-9 items-center justify-center rounded-md text-2xl text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/70" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -18,17 +18,17 @@
             This Notice is provided pursuant to Article 13 of Regulation (EU) 2016/679 (“GDPR”) and Legislative Decree No. 196/2003, as amended,
             and is addressed to end users, as data subjects (hereinafter the “Users”
             or, individually, the “User”), who use the restaurant’s services (hereinafter the “Customer”) through the
-            “Risto Pilot” platform.
+            “RISTORA” platform.
         </p>
         <p class="mb-4 opacity-[0.7]">
             The Customer processes the User’s data as Data Controller for the purposes connected
-            with the provision of its services. Webofficine Srls, owner of the “Risto Pilot” platform,
+            with the provision of its services. Ristora.app Srls, owner of the “RISTORA” platform,
             processes data with different roles depending on the purposes: as Data Processor on behalf
             of the Customer, limited to the “core” services, and as an independent Data Controller exclusively for specific purposes
             of network marketing and network statistical analytics, as indicated in section 4.B.
         </p>
         <p class="mb-4 opacity-[0.7]">
-            There is no joint controllership pursuant to Article 26 GDPR: the Customer and Webofficine determine purposes and means independently
+            There is no joint controllership pursuant to Article 26 GDPR: the Customer and Ristora.app determine purposes and means independently
             for their respective processing activities.
         </p>
         <p class="mb-4 opacity-[0.7]">
@@ -53,14 +53,14 @@
         </p>
 
         <p class="mb-4 opacity-[0.7]">
-            <strong>2.B – Independent Data Controller: Webofficine Srls (Risto Pilot)</strong><br>
-            For the purposes indicated in point 4.B, the independent Data Controller is Webofficine Srls (VAT No. 02613570973),
-            with registered office at Viale Guglielmo Marconi 50/15, 59100 Prato (PO), Email: info@webofficine.com.
+            <strong>2.B – Independent Data Controller: Ristora.app Srls (RISTORA)</strong><br>
+            For the purposes indicated in point 4.B, the independent Data Controller is Ristora.app Srls (VAT No. 9fdsfff87097),
+            with registered office at Via Mecenate 10, Roma (RM), Email: info@ristora.app.
         </p>
 
         <p class="mb-4 opacity-[0.7]">
             <strong>2.C – Role as Data Processor (processor)</strong><br>
-            Webofficine Srls also acts as Data Processor on behalf of the restaurant/Customer in relation to the core services
+            Ristora.app Srls also acts as Data Processor on behalf of the restaurant/Customer in relation to the core services
             (e.g., bookings, waiting list, loyalty card, transactional messages). This relationship is governed by a specific Data Processing
             Agreement (DPA) pursuant to Article 28 GDPR.
         </p>
@@ -92,10 +92,10 @@
         <p class="mb-4 opacity-[0.7]">
             <strong>Important clarification on special categories of data</strong>: any health-related data (e.g., allergies) remain
             with the restaurant and are used only for the provision of the service requested by the User. Such data are not
-            transferred to Webofficine Srls for network marketing purposes or network analytics.
+            transferred to Ristora.app Srls for network marketing purposes or network analytics.
         </p>
         <p class="mb-4 opacity-[0.7]">
-            Where the User opts in to the purposes referred to in point 4.B, the restaurant communicates to Webofficine Srls only the necessary data:
+            Where the User opts in to the purposes referred to in point 4.B, the restaurant communicates to Ristora.app Srls only the necessary data:
             identification and contact data (first name, last name, e-mail, telephone) and non-excessive metadata (e.g., restaurant of first collection,
             city/area, average booking frequency). Any special categories of data are not shared for such purposes.
         </p>
@@ -135,13 +135,13 @@
             </li>
         </ol>
 
-        <p class="mb-2 opacity-[0.7]"><strong>4.B – Processing carried out by Webofficine Srls (independent Controller)</strong></p>
+        <p class="mb-2 opacity-[0.7]"><strong>4.B – Processing carried out by Ristora.app Srls (independent Controller)</strong></p>
         <p class="mb-4 opacity-[0.7]">
-            Webofficine Srls processes data as an independent Data Controller only for the following purposes, where the relevant conditions are met.
+            Ristora.app Srls processes data as an independent Data Controller only for the following purposes, where the relevant conditions are met.
         </p>
         <ol class="list-decimal list-inside space-y-2 mb-4 opacity-[0.7] ml-4">
             <li>
-                <strong>“Risto Pilot” network marketing</strong>: sending promotional communications relating to restaurants participating in the network other
+                <strong>“RISTORA” network marketing</strong>: sending promotional communications relating to restaurants participating in the network other
                 than the one where the User provided their data (e.g., offers, discounts, initiatives). <strong>Legal basis</strong>: consent
                 (Article 6(1)(a) GDPR); for electronic channels, Article 130 of the Italian Privacy Code applies.
             </li>
@@ -152,7 +152,7 @@
             <li>
                 <strong>Network-wide analytics</strong>: aggregated or anonymised statistical processing to measure network performance and create
                 benchmarks for participating Customers. <strong>Legal basis</strong>: legitimate interest (Article 6(1)(f) GDPR) with minimisation
-                and anonymisation; where anonymisation is not technically possible, Webofficine relies on the User’s consent.
+                and anonymisation; where anonymisation is not technically possible, Ristora.app relies on the User’s consent.
             </li>
         </ol>
 
@@ -164,12 +164,12 @@
         </p>
         <ul class="list-disc list-inside space-y-2 mb-4 opacity-[0.7] ml-4">
             <li>
-                <strong>Core services</strong>: the restaurant uses Risto Pilot to provide the core services; in this context Webofficine acts as
+                <strong>Core services</strong>: the restaurant uses RISTORA to provide the core services; in this context Ristora.app acts as
                 Data Processor pursuant to Article 28 GDPR.
             </li>
             <li>
-                <strong>Data Sharing to Webofficine (independent Controller)</strong>: only where the User has consented to “Risto Pilot network marketing”,
-                the restaurant communicates to Webofficine the identification and contact data and the non-excessive metadata indicated in point 3, for the purposes set out in point 4.B.
+                <strong>Data Sharing to Ristora.app (independent Controller)</strong>: only where the User has consented to “RISTORA network marketing”,
+                the restaurant communicates to Ristora.app the identification and contact data and the non-excessive metadata indicated in point 3, for the purposes set out in point 4.B.
                 Any special categories of data (e.g., allergies) are not transferred for such purposes.
             </li>
             <li>
@@ -230,14 +230,14 @@
         <p class="mb-4 opacity-[0.7]">
             This Notice may be subject to changes or updates, including following the introduction of new services or regulatory changes.
             In the event of material changes, the Controller will provide appropriate notice to Users. Users are invited to review this Notice periodically.<br><br>
-            <strong>Last updated: 14/12/2025</strong>
+            <strong>Last updated: 18/11/2026</strong>
         </p>
 
         <!-- Sezione 11 -->
         <h2 class="text-lg font-semibold mb-2">11. How to contact the Controller</h2>
         <p class="mb-4 opacity-[0.7]">
             To exercise the rights indicated above or to obtain further information on the processing of personal data, the User may contact the Controller
-            (restaurant/Customer) using the contact details made available by the same. For the purposes referred to in point 4.B, the User may also contact Webofficine Srls
+            (restaurant/Customer) using the contact details made available by the same. For the purposes referred to in point 4.B, the User may also contact Ristora.app Srls
             using the contact details indicated in section 2.B.
         </p>
     </div>

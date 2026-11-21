@@ -67,11 +67,27 @@ use Illuminate\Support\HtmlString;
 Route::domain(env('DOMAIN'))->group(function () {
     Route::redirect('/', '/it');
 
-    Route::view('/it', 'welcome')
-        ->defaults('locale', 'it')
-        ->name('welcome-italian');
+    // Route::view('/it', 'welcome')
+    //     ->defaults('locale', 'it')
+    //     ->name('welcome-italian');
+
+        foreach (['it', 'en', 'de', 'gr'] as $locale) {
+        Route::view('/'.$locale, 'pages.public-home.'.$locale)
+            ->defaults('locale', $locale)
+            ->name('public-home.'.$locale);
+    }
 
     // International homepage and static feature pages.
+
+    /*
+     * Temporarily disabled marketing pages.
+     *
+     * The previous landing views remain in the repository, but only the four
+     * new localized homepages are exposed while the public site is rebuilt.
+     * Tenant-facing public routes below (forms, menus, coupons and signed
+     * booking links) intentionally remain available because they are product
+     * functionality rather than marketing pages.
+     *
     Route::prefix('{locale}')
         ->whereIn('locale', ['en', 'de'])
         ->group(function () {
@@ -114,6 +130,7 @@ Route::domain(env('DOMAIN'))->group(function () {
     foreach ($italianFeaturePages as $uri => $view) {
         Route::view($uri, $view)->defaults('locale', 'it');
     }
+    */
 
     Route::get('/privacy-policy', function (Request $request) {
         $language = strtolower((string) $request->query('language', app()->getLocale()));

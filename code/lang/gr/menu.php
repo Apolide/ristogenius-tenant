@@ -64,7 +64,7 @@ return [
         'pieces_pcs' => 'Μέσα (pi)',
         'products' => 'προϊόντα',
         'removal_price' => 'Αξιολόγηση',
-        'ristopilot_flags_the_ingredient_when_the_quantity_drops_below_this' => 'RistoPilot αναφέρει το συστατικό όταν η ποσότητα πέσει κάτω από αυτό το όριο.',
+        'ristopilot_flags_the_ingredient_when_the_quantity_drops_below_this' => 'Ristora αναφέρει το συστατικό όταν η ποσότητα πέσει κάτω από αυτό το όριο.',
         'save_ingredient' => 'Κλείστε τη συστατική',
         'search_ingredients' => 'Ψάξε για συστατικά...',
         'show_the_indication_on_the_menu' => 'Δείξε την ένδειξη στο μενού.',

@@ -1,6 +1,5 @@
 version: '3.7'
 services:
-  
   #PHP
   ristopilot-tenant_php:
     build:
@@ -33,7 +32,7 @@ services:
 
   #Nginx
   ristopilot-tenant_nginx:
-    image: nginx:alpine
+    image: nginx:1.31.9-alpine-slim
     container_name: ${COMPOSE_PROJECT_NAME}_nginx
     restart: always
     tty: true

@@ -64,7 +64,7 @@ return [
         'pieces_pcs' => 'Pezzi (pz)',
         'products' => 'prodotti',
         'removal_price' => 'Prezzo rimozione',
-        'ristopilot_flags_the_ingredient_when_the_quantity_drops_below_this' => 'RistoPilot segnala l\'ingrediente quando la quantità scende sotto questa soglia.',
+        'ristopilot_flags_the_ingredient_when_the_quantity_drops_below_this' => 'Ristora segnala l\'ingrediente quando la quantità scende sotto questa soglia.',
         'save_ingredient' => 'Salva ingrediente',
         'search_ingredients' => 'Cerca ingrediente...',
         'show_the_indication_on_the_menu' => 'Mostra l\'indicazione nel menu.',

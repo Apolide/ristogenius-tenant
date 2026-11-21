@@ -1,7 +1,7 @@
 <div class="h-screen w-full overflow-hidden bg-bodybg text-defaultsize">
     <!-- Titolo Header della sezione Privacy -->
     <header class="fixed inset-x-0 top-0 z-50 h-[68px] p-4 terms-heading-cover flex items-center text-white bg-primary h5 font-semibold mb-0 shadow-md">
-        <span>Datenschutzerklärung von Risto Pilot</span>
+        <span>Datenschutzerklärung von RISTORA</span>
         <button type="button" onclick="window.close()" class="ms-auto inline-flex h-9 w-9 items-center justify-center rounded-md text-2xl text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/70" aria-label="Schließen">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -18,17 +18,17 @@
             Dieser Hinweis wird gemäß Artikel 13 der Verordnung (EU) 2016/679 („DSGVO“) und des gesetzesvertretenden Dekrets Nr. 196/2003 in der jeweils geltenden Fassung erteilt
             und richtet sich an Endnutzer als betroffene Personen (nachfolgend die „Nutzer“
             oder einzeln der „Nutzer“), die die Dienstleistungen des Restaurants (nachfolgend der „Kunde“) über die
-            Plattform „Risto Pilot“ nutzen.
+            Plattform „RISTORA“ nutzen.
         </p>
         <p class="mb-4 opacity-[0.7]">
             Der Kunde verarbeitet die Daten des Nutzers als Verantwortlicher für die Zwecke, die mit
-            der Erbringung seiner Dienstleistungen verbunden sind. Webofficine Srls, Inhaber der Plattform „Risto Pilot“,
+            der Erbringung seiner Dienstleistungen verbunden sind. Ristora.app Srls, Inhaber der Plattform „RISTORA“,
             verarbeitet Daten je nach Zweck in unterschiedlichen Rollen: als Auftragsverarbeiter im Auftrag
             des Kunden, beschränkt auf die „Kern“-Dienstleistungen, und als eigenständiger Verantwortlicher ausschließlich für bestimmte Zwecke
             des Netzwerkmarketings und der statistischen Netzwerkanalyse, wie in Abschnitt 4.B angegeben.
         </p>
         <p class="mb-4 opacity-[0.7]">
-            Es besteht keine gemeinsame Verantwortlichkeit gemäß Artikel 26 DSGVO: Der Kunde und Webofficine bestimmen Zwecke und Mittel unabhängig
+            Es besteht keine gemeinsame Verantwortlichkeit gemäß Artikel 26 DSGVO: Der Kunde und Ristora.app bestimmen Zwecke und Mittel unabhängig
             für ihre jeweiligen Verarbeitungstätigkeiten.
         </p>
         <p class="mb-4 opacity-[0.7]">
@@ -53,14 +53,14 @@
         </p>
 
         <p class="mb-4 opacity-[0.7]">
-            <strong>2.B – Eigenständiger Verantwortlicher: Webofficine Srls (Risto Pilot)</strong><br>
-            Für die in Punkt 4.B genannten Zwecke ist der eigenständige Verantwortliche Webofficine Srls (USt-IdNr. 02613570973),
-            mit Sitz in Viale Guglielmo Marconi 50/15, 59100 Prato (Italy), E-Mail: info@webofficine.com.
+            <strong>2.B – Eigenständiger Verantwortlicher: Ristora.app Srls (RISTORA)</strong><br>
+            Für die in Punkt 4.B genannten Zwecke ist der eigenständige Verantwortliche Ristora.app Srls (USt-IdNr. 9fdsfff87097),
+            mit Sitz in Via Mecenate 10, Roma (Italy), E-Mail: info@ristora.app.
         </p>
 
         <p class="mb-4 opacity-[0.7]">
             <strong>2.C – Rolle als Auftragsverarbeiter (Processor)</strong><br>
-            Webofficine Srls handelt außerdem als Auftragsverarbeiter im Auftrag des Restaurants/Kunden in Bezug auf die Kerndienstleistungen
+            Ristora.app Srls handelt außerdem als Auftragsverarbeiter im Auftrag des Restaurants/Kunden in Bezug auf die Kerndienstleistungen
             (z. B. Buchungen, Warteliste, Kundenkarte, transaktionale Nachrichten). Diese Beziehung wird durch einen speziellen Vertrag zur Auftragsverarbeitung
             (Data Processing Agreement – DPA) gemäß Artikel 28 DSGVO geregelt.
         </p>
@@ -92,10 +92,10 @@
         <p class="mb-4 opacity-[0.7]">
             <strong>Wichtige Klarstellung zu besonderen Kategorien personenbezogener Daten</strong>: Gesundheitsbezogene Daten (z. B. Allergien) verbleiben
             beim Restaurant und werden nur für die Erbringung der vom Nutzer angeforderten Dienstleistung verwendet. Solche Daten werden nicht
-            zu Zwecken des Netzwerkmarketings oder der Netzwerkanalyse an Webofficine Srls übermittelt.
+            zu Zwecken des Netzwerkmarketings oder der Netzwerkanalyse an Ristora.app Srls übermittelt.
         </p>
         <p class="mb-4 opacity-[0.7]">
-            Soweit der Nutzer in die in Punkt 4.B genannten Zwecke einwilligt, übermittelt das Restaurant an Webofficine Srls nur die erforderlichen Daten:
+            Soweit der Nutzer in die in Punkt 4.B genannten Zwecke einwilligt, übermittelt das Restaurant an Ristora.app Srls nur die erforderlichen Daten:
             Identifikations- und Kontaktdaten (Vorname, Nachname, E-Mail, Telefon) sowie nicht übermäßige Metadaten (z. B. Restaurant der ersten Erhebung,
             Stadt/Gebiet, durchschnittliche Buchungsfrequenz). Besondere Kategorien personenbezogener Daten werden für diese Zwecke nicht weitergegeben.
         </p>
@@ -135,13 +135,13 @@
             </li>
         </ol>
 
-        <p class="mb-2 opacity-[0.7]"><strong>4.B – Von Webofficine Srls (eigenständiger Verantwortlicher) durchgeführte Verarbeitung</strong></p>
+        <p class="mb-2 opacity-[0.7]"><strong>4.B – Von Ristora.app Srls (eigenständiger Verantwortlicher) durchgeführte Verarbeitung</strong></p>
         <p class="mb-4 opacity-[0.7]">
-            Webofficine Srls verarbeitet Daten als eigenständiger Verantwortlicher nur für die folgenden Zwecke, sofern die jeweiligen Voraussetzungen erfüllt sind.
+            Ristora.app Srls verarbeitet Daten als eigenständiger Verantwortlicher nur für die folgenden Zwecke, sofern die jeweiligen Voraussetzungen erfüllt sind.
         </p>
         <ol class="list-decimal list-inside space-y-2 mb-4 opacity-[0.7] ml-4">
             <li>
-                <strong>Netzwerkmarketing von „Risto Pilot“</strong>: Versand von Werbemitteilungen in Bezug auf Restaurants, die am Netzwerk teilnehmen und sich von demjenigen unterscheiden,
+                <strong>Netzwerkmarketing von „RISTORA“</strong>: Versand von Werbemitteilungen in Bezug auf Restaurants, die am Netzwerk teilnehmen und sich von demjenigen unterscheiden,
                 bei dem der Nutzer seine Daten angegeben hat (z. B. Angebote, Rabatte, Initiativen). <strong>Rechtsgrundlage</strong>: Einwilligung
                 (Artikel 6 Abs. 1 lit. a DSGVO); für elektronische Kanäle gilt Artikel 130 des italienischen Datenschutzgesetzes.
             </li>
@@ -152,7 +152,7 @@
             <li>
                 <strong>Netzwerkweite Analysen</strong>: aggregierte oder anonymisierte statistische Verarbeitungen zur Messung der Netzwerkleistung und zur Erstellung
                 von Benchmarks für teilnehmende Kunden. <strong>Rechtsgrundlage</strong>: berechtigtes Interesse (Artikel 6 Abs. 1 lit. f DSGVO) unter Beachtung von Datenminimierung
-                und Anonymisierung; soweit eine Anonymisierung technisch nicht möglich ist, stützt sich Webofficine auf die Einwilligung des Nutzers.
+                und Anonymisierung; soweit eine Anonymisierung technisch nicht möglich ist, stützt sich Ristora.app auf die Einwilligung des Nutzers.
             </li>
         </ol>
 
@@ -164,12 +164,12 @@
         </p>
         <ul class="list-disc list-inside space-y-2 mb-4 opacity-[0.7] ml-4">
             <li>
-                <strong>Kernleistungen</strong>: Das Restaurant nutzt Risto Pilot zur Erbringung der Kernleistungen; in diesem Zusammenhang handelt Webofficine als
+                <strong>Kernleistungen</strong>: Das Restaurant nutzt RISTORA zur Erbringung der Kernleistungen; in diesem Zusammenhang handelt Ristora.app als
                 Auftragsverarbeiter gemäß Artikel 28 DSGVO.
             </li>
             <li>
-                <strong>Datenweitergabe an Webofficine (eigenständiger Verantwortlicher)</strong>: Nur wenn der Nutzer in das „Risto Pilot Netzwerkmarketing“ eingewilligt hat,
-                übermittelt das Restaurant an Webofficine die in Punkt 3 genannten Identifikations- und Kontaktdaten sowie die nicht übermäßigen Metadaten für die in Punkt 4.B genannten Zwecke.
+                <strong>Datenweitergabe an Ristora.app (eigenständiger Verantwortlicher)</strong>: Nur wenn der Nutzer in das „RISTORA Netzwerkmarketing“ eingewilligt hat,
+                übermittelt das Restaurant an Ristora.app die in Punkt 3 genannten Identifikations- und Kontaktdaten sowie die nicht übermäßigen Metadaten für die in Punkt 4.B genannten Zwecke.
                 Besondere Kategorien personenbezogener Daten (z. B. Allergien) werden für diese Zwecke nicht übermittelt.
             </li>
             <li>
@@ -230,14 +230,14 @@
         <p class="mb-4 opacity-[0.7]">
             Dieser Hinweis kann Änderungen oder Aktualisierungen unterliegen, auch infolge der Einführung neuer Dienstleistungen oder regulatorischer Änderungen.
             Im Falle wesentlicher Änderungen wird der Verantwortliche die Nutzer in geeigneter Weise informieren. Nutzer werden gebeten, diesen Hinweis regelmäßig zu überprüfen.<br><br>
-            <strong>Zuletzt aktualisiert: 14/12/2025</strong>
+            <strong>Zuletzt aktualisiert: 18/11/2026</strong>
         </p>
 
         <!-- Sezione 11 -->
         <h2 class="text-lg font-semibold mb-2">11. Wie Sie den Verantwortlichen kontaktieren können</h2>
         <p class="mb-4 opacity-[0.7]">
             Um die oben genannten Rechte auszuüben oder weitere Informationen zur Verarbeitung personenbezogener Daten zu erhalten, kann der Nutzer den Verantwortlichen
-            (Restaurant/Kunde) unter Verwendung der von diesem bereitgestellten Kontaktdaten kontaktieren. Für die in Punkt 4.B genannten Zwecke kann der Nutzer auch Webofficine Srls
+            (Restaurant/Kunde) unter Verwendung der von diesem bereitgestellten Kontaktdaten kontaktieren. Für die in Punkt 4.B genannten Zwecke kann der Nutzer auch Ristora.app Srls
             unter den in Abschnitt 2.B angegebenen Kontaktdaten kontaktieren.
         </p>
     </div>

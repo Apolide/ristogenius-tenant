@@ -22,7 +22,7 @@
         <meta name="theme-color" content="#0B5E66">
         <link rel="icon" type="image/svg+xml" href="/assets/ristora/icons/favicon.svg">
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/ristora/icons/favicon-32.png">
-        <link rel="icon" href="/assets/ristora/icons/favicon.ico" sizes="any">
+        <link rel="icon" sizes="32x32" href="/assets/ristora/icons/favicon-32.png">
         <link rel="apple-touch-icon" href="/assets/ristora/icons/apple-touch-icon.png">
         <link rel="manifest" href="/site.webmanifest">
 

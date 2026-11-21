@@ -795,7 +795,7 @@
         <!-- ========== END Search Modal ========== -->
         
         <!-- Footer Start -->
-        @include('layouts.footer.base')
+        {{-- @include('layouts.footer.base') --}}
         <!-- Footer End -->
 
     </div>

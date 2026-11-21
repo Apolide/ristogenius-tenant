@@ -4,6 +4,11 @@
     "src": "resources/assets/css/icons.css",
     "isEntry": true
   },
+  "resources/assets/css/ristora-public-home.css": {
+    "file": "assets/ristora-public-home-DWoNsnBK.css",
+    "src": "resources/assets/css/ristora-public-home.css",
+    "isEntry": true
+  },
   "resources/assets/iconfonts/RemixIcons/fonts/remixicon.eot": {
     "file": "assets/remixicon-DUK49BtM.eot",
     "src": "resources/assets/iconfonts/RemixIcons/fonts/remixicon.eot"

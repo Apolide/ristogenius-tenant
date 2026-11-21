@@ -82,7 +82,7 @@ class CouponPublicPresentationTest extends TestCase
         ] as $url) {
             $this->get($url)->assertOk()->assertSee('tenant-public-form-header', false)
                 ->assertSee('tenant-public-form-footer', false)->assertSee('service-language', false)
-                ->assertSee('Ristorante di Test')->assertSee('Via Roma 1')->assertSee('RistoGenius');
+                ->assertSee('Ristorante di Test')->assertSee('Via Roma 1')->assertSee('Ristora');
         }
         $this->get(route('coupons.verify', ['language' => 'de', 'token' => $token]))
             ->assertOk()->assertSee('Bier mit Freunden')->assertSee('lang="de"', false)

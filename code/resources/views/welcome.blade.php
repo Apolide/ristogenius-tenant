@@ -40,7 +40,7 @@
                         <div class="py-4 mt-28 pb-4 text-center">
                             <div class="mb-3 flex justify-center">
                                 {{-- <h1 class="font-semibold text-fixed-white op-9">Ristora.app</h1>
-                                    <a href="https://ristopilot.com"><img src="/assets/images/brand-logos/desktop-white-home.png" /></a>
+                                    <a href="https://ristora.app"><img src="/assets/images/brand-logos/desktop-white-home.png" /></a>
 
                                     --}}
                                 <img src="/assets/ristora/logos/logo-on-dark.svg" alt="Ristora.app" class="mx-auto w-[min(24rem,80vw)]" />
