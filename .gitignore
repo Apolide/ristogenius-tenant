@@ -5,4 +5,5 @@ certificates
 /code/vendorcode/storage/data/chroma.sqlite3
 code/storage/data/ops.sqlite
 .codex
-./docker-files/production/ssl/*
+docker-files/production/ssl/ristora.key
+docker-files/production/ssl/ristora.pem
