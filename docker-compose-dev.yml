@@ -58,7 +58,7 @@ services:
 
   #Nginx
   ristopilot-tenant_nginx:
-    image: nginx:1.31.9-alpine-slim
+    image: nginx:1.31.9-alpine3.24-slim
     container_name: ${COMPOSE_PROJECT_NAME}_nginx
     restart: unless-stopped
     tty: true
