@@ -100,7 +100,7 @@ class CampaignsAndCouponsTest extends TestCase
 
     private function campaign(array $values = []): MarketingCampaign
     {
-        return MarketingCampaign::create($values + ['name' => 'Dinner', 'type' => 'link', 'translations' => ['en' => ['subject' => 'Dinner offer', 'html' => '<p>Come for dinner</p>', 'button' => 'Discover', 'preheader' => 'Tonight']], 'enabled_languages' => ['en'], 'target_url' => 'https://ristogenius.com/', 'image_path' => null]);
+        return MarketingCampaign::create($values + ['name' => 'Dinner', 'type' => 'link', 'translations' => ['en' => ['subject' => 'Dinner offer', 'html' => '<p>Come for dinner</p>', 'button' => 'Discover', 'preheader' => 'Tonight']], 'enabled_languages' => ['en'], 'target_url' => 'https://ristora.app/', 'image_path' => null]);
     }
 
     private function campaignRun(?MarketingCampaign $campaign = null): \App\Models\CampaignRun
@@ -486,7 +486,7 @@ class CampaignsAndCouponsTest extends TestCase
         $run = $this->campaignRun();
         $d = $run->deliveries()->first();
         $content = app(CampaignService::class)->content($run->snapshot, 'en', $d->email, $d);
-        $this->get($content['url'])->assertRedirect('https://ristogenius.com/');
+        $this->get($content['url'])->assertRedirect('https://ristora.app/');
         $this->assertNotNull($d->fresh()->clicked_at);
         $this->get(route('campaigns.click', $d))->assertForbidden();
     }
@@ -504,11 +504,11 @@ class CampaignsAndCouponsTest extends TestCase
 
     public function test_editor_removes_active_content_without_losing_rich_text(): void
     {
-        $clean = app(MarketingContent::class)->clean('<p><strong>Safe</strong><script>alert(1)</script><img src="javascript:alert(1)" onerror="bad()"><a href="https://ristogenius.com">Link</a></p>');
+        $clean = app(MarketingContent::class)->clean('<p><strong>Safe</strong><script>alert(1)</script><img src="javascript:alert(1)" onerror="bad()"><a href="https://ristora.app">Link</a></p>');
         $this->assertStringContainsString('<strong>Safe</strong>', $clean);
         $this->assertStringNotContainsString('script', $clean);
         $this->assertStringNotContainsString('onerror', $clean);
-        $this->assertStringContainsString('https://ristogenius.com', $clean);
+        $this->assertStringContainsString('https://ristora.app', $clean);
     }
 
     public function test_campaign_and_coupon_editors_accept_greek_content(): void
@@ -561,8 +561,8 @@ class CampaignsAndCouponsTest extends TestCase
     {
         $a = $this->assigned();
         foreach ([
-            ['subject' => 'Confirm', 'message' => 'Please confirm', 'url' => 'https://ristogenius.com/confirm'],
-            ['subject' => 'Offer', 'html' => '<p>Dinner</p>', 'preheader' => 'Tonight', 'button' => 'Book', 'url' => 'https://ristogenius.com/', 'image' => 'https://ristogenius.com/image.jpg', 'unsubscribe' => 'https://ristogenius.com/unsubscribe'],
+            ['subject' => 'Confirm', 'message' => 'Please confirm', 'url' => 'https://ristora.app/confirm'],
+            ['subject' => 'Offer', 'html' => '<p>Dinner</p>', 'preheader' => 'Tonight', 'button' => 'Book', 'url' => 'https://ristora.app/', 'image' => 'https://ristora.app/image.jpg', 'unsubscribe' => 'https://ristora.app/unsubscribe'],
             ['subject' => 'Coupon', 'message' => 'Assigned', 'url' => $a->url(), 'assignment_id' => $a->id],
         ] as $content) {
             $content += ['language' => 'en', 'email' => 'test@example.com'];
