@@ -372,8 +372,13 @@
                 </li>
                 <li><a class="dropdown-item text-defaulttextcolor flex" href="{{ route('account.profile') }}">
                     <i class="bx bx-user-circle text-[1.125rem] me-2 opacity-[0.7]" aria-hidden="true"></i>{{ __('interface.my_profile') }}</a></li>
-                <li><a class="dropdown-item text-defaulttextcolor flex border-block-end" href="{{ route('notifications.index') }}">
+                <li><a class="dropdown-item text-defaulttextcolor flex" href="{{ route('notifications.index') }}">
                     <i class="bx bxs-inbox text-[1.125rem] me-2 opacity-[0.7]" aria-hidden="true"></i>{{ __('interface.inbox') }}</a></li>
+                <li>
+                  <button type="button" data-pwa-install class="dropdown-item text-defaulttextcolor border-block-end hidden w-full text-left">
+                    <i class="bx bx-download text-[1.125rem] me-2 opacity-[0.7]" aria-hidden="true"></i>{{ __('pwa.install_app') }}
+                  </button>
+                </li>
 
                 <li>
                   <form method="POST" action="{{ route('logout') }}">
@@ -415,3 +420,7 @@
       </div>
     </nav>
   </header>
+
+  @auth
+    @include('layouts.partials.install-app')
+  @endauth
