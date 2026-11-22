@@ -56,7 +56,7 @@ class Editor extends Component
         $this->covers = $order->covers;
         $this->menuId = (string) DigitalMenu::where('is_visible', true)->orderBy('position')->value('id');
         $this->selectFirstCategory();
-        $this->courseId = (string) $order->courses()->whereNull('sent_at')->whereNull('submission_key')->orderByDesc('number')->value('id');
+        $this->courseId = (string) $order->courses()->whereNull('sent_at')->whereNull('submission_key')->reorder('number', 'desc')->value('id');
     }
 
     private function selectFirstCategory(): void
@@ -73,7 +73,16 @@ class Editor extends Component
     public function addCourse(): void
     {
         app(OrderService::class)->addCourse($this->orderId);
-        $this->courseId = (string) Order::findOrFail($this->orderId)->courses()->orderByDesc('number')->value('id');
+        $this->courseId = (string) Order::findOrFail($this->orderId)->courses()->reorder('number', 'desc')->value('id');
+    }
+
+    public function removeCourse(string $id): void
+    {
+        app(OrderService::class)->removeCourse($this->orderId, $id);
+        $order = Order::findOrFail($this->orderId);
+        if (! $order->courses()->whereKey($this->courseId)->exists()) {
+            $this->courseId = (string) $order->courses()->whereNull('sent_at')->whereNull('submission_key')->reorder('number', 'desc')->value('id');
+        }
     }
 
     public function updateCovers(): void
@@ -116,6 +125,11 @@ class Editor extends Component
     public function removeItem(string $id): void
     {
         app(OrderService::class)->removeItem($this->orderId, $id);
+    }
+
+    public function moveItem(string $id, string $targetCourseId): void
+    {
+        app(OrderService::class)->moveItem($this->orderId, $id, $targetCourseId);
     }
 
     public function sendCourse(string $id): void

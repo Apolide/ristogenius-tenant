@@ -271,6 +271,48 @@ class OrderWorkflowTest extends TestCase
         $this->assertSame('paid', $order->fresh()->status);
     }
 
+    public function test_editor_moves_a_draft_item_to_an_adjacent_draft_course(): void
+    {
+        $order = $this->open();
+        $this->add($order);
+        $item = $order->items()->first();
+        $this->service->addCourse($order->id);
+        $target = $order->courses()->get()->last();
+
+        Livewire::test(Editor::class, ['order' => $order])
+            ->call('moveItem', $item->id, $target->id)
+            ->assertHasNoErrors();
+
+        $this->assertSame($target->id, $item->fresh()->order_course_id);
+        $this->assertDatabaseHas('order_events', [
+            'order_id' => $order->id,
+            'action' => 'item_moved',
+        ]);
+    }
+
+    public function test_editor_removes_empty_courses_and_renumbers_the_remaining_course(): void
+    {
+        $order = $this->open();
+        $this->add($order);
+        $this->service->addCourse($order->id);
+        $this->service->addCourse($order->id);
+        $courses = $order->courses()->get();
+        $first = $courses->get(0);
+        $second = $courses->get(1);
+        $third = $courses->get(2);
+        $item = $order->items()->first();
+        $this->service->moveItem($order->id, $item->id, $third->id);
+
+        Livewire::test(Editor::class, ['order' => $order])
+            ->call('removeCourse', $first->id)->assertHasNoErrors()
+            ->call('removeCourse', $second->id)->assertHasNoErrors();
+
+        $this->assertSame(1, $order->courses()->count());
+        $this->assertSame(1, $third->fresh()->number);
+        $this->assertSame($third->id, $item->fresh()->order_course_id);
+        $this->assertSame(2, $order->events()->where('action', 'course_removed')->count());
+    }
+
     public function test_room_calendar_navigation_keeps_open_orders_visible(): void
     {
         $this->travelTo(\Carbon\Carbon::parse('2026-11-17 12:00:00'));

@@ -2,6 +2,19 @@
 <div class="service-workspace" x-ref="serviceWorkspace"
      x-data="{
          controlsOpen: false, isFullscreen: false, sidebarOpen: @js($sidebarOpen),
+         viewMode: 'classic', mobileOrderOpen: false,
+         init() {
+             try {
+                 this.viewMode = localStorage.getItem('ristopilot-order-editor-layout') || (window.matchMedia('(max-width: 1024px)').matches ? 'waiter' : 'classic');
+             } catch (error) {
+                 this.viewMode = window.matchMedia('(max-width: 1024px)').matches ? 'waiter' : 'classic';
+             }
+         },
+         setViewMode(value) {
+             this.viewMode = value;
+             this.mobileOrderOpen = false;
+             try { localStorage.setItem('ristopilot-order-editor-layout', value); } catch (error) {}
+         },
          syncFullscreen() { this.isFullscreen = (document.fullscreenElement || document.webkitFullscreenElement) === this.$refs.serviceWorkspace; },
          async toggleFullscreen() {
              try {
@@ -35,6 +48,7 @@
                         <i class="las" :class="controlsOpen ? 'la-angle-up' : 'la-angle-down'" aria-hidden="true"></i>
                     </button>
                 @endisset
+                {{ $viewSwitch ?? '' }}
                 <button type="button" class="ti-btn ti-btn-light ti-btn-icon !m-0" @click="toggleFullscreen()" title="{{ __('bookings.fullscreen') }}" :aria-pressed="isFullscreen.toString()" :title="isFullscreen ? @js(__('bookings.exit_fullscreen')) : @js(__('bookings.fullscreen'))">
                     <i class="las text-xl" :class="isFullscreen ? 'la-compress' : 'la-expand'" aria-hidden="true"></i>
                     <span class="sr-only" x-text="isFullscreen ? @js(__('bookings.exit_fullscreen')) : @js(__('bookings.fullscreen'))">{{ __('bookings.fullscreen') }}</span>
