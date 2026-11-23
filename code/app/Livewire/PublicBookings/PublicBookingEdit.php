@@ -2,6 +2,7 @@
 
 namespace App\Livewire\PublicBookings;
 
+use App\Livewire\Concerns\ValidatesTurnstile;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Services\BookingService;
@@ -15,6 +16,8 @@ use Livewire\Component;
 
 class PublicBookingEdit extends Component
 {
+    use ValidatesTurnstile;
+
     private const CUSTOMER_CANCELABLE_STATUSES = ['pending', 'accepted', 'waiting'];
 
     public Booking $booking;
@@ -92,6 +95,7 @@ class PublicBookingEdit extends Component
             'note' => ['nullable', 'string', 'max:5000'],
         ]);
         $bookings->ensureCapacity($data['booking_date'], $data['booking_time'], $data['pax'], $this->booking->id);
+        $this->validateTurnstile('booking_edit');
 
         DB::transaction(function () use ($data, $messages): void {
             $before = $this->booking->only(['booking_date', 'booking_time', 'pax', 'note', 'status']);
@@ -122,6 +126,7 @@ class PublicBookingEdit extends Component
         abort_unless(in_array($freshBooking->status, self::CUSTOMER_CANCELABLE_STATUSES, true), 422);
         $this->booking = $freshBooking;
         $previousStatus = $this->booking->status;
+        $this->validateTurnstile('booking_edit');
 
         DB::transaction(function () use ($messages, $previousStatus): void {
             Booking::withoutEvents(fn () => $this->booking->update(['status' => 'canceled']));

@@ -1,0 +1,3 @@
+<?php
+
+return ['meta_title' => 'Contatti · Ristora.app', 'meta_description' => 'Contatta il team Ristora.app.', 'kicker' => 'Parliamo del tuo ristorante', 'title' => 'Contattaci', 'intro' => 'Raccontaci di cosa hai bisogno. Ti risponderemo il prima possibile.', 'name' => 'Nome e cognome', 'email' => 'Email', 'phone' => 'Telefono', 'company' => 'Ristorante o azienda', 'subject' => 'Oggetto', 'message' => 'Messaggio', 'privacy' => 'Ho letto e accetto la', 'privacy_link' => 'privacy policy', 'send' => 'Invia messaggio', 'success_title' => 'Messaggio ricevuto', 'success_text' => 'Grazie per averci contattato. Ti risponderemo al più presto.', 'back_home' => 'Torna alla home', 'footer_link' => 'Contatti'];

@@ -31,6 +31,7 @@
                     <label class="po-field"><span>{{ __('public_orders.menu.phone') }}</span><input class="po-input" type="tel" wire:model="phone" autocomplete="tel" required placeholder="+39 …"></label>
                 </div>
                 <label class="po-check"><input type="checkbox" wire:model="privacy" required> {{ __('public_orders.menu.i_have_read_the') }}<a href="{{ route('privacy-policy',['language'=>$language]) }}" target="_blank" rel="noopener">{{ __('public_orders.menu.privacy_policy') }}</a>.</label>
+                <x-turnstile wire-model="turnstileToken" action="order_access" />
                 <button class="po-btn" wire:loading.attr="disabled">{{ __('public_orders.menu.receive_access_link') }}</button>
             </form>
         </section>
@@ -88,6 +89,7 @@
                         <label class="po-field"><span>{{ __('public_orders.menu.notes_for_the_restaurant') }}</span><textarea class="po-input" wire:model="orderNotes" maxlength="2000" rows="2"></textarea></label>
                         <div class="po-line"><div class="po-row"><span>{{ __('public_orders.products') }}</span><span>{{ number_format($quote['subtotal']/100,2,',','.') }} €</span></div>@if($tableToken || $type==='delivery')<div class="po-row"><span>{{ $tableToken ? __('public_orders.menu.service').number_format($percentage/100,2,',','.').'%)' : __('cash_desk.delivery') }}</span><span>{{ number_format($fee/100,2,',','.') }} €</span></div>@endif</div>
                         <div class="po-row po-total" style="margin:18px 0"><span>{{ __('public_orders.total') }}</span><span>{{ number_format($displayedTotal/100,2,',','.') }} €</span></div>
+                        <x-turnstile wire-model="turnstileToken" action="order_submit" />
                         <button class="po-btn" style="width:100%" wire:loading.attr="disabled">{{ __('public_orders.menu.confirm_order') }}</button>
                     </form>
                 @endif

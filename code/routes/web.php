@@ -77,6 +77,11 @@ Route::domain(env('DOMAIN'))->group(function () {
             ->name('public-home.'.$locale);
     }
 
+    Route::get('/{locale}/contact', [\App\Http\Controllers\PublicContactController::class, 'show'])
+        ->whereIn('locale', ['it', 'en', 'de', 'gr'])->name('contact.show');
+    Route::post('/{locale}/contact', [\App\Http\Controllers\PublicContactController::class, 'store'])
+        ->whereIn('locale', ['it', 'en', 'de', 'gr'])->middleware('throttle:5,1')->name('contact.store');
+
     // International homepage and static feature pages.
 
     /*

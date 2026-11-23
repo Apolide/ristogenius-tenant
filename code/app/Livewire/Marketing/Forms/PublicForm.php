@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Marketing\Forms;
 
+use App\Livewire\Concerns\ValidatesTurnstile;
 use App\Models\MarketingForm;
 use App\Rules\ValidPhoneNumber;
 use App\Services\BookingService;
@@ -19,6 +20,7 @@ use Livewire\WithFileUploads;
 
 class PublicForm extends Component
 {
+    use ValidatesTurnstile;
     use WithFileUploads;
 
     public MarketingForm $form;
@@ -139,6 +141,7 @@ class PublicForm extends Component
             $payload['phone'] = app(PhoneNumberService::class)->normalize($payload['phone'], $payload['phone_region'] ?? 'IT');
             unset($payload['phone_region']);
         }
+        $this->validateTurnstile('marketing_form');
         foreach ($this->form->fields()->where('visible', true)->where('type', 'file')->get() as $field) {
             if (isset($payload[$field->key])) {
                 $payload[$field->key] = $payload[$field->key]->store("marketing-forms/{$this->form->id}", 'local');

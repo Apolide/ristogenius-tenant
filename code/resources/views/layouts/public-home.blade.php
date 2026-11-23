@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('public_home.meta.title') }}</title>
-    <meta name="description" content="{{ __('public_home.meta.description') }}">
+    <title>@yield('title', __('public_home.meta.title'))</title>
+    <meta name="description" content="@yield('description', __('public_home.meta.description'))">
     <meta name="theme-color" content="#0B5E66">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ __('public_home.meta.title') }}">
@@ -24,5 +24,6 @@
 </head>
 <body class="public-home">
     @yield('content')
+    <x-turnstile-script />
 </body>
 </html>

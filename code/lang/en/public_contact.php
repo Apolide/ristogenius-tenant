@@ -1,0 +1,3 @@
+<?php
+
+return ['meta_title' => 'Contact · Ristora.app', 'meta_description' => 'Contact the Ristora.app team.', 'kicker' => 'Let’s talk about your restaurant', 'title' => 'Contact us', 'intro' => 'Tell us what you need. We will get back to you as soon as possible.', 'name' => 'Full name', 'email' => 'Email', 'phone' => 'Phone', 'company' => 'Restaurant or company', 'subject' => 'Subject', 'message' => 'Message', 'privacy' => 'I have read and accept the', 'privacy_link' => 'privacy policy', 'send' => 'Send message', 'success_title' => 'Message received', 'success_text' => 'Thank you for contacting us. We will reply as soon as possible.', 'back_home' => 'Back to home', 'footer_link' => 'Contact'];

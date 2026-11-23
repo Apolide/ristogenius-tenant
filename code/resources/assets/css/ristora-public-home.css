@@ -16,6 +16,18 @@
     --ph-shadow: 0 22px 70px rgba(7, 57, 57, .12);
 }
 
+.pc-page{min-height:calc(100vh - 155px);padding:clamp(52px,8vw,100px) 0;background:linear-gradient(135deg,#f6faf9,#e8f8f2)}
+.pc-layout{display:grid;grid-template-columns:minmax(260px,.7fr) minmax(0,1.3fr);align-items:start;gap:clamp(38px,7vw,92px)}
+.pc-intro h1{margin:0;color:var(--ph-text);font-family:Manrope,Inter,sans-serif;font-size:clamp(2.7rem,6vw,4.8rem);font-weight:800;letter-spacing:-.06em;line-height:1.02}
+.pc-intro>p:not(.ph-kicker){margin:25px 0;color:var(--ph-muted);font-size:1.05rem;line-height:1.75}.pc-intro>a{color:var(--ph-petrol);font-weight:800}
+.pc-card{padding:clamp(24px,4vw,42px);border:1px solid var(--ph-border);border-radius:24px;background:#fff;box-shadow:var(--ph-shadow)}
+.pc-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.pc-form label>span{display:block;margin-bottom:7px;color:var(--ph-text);font-size:.82rem;font-weight:750}
+.pc-form :is(input:not([type=checkbox]),textarea){width:100%;border:1px solid #cbded9;border-radius:10px;background:#fff;padding:12px 14px;color:var(--ph-text);font:inherit;box-sizing:border-box}.pc-form :is(input,textarea):focus{outline:3px solid rgba(46,196,166,.22);border-color:var(--ph-aqua)}
+.pc-wide{grid-column:1/-1}.pc-consent{display:flex;align-items:flex-start;gap:10px}.pc-consent input{margin-top:4px}.pc-consent span{margin:0!important;font-weight:500!important}.pc-consent a{color:var(--ph-petrol);text-decoration:underline}
+.pc-submit{min-height:50px;border:0;border-radius:10px;background:var(--ph-petrol);color:#fff;font-weight:800;cursor:pointer}.pc-submit:hover{background:var(--ph-petrol-dark)}
+.pc-success,.pc-error{padding:18px;border-radius:12px}.pc-success{background:#e1f7ee;color:#14634f}.pc-error{margin-bottom:20px;background:#fff1f2;color:#9f1239}.pc-success p{margin:6px 0 0}.pc-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}.turnstile-field{grid-column:1/-1;min-height:65px}
+@media(max-width:820px){.pc-layout{grid-template-columns:1fr}.pc-intro{max-width:650px}.pc-form{grid-template-columns:1fr}.pc-wide{grid-column:auto}}
+
 *,
 *::before,
 *::after {

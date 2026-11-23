@@ -2,6 +2,7 @@
 
 namespace App\Livewire\PublicOrders;
 
+use App\Livewire\Concerns\ValidatesTurnstile;
 use App\Models\CustomerOrderNeighborhood;
 use App\Models\DigitalMenu;
 use App\Models\DigitalMenuCategory;
@@ -21,6 +22,8 @@ use Livewire\Component;
 
 class Menu extends Component
 {
+    use ValidatesTurnstile;
+
     #[Locked]
     public string $menuId = '';
 
@@ -128,6 +131,7 @@ class Menu extends Component
     {
         $menu = $this->context();
         $this->resetValidation();
+        $this->validateTurnstile('order_access');
         app(CustomerAccessService::class)->request($menu, $this->language, ['name' => $this->name, 'email' => $this->email, 'phone' => $this->phone, 'privacy' => $this->privacy], $this->tableToken);
         $this->emailSent = true;
     }
@@ -197,6 +201,7 @@ class Menu extends Component
     public function submit(): void
     {
         $this->authenticated();
+        $this->validateTurnstile('order_submit');
         $course = app(CheckoutService::class)->submit($this->cart, $this->language, $this->tableToken, [
             'type' => $this->tableToken ? 'dine_in' : $this->type, 'date' => $this->date, 'time' => $this->time, 'address' => $this->address, 'neighborhood' => $this->neighborhood, 'notes' => $this->orderNotes,
         ], $this->submissionKey, $this->displayedTotal);

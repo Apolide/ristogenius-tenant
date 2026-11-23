@@ -15,6 +15,7 @@
 @error('answers.phone')<p class="text-danger">{{ $message }}</p>@enderror
 <label class="block"><input type="checkbox" wire:model="answers.privacy_consent" required> {{ __('marketing.field_privacy_consent') }} <a class="underline" href="{{ route('privacy-policy', ['language' => $language]) }}" target="_blank" rel="noopener">{{ __('marketing_forms.privacy_policy') }}</a></label>
 @error('answers.privacy_consent')<p class="text-danger">{{ $message }}</p>@enderror
+<x-turnstile wire-model="turnstileToken" action="coupon_request" />
 <button class="ti-btn ti-btn-primary-full" wire:loading.attr="disabled">{{ __('marketing.claim') }}</button>
 <p>{{ __('marketing.proof_notice') }}</p>
 </form>@endif

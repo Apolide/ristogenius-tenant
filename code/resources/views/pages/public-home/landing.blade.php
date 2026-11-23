@@ -145,6 +145,6 @@
 <footer class="ph-footer">
     <div class="ph-shell">
         <img src="/assets/ristora/logos/logo-primary.svg" alt="Ristora.app">
-        <p>{{ __('public_home.footer') }}</p>
+        <p><a href="{{ route('contact.show', $currentLocale) }}">{{ __('public_contact.footer_link') }}</a> · {{ __('public_home.footer') }}</p>
     </div>
 </footer>

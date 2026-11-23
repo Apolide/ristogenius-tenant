@@ -54,6 +54,7 @@
 
         <!-- Start::Off-canvas sidebar-->
         <div id="hs-overlay-chat" class="hs-overlay hidden ti-offcanvas ti-offcanvas-right overflow-auto" tabindex="-1">
+          BBBBBB
           <div class="ti-offcanvas-header !py-2 rounded-none">
             <h5 class="text-[.875rem] uppercase mb-0 text-defaulttextcolor font-semibold" id="sidebarLabel">Notifications</h5>
             <button type="button"

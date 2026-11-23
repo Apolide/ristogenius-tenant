@@ -332,7 +332,7 @@
           */ ?>
 
           <!-- Start::header-element -->
-          <div class="header-element header-sidebar !hidden md:!flex">
+          {{-- <div class="header-element header-sidebar !hidden md:!flex">
             <!-- Start::header-link-->
             <a href="javascript:void(0);" class="header-link hs-dropdown-toggle" data-hs-overlay="#hs-overlay-chat">
               <svg xmlns="http://www.w3.org/2000/svg" class="header-link-icon" viewBox="0 0 24 24" fill="none"
@@ -343,7 +343,7 @@
               </svg>
             </a>
             <!-- End::header-link-->
-          </div>
+          </div> --}}
           <!-- End::header-element -->
 
           @auth
