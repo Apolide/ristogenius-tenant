@@ -20,8 +20,17 @@ class PublicLandingPagesTest extends TestCase
             ->assertSee('lang="'.$htmlLocale.'"', false)
             ->assertSee('/assets/ristora/logos/logo-primary.svg', false)
             ->assertSee('/assets/ristora/icons/favicon.svg', false)
-            ->assertSee('/build/assets/ristora-public-home-', false)
-            ->assertSee('href="/gr"', false)
+            ->assertSee('/build/ristora-public-home-', false)
+            ->assertSee('class="ph-language-select"', false)
+            ->assertSee('onchange="window.location.assign(this.value)"', false)
+            ->assertSee('value="'.route('public-home.it').'"', false)
+            ->assertSee('value="'.route('public-home.en').'"', false)
+            ->assertSee('value="'.route('public-home.de').'"', false)
+            ->assertSee('value="'.route('public-home.gr').'"', false)
+            ->assertSeeInOrder([
+                'value="'.route('public-home.'.ltrim($uri, '/')).'"',
+                'selected',
+            ], false)
             ->assertSee($expectedText)
             ->assertDontSee('href="/caratteristiche"', false)
             ->assertDontSee('href="/en/features"', false)

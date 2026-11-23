@@ -24,7 +24,7 @@ return [
         'go_to_cash_desk' => 'Vai alla cassa',
         'view_mode' => 'Tipo di vista',
         'classic_view' => 'Vista classica',
-        'waiter_view' => 'Vista cameriere',
+        'waiter_view' => 'Vista minimal',
         'open_order' => 'Apri comanda',
         'close_order' => 'Chiudi comanda',
         'menu' => 'Menu',

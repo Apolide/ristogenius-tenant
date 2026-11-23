@@ -60,7 +60,7 @@ return [
         'go_to_cash_desk' => 'Go to cash desk',
         'view_mode' => 'View mode',
         'classic_view' => 'Classic view',
-        'waiter_view' => 'Waiter view',
+        'waiter_view' => 'Minimal view',
         'open_order' => 'Open order',
         'close_order' => 'Close order',
         'menu' => 'Menu',

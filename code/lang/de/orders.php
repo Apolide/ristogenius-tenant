@@ -60,7 +60,7 @@ return [
         'go_to_cash_desk' => 'Zur Kasse',
         'view_mode' => 'Ansicht',
         'classic_view' => 'Klassische Ansicht',
-        'waiter_view' => 'Kellneransicht',
+        'waiter_view' => 'Minimal Ansicht',
         'open_order' => 'Bestellung öffnen',
         'close_order' => 'Bestellung schließen',
         'menu' => 'Speisekarte',

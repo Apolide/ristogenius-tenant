@@ -23,6 +23,7 @@
     @vite('resources/assets/css/ristora-public-home.css')
 </head>
 <body class="public-home">
+    @include('layouts.partials.public-home-header')
     @yield('content')
     <x-turnstile-script />
 </body>
