@@ -10,12 +10,21 @@
             <img class="ph-logo" src="/assets/ristora/logos/logo-primary.svg" alt="Ristora.app">
         </a>
         <nav class="ph-nav-actions">
-            <select class="ph-language-select" aria-label="{{ __('public_home.language_label') }}"
+            <select class="ph-language-select ph-language-select--full" aria-label="{{ __('public_home.language_label') }}"
                     onchange="window.location.assign(this.value)">
                 @foreach ($languages as $code => $language)
                     <option value="{{ $onContactPage ? route('contact.show', $code) : route('public-home.'.$code) }}"
                             lang="{{ $code === 'gr' ? 'el' : $code }}" @selected($locale === $code)>
                         {{ $language['flag'] }} {{ $language['label'] }}
+                    </option>
+                @endforeach
+            </select>
+            <select class="ph-language-select ph-language-select--compact" aria-label="{{ __('public_home.language_label') }}"
+                    onchange="window.location.assign(this.value)">
+                @foreach ($languages as $code => $language)
+                    <option value="{{ $onContactPage ? route('contact.show', $code) : route('public-home.'.$code) }}"
+                            lang="{{ $code === 'gr' ? 'el' : $code }}" @selected($locale === $code)>
+                        {{ $language['flag'] }}
                     </option>
                 @endforeach
             </select>
