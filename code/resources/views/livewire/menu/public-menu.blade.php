@@ -141,5 +141,5 @@
         @endif
     </main>
 
-    <footer class="dm-muted py-12 text-center text-xs">Powered by RistoPilot</footer>
+    <footer class="dm-muted py-12 text-center text-xs">Powered by Ristora.app</footer>
 </div>

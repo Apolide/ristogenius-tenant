@@ -60,23 +60,38 @@
             <div class="flex items-center gap-2 px-1 py-2"><i class="las la-user-clock text-2xl text-warning" aria-hidden="true"></i><strong class="text-xs md:text-sm">{{ __('bookings.arriving_label') }} {{ $arrivingPax }}</strong></div>
             <div class="flex items-center gap-2 px-1 py-2"><i class="las la-concierge-bell text-2xl text-success" aria-hidden="true"></i><strong class="text-xs md:text-sm">{{ __('bookings.serving_label') }} {{ $servingPax }}</strong></div>
         </div>
-        <div class="table-responsive mt-4"><table class="table table-bordered whitespace-nowrap min-w-full"><thead><tr><th>{{ __('bookings.customer_booking') }}</th><th>{{ __('bookings.tables_stay') }}</th></tr></thead><tbody>
-        @forelse($bookings as $booking)
-            @php
-                $status = $statuses[$booking->status] ?? ['label' => $booking->status, 'color' => 'secondary'];
-                $language = app(\App\Services\CustomerLanguageService::class)->meta($booking->language);
-                $eventForm = $booking->eventFormSubmission?->form;
-                $eventTitle = $eventForm?->title($booking->language) ?: $eventForm?->title();
-            @endphp
-            <tr><td><p>@if($booking->customer)<a href="{{ route('customers.show', $booking->customer) }}" class="text-primary"><b>{{ $booking->customer->display_name ?: trim($booking->customer->firstname.' '.$booking->customer->lastname) }}</b></a> @if($card = $booking->customer->fidelityCard)<span class="badge bg-success/10 text-success">{{ __('fidelity.balance', ['points' => max(0, $card->points)]) }}</span>@endif@else<b><i class="las la-walking"></i> Walk In</b>@endif <small title="{{ $language['label'] }}">{{ $language['flag'] }} {{ strtoupper($booking->language) }}</small></p><p><i class="las la-users"></i> {{ $booking->pax }} <i class="las la-clock"></i> {{ substr($booking->booking_time,0,5) }} @if($eventForm)<span class="badge bg-info/10 text-info" title="{{ $eventTitle }}">{{ __('bookings.show.event') }}</span> @endif<span class="badge bg-{{ $status['color'] }}/10 text-{{ $status['color'] }}">{{ __('bookings.statuses.'.$booking->status) }}</span></p>
-                <div class="flex gap-2 mt-2"><a href="{{ route('bookings.show',$booking) }}" class="ti-btn ti-btn-icon bg-info text-white"><i class="las la-cog text-2xl"></i></a>
-                @if(in_array($booking->status,['pending','waiting']))<button wire:click="openAction('accept','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-success text-white"><i class="las la-check text-2xl"></i></button><button wire:click="openAction('deny','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-danger text-white"><i class="las la-times text-2xl"></i></button>@endif
-                @if($booking->status === 'accepted')<button wire:click="openAction('tables','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-green-500 text-white"><i class="las la-chair text-2xl"></i></button>@if($booking->booking_date->isToday() || $booking->booking_date->isPast())<button wire:click="openAction('seat','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-green-500 text-white"><i class="las la-user-check text-2xl"></i></button><button wire:click="openAction('no-show','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-red-500 text-white"><i class="las la-user-slash text-2xl"></i></button>@endif @endif
-                @if($booking->status === 'seated')<button wire:click="openAction('finalize','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-green-500 text-white"><i class="las la-check-double text-2xl"></i></button>@endif
-                @unless($booking->isWalkIn())<a href="{{ route('bookings.edit',$booking) }}" class="ti-btn ti-btn-icon bg-orange-500 text-white"><i class="las la-edit text-2xl"></i></a>@endunless @if($booking->note)<button wire:click="openAction('note','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-info text-white"><i class="las la-comment text-2xl"></i></button>@endif</div></td>
-                <td>@foreach($booking->tables as $table)<span class="badge booking-table-badge bg-secondary/10 text-black">{{ $table->name }}</span> @endforeach @if($booking->status === 'seated') @php $p = $this->progress($booking, $maxSitting); @endphp<div class="progress mt-3"><div class="progress-bar {{ $p < 60 ? '!bg-success' : ($p < 85 ? '!bg-warning' : '!bg-danger') }}" style="width:{{ $p }}%"></div></div><small>{{ $p }}%</small>@endif</td></tr>
-        @empty<tr><td colspan="2" class="text-center py-5">{{ __('bookings.empty') }}</td></tr>@endforelse
-        </tbody></table></div>
+        <div class="table-responsive mt-4">
+            <table class="table table-bordered whitespace-nowrap min-w-full">
+                <thead>
+                <tr>
+                <th>{{ __('bookings.customer_booking') }}</th>
+                <th>{{ __('bookings.tables_stay') }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                @forelse($bookings as $booking)
+                    @php
+                        $status = $statuses[$booking->status] ?? ['label' => $booking->status, 'color' => 'secondary'];
+                        $language = app(\App\Services\CustomerLanguageService::class)->meta($booking->language);
+                        $eventForm = $booking->eventFormSubmission?->form;
+                        $eventTitle = $eventForm?->title($booking->language) ?: $eventForm?->title();
+                    @endphp
+                    <tr>
+                        <td>
+                        <p>
+                        @if($booking->customer)<a href="{{ route('customers.show', $booking->customer) }}" class="text-primary"><b>{{ $booking->customer->display_name ?: trim($booking->customer->firstname.' '.$booking->customer->lastname) }}</b></a> 
+                        @if($card = $booking->customer->fidelityCard)<span class="badge bg-success/10 text-success">{{ __('fidelity.balance', ['points' => max(0, $card->points)]) }}</span>@endif
+                        @else<b><i class="las la-walking"></i> Walk In</b>@endif <small title="{{ $language['label'] }}">{{ $language['flag'] }} {{ strtoupper($booking->language) }}</small></p><p><i class="las la-users"></i> {{ $booking->pax }} <i class="las la-clock"></i> {{ substr($booking->booking_time,0,5) }} @if($eventForm)<span class="badge bg-info/10 text-info" title="{{ $eventTitle }}">{{ __('bookings.show.event') }}</span> @endif<span class="badge bg-{{ $status['color'] }}/10 text-{{ $status['color'] }}">{{ __('bookings.statuses.'.$booking->status) }}</span></p>
+                        <div class="flex gap-2 mt-2"><a href="{{ route('bookings.show',$booking) }}" class="ti-btn ti-btn-icon bg-info text-white"><i class="las la-cog text-2xl"></i></a>
+                        @if(in_array($booking->status,['pending','waiting']))<button wire:click="openAction('accept','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-success text-white"><i class="las la-check text-2xl"></i></button><button wire:click="openAction('deny','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-danger text-white"><i class="las la-times text-2xl"></i></button>@endif
+                        @if($booking->status === 'accepted')<button wire:click="openAction('tables','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-green-500 text-white"><i class="las la-chair text-2xl"></i></button>@if($booking->booking_date->isToday() || $booking->booking_date->isPast())<button wire:click="openAction('seat','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-green-500 text-white"><i class="las la-user-check text-2xl"></i></button><button wire:click="openAction('no-show','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-red-500 text-white"><i class="las la-user-slash text-2xl"></i></button>@endif @endif
+                        @if($booking->status === 'seated')<button wire:click="openAction('finalize','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-green-500 text-white"><i class="las la-check-double text-2xl"></i></button>@endif
+                        @unless($booking->isWalkIn())<a href="{{ route('bookings.edit',$booking) }}" class="ti-btn ti-btn-icon bg-orange-500 text-white"><i class="las la-edit text-2xl"></i></a>@endunless @if($booking->note)<button wire:click="openAction('note','{{ $booking->id }}')" class="ti-btn ti-btn-icon bg-info text-white"><i class="las la-comment text-2xl"></i></button>@endif</div></td>
+                        <td>@foreach($booking->tables as $table)<span class="badge booking-table-badge bg-secondary/10 text-black">{{ $table->name }}</span> @endforeach @if($booking->status === 'seated') @php $p = $this->progress($booking, $maxSitting); @endphp<div class="progress mt-3"><div class="progress-bar {{ $p < 60 ? '!bg-success' : ($p < 85 ? '!bg-warning' : '!bg-danger') }}" style="width:{{ $p }}%"></div></div><small>{{ $p }}%</small>@endif</td></tr>
+                @empty<tr><td colspan="2" class="text-center py-5">{{ __('bookings.empty') }}</td></tr>@endforelse
+                </tbody>
+            </table>
+        </div>
     </div></div>
     @if($modal === 'tables')
         @include('livewire.bookings.partials.table-picker-modal', ['saveAction' => 'saveTables', 'closeAction' => 'closeModal'])
