@@ -53,6 +53,7 @@ class TestDatabaseSeeder extends Seeder
 
         $this->call([
             DigitalMenuSeeder::class,
+            ShoppingSeeder::class,
         ]);
     }
 }

@@ -199,39 +199,7 @@
 
 
     </li>
-{{--
-    <li class="slide has-sub">
-        <a href="javascript:void(0);" class="side-menu__item">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="side-menu__icon" viewBox="0 0 16 16">
-                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5A.5.5 0 0 1 13.5 9H4a.5.5 0 0 1-.49-.402L1.61 2H.5A.5.5 0 0 1 0 1.5"></path>
-                <path d="M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4m6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4"></path>
-                <path d="M6.5 5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1z"></path>
-            </svg>
-            <span class="side-menu__label">{{ __('sidebar.shopping') }}</span>
-            <i class="fe fe-chevron-right side-menu__angle"></i>
-        </a>
-        <ul class="slide-menu child1" data-popper-placement="bottom" style="position: relative; left: 0px; top: 0px; margin: 0px; transform: translate3d(239.143px, 528px, 0px);" data-popper-reference-hidden=""
-            data-popper-escaped="">
-            <li class="slide side-menu__label1">
-                <a href="javascript:void(0);">{{ __('sidebar.shopping') }}</a>
-            </li>
-
-            <li class="slide">
-                <a href="/manage/suppliers" class="side-menu__item">{{ __('sidebar.suppliers') }}</a>
-            </li>
-            <li class="slide">
-                <a href="/manage/suppliers/products" class="side-menu__item">{{ __('sidebar.products') }}</a>
-            </li>
-            <li class="slide">
-                <a href="/suppliers/agenda" class="side-menu__item">{{ __('sidebar.agenda') }}</a>
-            </li>
-            <li class="slide">
-                <a href="/orders" class="side-menu__item">{{ __('sidebar.purchase_orders') }}</a>
-            </li>
-
-        </ul>
-    </li> 
---}}
+@include('layouts.sidebar.shopping')
 
 
     <li class="slide has-sub">

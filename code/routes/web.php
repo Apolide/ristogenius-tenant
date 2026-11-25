@@ -65,6 +65,12 @@ use Illuminate\Support\HtmlString;
 */
 
 Route::domain(env('DOMAIN'))->group(function () {
+    Route::controller(\App\Http\Controllers\ShoppingController::class)
+        ->middleware(['signed', 'throttle:60,1'])->name('shopping.public.')->group(function () {
+            Route::get('/supplier-order/{uuid}', 'publicOrder')->whereUuid('uuid')->name('order');
+            Route::get('/supplier-receipt/{uuid}', 'publicReceipt')->whereUuid('uuid')->name('receipt');
+        });
+
     Route::redirect('/', '/it');
 
     // Route::view('/it', 'welcome')
@@ -206,6 +212,35 @@ Route::domain(env('DOMAIN'))->group(function () {
         });
 
     Route::group(['middleware' => ['auth:sanctum']], function () {
+        Route::controller(\App\Http\Controllers\ShoppingController::class)
+            ->prefix('manage/supplier')->name('shopping.')
+            ->middleware('personnel.permission:'.PersonnelPermissionsService::SHOPPING)
+            ->group(function () {
+                Route::get('/', 'suppliers')->name('suppliers');
+                Route::get('/create', 'supplierForm')->name('supplier.create');
+                Route::post('/', 'saveSupplier')->name('supplier.store');
+                Route::get('/{supplier}/edit', 'supplierForm')->whereNumber('supplier')->name('supplier.edit');
+                Route::post('/{supplier}', 'saveSupplier')->whereNumber('supplier')->name('supplier.update');
+                Route::get('/products', 'products')->name('products');
+                Route::get('/products/create', 'productForm')->name('product.create');
+                Route::post('/products', 'saveProduct')->name('product.store');
+                Route::get('/products/{product}/edit', 'productForm')->whereNumber('product')->name('product.edit');
+                Route::post('/products/{product}', 'saveProduct')->whereNumber('product')->name('product.update');
+                Route::get('/import', 'import')->name('import');
+                Route::get('/import/template', 'template')->name('import.template');
+                Route::post('/import/preview', 'previewImport')->name('import.preview')->block();
+                Route::post('/import/confirm', 'confirmImport')->name('import.confirm')->block();
+                Route::get('/agenda', 'agenda')->name('agenda');
+                Route::get('/cart', 'cart')->name('cart')->block();
+                Route::post('/cart/{product}', 'cartItem')->whereNumber('product')->name('cart.item')->block();
+                Route::post('/checkout', 'checkout')->name('checkout')->block(120);
+                Route::get('/orders', 'orders')->name('orders');
+                Route::get('/orders/{order}', 'order')->whereNumber('order')->name('order');
+                Route::post('/orders/{order}/receive', 'receipt')->whereNumber('order')->name('receipt');
+                Route::post('/documents/{document}/retry', 'retry')->whereNumber('document')->name('document.retry');
+                Route::post('/documents/{document}/revoke', 'revoke')->whereNumber('document')->name('document.revoke');
+            });
+
         Route::get('/manage/account/profile', AccountProfile::class)->name('account.profile');
         Route::get('/manage/notifications', [NotificationController::class, 'index'])->name('notifications.index');
         Route::get('/manage/notifications/{notification}', [NotificationController::class, 'show'])
