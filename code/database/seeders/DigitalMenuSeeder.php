@@ -8,6 +8,7 @@ use App\Models\DigitalMenuCategory;
 use App\Models\DigitalMenuIngredient;
 use App\Models\DigitalMenuProduct;
 use App\Models\DigitalMenuProductRecommendation;
+use App\Models\DigitalMenuTag;
 use App\Services\CustomerLanguageService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -218,18 +219,12 @@ class DigitalMenuSeeder extends Seeder
                     'disclaimer' => array_replace($menu->disclaimer ?? [], ['it' => 'Per allergie o intolleranze rivolgiti al personale.', 'en' => 'Please inform our staff about allergies or intolerances.', 'de' => 'Bitte informieren Sie unser Personal über Allergien oder Unverträglichkeiten.', 'gr' => 'Για αλλεργίες ή δυσανεξίες, ενημερώστε το προσωπικό μας.']),
                     'enabled_languages' => $enabledLanguages,
                 ]);
-                foreach ($categoryDefinitions as [$name, $productKeys]) {
+                foreach ($categoryDefinitions as [$name]) {
                     $category = $menu->categories()->where('name->it', $name['it'])->first();
                     if (! $category) {
                         continue;
                     }
                     $category->update(['name' => array_replace($category->name ?? [], $name)]);
-                    $firstProduct = $products[$productKeys[0]];
-                    if ($category->products()->whereKey($firstProduct->id)->exists()) {
-                        $badge = $category->products()->whereKey($firstProduct->id)->first()->pivot->badge;
-                        $badge = is_array($badge) ? $badge : json_decode($badge ?? '[]', true);
-                        $category->products()->updateExistingPivot($firstProduct->id, ['badge' => json_encode(array_replace($badge ?: [], ['it' => 'Consigliato', 'en' => 'Recommended', 'de' => 'Empfohlen', 'gr' => 'Προτεινόμενο']))]);
-                    }
                 }
 
                 continue;
@@ -240,12 +235,15 @@ class DigitalMenuSeeder extends Seeder
                 ->first() ?? new DigitalMenu;
             $menu->fill($menuData + ['disclaimer' => ['it' => 'Per allergie o intolleranze rivolgiti al personale.', 'en' => 'Please inform our staff about allergies or intolerances.', 'de' => 'Bitte informieren Sie unser Personal über Allergien oder Unverträglichkeiten.', 'gr' => 'Για αλλεργίες ή δυσανεξίες, ενημερώστε το προσωπικό μας.'], 'enabled_languages' => $enabledLanguages, 'is_published' => true, 'is_visible' => true])->save();
 
+            $recommended = DigitalMenuTag::fromLabels([
+                'it' => 'Consigliato', 'en' => 'Recommended', 'de' => 'Empfohlen', 'gr' => 'Προτεινόμενο',
+            ]);
             foreach ($categoryDefinitions as $position => [$name, $productKeys]) {
                 $category = DigitalMenuCategory::updateOrCreate(
                     ['digital_menu_id' => $menu->id, 'position' => $position],
                     ['name' => $name, 'description' => null, 'is_enabled' => true],
                 );
-                $category->products()->sync(collect($productKeys)->mapWithKeys(fn (string $key, int $productPosition) => [$products[$key]->id => ['menu_price' => null, 'badge' => $productPosition === 0 ? json_encode(['it' => 'Consigliato', 'en' => 'Recommended', 'de' => 'Empfohlen', 'gr' => 'Προτεινόμενο']) : null, 'position' => $productPosition, 'is_visible' => true]])->all());
+                $category->products()->sync(collect($productKeys)->mapWithKeys(fn (string $key, int $productPosition) => [$products[$key]->id => ['menu_price' => null, 'badge' => $productPosition === 0 ? json_encode($recommended->labels, JSON_THROW_ON_ERROR) : null, 'position' => $productPosition, 'is_visible' => true]])->all());
             }
         }
     }

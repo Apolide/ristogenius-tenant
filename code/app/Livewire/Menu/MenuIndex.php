@@ -70,6 +70,19 @@ class MenuIndex extends Component
 
     public ?string $existingCategoryImagePath = null;
 
+    public function mount(): void
+    {
+        $menuId = request()->query('menu');
+        $categoryId = request()->query('category');
+
+        if (is_string($menuId) && ($menu = DigitalMenu::find($menuId))) {
+            $this->openEditor($menu->id);
+            if (is_string($categoryId) && $menu->categories()->whereKey($categoryId)->exists()) {
+                $this->selectedCategoryId = $categoryId;
+            }
+        }
+    }
+
     public function create(): void
     {
         $this->resetMenuForm();

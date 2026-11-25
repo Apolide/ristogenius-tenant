@@ -105,8 +105,16 @@
                                 @php
                                     $badgeData = is_array($product->pivot->badge) ? $product->pivot->badge : json_decode($product->pivot->badge ?? '[]', true);
                                     $badge = data_get($badgeData, $language) ?? data_get($badgeData, 'it');
+                                    $labels = $product->tags->toBase()->map(fn ($tag) => $tag->translatedLabel($language))
+                                        ->prepend($badge)->filter(fn ($label) => filled($label))->unique();
                                 @endphp
-                                @if($badge)<span class="mb-3 w-fit rounded-full px-3 py-1 text-[.68rem] font-bold uppercase tracking-wider text-white" style="background: var(--dm-accent)">{{ $badge }}</span>@endif
+                                @if($labels->isNotEmpty())
+                                    <div class="mb-3 flex flex-wrap gap-2">
+                                        @foreach($labels as $label)
+                                            <span class="rounded-full px-3 py-1 text-[.68rem] font-bold uppercase tracking-wider text-white" style="background: var(--dm-accent)">{{ $label }}</span>
+                                        @endforeach
+                                    </div>
+                                @endif
                                 <div class="flex items-start justify-between gap-4">
                                     <h3 class="dm-display min-w-0 text-xl font-semibold leading-snug text-[#21352f]">{{ $product->translatedName($language) }}</h3>
                                     <strong class="dm-price shrink-0 rounded-full border px-3 py-1.5 text-sm">{{ Number::currency($product->pivot->menu_price ?? $product->price, 'EUR', $language) }}</strong>

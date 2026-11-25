@@ -75,7 +75,13 @@ class DigitalMenuSeederTest extends TestCase
         $product = DigitalMenuProduct::where('name->it', 'Caffè espresso')->firstOrFail();
         $product->update(['name' => array_diff_key($product->name, ['gr' => true]), 'price' => 9.99]);
 
+        $category = $menu->categories()->firstOrFail();
+        $firstProduct = $category->products()->firstOrFail();
+        $category->products()->updateExistingPivot($firstProduct->id, ['badge' => json_encode(['it' => 'Novità'])]);
+
         app(DigitalMenuSeeder::class)->syncConfiguredTranslations();
+
+        $this->assertSame(['it' => 'Novità'], json_decode($category->products()->firstOrFail()->pivot->badge, true));
 
         $this->assertSame(['it', 'en', 'de', 'gr'], $menu->fresh()->enabled_languages);
         $this->assertSame('Μενού Beach Bar', $menu->fresh()->name['gr']);

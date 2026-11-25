@@ -168,7 +168,7 @@
     </li>
 --}}
 
-    <li class="slide has-sub">
+    <li class="slide has-sub {{ request()->routeIs('menu.products', 'menu.ingredients', 'menu.menus') ? 'open active' : '' }}">
         <a href="javascript:void(0);" class="side-menu__item">
             <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="side-menu__icon" viewBox="0 0 16 16">
                 <path d="M8 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2"></path>
@@ -184,13 +184,13 @@
                 <a href="javascript:void(0);">{{ __('sidebar.products') }}</a>
             </li>
             <li class="slide">
-                <a href="{{ route('menu.products') }}" class="side-menu__item {{ request()->routeIs('menu.products') ? 'active' : '' }}">{{ __('sidebar.list') }}</a>
+                <a href="{{ route('menu.products') }}" class="side-menu__item {{ request()->routeIs('menu.products') ? 'active' : '' }}" @if(request()->routeIs('menu.products')) aria-current="page" @endif>{{ __('sidebar.list') }}</a>
             </li>
             <li class="slide">
-                <a href="{{ route('menu.ingredients') }}" class="side-menu__item {{ request()->routeIs('menu.ingredients') ? 'active' : '' }}">{{ __('sidebar.ingredients') }}</a>
+                <a href="{{ route('menu.ingredients') }}" class="side-menu__item {{ request()->routeIs('menu.ingredients') ? 'active' : '' }}" @if(request()->routeIs('menu.ingredients')) aria-current="page" @endif>{{ __('sidebar.ingredients') }}</a>
             </li>
             <li class="slide">
-                <a href="{{ route('menu.menus') }}" class="side-menu__item {{ request()->routeIs('menu.menus') ? 'active' : '' }}">{{ __('sidebar.menus') }}</a>
+                <a href="{{ route('menu.menus') }}" class="side-menu__item {{ request()->routeIs('menu.menus') ? 'active' : '' }}" @if(request()->routeIs('menu.menus')) aria-current="page" @endif>{{ __('sidebar.menus') }}</a>
             </li>
 
 
@@ -202,7 +202,15 @@
 @include('layouts.sidebar.shopping')
 
 
-    <li class="slide has-sub">
+    @php
+        $crmLinks = [
+            'contacts' => request()->is('manage/contacts'),
+            'leads' => request()->routeIs('leads.index'),
+            'static_leads' => request()->routeIs('leads.list'),
+            'users' => request()->routeIs('users.index', 'users.create', 'users.edit'),
+        ];
+    @endphp
+    <li class="slide has-sub {{ in_array(true, $crmLinks, true) ? 'open active' : '' }}">
         <a href="javascript:void(0);" class="side-menu__item">
             <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="side-menu__icon" viewBox="0 0 16 16">
                 <path d="M5.5 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"></path>
@@ -219,23 +227,23 @@
             </li>
 
             <li class="slide">
-                <a href="/manage/contacts" class="side-menu__item">{{ __('sidebar.contacts') }}</a>
+                <a href="/manage/contacts" class="side-menu__item {{ $crmLinks['contacts'] ? 'active' : '' }}" @if($crmLinks['contacts']) aria-current="page" @endif>{{ __('sidebar.contacts') }}</a>
             </li>
             <li class="slide">
-                <a href="/leads" class="side-menu__item">{{ __('sidebar.leads') }}</a>
+                <a href="/leads" class="side-menu__item {{ $crmLinks['leads'] ? 'active' : '' }}" @if($crmLinks['leads']) aria-current="page" @endif>{{ __('sidebar.leads') }}</a>
             </li>
             <li class="slide">
-                <a href="/manage/leads" class="side-menu__item">{{ __('sidebar.static_leads') }}</a>
+                <a href="/manage/leads" class="side-menu__item {{ $crmLinks['static_leads'] ? 'active' : '' }}" @if($crmLinks['static_leads']) aria-current="page" @endif>{{ __('sidebar.static_leads') }}</a>
             </li>
             <li class="slide">
-                <a href="/manage/users" class="side-menu__item">{{ __('sidebar.users') }}</a>
+                <a href="/manage/users" class="side-menu__item {{ $crmLinks['users'] ? 'active' : '' }}" @if($crmLinks['users']) aria-current="page" @endif>{{ __('sidebar.users') }}</a>
             </li>
 
         </ul>
     </li>
 
 
-    <li class="slide has-sub {{ request()->routeIs('menu.*') && ! request()->routeIs('menu.public') ? 'open active' : '' }}">
+    <li class="slide has-sub {{ request()->routeIs('notifications.*', 'statistics.index') ? 'open active' : '' }}">
         <a href="javascript:void(0);" class="side-menu__item">
             <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="side-menu__icon" viewBox="0 0 16 16">
                 <path d="M2 1h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2m0 1a1 1 0 0 0-1 1v2h14V3a1 1 0 0 0-1-1zm13 4H1v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"></path>
@@ -295,7 +303,7 @@
 
 
             <li class="slide">
-                <a href="{{ route('statistics.index') }}" class="side-menu__item">
+                <a href="{{ route('statistics.index') }}" class="side-menu__item {{ request()->routeIs('statistics.index') ? 'active' : '' }}" @if(request()->routeIs('statistics.index')) aria-current="page" @endif>
                     <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24">
                         <path d="M0 0h24v24H0V0z" fill="none"></path>
                         <path d="M5 5h4v6H5zm10 8h4v6h-4zM5 17h4v2H5zM15 5h4v2h-4z" opacity=".3"></path>
@@ -312,7 +320,17 @@
 
     <li class="slide__category"><span class="category-name">{{ __('sidebar.categories.marketing') }}</span></li>
 
-    <li class="slide has-sub mb-10">
+    @php
+        $marketingLinks = [
+            'forms' => request()->routeIs('marketing.forms.*'),
+            'campaigns' => request()->routeIs('campaigns.index', 'campaigns.create', 'campaigns.edit', 'campaigns.send'),
+            'coupons' => request()->routeIs('coupons.index', 'coupons.create', 'coupons.edit'),
+            'loyalty' => request()->routeIs('fidelity.manage.*'),
+            'gift_cards' => request()->routeIs('gift-cards.*'),
+            'polls' => request()->routeIs('polls.*'),
+        ];
+    @endphp
+    <li class="slide has-sub mb-10 {{ in_array(true, $marketingLinks, true) ? 'open active' : '' }}">
         <a href="javascript:void(0);" class="side-menu__item">
             <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" fill="currentColor" viewBox="0 0 16 16">
                 <path d="M2 2h2v2H2z"></path>
@@ -329,22 +347,22 @@
         <ul class="slide-menu child1" data-popper-placement="bottom" style="position: relative; left: 0px; top: 0px; margin: 0px; transform: translate3d(239.143px, 624px, 0px);" data-popper-reference-hidden=""
             data-popper-escaped="">
             <li class="slide">
-                <a href="{{ route('marketing.forms.index') }}" class="side-menu__item {{ request()->routeIs('marketing.forms.*') ? 'active' : '' }}">{{ __('sidebar.forms') }}</a>
+                <a href="{{ route('marketing.forms.index') }}" class="side-menu__item {{ $marketingLinks['forms'] ? 'active' : '' }}" @if($marketingLinks['forms']) aria-current="page" @endif>{{ __('sidebar.forms') }}</a>
             </li>
             <li class="slide">
-                <a href="/manage/marketing/campaigns" class="side-menu__item">{{ __('sidebar.campaigns') }}</a>
+                <a href="/manage/marketing/campaigns" class="side-menu__item {{ $marketingLinks['campaigns'] ? 'active' : '' }}" @if($marketingLinks['campaigns']) aria-current="page" @endif>{{ __('sidebar.campaigns') }}</a>
             </li>
             <li class="slide">
-                <a href="/manage/coupons" class="side-menu__item">{{ __('sidebar.coupons') }}</a>
+                <a href="/manage/coupons" class="side-menu__item {{ $marketingLinks['coupons'] ? 'active' : '' }}" @if($marketingLinks['coupons']) aria-current="page" @endif>{{ __('sidebar.coupons') }}</a>
             </li>
             <li class="slide">
-                <a href="{{ route('fidelity.manage.index') }}" class="side-menu__item {{ request()->routeIs('fidelity.manage.*') ? 'active' : '' }}">{{ __('sidebar.loyalty') }}</a>
+                <a href="{{ route('fidelity.manage.index') }}" class="side-menu__item {{ $marketingLinks['loyalty'] ? 'active' : '' }}" @if($marketingLinks['loyalty']) aria-current="page" @endif>{{ __('sidebar.loyalty') }}</a>
             </li>
             <li class="slide">
-                <a href="{{ route('gift-cards.index') }}" class="side-menu__item {{ request()->routeIs('gift-cards.*') ? 'active' : '' }}">{{ __('sidebar.gift_cards') }}</a>
+                <a href="{{ route('gift-cards.index') }}" class="side-menu__item {{ $marketingLinks['gift_cards'] ? 'active' : '' }}" @if($marketingLinks['gift_cards']) aria-current="page" @endif>{{ __('sidebar.gift_cards') }}</a>
             </li>
             <li class="slide">
-                <a href="{{ route('polls.index') }}" class="side-menu__item {{ request()->routeIs('polls.*') ? 'active' : '' }}">{{ __('sidebar.polls') }}</a>
+                <a href="{{ route('polls.index') }}" class="side-menu__item {{ $marketingLinks['polls'] ? 'active' : '' }}" @if($marketingLinks['polls']) aria-current="page" @endif>{{ __('sidebar.polls') }}</a>
             </li>
         </ul>
 
@@ -354,7 +372,15 @@
 
     <li class="slide__category"><span class="category-name">{{ __('sidebar.categories.personnel') }}</span></li>
 
-    <li class="slide has-sub mb-10">
+    @php
+        $personnelLinks = [
+            'list' => request()->routeIs('personnel.index', 'personnel.create', 'personnel.edit'),
+            'permissions' => request()->routeIs('personnel.permissions'),
+            'shifts' => request()->is('manage/users/calendar'),
+            'timesheet' => request()->is('admin/calendar'),
+        ];
+    @endphp
+    <li class="slide has-sub mb-10 {{ in_array(true, $personnelLinks, true) ? 'open active' : '' }}">
         <a href="javascript:void(0);" class="side-menu__item">
             <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="side-menu__icon" viewBox="0 0 16 16">
                 <path d="M8 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M3.5 7A2 2 0 1 0 3.5 3a2 2 0 0 0 0 4m9 0A2 2 0 1 0 12.5 3a2 2 0 0 0 0 4"></path>
@@ -367,16 +393,16 @@
         <ul class="slide-menu child1" data-popper-placement="bottom" style="position: relative; left: 0px; top: 0px; margin: 0px; transform: translate3d(239.143px, 720px, 0px);" data-popper-reference-hidden=""
             data-popper-escaped="">
             <li class="slide">
-                <a href="/manage/personnel" class="side-menu__item">{{ __('sidebar.list') }}</a>
+                <a href="/manage/personnel" class="side-menu__item {{ $personnelLinks['list'] ? 'active' : '' }}" @if($personnelLinks['list']) aria-current="page" @endif>{{ __('sidebar.list') }}</a>
             </li>
             <li class="slide">
-                <a href="/manage/personnel/permissions" class="side-menu__item">{{ __('sidebar.permissions') }}</a>
+                <a href="/manage/personnel/permissions" class="side-menu__item {{ $personnelLinks['permissions'] ? 'active' : '' }}" @if($personnelLinks['permissions']) aria-current="page" @endif>{{ __('sidebar.permissions') }}</a>
             </li>
             <li class="slide">
-                <a href="/manage/users/calendar" class="side-menu__item">{{ __('sidebar.shifts') }}</a>
+                <a href="/manage/users/calendar" class="side-menu__item {{ $personnelLinks['shifts'] ? 'active' : '' }}" @if($personnelLinks['shifts']) aria-current="page" @endif>{{ __('sidebar.shifts') }}</a>
             </li>
             <li class="slide">
-                <a href="/admin/calendar" class="side-menu__item">{{ __('sidebar.timesheet') }}</a>
+                <a href="/admin/calendar" class="side-menu__item {{ $personnelLinks['timesheet'] ? 'active' : '' }}" @if($personnelLinks['timesheet']) aria-current="page" @endif>{{ __('sidebar.timesheet') }}</a>
             </li>
 
         </ul>
@@ -384,7 +410,19 @@
 
     <li class="slide__category"><span class="category-name">{{ __('sidebar.categories.settings') }}</span></li>
 
-    <li class="slide has-sub mb-10">
+    @php
+        $settingsLinks = [
+            'general' => request()->routeIs('settings.index'),
+            'profile' => request()->routeIs('profile.edit'),
+            'message_channels' => request()->routeIs('settings.message-channel-cases'),
+            'message_texts' => request()->routeIs('settings.messages'),
+            'departments' => request()->routeIs('settings.departments'),
+            'rooms' => request()->routeIs('settings.rooms', 'settings.rooms.order-qr-codes'),
+            'room_tables' => request()->routeIs('settings.room-tables'),
+            'tracking' => request()->is('settings/tracking'),
+        ];
+    @endphp
+    <li class="slide has-sub mb-10 {{ in_array(true, $settingsLinks, true) ? 'open active' : '' }}">
         <a href="javascript:void(0);" class="side-menu__item">
             <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="side-menu__icon" viewBox="0 0 16 16">
                 <path fill-rule="evenodd"
@@ -397,37 +435,37 @@
         <ul class="slide-menu child1" data-popper-placement="bottom" style="position: relative; left: 0px; top: 0px; margin: 0px; transform: translate3d(239.143px, 816px, 0px);" data-popper-reference-hidden=""
             data-popper-escaped="">
             <li class="slide">
-                <a href="{{ route('settings.index') }}" class="side-menu__item {{ request()->routeIs('settings.index') ? 'active' : '' }}">{{ __('sidebar.general') }}</a>
+                <a href="{{ route('settings.index') }}" class="side-menu__item {{ $settingsLinks['general'] ? 'active' : '' }}" @if($settingsLinks['general']) aria-current="page" @endif>{{ __('sidebar.general') }}</a>
             </li>
 
             <li class="slide">
-                <a href="{{ route('profile.edit') }}" class="side-menu__item {{ request()->routeIs('profile.edit') ? 'active' : '' }}">{{ __('sidebar.profile') }}</a>
+                <a href="{{ route('profile.edit') }}" class="side-menu__item {{ $settingsLinks['profile'] ? 'active' : '' }}" @if($settingsLinks['profile']) aria-current="page" @endif>{{ __('sidebar.profile') }}</a>
             </li>
             <li class="slide">
-                <a href="{{ route('settings.message-channel-cases') }}" class="side-menu__item {{ request()->routeIs('settings.message-channel-cases') ? 'active' : '' }}">{{ __('sidebar.message_channels') }}</a>
+                <a href="{{ route('settings.message-channel-cases') }}" class="side-menu__item {{ $settingsLinks['message_channels'] ? 'active' : '' }}" @if($settingsLinks['message_channels']) aria-current="page" @endif>{{ __('sidebar.message_channels') }}</a>
             </li>
             <li class="slide">
-                <a href="{{ route('settings.messages') }}" class="side-menu__item {{ request()->routeIs('settings.messages') ? 'active' : '' }}">{{ __('sidebar.message_texts') }}</a>
+                <a href="{{ route('settings.messages') }}" class="side-menu__item {{ $settingsLinks['message_texts'] ? 'active' : '' }}" @if($settingsLinks['message_texts']) aria-current="page" @endif>{{ __('sidebar.message_texts') }}</a>
             </li>
             <li class="slide">
-                <a href="{{ route('settings.departments') }}" class="side-menu__item {{ request()->routeIs('settings.departments') ? 'active' : '' }}">{{ __('sidebar.departments') }}</a>
+                <a href="{{ route('settings.departments') }}" class="side-menu__item {{ $settingsLinks['departments'] ? 'active' : '' }}" @if($settingsLinks['departments']) aria-current="page" @endif>{{ __('sidebar.departments') }}</a>
             </li>
 
 
-            <li class="slide has-sub">
+            <li class="slide has-sub {{ $settingsLinks['rooms'] || $settingsLinks['room_tables'] ? 'open active' : '' }}">
                 <a href="javascript:void(0);" class="side-menu__item">{{ __('sidebar.room') }}
                     <i class="fe fe-chevron-right side-menu__angle"></i></a>
                 <ul class="slide-menu child3">
                     <li class="slide">
-                        <a href="{{ route('settings.rooms') }}" class="side-menu__item {{ request()->routeIs('settings.rooms') ? 'active' : '' }}">{{ __('sidebar.rooms') }}</a>
+                        <a href="{{ route('settings.rooms') }}" class="side-menu__item {{ $settingsLinks['rooms'] ? 'active' : '' }}" @if($settingsLinks['rooms']) aria-current="page" @endif>{{ __('sidebar.rooms') }}</a>
                     </li>
                     <li class="slide">
-                        <a href="{{ route('settings.room-tables') }}" class="side-menu__item {{ request()->routeIs('settings.room-tables') ? 'active' : '' }}">{{ __('sidebar.room_tables') }}</a>
+                        <a href="{{ route('settings.room-tables') }}" class="side-menu__item {{ $settingsLinks['room_tables'] ? 'active' : '' }}" @if($settingsLinks['room_tables']) aria-current="page" @endif>{{ __('sidebar.room_tables') }}</a>
                     </li>
                 </ul>
             </li>
             <li class="slide">
-                <a href="/settings/tracking" class="side-menu__item">{{ __('sidebar.tracking') }}</a>
+                <a href="/settings/tracking" class="side-menu__item {{ $settingsLinks['tracking'] ? 'active' : '' }}" @if($settingsLinks['tracking']) aria-current="page" @endif>{{ __('sidebar.tracking') }}</a>
             </li>
 
 

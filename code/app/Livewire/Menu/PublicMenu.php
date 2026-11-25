@@ -30,7 +30,7 @@ class PublicMenu extends Component
     public function render(TenantBrandingService $branding, CustomerLanguageService $languageService)
     {
         app()->setLocale($this->language);
-        $this->menu->load(['categories' => fn ($q) => $q->where('is_enabled', true)->with(['products' => fn ($q) => $q->wherePivot('is_visible', true)->where('is_active', true)->with(['recommendations' => fn ($q) => $q->where('is_active', true)->with('recommendedProduct')])])]);
+        $this->menu->load(['categories' => fn ($q) => $q->where('is_enabled', true)->with(['products' => fn ($q) => $q->wherePivot('is_visible', true)->where('is_active', true)->with(['tags', 'recommendations' => fn ($q) => $q->where('is_active', true)->with('recommendedProduct')])])]);
 
         return view('livewire.menu.public-menu', [
             'coupons' => app(\App\Services\Marketing\CouponService::class)->visibleOnMenu($this->menu, $this->language),

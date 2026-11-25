@@ -203,7 +203,12 @@
 }
 
 .ristora-manage .app-sidebar .side-menu__item.active {
-  box-shadow: inset 3px 0 0 var(--rs-aqua-500);
+  background-color: color-mix(in srgb, var(--rs-aqua-500) 17%, var(--rs-surface)) !important;
+  font-weight: 700;
+
+  &::before {
+    display: none;
+  }
 }
 
 .ristora-manage .app-sidebar :is(.simplebar-content, .simplebar-content-wrapper) {
@@ -230,6 +235,20 @@
 .dark .ristora-manage .app-sidebar .slide.open > .side-menu__item {
   background: rgba(109, 221, 198, 0.13);
   color: #fff;
+}
+
+.dark .ristora-manage .app-sidebar .side-menu__item.active {
+  background-color: rgba(109, 221, 198, 0.22) !important;
+  color: #fff !important;
+
+  .side-menu__label {
+    color: inherit !important;
+  }
+}
+
+.dark .ristora-manage .profile-logo-input::file-selector-button {
+  color-scheme: light;
+  color: #000;
 }
 
 .ristora-manage :is(.form-control, .form-select) {

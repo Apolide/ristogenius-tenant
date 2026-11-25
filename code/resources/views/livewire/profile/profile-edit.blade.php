@@ -37,7 +37,7 @@
                             type="file"
                             wire:model="image"
                             id="image"
-                            class="filepond basic-filepond"
+                            class="filepond basic-filepond profile-logo-input"
                             data-allow-reorder="true"
                             data-max-file-size="10MB"
                             data-max-files="1"
