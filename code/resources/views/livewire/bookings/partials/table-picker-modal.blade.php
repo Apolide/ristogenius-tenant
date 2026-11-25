@@ -40,7 +40,7 @@
 
         <div class="mt-3 flex shrink-0 gap-3 border-t bg-white pt-4 dark:bg-bodybg">
             <button type="button" wire:click="{{ $saveAction }}" class="ti-btn ti-btn-success-full h-11">{{ __('bookings.tables.confirm') }}</button>
-            <button type="button" wire:click="{{ $closeAction }}" class="ti-btn ti-btn-secondary h-11">{{ __('bookings.close') }}</button>
+            <button type="button" wire:click="{{ $closeAction }}" class="ti-btn ti-btn-secondary dark:bg-gray-300 dark:text-gray-900 dark:hover:bg-gray-200 dark:hover:text-gray-900 h-11">{{ __('bookings.close') }}</button>
         </div>
     </div>
 </div>

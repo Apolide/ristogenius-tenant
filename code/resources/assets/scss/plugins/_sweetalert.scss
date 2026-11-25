@@ -32,7 +32,7 @@ div:where(.swal2-container) div:where(.swal2-validation-message) {
 }
 
 .swal2-styled.swal2-cancel {
-  @apply bg-secondary #{!important};
+  @apply bg-secondary dark:bg-gray-300 dark:text-gray-900 dark:hover:bg-gray-200 #{!important};
 }
 
 .swal2-loader {
