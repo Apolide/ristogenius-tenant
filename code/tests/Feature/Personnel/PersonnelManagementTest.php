@@ -2,14 +2,15 @@
 
 namespace Tests\Feature\Personnel;
 
-use App\Actions\Fortify\ResetUserPassword;
 use App\Livewire\Personnel\PersonnelCreate;
 use App\Livewire\Personnel\PersonnelEdit;
 use App\Models\User;
 use App\Notifications\Mail\User\EmployeeInvitation;
 use App\Services\Personnel\PersonnelService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Permission\Models\Role;
@@ -55,6 +56,8 @@ class PersonnelManagementTest extends TestCase
 
     public function test_setting_the_password_activates_an_invited_employee(): void
     {
+        config(['services.turnstile.enabled' => false]);
+
         $employee = User::factory()->create([
             'enabled' => false,
             'email_verified_at' => null,
@@ -62,16 +65,56 @@ class PersonnelManagementTest extends TestCase
             'activated_at' => null,
         ]);
 
-        app(ResetUserPassword::class)->reset($employee, [
+        $token = Password::broker()->createToken($employee);
+        $invitation = new EmployeeInvitation($token);
+        $url = $invitation->toMail($employee)->actionUrl;
+        $this->get($url)
+            ->assertOk()
+            ->assertSee('name="token" value="'.$token.'"', false)
+            ->assertSee('name="password_confirmation"', false)
+            ->assertSee('value="'.$employee->email.'"', false)
+            ->assertSee('Usa almeno 8 caratteri.');
+
+        $this->from($url)->post(route('password.update'), [
+            'token' => $token,
+            'email' => $employee->email,
+            'password' => 'short',
+            'password_confirmation' => 'short',
+        ])->assertRedirect($url)->assertSessionHasErrors('password');
+        $this->get($url)->assertOk()->assertSee(__('validation.min.string', [
+            'attribute' => 'password',
+            'min' => 8,
+        ]));
+
+        $this->from($url)->post(route('password.update'), [
+            'token' => $token,
+            'email' => $employee->email,
+            'password' => 'password',
+            'password_confirmation' => 'different-password',
+        ])->assertRedirect($url)->assertSessionHasErrors('password');
+        $this->assertFalse($employee->fresh()->enabled);
+
+        $this->post(route('password.update'), [
+            'token' => $token,
+            'email' => $employee->email,
             'password' => 'password',
             'password_confirmation' => 'password',
-        ]);
+        ])->assertRedirect(route('login'))->assertSessionHasNoErrors();
+        $this->assertGuest();
 
         $employee->refresh();
 
         $this->assertTrue($employee->enabled);
         $this->assertNotNull($employee->activated_at);
         $this->assertNotNull($employee->email_verified_at);
+        $this->assertTrue(Hash::check('password', $employee->password));
+
+        $this->post(route('login'), [
+            'email' => $employee->email,
+            'password' => 'password',
+        ])->assertRedirect(config('fortify.home'));
+        $this->assertAuthenticatedAs($employee);
+        $this->get($url)->assertRedirect('/');
     }
 
     public function test_admin_can_edit_personnel_data_role_and_notification_preferences(): void
