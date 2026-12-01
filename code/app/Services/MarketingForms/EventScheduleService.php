@@ -4,6 +4,7 @@ namespace App\Services\MarketingForms;
 
 use App\Models\Booking;
 use App\Models\MarketingForm;
+use App\Services\BookingClosures;
 use App\Services\BookingService;
 use Carbon\Carbon;
 use Illuminate\Validation\ValidationException;
@@ -63,7 +64,7 @@ class EventScheduleService
             ->mapWithKeys(fn ($row): array => [substr((string) $row->booking_time, 0, 5) => (int) $row->used_pax]);
         $requestedGuests = max(1, $guests);
 
-        return collect($form->schedule['slots'] ?? [])->mapWithKeys(function (array $slot) use ($usedByTime, $requestedGuests): array {
+        $slots = collect($form->schedule['slots'] ?? [])->mapWithKeys(function (array $slot) use ($usedByTime, $requestedGuests): array {
             $time = substr((string) ($slot['time'] ?? ''), 0, 5);
             $capacity = (int) ($slot['capacity'] ?? 0);
             if ($time === '' || $capacity - $usedByTime->get($time, 0) < $requestedGuests) {
@@ -72,6 +73,8 @@ class EventScheduleService
 
             return [$time => ['label' => $time, 'capacity' => $capacity]];
         })->all();
+
+        return app(BookingClosures::class)->filterSlots($slots, $date);
     }
 
     public function ensureAvailable(MarketingForm $form, string $date, string $time, int $guests): void

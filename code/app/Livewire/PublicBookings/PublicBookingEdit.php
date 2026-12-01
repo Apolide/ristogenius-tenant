@@ -5,6 +5,7 @@ namespace App\Livewire\PublicBookings;
 use App\Livewire\Concerns\ValidatesTurnstile;
 use App\Models\Booking;
 use App\Models\Customer;
+use App\Services\BookingClosures;
 use App\Services\BookingService;
 use App\Services\CustomerLanguageService;
 use App\Services\Messaging\BookingMessageService;
@@ -51,6 +52,7 @@ class PublicBookingEdit extends Component
             $this->booking_date,
             $this->pax,
             $this->booking->id,
+            BookingService::retainedTime($this->booking_date, $this->booking, $this->pax),
         );
         if (! isset($slots[$this->booking_time])) {
             $this->booking_time = '';
@@ -94,10 +96,12 @@ class PublicBookingEdit extends Component
             'pax' => ['required', 'integer', 'min:1'],
             'note' => ['nullable', 'string', 'max:5000'],
         ]);
-        $bookings->ensureCapacity($data['booking_date'], $data['booking_time'], $data['pax'], $this->booking->id);
         $this->validateTurnstile('booking_edit');
 
-        DB::transaction(function () use ($data, $messages): void {
+        DB::transaction(function () use ($data, $messages, $bookings): void {
+            app(BookingClosures::class)->lockToday($data['booking_date']);
+            $bookings->ensureCapacity($data['booking_date'], $data['booking_time'], $data['pax'], $this->booking->id);
+
             $before = $this->booking->only(['booking_date', 'booking_time', 'pax', 'note', 'status']);
             Booking::withoutEvents(fn () => $this->booking->update($data + ['status' => 'pending']));
             $changes = collect($data + ['status' => 'pending'])->mapWithKeys(fn ($value, $field) => [
@@ -151,7 +155,12 @@ class PublicBookingEdit extends Component
             'languages' => $languages->enabled(),
             'languageUrls' => collect($languages->enabled())->mapWithKeys(fn (array $meta, string $language) => [$language => $urls->edit($this->booking, $language)])->all(),
             'viewUrl' => $urls->view($this->booking, $this->language),
-            'slots' => $bookings->availableSlots($this->booking_date, $this->pax, $this->booking->id),
+            'slots' => $bookings->availableSlots(
+                $this->booking_date,
+                $this->pax,
+                $this->booking->id,
+                BookingService::retainedTime($this->booking_date, $this->booking, $this->pax),
+            ),
             'canCancel' => in_array($this->booking->status, self::CUSTOMER_CANCELABLE_STATUSES, true),
         ])->layout('layouts.customer-booking', ['title' => __('public_bookings.edit_title'), 'fullWidth' => true]);
     }

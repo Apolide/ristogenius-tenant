@@ -3,8 +3,10 @@
 namespace App\Livewire\Bookings;
 
 use App\Models\Booking;
+use App\Services\BookingClosures;
 use App\Services\BookingService;
 use App\Services\CustomerLanguageService;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 
@@ -65,11 +67,16 @@ class BookingWalkIn extends Component
             'lang' => ['required', Rule::in($languages)],
             'selectedTablesIds' => ['array'], 'selectedTablesIds.*' => ['uuid', 'exists:settings_room_tables,id'],
         ]);
-        $service->ensureCapacity($data['booking_date'], $data['booking_time'], $data['pax']);
-        $booking = Booking::create(collect($data)->only(['booking_date', 'booking_time', 'pax', 'note'])->all() + [
-            'customer_id' => null, 'status' => 'seated', 'source' => 'walk-in', 'language' => $data['lang'], 'seated_at' => now(),
-        ]);
-        $booking->tables()->sync($this->selectedTablesIds);
+        $booking = DB::transaction(function () use ($data, $service): Booking {
+            app(BookingClosures::class)->lockToday($data['booking_date']);
+            $service->ensureCapacity($data['booking_date'], $data['booking_time'], $data['pax']);
+            $booking = Booking::create(collect($data)->only(['booking_date', 'booking_time', 'pax', 'note'])->all() + [
+                'customer_id' => null, 'status' => 'seated', 'source' => 'walk-in', 'language' => $data['lang'], 'seated_at' => now(),
+            ]);
+            $booking->tables()->sync($this->selectedTablesIds);
+
+            return $booking;
+        });
         session()->flash('success', __('bookings.messages.walkin_saved'));
         return redirect()->route('bookings.index', ['date' => $booking->booking_date->toDateString()]);
     }

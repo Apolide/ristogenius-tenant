@@ -3,8 +3,10 @@
 namespace App\Livewire\Bookings;
 
 use App\Models\Booking;
+use App\Services\BookingClosures;
 use App\Services\BookingService;
 use App\Services\Messaging\BookingMessageService;
+use App\Services\Personnel\PersonnelPermissionsService;
 use App\Services\Settings\TenantSettingsService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -27,6 +29,8 @@ class BookingIndex extends Component
     public bool $showHistory = false;
 
     public bool $timeslotAccordionOpen = false;
+
+    public bool $showEmptySlots = false;
 
     public ?string $selectedBookingId = null;
 
@@ -72,6 +76,29 @@ class BookingIndex extends Component
         $this->showHistory = true;
     }
 
+    public function setDayClosed(bool $closed, BookingClosures $closures): void
+    {
+        $closures->set($this->date, BookingClosures::DAY, $closed, $this->closureOperator());
+    }
+
+    public function setSlotClosed(string $time, bool $closed, BookingService $bookings, BookingClosures $closures): void
+    {
+        $operator = $this->closureOperator();
+        abort_unless($this->date === now()->toDateString(), 422);
+        abort_unless(preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/D', $time), 422);
+        abort_unless($this->slotHasNotStarted($time), 422);
+
+        $scheduled = $bookings->scheduledSlots($this->date);
+        abort_unless(
+            isset($scheduled[$time]) || isset($closures->forDate($this->date)[$time])
+                || Booking::query()->whereDate('booking_date', $this->date)->whereTime('booking_time', $time.':00')
+                    ->whereNotIn('status', ['denied', 'canceled', 'no-show'])->exists(),
+            422,
+        );
+
+        $closures->set($this->date, $time, $closed, $operator);
+    }
+
     public function openAction(string $action, string $id): void
     {
         $booking = Booking::with('tables')->findOrFail($id);
@@ -114,7 +141,7 @@ class BookingIndex extends Component
         return $booking->seated_at ? min(100, max(0, (int) round($booking->seated_at->diffInMinutes(now()) / max(1, $minutes) * 100))) : 0;
     }
 
-    public function render(TenantSettingsService $settings, BookingService $bookingService)
+    public function render(TenantSettingsService $settings, BookingService $bookingService, BookingClosures $closures)
     {
         $hours = $this->mealRange($settings);
         $bookings = Booking::query()->with(['customer.fidelityCard', 'tables.room', 'eventFormSubmission.form'])->whereDate('booking_date', $this->date)
@@ -127,7 +154,22 @@ class BookingIndex extends Component
             ->whereDate('booking_date', $this->date)
             ->whereNotIn('status', ['denied', 'canceled', 'no-show'])
             ->get();
-        $timeslotStats = $this->timeslotStats($settings, $allDayBookings);
+        $isToday = $this->date === now()->toDateString();
+        $closed = $isToday ? $closures->forDate($this->date) : [];
+        $scheduled = $isToday ? $bookingService->scheduledSlots($this->date) : [];
+        $dayClosed = isset($closed[BookingClosures::DAY]);
+        $checkCapacity = $this->timeslotAccordionOpen && $scheduled !== [] && ! $dayClosed;
+        $available = $checkCapacity ? $bookingService->availableSlots($this->date) : [];
+        $timeslotStats = array_values(array_filter(
+            $this->timeslotStats($settings, $allDayBookings, $closed),
+            fn (array $slot): bool => $slot['bookings'] > 0
+                || isset($closed[$slot['time']]) || ($this->showEmptySlots && isset($scheduled[$slot['time']])),
+        ));
+        $timeslotStats = array_map(fn (array $slot): array => $slot + [
+            'can_close' => $isToday && $this->slotHasNotStarted($slot['time']),
+            'at_capacity' => $checkCapacity && isset($scheduled[$slot['time']])
+                && ! isset($closed[$slot['time']]) && ! isset($available[$slot['time']]),
+        ], $timeslotStats);
         $selected = $this->modal === 'tables' && $this->selectedBookingId ? Booking::find($this->selectedBookingId) : null;
         $tables = $selected
             ? $bookingService->availableTables($selected->booking_date->toDateString(), substr((string) $selected->booking_time, 0, 5), $selected->id, $this->searchTable)
@@ -139,10 +181,27 @@ class BookingIndex extends Component
             'statuses' => config('bookings.statuses'),
             'maxSitting' => (int) $settings->settings()['reservations']['table_stay_minutes'],
             'timeslotStats' => $timeslotStats,
+            'isToday' => $isToday,
+            'closedSlots' => $closed,
+            'dayClosed' => $dayClosed,
+            'scheduledSlots' => $scheduled,
             'totalPax' => $bookings->sum('pax'),
             'arrivingPax' => $bookings->whereIn('status', ['pending', 'waiting', 'accepted'])->sum('pax'),
             'servingPax' => $bookings->where('status', 'seated')->sum('pax'),
         ])->title(__('bookings.title'));
+    }
+
+    private function closureOperator(): string
+    {
+        $user = auth()->user();
+        abort_unless($user && app(PersonnelPermissionsService::class)->can($user, PersonnelPermissionsService::BOOKINGS), 403);
+
+        return (string) $user->getAuthIdentifier();
+    }
+
+    private function slotHasNotStarted(string $time): bool
+    {
+        return Carbon::parse($this->date.' '.$time)->gte(now());
     }
 
     private function defaultMeal(TenantSettingsService $settings): string
@@ -168,11 +227,11 @@ class BookingIndex extends Component
         return array_keys(TenantSettingsService::DAYS)[Carbon::parse($this->date)->dayOfWeekIso - 1];
     }
 
-    private function timeslotStats(TenantSettingsService $settings, $bookings): array
+    private function timeslotStats(TenantSettingsService $settings, $bookings, array $closed): array
     {
         $openingHours = $settings->settings()['reservations']['opening_hours'];
         $day = $openingHours['weekly'][$this->dayKey()] ?? [];
-        $times = [];
+        $times = array_diff_key($closed, [BookingClosures::DAY => true]);
 
         foreach (array_keys(TenantSettingsService::MEALS) as $meal) {
             $range = $day[$meal] ?? [];

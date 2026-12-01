@@ -28,20 +28,52 @@
                     <svg x-show="open" x-cloak class="w-3 h-3" viewBox="0 0 16 16" fill="none"><path d="M2 11L8.16086 5.31305C8.35239 5.13625 8.64761 5.13625 8.83914 5.31305L15 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 </button>
                 <div x-show="open" x-transition x-cloak class="w-full overflow-hidden">
-                    <div class="box-header"><div>
-                        {{-- <p style="font-size:.8rem">Prenotazioni per fascia oraria ({{ \Carbon\Carbon::parse($date)->format('d/m/Y') }})</p>
-                        <p style="font-size:.7rem" class="text-textmuted font-normal mb-0">Utile per gestire il carico di lavoro.</p> --}}
-                    </div>
-                </div>
+                    @if($isToday)
+                        <div class="box-header flex flex-wrap items-center gap-2">
+                            <button type="button" wire:click="setDayClosed({{ $dayClosed ? 'false' : 'true' }})" wire:loading.attr="disabled"
+                                    class="ti-btn {{ $dayClosed ? 'ti-btn-danger' : 'ti-btn-success' }}">
+                                <i class="las {{ $dayClosed ? 'la-lock' : 'la-lock-open' }}" aria-hidden="true"></i>
+                                {{ __($dayClosed ? 'bookings.closures.reopen_day' : 'bookings.closures.close_day') }}
+                            </button>
+                            @if($scheduledSlots !== [])
+                                <button type="button" wire:click="$toggle('showEmptySlots')" aria-pressed="{{ $showEmptySlots ? 'true' : 'false' }}" class="ti-btn ti-btn-light">
+                                    {{ __($showEmptySlots ? 'bookings.closures.hide_empty' : 'bookings.closures.show_empty') }}
+                                </button>
+                            @endif
+                            @if($dayClosed)
+                                <span class="text-danger" role="status">{{ __('bookings.closures.day_closed') }}</span>
+                            @endif
+                        </div>
+                    @endif
                     <div class="box-body"><div class="table-responsive"><table class="ti-custom-table w-full"><thead><tr><th>{{ __('bookings.slot') }}</th><th>{{ __('bookings.booked') }}</th><th>{{ __('bookings.title') }}</th></tr></thead><tbody>
                         @forelse($timeslotStats as $slot)
-                            @if($slot['bookings'] !== 0)
-                                <tr>
-                                    <td>{{ $slot['time'] }}</td><td>{{ $slot['pax'] }}</td>
-                                    <td>{{ $slot['bookings'] }}</td>
-                                </tr>
-                            @endif
-                            @empty<tr><td colspan="3" class="text-center">{{ __('bookings.closed') }}</td></tr>
+                            @php
+                                $time = $slot['time'];
+                                $slotClosed = isset($closedSlots[$time]);
+                                $lockLabel = $dayClosed ? __('bookings.closures.day_closed') : __($slotClosed ? 'bookings.closures.reopen_slot' : 'bookings.closures.close_slot', ['time' => $time]);
+                            @endphp
+                            <tr wire:key="timeslot-{{ $date }}-{{ $time }}">
+                                <td>
+                                    <span class="inline-flex items-center gap-2">
+                                        {{ $time }}
+                                        @if($slot['can_close'])
+                                            <button type="button" wire:click="setSlotClosed('{{ $time }}', {{ $slotClosed ? 'false' : 'true' }})"
+                                                    wire:loading.attr="disabled" @disabled($dayClosed)
+                                                    class="ti-btn ti-btn-icon {{ $dayClosed || $slotClosed ? 'ti-btn-danger' : 'ti-btn-success' }}"
+                                                    title="{{ $lockLabel }}" aria-label="{{ $lockLabel }}">
+                                                <i class="las {{ $dayClosed || $slotClosed ? 'la-lock' : 'la-lock-open' }} text-xl" aria-hidden="true"></i>
+                                            </button>
+                                        @endif
+                                        @if($slot['at_capacity'])
+                                            <span class="text-sm text-warning">{{ __('bookings.closures.at_capacity') }}</span>
+                                        @endif
+                                    </span>
+                                </td>
+                                <td>{{ $slot['pax'] }}</td>
+                                <td>{{ $slot['bookings'] }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="3" class="text-center">{{ __('bookings.closures.no_slots_shown') }}</td></tr>
                         @endforelse
                     </tbody></table></div></div>
                 </div>

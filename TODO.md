@@ -19,3 +19,15 @@ http://localhost:8002/order/it/menu-bar
 - Meta for Business Partner
 
 - 
+
+
+
+---> LOCAL CODEX RUN
+CODEX_HOME="$(pwd)/.codex" code .
+
+---> PERMISSIONS RESET
+docker compose -f docker-compose-dev.yml exec --user root ristopilot-tenant_php chown -R www-data:www-data storage bootstrap/cache
+
+
+---> TEST RUN
+docker compose exec -e APP_ENV=testing -e DB_DATABASE=ristopilot_tenant_testing ristopilot-tenant_php php artisan test 
