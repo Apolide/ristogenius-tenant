@@ -1,6 +1,11 @@
 <div class="content">
+    @php
+        $iconActions = [
+            'refresh' => ['la-redo-alt', 'icon_actions.refresh'],
+        ];
+    @endphp
     <div class="main-content">
-        <div class="flex items-center justify-between mb-6 page-header-breadcrumb">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 page-header-breadcrumb">
             <div class="my-auto">
                 <h5 class="page-title text-[1.3125rem] font-medium text-defaulttextcolor mb-0">{{ __('personnel.permissions.title') }}</h5>
                 <nav>
@@ -9,9 +14,10 @@
                     </ol>
                 </nav>
             </div>
-            <button wire:click="$refresh" class="ti-btn ti-btn-warning-full text-white ti-btn-icon" title="{{ __('personnel.refresh') }}">
-                <i class="las text-3xl la-redo-alt"></i>
-            </button>
+            <div class="ms-auto flex items-center gap-2">
+                <x-manage-icon-action :action="$iconActions['refresh']" wire:click="$refresh" class="ti-btn-warning-full text-white" />
+                <x-manage-icon-legend id="personnel-permissions-icon-legend" :actions="$iconActions" />
+            </div>
         </div>
 
         @if (session('success'))

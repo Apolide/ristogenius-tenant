@@ -1,4 +1,17 @@
-@props(['title', 'icon' => 'la-chair', 'summary' => null, 'sidebarOpen' => true])
+@props(['title', 'icon' => 'la-chair', 'summary' => null, 'sidebarOpen' => true, 'responsiveActions' => false, 'dateNavigation' => false])
+@php
+    $refreshAction = ['la-redo-alt', 'icon_actions.refresh'];
+    $legendActions = [
+        $refreshAction,
+        ['la-expand', 'bookings.fullscreen'],
+        ['la-compress', 'bookings.exit_fullscreen'],
+    ];
+    if ($dateNavigation) {
+        $legendActions[] = ['la-arrow-left', 'icon_actions.previous_day'];
+        $legendActions[] = ['la-arrow-right', 'icon_actions.next_day'];
+    }
+@endphp
+
 <div class="service-workspace" x-ref="serviceWorkspace"
      x-data="{
          controlsOpen: false, isFullscreen: false, sidebarOpen: @js($sidebarOpen),
@@ -32,9 +45,14 @@
      @fullscreenchange.document="syncFullscreen()" @webkitfullscreenchange.document="syncFullscreen()">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6 page-header-breadcrumb">
         <h5 class="page-title text-[1.3125rem] font-medium"><i class="las {{ $icon }}" aria-hidden="true"></i> {{ $title }}</h5>
-        <div class="flex flex-wrap items-center gap-2">
+        <div @class(['flex flex-wrap items-center gap-2', 'ms-auto justify-end' => $responsiveActions])>
             {{ $actions ?? '' }}
-            <button type="button" wire:click="$refresh" class="ti-btn ti-btn-warning-full ti-btn-icon text-white !m-0" title="{{ __('cash_desk.reconciliation.refresh') }}" aria-label="{{ __('cash_desk.reconciliation.refresh') }}"><i class="las la-redo-alt text-xl" aria-hidden="true"></i></button>
+            @if ($responsiveActions)
+                <x-manage-icon-action :action="$refreshAction" wire:click="$refresh" class="ti-btn-warning-full text-white !m-0" />
+                <x-manage-icon-legend :id="'service-icon-legend-'.md5($title)" :actions="$legendActions" />
+            @else
+                <button type="button" wire:click="$refresh" class="ti-btn ti-btn-warning-full ti-btn-icon text-white !m-0" title="{{ __('cash_desk.reconciliation.refresh') }}" aria-label="{{ __('cash_desk.reconciliation.refresh') }}"><i class="las la-redo-alt text-xl" aria-hidden="true"></i></button>
+            @endif
         </div>
     </div>
     <div class="box service-controls-box"><div class="box-body">
@@ -49,10 +67,7 @@
                     </button>
                 @endisset
                 {{ $viewSwitch ?? '' }}
-                <button type="button" class="ti-btn ti-btn-light ti-btn-icon !m-0" @click="toggleFullscreen()" title="{{ __('bookings.fullscreen') }}" :aria-pressed="isFullscreen.toString()" :title="isFullscreen ? @js(__('bookings.exit_fullscreen')) : @js(__('bookings.fullscreen'))">
-                    <i class="las text-xl" :class="isFullscreen ? 'la-compress' : 'la-expand'" aria-hidden="true"></i>
-                    <span class="sr-only" x-text="isFullscreen ? @js(__('bookings.exit_fullscreen')) : @js(__('bookings.fullscreen'))">{{ __('bookings.fullscreen') }}</span>
-                </button>
+                <x-manage-fullscreen-action :responsive="$responsiveActions" />
             </div>
         </div>
         @isset($controls)

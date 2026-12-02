@@ -202,7 +202,7 @@
 @include('layouts.sidebar.shopping')
 
 
-    @php
+    {{-- @php
         $crmLinks = [
             'contacts' => request()->is('manage/contacts'),
             'leads' => request()->routeIs('leads.index'),
@@ -240,7 +240,7 @@
             </li>
 
         </ul>
-    </li>
+    </li> --}}
 
 
     <li class="slide has-sub {{ request()->routeIs('notifications.*', 'statistics.index') ? 'open active' : '' }}">
@@ -398,12 +398,12 @@
             <li class="slide">
                 <a href="/manage/personnel/permissions" class="side-menu__item {{ $personnelLinks['permissions'] ? 'active' : '' }}" @if($personnelLinks['permissions']) aria-current="page" @endif>{{ __('sidebar.permissions') }}</a>
             </li>
-            <li class="slide">
+            {{-- <li class="slide">
                 <a href="/manage/users/calendar" class="side-menu__item {{ $personnelLinks['shifts'] ? 'active' : '' }}" @if($personnelLinks['shifts']) aria-current="page" @endif>{{ __('sidebar.shifts') }}</a>
             </li>
             <li class="slide">
                 <a href="/admin/calendar" class="side-menu__item {{ $personnelLinks['timesheet'] ? 'active' : '' }}" @if($personnelLinks['timesheet']) aria-current="page" @endif>{{ __('sidebar.timesheet') }}</a>
-            </li>
+            </li> --}}
 
         </ul>
     </li>
@@ -464,9 +464,9 @@
                     </li>
                 </ul>
             </li>
-            <li class="slide">
+            {{-- <li class="slide">
                 <a href="/settings/tracking" class="side-menu__item {{ $settingsLinks['tracking'] ? 'active' : '' }}" @if($settingsLinks['tracking']) aria-current="page" @endif>{{ __('sidebar.tracking') }}</a>
-            </li>
+            </li> --}}
 
 
         </ul>

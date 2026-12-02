@@ -1,6 +1,11 @@
 <div class="content">
+    @php
+        $iconActions = [
+            'edit' => ['la-pen', 'icon_actions.edit'],
+        ];
+    @endphp
     <div class="main-content">
-        <div class="flex items-center justify-between mb-6 page-header-breadcrumb">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 page-header-breadcrumb">
             <div class="my-auto">
                 <h5 class="page-title text-[1.3125rem] font-medium text-defaulttextcolor mb-0">{{ __('reservation_settings.index.title') }}</h5>
                 <nav>
@@ -17,6 +22,7 @@
                     </ol>
                 </nav>
             </div>
+            <div class="ms-auto"><x-manage-icon-legend id="settings-index-icon-legend" :actions="$iconActions" /></div>
         </div>
 
         <div class="box mb-4">
@@ -38,33 +44,25 @@
                         <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                             <tr class="!border-defaultborder dark:!border-defaultborder/10">
                                 <td class="whitespace-nowrap text-sm font-medium">
-                                    <a href="{{ route('settings.opening-hours') }}" class="ti-btn ti-btn-icon bg-warning text-white hover:bg-warning">
-                                        <i class="las text-3xl la-pen"></i>
-                                    </a>
+                                    <x-manage-icon-action :action="$iconActions['edit']" :href="route('settings.opening-hours')" :description="__('icon_actions.edit').' · '.__('reservation_settings.index.hours')" class="bg-warning text-white hover:bg-warning" />
                                 </td>
                                 <td>{{ __('reservation_settings.index.hours') }}</td>
                             </tr>
                             <tr class="!border-defaultborder dark:!border-defaultborder/10">
                                 <td class="whitespace-nowrap text-sm font-medium">
-                                    <a href="{{ route('settings.pax-capacity') }}" class="ti-btn ti-btn-icon bg-warning text-white hover:bg-warning">
-                                        <i class="las text-3xl la-pen"></i>
-                                    </a>
+                                    <x-manage-icon-action :action="$iconActions['edit']" :href="route('settings.pax-capacity')" :description="__('icon_actions.edit').' · '.__('reservation_settings.index.pax')" class="bg-warning text-white hover:bg-warning" />
                                 </td>
                                 <td>{{ __('reservation_settings.index.pax') }}</td>
                             </tr>
                             <tr class="!border-defaultborder dark:!border-defaultborder/10">
                                 <td class="whitespace-nowrap text-sm font-medium">
-                                    <a href="{{ route('settings.max-sitting-time') }}" class="ti-btn ti-btn-icon bg-warning text-white hover:bg-warning">
-                                        <i class="las text-3xl la-pen"></i>
-                                    </a>
+                                    <x-manage-icon-action :action="$iconActions['edit']" :href="route('settings.max-sitting-time')" :description="__('icon_actions.edit').' · '.__('reservation_settings.index.sitting')" class="bg-warning text-white hover:bg-warning" />
                                 </td>
                                 <td>{{ __('reservation_settings.index.sitting') }}</td>
                             </tr>
                             <tr class="!border-defaultborder dark:!border-defaultborder/10">
                                 <td class="whitespace-nowrap text-sm font-medium">
-                                    <a href="{{ route('settings.notification-modes') }}" class="ti-btn ti-btn-icon bg-warning text-white hover:bg-warning">
-                                        <i class="las text-3xl la-pen"></i>
-                                    </a>
+                                    <x-manage-icon-action :action="$iconActions['edit']" :href="route('settings.notification-modes')" :description="__('icon_actions.edit').' · '.__('reservation_settings.index.notifications')" class="bg-warning text-white hover:bg-warning" />
                                 </td>
                                 <td>{{ __('reservation_settings.index.notifications') }}</td>
                             </tr>
@@ -93,17 +91,13 @@
                         <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                             <tr class="!border-defaultborder dark:!border-defaultborder/10">
                                 <td class="whitespace-nowrap text-sm font-medium">
-                                    <a href="{{ route('settings.departments') }}" class="ti-btn ti-btn-icon bg-warning text-white hover:bg-warning">
-                                        <i class="las text-3xl la-pen"></i>
-                                    </a>
+                                    <x-manage-icon-action :action="$iconActions['edit']" :href="route('settings.departments')" :description="__('icon_actions.edit').' · '.__('reservation_settings.index.departments')" class="bg-warning text-white hover:bg-warning" />
                                 </td>
                                 <td>{{ __('reservation_settings.index.departments') }}</td>
                             </tr>
                             <tr class="!border-defaultborder dark:!border-defaultborder/10">
                                 <td class="whitespace-nowrap text-sm font-medium">
-                                    <a href="{{ route('settings.rooms') }}" class="ti-btn ti-btn-icon bg-warning text-white hover:bg-warning">
-                                        <i class="las text-3xl la-pen"></i>
-                                    </a>
+                                    <x-manage-icon-action :action="$iconActions['edit']" :href="route('settings.rooms')" :description="__('icon_actions.edit').' · '.__('reservation_settings.index.rooms')" class="bg-warning text-white hover:bg-warning" />
                                 </td>
                                 <td>{{ __('reservation_settings.index.rooms') }}</td>
                             </tr>
@@ -132,9 +126,7 @@
                         <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                             <tr class="!border-defaultborder dark:!border-defaultborder/10">
                                 <td class="whitespace-nowrap text-sm font-medium">
-                                    <a href="{{ route('settings.booking-remind-hours') }}" class="ti-btn ti-btn-icon bg-warning text-white hover:bg-warning">
-                                        <i class="las text-3xl la-pen"></i>
-                                    </a>
+                                    <x-manage-icon-action :action="$iconActions['edit']" :href="route('settings.booking-remind-hours')" :description="__('icon_actions.edit').' · '.__('reservation_settings.index.reminder_question')" class="bg-warning text-white hover:bg-warning" />
                                 </td>
                                 <td>{{ __('reservation_settings.index.reminder_question') }}</td>
                             </tr>

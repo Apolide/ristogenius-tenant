@@ -2,7 +2,7 @@
 <div class="main-content">
 @include('orders.styles')
 @include('orders.workspace-styles')
-<x-orders.workspace :sidebar-open="$cash" :title="$cash ? __('cash_desk.cash_desk') : __('orders.orders')" :icon="$cash ? 'la-cash-register' : 'la-utensils'" :summary="\Carbon\Carbon::parse($date)->format('d/m/Y')">
+<x-orders.workspace :responsive-actions="!$cash" :date-navigation="!$cash" :sidebar-open="$cash" :title="$cash ? __('cash_desk.cash_desk') : __('orders.orders')" :icon="$cash ? 'la-cash-register' : 'la-utensils'" :summary="\Carbon\Carbon::parse($date)->format('d/m/Y')">
     <x-slot:actions>
         @if($cash)<a class="ti-btn ti-btn-primary-full !m-0" href="{{ route('cash-desk.history') }}"><i class="las la-history" aria-hidden="true"></i> {{ __('cash_desk.cash_desk_history') }}</a>
         @elseif(auth()->user()->can(\App\Services\Personnel\PersonnelPermissionsService::KDS))
@@ -13,7 +13,7 @@
         <strong><i class="las la-chair" aria-hidden="true"></i> {{ $rooms->firstWhere('id', $roomId)?->name ?? __('orders.room_map.no_room') }}</strong>
         <strong><i class="las la-receipt" aria-hidden="true"></i> {{ __('orders.room_map.open_orders') }} {{ $orders->where('status', 'open')->count() }}</strong>
     </x-slot:stats>
-    <x-slot:controls><x-orders.date-navigation /></x-slot:controls>
+    <x-slot:controls><x-orders.date-navigation :responsive="!$cash" /></x-slot:controls>
     <x-slot:tabs>
         @if($cash)<div class="px-4 pt-3">@include('orders.cash-tabs')</div>@endif
         <nav class="service-tabs" aria-label="{{ __('cash_desk.dining_room') }}">

@@ -31,3 +31,9 @@ docker compose -f docker-compose-dev.yml exec --user root ristopilot-tenant_php 
 
 ---> TEST RUN
 docker compose exec -e APP_ENV=testing -e DB_DATABASE=ristopilot_tenant_testing ristopilot-tenant_php php artisan test 
+
+---> SSH CONNECT
+ssh -i /home/toni/.ssh/id_ed25519_apolide ubuntu@148.113.247.226
+
+verbose!!!
+ssh -vvv -i /home/toni/.ssh/id_ed25519_apolide ubuntu@148.113.247.226

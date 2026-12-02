@@ -1,10 +1,26 @@
 <div class="content" x-data>
+    @php
+        $iconActions = [
+            'edit' => ['la-pen', 'icon_actions.edit'],
+            'delete' => ['la-trash', 'icon_actions.delete'],
+            'close' => ['la-times', 'icon_actions.close'],
+        ];
+    @endphp
  <div class="main-content">
-  <div class="md:flex block items-center justify-between mb-6 page-header-breadcrumb"><div><h5 class="page-title text-[1.3125rem] font-medium mb-0">{{ __('menu.common.ingredients') }}</h5><p class="text-textmuted text-sm mt-1">{{ __('menu.ingredients.availability_units_and_modifier_prices') }}</p></div><button wire:click="create" class="ti-btn ti-btn-primary-full"><i class="las la-plus"></i> {{ __('menu.ingredients.new_ingredient') }}</button></div>
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-6 page-header-breadcrumb">
+      <div>
+          <h5 class="page-title text-[1.3125rem] font-medium mb-0">{{ __('menu.common.ingredients') }}</h5>
+          <p class="text-textmuted text-sm mt-1">{{ __('menu.ingredients.availability_units_and_modifier_prices') }}</p>
+      </div>
+      <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+          <button wire:click="create" class="ti-btn ti-btn-primary-full"><i class="las la-plus"></i> {{ __('menu.ingredients.new_ingredient') }}</button>
+          <x-manage-icon-legend id="ingredient-index-icon-legend" :actions="$iconActions" />
+      </div>
+  </div>
   @if(session('success'))<div class="alert alert-success mb-4">{{ session('success') }}</div>@endif
   <div class="box"><div class="box-body"><div class="flex gap-3 mb-5"><input wire:model.live.debounce.300ms="search" class="form-control flex-1" placeholder="{{ __('menu.ingredients.search_ingredients') }}"><select class="form-control !w-auto"><option>{{ __('menu.ingredients.all_ingredients') }}</option><option>{{ __('menu.ingredients.tracked') }}</option></select></div>
    <div class="table-responsive"><table class="table table-bordered min-w-full"><thead><tr><th>{{ __('menu.ingredients.ingredient') }}</th><th>{{ __('menu.ingredients.unit') }}</th><th>{{ __('menu.ingredients.availability') }}</th><th>{{ __('menu.ingredients.used_in') }}</th><th>{{ __('menu.ingredients.modifier') }}</th><th>{{ __('menu.common.actions') }}</th></tr></thead><tbody>
-    @forelse($ingredients as $ingredient)<tr><td><b>{{ $ingredient->translatedName() }}</b><div class="text-xs text-textmuted">{{ $ingredient->translatedName('en') }}</div></td><td>{{ $ingredient->unit }}</td><td><span class="badge {{ $ingredient->tracked ? 'bg-success/10 !text-success' : 'bg-light !text-textmuted' }}">{{ $ingredient->tracked ? number_format($ingredient->stock_quantity, 3, ',', '.').' '.$ingredient->unit : __('menu.ingredients.not_tracked') }}</span></td><td>{{ $ingredient->products_count }} {{ __('menu.ingredients.products') }}</td><td>{{ $ingredient->add_price > 0 ? '+ '.Number::currency($ingredient->add_price, 'EUR', app()->getLocale()) : __('menu.ingredients.included') }}</td><td><div class="flex gap-2"><button wire:click="edit('{{ $ingredient->id }}')" class="ti-btn ti-btn-icon bg-warning text-white"><i class="las la-pen"></i></button><button wire:click="delete('{{ $ingredient->id }}')" wire:confirm="{{ __('menu.ingredients.delete_this_ingredient') }}" class="ti-btn ti-btn-icon bg-danger text-white"><i class="las la-trash"></i></button></div></td></tr>
+    @forelse($ingredients as $ingredient)<tr><td><b>{{ $ingredient->translatedName() }}</b><div class="text-xs text-textmuted">{{ $ingredient->translatedName('en') }}</div></td><td>{{ $ingredient->unit }}</td><td><span class="badge {{ $ingredient->tracked ? 'bg-success/10 !text-success' : 'bg-light !text-textmuted' }}">{{ $ingredient->tracked ? number_format($ingredient->stock_quantity, 3, ',', '.').' '.$ingredient->unit : __('menu.ingredients.not_tracked') }}</span></td><td>{{ $ingredient->products_count }} {{ __('menu.ingredients.products') }}</td><td>{{ $ingredient->add_price > 0 ? '+ '.Number::currency($ingredient->add_price, 'EUR', app()->getLocale()) : __('menu.ingredients.included') }}</td><td><div class="flex gap-2"><x-manage-icon-action :action="$iconActions['edit']" wire:click="edit('{{ $ingredient->id }}')" class="bg-warning text-white" /><x-manage-icon-action :action="$iconActions['delete']" wire:click="delete('{{ $ingredient->id }}')" wire:confirm="{{ __('menu.ingredients.delete_this_ingredient') }}" class="bg-danger text-white" /></div></td></tr>
     @empty<tr><td colspan="6" class="text-center text-textmuted py-10">{{ __('menu.ingredients.no_ingredients_create_one_to_get_started') }}</td></tr>@endforelse
    </tbody></table></div><div class="mt-4">{{ $ingredients->links() }}</div></div></div>
   @if($showForm)
@@ -12,9 +28,7 @@
           <div x-data="{ activeLanguage: '{{ $defaultLanguage }}' }" class="box flex max-h-[calc(100dvh-6rem)] w-full max-w-5xl flex-col overflow-hidden !mb-0">
               <div class="box-header z-10 flex shrink-0 items-center justify-between gap-4 border-b border-defaultborder bg-white dark:bg-bodybg">
                   <h3 class="box-title !mb-0">{{ $editingId ? __('menu.ingredients.edit_ingredient') : __('menu.ingredients.new_ingredient') }}</h3>
-                  <button type="button" wire:click="$set('showForm', false)" class="ti-btn ti-btn-icon ti-btn-light ms-auto shrink-0 !mb-0" aria-label="{{ __('menu.common.close') }}">
-                      <i class="las la-times text-xl"></i>
-                  </button>
+                  <x-manage-icon-action :action="$iconActions['close']" wire:click="$set('showForm', false)" class="ti-btn-light ms-auto shrink-0 !mb-0" />
               </div>
 
               <form wire:submit="save" class="flex min-h-0 flex-1 flex-col">

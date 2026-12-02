@@ -1,15 +1,28 @@
 <div>
+    @php
+        $iconActions = [
+            'add' => ['la-plus', 'icon_actions.add'],
+            'permissions' => ['la-shield-alt', 'icon_actions.permissions'],
+            'refresh' => ['la-redo-alt', 'icon_actions.refresh'],
+            'edit' => ['la-pen', 'icon_actions.edit'],
+            'delete' => ['la-trash', 'icon_actions.delete'],
+        ];
+    @endphp
     <div class="content">
     <div class="main-content">
-        <div class="md:flex block items-center justify-between mb-6 page-header-breadcrumb">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 page-header-breadcrumb">
             <div class="my-auto">
                 <h5 class="page-title text-[1.3125rem] font-medium text-defaulttextcolor mb-0">{{ __('personnel.title') }}</h5>
                 <nav><ol class="flex items-center whitespace-nowrap min-w-0"><li class="text-[12px] text-primary">{{ __('personnel.title') }}</li></ol></nav>
             </div>
-            <div class="flex xl:my-auto right-content align-items-center gap-3">
-                <a href="{{ route('personnel.create') }}" class="ti-btn ti-btn-info-full text-white ti-btn-icon" title="{{ __('personnel.add') }}"><i class="las text-3xl la-plus"></i></a>
-                <a href="{{ route('personnel.permissions') }}" class="ti-btn ti-btn-primary-full text-white ti-btn-icon" title="{{ __('personnel.permissions.title') }}"><i class="las text-3xl la-shield-alt"></i></a>
-                <a href="{{ route('personnel.index') }}" class="ti-btn ti-btn-warning-full text-white ti-btn-icon" title="{{ __('personnel.refresh') }}"><i class="las text-3xl la-redo-alt"></i></a>
+            <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+                <x-manage-icon-action :action="$iconActions['add']" :href="route('personnel.create')"
+                    :description="__('personnel.add')" class="ti-btn-info-full text-white" />
+                <x-manage-icon-action :action="$iconActions['permissions']" :href="route('personnel.permissions')"
+                    :description="__('personnel.permissions.title')" class="ti-btn-primary-full text-white" />
+                <x-manage-icon-action :action="$iconActions['refresh']" :href="route('personnel.index')"
+                    class="ti-btn-warning-full text-white" />
+                <x-manage-icon-legend id="personnel-icon-legend" :actions="$iconActions" />
             </div>
         </div>
     @if (session('success'))
@@ -40,16 +53,11 @@
                             <tr wire:key="user-{{ $user->id }}" class="!border-defaultborder dark:!border-defaultborder/10">
                                 <td class="whitespace-nowrap text-sm font-medium">
                                     <div class="flex gap-2">
-                                        <a href="{{ route('personnel.edit', $user) }}"
-                                            class="ti-btn ti-btn-icon bg-info text-white" title="{{ __('personnel.edit') }}">
-                                            <i class="las text-2xl la-pen"></i>
-                                        </a>
+                                        <x-manage-icon-action :action="$iconActions['edit']" :href="route('personnel.edit', $user)"
+                                            :description="__('personnel.edit')" class="bg-info text-white" />
                                         @if ($user->id !== auth()->id())
-                                            <button type="button" wire:click="deletePersonnel({{ $user->id }})"
-                                                wire:confirm="{{ __('personnel.index.delete_confirmation') }}"
-                                                class="ti-btn ti-btn-icon bg-danger text-white" title="{{ __('personnel.index.delete') }}">
-                                                <i class="las text-2xl la-trash"></i>
-                                            </button>
+                                            <x-manage-icon-action :action="$iconActions['delete']" wire:click="deletePersonnel({{ $user->id }})"
+                                                wire:confirm="{{ __('personnel.index.delete_confirmation') }}" class="bg-danger text-white" />
                                         @endif
                                     </div>
                                 </td>

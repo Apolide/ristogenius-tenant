@@ -1,6 +1,12 @@
 <div class="content">
+    @php
+        $iconActions = [
+            'reset_all' => ['la-redo-alt', 'icon_actions.reset_all'],
+            'reset' => ['la-redo-alt', 'icon_actions.reset'],
+        ];
+    @endphp
     <div class="main-content">
-        <div class="md:flex block items-center justify-between mb-6 page-header-breadcrumb">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 page-header-breadcrumb">
             <div class="my-auto">
                 <h5 class="page-title text-[1.3125rem] font-medium text-defaulttextcolor mb-0">
                     {{ __('message_channel_cases.title') }}
@@ -22,13 +28,12 @@
                 </nav>
             </div>
 
-            <div class="flex xl:my-auto right-content align-items-center gap-2">
-                <button type="button" wire:click="resetToDefaults" class="ti-btn ti-btn-warning-full text-white ti-btn-icon">
-                    <i class="las text-3xl la-redo-alt"></i>
-                </button>
+            <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+                <x-manage-icon-action :action="$iconActions['reset_all']" wire:click="resetToDefaults" class="ti-btn-warning-full text-white" />
                 <button type="button" wire:click="save" wire:loading.attr="disabled" class="ti-btn ti-btn-primary-full">
                     {{ __('message_channel_cases.save') }}
                 </button>
+                <x-manage-icon-legend id="message-channel-cases-index-icon-legend" :actions="$iconActions" />
             </div>
         </div>
 
@@ -65,17 +70,8 @@
                             @forelse ($cases as $caseKey => $case)
                                 <tr class="!border-defaultborder dark:!border-defaultborder/10">
                                     <td class="whitespace-nowrap text-sm font-medium">
-                                        <div class="flex space-x-5">
-                                            <div class="hs-tooltip ti-main-tooltip">
-                                                <button type="button"
-                                                        wire:click="resetCase('{{ $caseKey }}')"
-                                                        class="ti-btn ti-btn-icon hs-tooltip-toggle inline-flex items-center gap-x-2 text-sm font-semibold rounded-sm bg-warning text-white hover:bg-warning">
-                                                    <i class="las text-3xl la-redo-alt"></i>
-                                                    <span class="hs-tooltip-content ti-main-tooltip-content py-1 px-2 !bg-black !text-xs !font-medium !text-white shadow-sm" role="tooltip">
-                                                        {{ __('message_channel_cases.reset') }}
-                                                    </span>
-                                                </button>
-                                            </div>
+                                        <div class="flex flex-wrap gap-2">
+                                            <x-manage-icon-action :action="$iconActions['reset']" wire:click="resetCase('{{ $caseKey }}')" class="bg-warning text-white hover:bg-warning" />
                                         </div>
                                     </td>
 

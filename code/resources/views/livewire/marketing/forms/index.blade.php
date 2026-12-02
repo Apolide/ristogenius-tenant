@@ -1,10 +1,20 @@
 <div class="content">
+    @php
+        $iconActions = [
+            'submissions' => ['la-eye', 'icon_actions.submissions'],
+            'add' => ['la-plus', 'icon_actions.add'],
+            'edit' => ['la-pen', 'icon_actions.edit'],
+            'delete' => ['la-trash', 'icon_actions.delete'],
+            [$languageMeta[array_key_first($languageMeta)]['flag'] ?? '🌐', 'icon_actions.open_form'],
+        ];
+    @endphp
     <div class="main-content">
-        <div class="flex items-center justify-between mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
             <h5 class="page-title">{{ __('marketing_forms.title') }}</h5>
-            <div class="flex gap-3">
-                <a class="ti-btn ti-btn-info-full ti-btn-icon text-white" href="{{ route('marketing.forms.submissions') }}"><i class="mdi mdi-eye"></i></a>
-                <a class="ti-btn ti-btn-info-full ti-btn-icon text-white" href="{{ route('marketing.forms.create') }}"><i class="las text-3xl la-plus"></i></a>
+            <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+                <x-manage-icon-action :action="$iconActions['submissions']" :href="route('marketing.forms.submissions')" class="ti-btn-info-full text-white" />
+                <x-manage-icon-action :action="$iconActions['add']" :href="route('marketing.forms.create')" class="ti-btn-info-full text-white" />
+                <x-manage-icon-legend id="marketing-forms-icon-legend" :actions="$iconActions" />
             </div>
         </div>
 
@@ -20,9 +30,9 @@
                             @forelse ($forms as $form)
                                 <tr>
                                     <td><div class="flex gap-3">
-                                        <a class="ti-btn ti-btn-icon bg-warning text-white" href="{{ route('marketing.forms.edit', $form) }}"><i class="las la-pen"></i></a>
+                                        <x-manage-icon-action :action="$iconActions['edit']" :href="route('marketing.forms.edit', $form)" class="bg-warning text-white" />
                                         @unless($form->isPrimaryBookingForm())
-                                            <button wire:click="delete('{{ $form->id }}')" wire:confirm="{{ __('marketing_forms.delete_the_form') }}" class="ti-btn ti-btn-icon bg-danger text-white"><i class="las la-trash"></i></button>
+                                            <x-manage-icon-action :action="$iconActions['delete']" wire:click="delete('{{ $form->id }}')" wire:confirm="{{ __('marketing_forms.delete_the_form') }}" class="bg-danger text-white" />
                                         @endunless
                                     </div></td>
                                     <td>{{ $form->title() }}</td>
@@ -32,8 +42,9 @@
                                             @foreach ($form->enabled_languages as $language)
                                                 @php($meta = $languageMeta[$language] ?? ['flag' => '🌐', 'label' => strtoupper($language)])
                                                 <a href="{{ route('marketing.forms.public', ['language' => $language, 'form' => $form->slug]) }}" target="_blank" rel="noopener noreferrer"
-                                                   class="ti-btn ti-btn-light ti-btn-sm" title="{{ $meta['label'] }}" aria-label="{{ __('marketing_forms.open_form_in_language', ['language' => $meta['label']]) }}">
-                                                    <span class="text-xl">{{ $meta['flag'] }}</span>
+                                                   class="ti-btn ti-btn-light ti-btn-sm manage-icon-action" title="{{ $meta['label'] }}" aria-label="{{ __('marketing_forms.open_form_in_language', ['language' => $meta['label']]) }}">
+                                                    <span class="text-xl" aria-hidden="true">{{ $meta['flag'] }}</span>
+                                                    <span class="manage-icon-label">{{ $meta['label'] }}</span>
                                                 </a>
                                             @endforeach
                                         </div>
