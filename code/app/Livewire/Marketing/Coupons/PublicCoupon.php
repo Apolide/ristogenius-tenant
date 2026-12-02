@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Marketing\Coupons;
 
+use App\Livewire\Concerns\ValidatesTurnstile;
 use App\Models\Coupon;
 use App\Services\Marketing\CouponService;
 use Livewire\Attributes\Locked;
@@ -9,6 +10,8 @@ use Livewire\Component;
 
 class PublicCoupon extends Component
 {
+    use ValidatesTurnstile;
+
     #[Locked]
     public Coupon $coupon;
 
@@ -46,6 +49,7 @@ class PublicCoupon extends Component
             'answers.phone' => ['nullable', 'string', 'max:25', new \App\Rules\ValidPhoneNumber],
             'answers.privacy_consent' => 'accepted',
         ])['answers'];
+        $this->validateTurnstile('coupon_request');
         $data['_profile_required'] = true;
         app(CouponService::class)->request($this->coupon, $data, $this->language, session('marketing.delivery'));
         $this->sent = true;

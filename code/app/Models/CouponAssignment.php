@@ -29,6 +29,14 @@ class CouponAssignment extends Model
         return $this->hasMany(CouponUsage::class);
     }
 
+    public function hasRemainingUses(): bool
+    {
+        $rules = $this->snapshot['rules'];
+        $maxUses = array_key_exists('max_uses', $rules) ? $rules['max_uses'] : 1;
+
+        return $maxUses === null || $this->uses_count < $maxUses;
+    }
+
     public function url(?string $language = null): string
     {
         return route('coupons.card', ['language' => $language ?? $this->language, 'token' => $this->access_token]);

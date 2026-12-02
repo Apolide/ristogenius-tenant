@@ -1,6 +1,14 @@
 <div class="content">
+    @php
+        $iconActions = [
+            'add' => ['la-plus', 'icon_actions.add'],
+            'refresh' => ['la-redo-alt', 'icon_actions.refresh'],
+            'edit' => ['la-pen', 'icon_actions.edit'],
+            'delete' => ['la-trash', 'icon_actions.delete'],
+        ];
+    @endphp
     <div class="main-content">
-        <div class="md:flex block items-center justify-between mb-6 page-header-breadcrumb">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 page-header-breadcrumb">
             <div class="my-auto">
                 <h5 class="page-title text-[1.3125rem] font-medium text-defaulttextcolor mb-0">{{ __('department_settings.title') }}</h5>
                 <nav>
@@ -18,18 +26,11 @@
                 </nav>
             </div>
 
-            <div class="flex xl:my-auto right-content align-items-center">
-                <div class="pe-1 xl:mb-0">
-                    <button wire:click="$dispatch('click-create-department')" type="button" class="ti-btn ti-btn-info-full text-white ti-btn-icon me-2 btn-b !mb-0">
-                        <i class="las text-3xl la-plus"></i>
-                    </button>
-                </div>
+            <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+                <x-manage-icon-action :action="$iconActions['add']" wire:click="$dispatch('click-create-department')" class="ti-btn-info-full text-white me-2 btn-b !mb-0" />
 
-                <div class="pe-1 xl:mb-0">
-                    <a href="{{ route('settings.departments') }}" class="ti-btn ti-btn-warning-full text-white ti-btn-icon">
-                        <i class="las text-3xl la-redo-alt"></i>
-                    </a>
-                </div>
+                <x-manage-icon-action :action="$iconActions['refresh']" :href="route('settings.departments')" class="ti-btn-warning-full text-white" />
+                <x-manage-icon-legend id="department-index-icon-legend" :actions="$iconActions" />
             </div>
         </div>
 
@@ -69,25 +70,9 @@
                                 @forelse ($departments as $department)
                                     <tr class="!border-defaultborder dark:!border-defaultborder/10">
                                         <td class="whitespace-nowrap text-sm font-medium">
-                                            <div class="flex space-x-5">
-                                                <div class="hs-tooltip ti-main-tooltip">
-                                                    <button wire:click="$dispatch('click-edit-department', { id: '{{ $department->id }}' })"
-                                                            class="ti-btn ti-btn-icon hs-tooltip-toggle inline-flex items-center gap-x-2 text-sm font-semibold rounded-sm bg-warning text-white hover:bg-warning">
-                                                        <i class="las text-3xl la-pen"></i>
-                                                        <span class="hs-tooltip-content ti-main-tooltip-content py-1 px-2 !bg-black !text-xs !font-medium !text-white shadow-sm" role="tooltip">
-                                                            {{ __('department_settings.edit') }}
-                                                        </span>
-                                                    </button>
-                                                </div>
-                                                <div class="hs-tooltip ti-main-tooltip">
-                                                    <button wire:click="$dispatch('click-delete-department', { id: '{{ $department->id }}' })"
-                                                            class="ti-btn ti-btn-icon hs-tooltip-toggle inline-flex items-center gap-x-2 text-sm font-semibold rounded-sm bg-danger text-white hover:bg-danger">
-                                                        <i class="las text-3xl la-trash"></i>
-                                                        <span class="hs-tooltip-content ti-main-tooltip-content py-1 px-2 !bg-black !text-xs !font-medium !text-white shadow-sm" role="tooltip">
-                                                            {{ __('department_settings.delete') }}
-                                                        </span>
-                                                    </button>
-                                                </div>
+                                            <div class="flex flex-wrap gap-2">
+                                                <x-manage-icon-action :action="$iconActions['edit']" wire:click="$dispatch('click-edit-department', { id: '{{ $department->id }}' })" class="bg-warning text-white hover:bg-warning" />
+                                                <x-manage-icon-action :action="$iconActions['delete']" wire:click="$dispatch('click-delete-department', { id: '{{ $department->id }}' })" class="bg-danger text-white hover:bg-danger" />
                                             </div>
                                         </td>
                                         <td class="whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">{{ $department->translatedName() }}</td>

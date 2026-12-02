@@ -203,7 +203,12 @@
 }
 
 .ristora-manage .app-sidebar .side-menu__item.active {
-  box-shadow: inset 3px 0 0 var(--rs-aqua-500);
+  background-color: color-mix(in srgb, var(--rs-aqua-500) 17%, var(--rs-surface)) !important;
+  font-weight: 700;
+
+  &::before {
+    display: none;
+  }
 }
 
 .ristora-manage .app-sidebar :is(.simplebar-content, .simplebar-content-wrapper) {
@@ -232,6 +237,20 @@
   color: #fff;
 }
 
+.dark .ristora-manage .app-sidebar .side-menu__item.active {
+  background-color: rgba(109, 221, 198, 0.22) !important;
+  color: #fff !important;
+
+  .side-menu__label {
+    color: inherit !important;
+  }
+}
+
+.dark .ristora-manage .profile-logo-input::file-selector-button {
+  color-scheme: light;
+  color: #000;
+}
+
 .ristora-manage :is(.form-control, .form-select) {
   border-color: var(--rs-border);
   border-radius: var(--rs-radius-sm);
@@ -258,16 +277,6 @@
 
 .ristora-manage table :is(th, td) {
   border-color: var(--rs-border);
-}
-
-.ristora-manage .ristora-kpi {
-  border-left: 4px solid var(--rs-accent);
-  border-radius: var(--rs-radius-md);
-  background: var(--rs-surface-soft);
-}
-
-.ristora-manage .ristora-booking-kpis {
-  margin-top: 0.75rem;
 }
 
 .ristora-manage .ristora-statistics-filters {

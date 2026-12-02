@@ -1,11 +1,4 @@
 @php
-    $currentLocale = app()->getLocale();
-    $locales = [
-        'it' => ['short' => 'IT', 'label' => 'Italiano'],
-        'en' => ['short' => 'EN', 'label' => 'English'],
-        'de' => ['short' => 'DE', 'label' => 'Deutsch'],
-        'gr' => ['short' => 'GR', 'label' => 'Ελληνικά'],
-    ];
     $features = [
         //['key' => 'ai', 'tone' => 'violet', 'path' => 'M12 3l1.35 4.15L17.5 8.5l-4.15 1.35L12 14l-1.35-4.15L6.5 8.5l4.15-1.35L12 3Zm6 10 .8 2.2L21 16l-2.2.8L18 19l-.8-2.2L15 16l2.2-.8L18 13ZM5 14l.95 2.55L8.5 17.5l-2.55.95L5 21l-.95-2.55-2.55-.95 2.55-.95L5 14Z'],
         ['key' => 'customers', 'tone' => 'blue', 'path' => 'M16 20v-1.7a4.3 4.3 0 0 0-4.3-4.3H6.3A4.3 4.3 0 0 0 2 18.3V20m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-1.7a4.3 4.3 0 0 0-3.2-4.15M16.2 2.15a4 4 0 0 1 0 7.7'],
@@ -27,20 +20,6 @@
         ['key' => 'gift', 'tone' => 'gold', 'path' => 'M3 10h18v11H3V10Zm-1-4h20v4H2V6Zm10 0v15M7.5 6C5 6 4 4.8 4 3.5S5.2 1 6.5 1C9 1 12 6 12 6m4.5 0C19 6 20 4.8 20 3.5S18.8 1 17.5 1C15 1 12 6 12 6'],
     ];
 @endphp
-
-<header class="ph-header">
-    <div class="ph-shell ph-nav">
-        <img class="ph-logo" src="/assets/ristora/logos/logo-primary.svg" alt="Ristora.app">
-        <nav class="ph-languages" aria-label="{{ __('public_home.language_label') }}">
-            @foreach ($locales as $locale => $meta)
-                <a href="/{{ $locale }}" hreflang="{{ $locale === 'gr' ? 'el' : $locale }}" lang="{{ $locale === 'gr' ? 'el' : $locale }}" class="{{ $currentLocale === $locale ? 'is-active' : '' }}" @if ($currentLocale === $locale) aria-current="page" @endif>
-                    <span class="ph-language-full">{{ $meta['label'] }}</span>
-                    <span class="ph-language-short">{{ $meta['short'] }}</span>
-                </a>
-            @endforeach
-        </nav>
-    </div>
-</header>
 
 <main>
     <section class="ph-hero">

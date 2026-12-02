@@ -1,6 +1,24 @@
 <?php
 
 return [
+    'create' => [
+        'title' => 'Nuovo ordine cliente',
+        'customer_search' => 'Cerca per nome, telefono o email (almeno 4 caratteri)',
+        'no_customers' => 'Nessun cliente corrispondente.',
+        'new_customer' => 'Nuovo cliente',
+        'search_existing' => 'Cerca cliente esistente',
+        'change_customer' => 'Cambia cliente',
+        'choose_customer' => 'Seleziona un cliente o creane uno nuovo.',
+        'fulfillment' => 'Ritiro o consegna',
+        'delivery_address' => 'Indirizzo completo e numero civico',
+        'neighborhood' => 'Quartiere',
+        'product_unavailable' => 'Un prodotto o un ingrediente non è più disponibile.',
+        'summary' => 'Riepilogo ordine',
+        'add_products' => 'Aggiungi i prodotti dal catalogo.',
+        'delivery_fee' => 'Costo di consegna',
+        'save' => 'Salva ordine',
+        'saved' => 'Ordine creato.',
+    ],
     'accept' => 'Accetta',
     'cash_desk_pickup_and_deliveries' => 'Cassa · Asporto e consegne',
     'customer_orders' => 'Ordini Clienti',

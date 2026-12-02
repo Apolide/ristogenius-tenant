@@ -36,11 +36,12 @@
 
 <body class="ristora-auth bg-white dark:!bg-bodybg">
 
-   
+    @error('turnstile')<div class="alert alert-danger fixed top-4 left-1/2 z-50 -translate-x-1/2" role="alert">{{ $message }}</div>@enderror
     @yield('content')
 
     <!-- Show Password JS -->
     <script src="/assets/js/show-password.js"></script>
+    <x-turnstile-script />
 
 </body>
 

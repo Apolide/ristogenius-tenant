@@ -1,4 +1,4 @@
-<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3" role="dialog" aria-modal="true" aria-labelledby="table-picker-title">
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3" wire:click.self="{{ $closeAction }}" role="dialog" aria-modal="true" aria-labelledby="table-picker-title">
     <div style="max-height: 80vh; min-width: 340px;" class="flex max-h-[80vh] w-full min-w-[300px] max-w-[560px] flex-col rounded-md bg-white p-4 shadow-xl dark:bg-bodybg sm:p-5">
         <div class="flex items-start justify-between gap-3">
             <div>
@@ -40,7 +40,7 @@
 
         <div class="mt-3 flex shrink-0 gap-3 border-t bg-white pt-4 dark:bg-bodybg">
             <button type="button" wire:click="{{ $saveAction }}" class="ti-btn ti-btn-success-full h-11">{{ __('bookings.tables.confirm') }}</button>
-            <button type="button" wire:click="{{ $closeAction }}" class="ti-btn ti-btn-secondary h-11">{{ __('bookings.close') }}</button>
+            <button type="button" wire:click="{{ $closeAction }}" class="ti-btn ti-btn-secondary dark:bg-gray-300 dark:text-gray-900 dark:hover:bg-gray-200 dark:hover:text-gray-900 h-11">{{ __('bookings.close') }}</button>
         </div>
     </div>
 </div>

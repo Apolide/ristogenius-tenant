@@ -97,6 +97,21 @@ services:
     networks:
       - ristopilot-tenant      
 
+  # docker-compose run --rm npm run dev
+  # docker compose -f docker-compose-dev.yml run --rm npm run build
+  npm:
+    image: node:current-alpine
+    volumes:
+      - ./code:/var/www/html
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+      - "5173:5173"
+    working_dir: /var/www/html
+    entrypoint: [ 'npm' ]
+    networks:
+      - ristopilot-tenant
+
 #Networks
 # networks:
 #   ristopilot-tenant:

@@ -9,6 +9,7 @@
             @include('livewire.marketing.coupons.partials.claim-fields')
             @error('identity')<p class="text-danger">{{ $message }}</p>@enderror
             @error('coupon')<p class="text-danger">{{ $message }}</p>@enderror
+            <x-turnstile wire-model="turnstileToken" action="coupon_complete" />
             <button type="submit" class="ti-btn ti-btn-primary-full" wire:loading.attr="disabled">{{ __('marketing.confirm_claim') }}</button>
         </form>
     @endif

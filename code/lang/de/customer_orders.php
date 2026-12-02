@@ -1,6 +1,24 @@
 <?php
 
 return [
+    'create' => [
+        'title' => 'Neue Kundenbestellung',
+        'customer_search' => 'Nach Name, Telefon oder E-Mail suchen (mindestens 4 Zeichen)',
+        'no_customers' => 'Keine passenden Kunden gefunden.',
+        'new_customer' => 'Neuer Kunde',
+        'search_existing' => 'Bestehenden Kunden suchen',
+        'change_customer' => 'Kunden wechseln',
+        'choose_customer' => 'Wähle einen Kunden aus oder lege einen neuen an.',
+        'fulfillment' => 'Abholung oder Lieferung',
+        'delivery_address' => 'Vollständige Adresse und Hausnummer',
+        'neighborhood' => 'Stadtviertel',
+        'product_unavailable' => 'Ein Produkt oder eine Zutat ist nicht mehr verfügbar.',
+        'summary' => 'Bestellübersicht',
+        'add_products' => 'Füge Produkte aus dem Katalog hinzu.',
+        'delivery_fee' => 'Liefergebühr',
+        'save' => 'Bestellung speichern',
+        'saved' => 'Bestellung erstellt.',
+    ],
     'accept' => 'Annehmen',
     'cash_desk_pickup_and_deliveries' => 'Kasse · Abholung und Lieferungen',
     'customer_orders' => 'Kundenbestellungen',

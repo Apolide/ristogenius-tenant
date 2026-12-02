@@ -2,7 +2,7 @@
 <div class="main-content">
 @include('orders.styles')
 @include('orders.workspace-styles')
-<x-orders.workspace :title="__('kds.kds').' '.($departments->firstWhere('id',$departmentId)?->translatedName() ?? __('kds.no_production_department'))" icon="la-concierge-bell">
+<x-orders.workspace :responsive-actions="true" :title="__('kds.kds').' '.($departments->firstWhere('id',$departmentId)?->translatedName() ?? __('kds.no_production_department'))" icon="la-concierge-bell">
     <x-slot:stats>
         <strong><i class="las la-list" aria-hidden="true"></i> {{ __('kds.to_do') }}: {{ $tickets->where('status', 'queued')->count() }}</strong>
         <strong>{{ __('kds.preparing') }}: {{ $tickets->where('status', 'preparing')->count() }}</strong>

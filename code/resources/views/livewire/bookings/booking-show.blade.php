@@ -1,10 +1,4 @@
 <div class="content"><div class="main-content">
-        <div class="box"><div class="box-body">
-        @if($usage=$booking->couponUsage)<p><strong>{{ __('marketing.coupon') }}: {{ $usage->snapshot['translations'][app()->getLocale()]['title'] ?? $usage->snapshot['name'] }}</strong></p><p>{{ __('marketing.personal_notice') }}</p>
-        @else @if($booking->customer_id)<form wire:submit="applyCoupon" class="flex flex-wrap gap-3"><label>{{ __('marketing.coupon') }}<select class="form-control" wire:model="couponAssignmentId"><option value="">—</option>@foreach(\App\Models\CouponAssignment::where('customer_id',$booking->customer_id)->whereNull('revoked_at')->get() as $a)<option value="{{ $a->id }}">{{ $a->snapshot['translations'][app()->getLocale()]['title'] ?? $a->snapshot['name'] }}</option>@endforeach</select></label><label>{{ __('marketing.children') }}<input class="form-control" type="number" min="0" wire:model="couponChildren"></label><button class="ti-btn ti-btn-light">{{ __('marketing.apply_coupon') }}</button></form>@endif @endif
-        @error('coupon')<p class="text-danger">{{ $message }}</p>@enderror
-        </div></div>
-
     <div class="flex items-center justify-between mb-6 page-header-breadcrumb">
         <div><h5 class="page-title text-[1.3125rem] font-medium">{{ __('bookings.title') }}</h5><nav class="text-xs"><a class="text-primary" href="/">{{ __('bookings.home') }}</a> / {{ __('bookings.detail') }}</nav></div>
         <a href="{{ route('bookings.show', $booking) }}" class="ti-btn ti-btn-warning-full text-white ti-btn-icon" title="{{ __('bookings.reload') }}"><i class="las text-xl la-redo-alt"></i></a>
@@ -45,6 +39,33 @@
                 <tr><td class="font-bold">{{ __('bookings.origin') }}</td><td><span class="badge bg-primary/10 text-primary">{{ ucfirst($booking->source) }}</span></td></tr>
                 <tr><td class="font-bold">{{ __('bookings.created_on') }}</td><td>{{ $booking->created_at?->format('d/m/Y H:i:s') }}</td></tr>
             </tbody></table></div>
+
+            @if($couponUsage || $couponAssignments->isNotEmpty() || $errors->has('coupon'))
+            <div class="mt-4">
+                @if($couponUsage)
+                    <p><strong>{{ __('marketing.coupon') }}: {{ $couponUsage->snapshot['translations'][app()->getLocale()]['title'] ?? $couponUsage->snapshot['name'] }}</strong></p>
+                    <p>{{ __('marketing.personal_notice') }}</p>
+                @elseif($couponAssignments->isNotEmpty())
+                    <form wire:submit="applyCoupon" class="flex flex-wrap items-end gap-3">
+                        <div>
+                            <label for="booking-coupon" class="block mb-1">{{ __('marketing.coupon') }}</label>
+                            <select id="booking-coupon" class="form-control" wire:model="couponAssignmentId">
+                                <option value="">—</option>
+                                @foreach($couponAssignments as $assignment)
+                                    <option value="{{ $assignment->id }}">{{ $assignment->snapshot['translations'][app()->getLocale()]['title'] ?? $assignment->snapshot['name'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label for="booking-coupon-children" class="block mb-1">{{ __('marketing.children') }}</label>
+                            <input id="booking-coupon-children" class="form-control" type="number" min="0" wire:model="couponChildren">
+                        </div>
+                        <button type="submit" class="ti-btn ti-btn-light">{{ __('marketing.apply_coupon') }}</button>
+                    </form>
+                @endif
+                @error('coupon')<p class="text-danger">{{ $message }}</p>@enderror
+            </div>
+            @endif
 
             @if($customFormFields->isNotEmpty())
                 <div class="mt-8">

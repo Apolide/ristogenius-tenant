@@ -54,6 +54,7 @@
 
         <!-- Start::Off-canvas sidebar-->
         <div id="hs-overlay-chat" class="hs-overlay hidden ti-offcanvas ti-offcanvas-right overflow-auto" tabindex="-1">
+          BBBBBB
           <div class="ti-offcanvas-header !py-2 rounded-none">
             <h5 class="text-[.875rem] uppercase mb-0 text-defaulttextcolor font-semibold" id="sidebarLabel">Notifications</h5>
             <button type="button"
@@ -488,7 +489,7 @@
         <!-- End::Off-canvas sidebar-->
 
         <!--chat-modal-->
-        <div class="hs-overlay hidden ti-modal" id="chatmodel">
+        <div class="hs-overlay hidden ti-modal" id="chatmodel" style="--close-when-click-inside: true">
           <div class="hs-overlay-open:mt-7 ti-modal-box mt-0 ease-out">
             <div class="ti-modal-content chat !border-0">
               <div class="box overflow-hidden !mb-0 !border-0 !shadow-none">
@@ -515,8 +516,7 @@
                         <li class="ti-dropdown-item"><i class="fa fa-ban"></i> Block</li>
                       </ul>
                     </li>
-                    <li> <a href="" class="" data-bs-dismiss="modal" aria-label="Close"> <i
-                          class="fe fe-x-circle text-fixed-white"></i> </a> </li>
+                    <li><button type="button" class="ti-modal-close-btn !text-white" data-hs-overlay="#chatmodel" aria-label="{{ __('interface.close_dialog') }}"><i class="bi bi-x text-xl" aria-hidden="true"></i></button></li>
                   </ul>
                 </div>
                 <div class="box-body msg_card_body">
@@ -600,16 +600,11 @@
 
 
         <!--Video Modal -->
-        <div id="videomodal" class="hs-overlay hidden ti-modal">
+        <div id="videomodal" class="hs-overlay hidden ti-modal" style="--close-when-click-inside: true">
           <div class="hs-overlay-open:mt-7 ti-modal-box mt-0 ease-out">
             <div class="ti-modal-content !bg-[#3b4863] !border-0">
-              <div class="mx-auto text-center p-[3rem]">
-                <button type="button"
-                  class="hs-dropdown-toggle relative -end-[226px] -top-[29px] !text-[1.5rem] !font-medium text-white"
-                  data-hs-overlay="#videomodal">
-                  <span class="sr-only">Close</span>
-                  <i class="bi bi-x"></i>
-                </button>
+              <div class="relative w-full text-center p-[3rem]">
+                <button type="button" class="ti-modal-close-btn absolute end-2 top-2 text-white" data-hs-overlay="#videomodal" aria-label="{{ __('interface.close_dialog') }}"><i class="bi bi-x text-xl" aria-hidden="true"></i></button>
                 <h5 class="text-white">Valex Video call</h5>
                 <img src="/assets/images/faces/6.jpg" class="rounded-full !h-[90px]  mt-4 mb-3 inline-flex" alt="img">
                 <h4 class="mb-1 font-semibold text-white">Daneil Scott</h4>
@@ -641,16 +636,11 @@
         <!--End modal -->
 
         <!-- Audio Modal -->
-        <div id="audiomodal" class="hs-overlay hidden ti-modal">
+        <div id="audiomodal" class="hs-overlay hidden ti-modal" style="--close-when-click-inside: true">
           <div class="hs-overlay-open:mt-7 ti-modal-box mt-0 ease-out">
             <div class="ti-modal-content border-0">
-              <div class="mx-auto text-center p-[3rem]">
-                <button type="button"
-                  class="hs-dropdown-toggle relative -end-[226px] -top-[29px] !text-[1.5rem] !font-medium text-[#8c9097]"
-                  data-hs-overlay="#audiomodal">
-                  <span class="sr-only">Close</span>
-                  <i class="bi bi-x"></i>
-                </button>
+              <div class="relative w-full text-center p-[3rem]">
+                <button type="button" class="ti-modal-close-btn absolute end-2 top-2 text-[#8c9097]" data-hs-overlay="#audiomodal" aria-label="{{ __('interface.close_dialog') }}"><i class="bi bi-x text-xl" aria-hidden="true"></i></button>
                 <h6 class="text-defaulttextcolor dark:text-defaulttextcolor/70">Valex Voice call</h6>
                 <img src="/assets/images/faces/6.jpg" class="rounded-full !h-[90px] mt-6 mb-4 inline-flex" alt="img">
                 <h5 class="mb-1 font-medium text-defaulttextcolor dark:text-defaulttextcolor/70">Daneil Scott</h5>
@@ -691,9 +681,12 @@
 
 
         <!-- ========== Search Modal ========== -->
-        <div id="search-modal" class="hs-overlay ti-modal hidden mt-[1.75rem]">
+        <div id="search-modal" class="hs-overlay ti-modal hidden mt-[1.75rem]" style="--close-when-click-inside: true">
           <div class="ti-modal-box">
             <div class="ti-modal-content !border !border-defaultborder dark:!border-defaultborder/10 !rounded-[0.5rem]">
+              <div class="flex justify-end px-3 pt-2">
+                <button type="button" class="ti-modal-close-btn" data-hs-overlay="#search-modal" aria-label="{{ __('interface.close_dialog') }}"><i class="bi bi-x text-xl" aria-hidden="true"></i></button>
+              </div>
               <div class="ti-modal-body">
 
                 <div class="input-group border-[2px] border-primary rounded-[0.25rem] w-full flex">

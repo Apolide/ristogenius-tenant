@@ -1,8 +1,11 @@
 <div class="content order-workspace"><div class="main-content">
     @include('orders.styles')
     @include('orders.workspace-styles')
-    <x-orders.workspace :title="$cash ? __('customer_orders.cash_desk_pickup_and_deliveries') : __('customer_orders.customer_orders')" icon="la-shopping-bag" :summary="\Carbon\Carbon::parse($date)->format('d/m/Y')">
+    <x-orders.workspace :responsive-actions="!$cash" :date-navigation="!$cash" :title="$cash ? __('customer_orders.cash_desk_pickup_and_deliveries') : __('customer_orders.customer_orders')" icon="la-shopping-bag" :summary="\Carbon\Carbon::parse($date)->format('d/m/Y')">
         <x-slot:actions>
+            @unless($cash)
+                <a class="ti-btn ti-btn-primary-full !m-0" href="{{ route('customers-orders.create', ['date' => $date]) }}"><i class="las la-plus" aria-hidden="true"></i> {{ __('customer_orders.create.title') }}</a>
+            @endunless
             @if(!$cash && auth()->user()->hasRole('admin'))<a class="ti-btn ti-btn-primary-full !m-0" href="{{ route('settings.customer-orders') }}"><i class="las la-cog" aria-hidden="true"></i> {{ __('customer_orders.list.settings') }}</a>@endif
         </x-slot:actions>
         <x-slot:stats>
@@ -13,7 +16,7 @@
     @include('orders.errors')
     @if($cash)<p class="o-muted mb-3">{{ __('customer_orders.list.unpaid_orders_remain_visible_from_previous_days_and_after_pickup') }}</p>@endif
     <x-slot:controls>
-        <x-orders.date-navigation />
+        <x-orders.date-navigation :responsive="!$cash" />
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
         <input class="form-control" type="search" wire:model.live.debounce.300ms="search" placeholder="{{ __('customer_orders.list.order_customer_or_phone') }}" aria-label="{{ __('customer_orders.list.search_orders') }}">
         <select class="form-control" wire:model.live="type" aria-label="{{ __('cash_desk.type') }}"><option value="">{{ __('customer_orders.list.all_types') }}</option><option value="pickup">{{ __('public_orders.summary.pickup') }}</option><option value="delivery">{{ __('cash_desk.delivery') }}</option></select>

@@ -10,6 +10,7 @@ use App\Models\DigitalMenu;
 use App\Models\DigitalMenuCategory;
 use App\Models\DigitalMenuIngredient;
 use App\Models\DigitalMenuProduct;
+use App\Models\DigitalMenuTag;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -105,6 +106,58 @@ class DigitalMenuLivewireTest extends TestCase
             ->call('edit', $product->id)
             ->assertSet('name.gr', 'Χταπόδι')
             ->assertSet('description.gr', 'Στη σχάρα');
+    }
+
+    public function test_product_tag_shortcut_creates_reusable_tags_and_keeps_menu_placement_labels(): void
+    {
+        config(['tenant.customer_languages' => 'it,en']);
+        $menu = $this->menu();
+        $first = $menu->categories()->create(['name' => ['it' => 'Primi'], 'position' => 0]);
+        $second = $menu->categories()->create(['name' => ['it' => 'Specialità'], 'position' => 1]);
+        $product = $this->product('Pasta', 12);
+        $otherProduct = $this->product('Pizza', 13);
+        $first->products()->attach($product->id, ['badge' => json_encode(['it' => 'Consigliato'])]);
+        $second->products()->attach($product->id, ['badge' => json_encode(['it' => 'Novità']), 'menu_price' => 14]);
+
+        $editor = Livewire::withQueryParams([
+            'product' => $product->id,
+            'section' => 'tags',
+            'menu' => $menu->id,
+            'category' => $second->id,
+        ])->test(ProductIndex::class)
+            ->assertSet('editorSection', 'tags')
+            ->assertSee('Novità')
+            ->set('newTagLabels.it', 'Piccante')
+            ->set('newTagLabels.en', 'Spicy')
+            ->call('createTag')
+            ->assertHasNoErrors();
+
+        $tag = DigitalMenuTag::sole();
+        $editor
+            ->assertSet('tagIds', [$tag->id])
+            ->set('placementTagChanges.'.$second->id, 'remove')
+            ->call('save')
+            ->assertHasNoErrors()
+            ->assertSet('showForm', false);
+
+        $this->assertSame(['it' => 'Consigliato'], json_decode($first->products()->firstOrFail()->pivot->badge, true));
+        $placement = $second->products()->firstOrFail()->pivot;
+        $this->assertNull($placement->badge);
+        $this->assertEquals(14, $placement->menu_price);
+        $this->assertSame([$tag->id], $product->tags()->get()->modelKeys());
+
+        Livewire::withQueryParams([])->test(ProductIndex::class)
+            ->call('edit', $otherProduct->id)
+            ->assertSee('Piccante')
+            ->set('tagIds', [$tag->id])
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->assertSame([$tag->id], $otherProduct->tags()->get()->modelKeys());
+        $this->get(route('menu.public', ['language' => 'en', 'menu' => $menu]))
+            ->assertOk()
+            ->assertSee('Spicy')
+            ->assertSee('Consigliato');
     }
 
     public function test_product_validation_requires_an_italian_name_and_valid_price(): void
@@ -279,12 +332,17 @@ class DigitalMenuLivewireTest extends TestCase
         $category = DigitalMenuCategory::create(['digital_menu_id' => $menu->id, 'name' => ['it' => 'Secondi', 'en' => 'Mains'], 'position' => 0]);
         $product = $this->product('Pescato del giorno', 24);
         $product->update(['allergens' => ['Weichtiere']]);
-        $category->products()->attach($product->id, ['position' => 0, 'is_visible' => true]);
+        $category->products()->attach($product->id, [
+            'position' => 0,
+            'is_visible' => true,
+            'badge' => json_encode(['it' => 'Consigliato', 'en' => 'Recommended']),
+        ]);
 
         $this->get(route('menu.public', ['language' => 'it', 'menu' => $menu]))
             ->assertOk()
             ->assertSee('Menu Mare')
             ->assertSee('Pescato del giorno')
+            ->assertSee('Consigliato')
             ->assertSee('molluschi')
             ->assertSee('id="menu-language"', false)
             ->assertSee('dm-product-card', false)
@@ -296,6 +354,7 @@ class DigitalMenuLivewireTest extends TestCase
         $this->get(route('menu.public', ['language' => 'en', 'menu' => $menu]))
             ->assertOk()
             ->assertSee('Order for pickup or delivery')
+            ->assertSee('Recommended')
             ->assertSee('molluscs')
             ->assertDontSee('Ordina per ritiro o consegna');
 

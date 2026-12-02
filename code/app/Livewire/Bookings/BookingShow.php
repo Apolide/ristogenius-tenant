@@ -3,6 +3,7 @@
 namespace App\Livewire\Bookings;
 
 use App\Models\Booking;
+use App\Models\CouponAssignment;
 use App\Services\BookingService;
 use App\Services\CustomerLanguageService;
 use App\Services\MarketingForms\FormBlueprintService;
@@ -30,7 +31,7 @@ class BookingShow extends Component
             foreach ($orders as $order) {
                 $check->check($order->status === 'open' && ! $order->cash_snapshot && ! $order->payments()->exists() && ! $order->discount_cents && ! $order->fidelity_reward, 'bill_locked');
             }
-            $assignment = \App\Models\CouponAssignment::where('customer_id', $booking->customer_id)->findOrFail($this->couponAssignmentId);
+            $assignment = CouponAssignment::where('customer_id', $booking->customer_id)->findOrFail($this->couponAssignmentId);
             $check->consume($assignment, $booking, ['children' => $this->couponChildren]);
         });
         $this->booking->refresh();
@@ -102,7 +103,17 @@ class BookingShow extends Component
                 ];
             })->values();
 
+        $couponUsage = $this->booking->couponUsage;
+        $couponAssignments = $this->booking->customer_id && ! $couponUsage
+            ? CouponAssignment::where('customer_id', $this->booking->customer_id)
+                ->whereNull('revoked_at')
+                ->get()
+                ->filter(fn (CouponAssignment $assignment): bool => $assignment->hasRemainingUses())
+            : collect();
+
         return view('livewire.bookings.booking-show', [
+            'couponUsage' => $couponUsage,
+            'couponAssignments' => $couponAssignments,
             'tables' => $this->showPickTableModal
                 ? $bookingService->availableTables($this->booking->booking_date->toDateString(), substr((string) $this->booking->booking_time, 0, 5), $this->booking->id, $this->searchTable)
                 : collect(),

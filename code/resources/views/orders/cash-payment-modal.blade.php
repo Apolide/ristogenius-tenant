@@ -1,7 +1,10 @@
 @if($paymentModal)
-<div class="o-modal" x-data x-on:keydown.escape.window="$wire.set('paymentModal', false)" wire:key="payment-modal-{{ $paymentKey }}">
+<div class="o-modal" wire:click.self="$set('paymentModal', false)" x-data x-on:keydown.escape.window="$wire.set('paymentModal', false)" wire:key="payment-modal-{{ $paymentKey }}">
 <div class="o-dialog" role="dialog" aria-modal="true" aria-labelledby="cash-payment-title" tabindex="-1" x-ref="dialog" x-init="$nextTick(() => $refs.dialog.focus())">
-<h2 id="cash-payment-title" class="o-title">{{ __('cash_desk.payment') }} {{ $payShareId ? __('cash_desk.checkout.for_payer') : __('cash_desk.checkout.for_bill') }}</h2>
+<div class="flex items-start justify-between gap-3">
+    <h2 id="cash-payment-title" class="o-title">{{ __('cash_desk.payment') }} {{ $payShareId ? __('cash_desk.checkout.for_payer') : __('cash_desk.checkout.for_bill') }}</h2>
+    <x-modal-close-button wire:click="$set('paymentModal', false)" />
+</div>
 <p class="mt-3">{{ $payShareId ? __('cash_desk.checkout.share_balance') : __('cash_desk.checkout.bill_balance') }}: <strong>{{ number_format($paymentTargetCents/100,2,',','.') }} €</strong></p>
 @if($fidelityCard && $fidelityPreview !== null)
     <p>{{ __('fidelity.balance', ['points' => max(0, $fidelityCard->points)]) }} · {{ __('fidelity.preview', ['points' => $fidelityPreview]) }}</p>

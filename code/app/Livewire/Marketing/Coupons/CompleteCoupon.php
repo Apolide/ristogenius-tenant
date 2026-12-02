@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Marketing\Coupons;
 
+use App\Livewire\Concerns\ValidatesTurnstile;
 use App\Models\Comuni;
 use App\Models\Province;
 use App\Services\Marketing\CouponClaimFlow;
@@ -11,6 +12,8 @@ use Livewire\Component;
 
 class CompleteCoupon extends Component
 {
+    use ValidatesTurnstile;
+
     #[Locked]
     public string $token;
 
@@ -40,6 +43,7 @@ class CompleteCoupon extends Component
         // Re-read the claim on every action: no client-side identity is authoritative.
         app(CouponClaimFlow::class)->claim($this->token, $this->language);
         $this->resetValidation();
+        $this->validateTurnstile('coupon_complete');
         $assignment = app(CouponService::class)->confirm($this->token, $this->answers, $this->language);
         $this->redirect($assignment->url($this->language));
     }

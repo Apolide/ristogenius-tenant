@@ -19,8 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // Run after the web authentication/session middleware, so Livewire requests
         // and normal pages always use the authenticated personnel member's language.
         $middleware->appendToGroup('web', \App\Http\Middleware\SetUserLocale::class);
+        $middleware->appendToGroup('web', \App\Http\Middleware\EnsureTurnstile::class);
 
         $middleware->alias([
+            'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,

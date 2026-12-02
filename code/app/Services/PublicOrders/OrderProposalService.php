@@ -79,12 +79,7 @@ class OrderProposalService
         Validator::make($details, ['date' => 'required|date_format:Y-m-d', 'time' => 'required|date_format:H:i', 'notes' => 'nullable|string|max:2000'])->validate();
         $quote = $this->priceLines($order, $lines);
         $this->check(in_array($details['time'], app(AvailabilityService::class)->slots($details['date'], $order->fulfillment), true), __('customer_orders.messages.choose_an_available_time_for_the_service'));
-        $settings = app(OrderingSettings::class)->get();
-        $fee = 0;
-        if ($order->fulfillment === 'delivery') {
-            $this->check($quote['subtotal'] >= $settings['delivery_minimum_cents'], __('customer_orders.messages.the_delivery_minimum_has_not_been_reached'));
-            $fee = $settings['delivery_free_over_cents'] > 0 && $quote['subtotal'] >= $settings['delivery_free_over_cents'] ? 0 : $settings['delivery_fee_cents'];
-        }
+        $fee = $order->fulfillment === 'delivery' ? app(OrderingSettings::class)->deliveryFee($quote['subtotal']) : 0;
         $quote['changes'] = [
             'requested_at' => Carbon::parse($details['date'].' '.$details['time'])->toDateTimeString(),
             'service_date' => $details['date'], 'customer_notes' => $details['notes'] ?? '',

@@ -52,7 +52,7 @@ class BookingLocalizationTest extends TestCase
     {
         return [
             'Italian booking translations' => ['it', [
-                'index'=>['Prenotazioni','Cerca prenotazione','Tutte del giorno','Pranzo','Cena','Fascia','Prenotati','Accettata'],
+                'index'=>['Prenotazioni','Cerca prenotazione','Tutte','Pranzo','Cena','Fascia','Prenotati','Accettata'],
                 'create'=>['Nuova prenotazione','Prefisso e telefono','Numero persone','Salva prenotazione'],
                 'edit'=>['Modifica prenotazione','Stato','Elimina'],
                 'show'=>['DETTAGLIO PRENOTAZIONE','Data e ora','Persone','Cronologia modifiche prenotazione','Data','Evento','Autore','Dettagli'],
@@ -60,7 +60,7 @@ class BookingLocalizationTest extends TestCase
                 'walkin'=>['Nuovo Walk In','CREA NUOVO WALK IN','Assegnazione tavoli','Salva Walk In'],
             ]],
             'English booking translations' => ['en', [
-                'index'=>['Bookings','Search bookings','All day','Lunch','Dinner','Time slot','Booked','Accepted'],
+                'index'=>['Bookings','Search bookings','All','Lunch','Dinner','Time slot','Booked','Accepted'],
                 'create'=>['New booking','Prefix and phone','Number of people','Save booking'],
                 'edit'=>['Edit booking','Status','Delete'],
                 'show'=>['BOOKING DETAILS','Date and time','People','Booking change history','Date','Event','Author','Details'],
@@ -68,7 +68,7 @@ class BookingLocalizationTest extends TestCase
                 'walkin'=>['New Walk In','CREATE NEW WALK IN','Table assignment','Save Walk In'],
             ]],
             'German booking translations' => ['de', [
-                'index'=>['Reservierungen','Reservierungen suchen','Ganzer Tag','Mittagessen','Abendessen','Zeitfenster','Gebucht','Angenommen'],
+                'index'=>['Reservierungen','Reservierungen suchen','Alle','Mittagessen','Abendessen','Zeitfenster','Gebucht','Angenommen'],
                 'create'=>['Neue Reservierung','Vorwahl und Telefon','Personenzahl','Reservierung speichern'],
                 'edit'=>['Reservierung bearbeiten','Status','Löschen'],
                 'show'=>['RESERVIERUNGSDETAILS','Datum und Uhrzeit','Personen','Änderungsverlauf der Reservierung','Datum','Ereignis','Autor','Details'],

@@ -62,5 +62,9 @@ class DatabaseSeeder extends Seeder
             RoomTableSeeder::class,
         ]);
 
+        $this->call([
+            OpenapiFiscalSettingsSeeder::class,
+        ]);
+
     }
 }

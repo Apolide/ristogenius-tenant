@@ -1,3 +1,7 @@
-.DS_Store
-./code/vendor/
-./code/node_modules/
+.git
+.env
+.env.*
+certificates
+code/.env
+code/vendor
+code/node_modules

@@ -20,21 +20,21 @@ class BookingServiceSlotsTest extends TestCase
     {
         Carbon::setTestNow('2026-07-11 20:00:00');
 
-        $this->assertSame(['20:00', '20:30'], array_keys($this->service()->slots('2026-07-11')));
+        $this->assertSame(['20:00', '20:30'], array_keys($this->service()->scheduledSlots('2026-07-11')));
     }
 
     public function test_it_keeps_all_slots_for_a_future_date(): void
     {
         Carbon::setTestNow('2026-07-11 20:00:00');
 
-        $this->assertSame(['19:30', '20:00', '20:30'], array_keys($this->service('domenica')->slots('2026-07-12')));
+        $this->assertSame(['19:30', '20:00', '20:30'], array_keys($this->service('domenica')->scheduledSlots('2026-07-12')));
     }
 
     public function test_it_returns_no_slots_for_a_past_date(): void
     {
         Carbon::setTestNow('2026-07-11 20:00:00');
 
-        $this->assertSame([], $this->service('venerdi')->slots('2026-07-10'));
+        $this->assertSame([], $this->service('venerdi')->scheduledSlots('2026-07-10'));
     }
 
     private function service(string $day = 'sabato'): BookingService

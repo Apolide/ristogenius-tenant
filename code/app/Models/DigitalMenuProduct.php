@@ -34,6 +34,11 @@ class DigitalMenuProduct extends Model
         return $this->hasMany(DigitalMenuProductRecommendation::class, 'product_id')->orderBy('position');
     }
 
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(DigitalMenuTag::class, 'digital_menu_product_tag', 'product_id', 'tag_id');
+    }
+
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(DigitalMenuCategory::class, 'digital_menu_category_product', 'product_id', 'menu_category_id')->withPivot(['menu_price', 'badge', 'position', 'is_visible'])->withTimestamps();

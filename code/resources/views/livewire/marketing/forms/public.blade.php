@@ -123,6 +123,7 @@
                     @if(isset($assignment) && ($assignment->snapshot['benefit']['quantity_basis'] ?? 'fixed')==='children')
                     <label>{{ __('marketing.children') }}<input class="form-control" type="number" min="0" wire:model="answers.children" required>@error('answers.children')<span class="text-danger">{{ $message }}</span>@enderror</label>
                     @endif
+                    <div class="lg:col-span-2"><x-turnstile wire-model="turnstileToken" action="marketing_form" /></div>
                     <div class="pt-2 lg:col-span-2">
                         <button class="ti-btn ti-btn-primary-full" type="submit" wire:loading.attr="disabled" wire:target="submit">
                             <span wire:loading.remove wire:target="submit">{{ __('public_interface.submit', [], $language) }}</span>

@@ -39,6 +39,20 @@ class RoomSettingsTest extends TestCase
             'type' => 'quadrato',
             'min_people' => 2,
             'max_people' => 3,
+            'x' => 280,
+            'y' => 320,
+        ]);
+        $this->assertDatabaseHas('settings_room_tables', [
+            'room_id' => $internalRoom->id,
+            'name' => '9',
+            'x' => 520,
+            'y' => 20,
+        ]);
+        $this->assertDatabaseHas('settings_room_tables', [
+            'room_id' => $internalRoom->id,
+            'name' => '16',
+            'x' => 140,
+            'y' => 320,
         ]);
     }
 

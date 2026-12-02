@@ -16,8 +16,10 @@
     @livewireStyles
 </head>
 <body class="bg-bodybg min-h-screen">
+    @error('turnstile')<div class="alert alert-danger mx-auto mt-4 max-w-4xl" role="alert">{{ $message }}</div>@enderror
     <main class="{{ ($fullWidth ?? false) ? 'w-full' : 'max-w-4xl mx-auto px-4 py-8' }}">{{ $slot }}</main>
     @stack('scripts')
     @livewireScripts
+    <x-turnstile-script />
 </body>
 </html>

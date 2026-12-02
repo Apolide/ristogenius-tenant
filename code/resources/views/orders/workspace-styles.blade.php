@@ -31,6 +31,7 @@
     .service-workspace .table td,.service-workspace .table th{vertical-align:top}
     .service-workspace .box .box{box-shadow:none;border:1px solid var(--service-border)}
     .service-date-navigation{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+    .service-date-navigation:not(.manage-date-navigation) input[type="date"]{max-width:190px}
     .service-room-layout{display:flex;gap:1rem;align-items:stretch;min-height:520px}
     .service-room-map{position:relative;flex:1;min-width:0;overflow:auto;background:var(--service-map);border:1px solid var(--service-border);border-radius:.75rem;max-height:65vh}
     .service-room-inner{position:relative;margin:1rem}

@@ -46,6 +46,32 @@ class OrderService
         });
     }
 
+    public function removeCourse(string $orderId, string $courseId): void
+    {
+        $this->authorize();
+        DB::transaction(function () use ($orderId, $courseId) {
+            $order = $this->lockedOpen($orderId);
+            $course = $order->courses()->withCount(['items', 'tickets'])->findOrFail($courseId);
+
+            $this->check($order->courses()->count() > 1, __('orders.messages.order_requires_one_course'));
+            $this->check($course->items_count === 0, __('orders.messages.only_empty_courses_can_be_removed'));
+            $this->check(
+                ! $course->sent_at && ! $course->submission_key && ! $course->rejected_at && $course->tickets_count === 0,
+                __('orders.messages.only_draft_courses_can_be_removed')
+            );
+
+            $removedNumber = $course->number;
+            $course->delete();
+            $order->courses()->get()->each(function (OrderCourse $remaining, int $index) {
+                $number = $index + 1;
+                if ($remaining->number !== $number) {
+                    $remaining->update(['number' => $number]);
+                }
+            });
+            $this->event($order, 'course_removed', ['course' => $removedNumber]);
+        });
+    }
+
     public function covers(string $orderId, int $covers): void
     {
         $this->authorize();
@@ -106,6 +132,33 @@ class OrderService
             if ($ticketId && ! OrderItem::where('production_ticket_id', $ticketId)->exists()) {
                 ProductionTicket::whereKey($ticketId)->update(['status' => 'cancelled']);
             }
+        });
+    }
+
+    public function moveItem(string $orderId, string $itemId, string $targetCourseId): void
+    {
+        $this->authorize();
+        DB::transaction(function () use ($orderId, $itemId, $targetCourseId) {
+            $order = $this->lockedOpen($orderId);
+            $item = $order->items()->with('course')->findOrFail($itemId);
+            $source = $item->course;
+            $target = $order->courses()->findOrFail($targetCourseId);
+
+            $this->check($source->isNot($target), __('orders.messages.product_already_in_selected_course'));
+            $this->editable($source);
+            $this->editable($target);
+            $this->check(
+                ! $source->sent_at && ! $source->submission_key && ! $target->sent_at && ! $target->submission_key && ! $item->production_ticket_id,
+                __('orders.messages.move_item_requires_draft_courses')
+            );
+
+            $item->update(['order_course_id' => $target->id]);
+            $this->event($order, 'item_moved', [
+                'item' => $item->id,
+                'product' => $item->product_name,
+                'from_course' => $source->number,
+                'to_course' => $target->number,
+            ]);
         });
     }
 

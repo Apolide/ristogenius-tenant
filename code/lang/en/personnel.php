@@ -22,6 +22,7 @@ return [
     ],
     'roles' => ['admin' => 'Administrator', 'manager' => 'Manager', 'operator' => 'Operator', 'kiosk' => 'Kiosk'],
     'features' => [
+        'shopping' => 'Purchasing management',
         'customer_orders' => 'Customer orders',
         'kds' => 'KDS · Production',
         'ai' => 'AI management', 'calendar' => 'Calendar management', 'cash_register' => 'Cash register management',
