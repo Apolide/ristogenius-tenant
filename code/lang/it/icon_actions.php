@@ -32,4 +32,6 @@ return [
     'qr_codes' => 'Codici QR',
     'open_form' => 'Apri modulo',
     'reset_all' => 'Ripristina tutto',
+    'previous_course' => 'Uscita prec.',
+    'next_course' => 'Uscita succ.',
 ];

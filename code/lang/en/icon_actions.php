@@ -32,4 +32,6 @@ return [
     'qr_codes' => 'QR codes',
     'open_form' => 'Open form',
     'reset_all' => 'Reset all',
+    'previous_course' => 'Previous course',
+    'next_course' => 'Next course',
 ];

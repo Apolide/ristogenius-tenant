@@ -1,4 +1,4 @@
-@props(['title', 'icon' => 'la-chair', 'summary' => null, 'sidebarOpen' => true, 'responsiveActions' => false, 'dateNavigation' => false])
+@props(['title', 'icon' => 'la-chair', 'summary' => null, 'sidebarOpen' => true, 'responsiveActions' => false, 'dateNavigation' => false, 'additionalLegendActions' => []])
 @php
     $refreshAction = ['la-redo-alt', 'icon_actions.refresh'];
     $legendActions = [
@@ -49,7 +49,7 @@
             {{ $actions ?? '' }}
             @if ($responsiveActions)
                 <x-manage-icon-action :action="$refreshAction" wire:click="$refresh" class="ti-btn-warning-full text-white !m-0" />
-                <x-manage-icon-legend :id="'service-icon-legend-'.md5($title)" :actions="$legendActions" />
+                <x-manage-icon-legend :id="'service-icon-legend-'.md5($title)" :actions="array_merge($legendActions, $additionalLegendActions)" />
             @else
                 <button type="button" wire:click="$refresh" class="ti-btn ti-btn-warning-full ti-btn-icon text-white !m-0" title="{{ __('cash_desk.reconciliation.refresh') }}" aria-label="{{ __('cash_desk.reconciliation.refresh') }}"><i class="las la-redo-alt text-xl" aria-hidden="true"></i></button>
             @endif

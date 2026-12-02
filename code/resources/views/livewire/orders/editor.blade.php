@@ -2,7 +2,14 @@
 <div class="main-content">
 @include('orders.styles')
 @include('orders.workspace-styles')
-<x-orders.workspace :title="__('orders.table').' '.$order->table_name" icon="la-utensils">
+@php
+    $courseActions = [
+        'previous' => ['la-arrow-up', 'icon_actions.previous_course'],
+        'next' => ['la-arrow-down', 'icon_actions.next_course'],
+    ];
+    $editorLegendActions = [...array_values($courseActions), ['la-times', 'icon_actions.close']];
+@endphp
+<x-orders.workspace :responsive-actions="true" :additional-legend-actions="$editorLegendActions" :title="__('orders.table').' '.$order->table_name" icon="la-utensils">
     <x-slot:actions><a class="ti-btn ti-btn-light !m-0" href="{{ route('orders.index') }}"><i class="las la-arrow-left" aria-hidden="true"></i> {{ __('cash_desk.dining_room') }}</a>@if(auth()->user()->can(\App\Services\Personnel\PersonnelPermissionsService::CASH_REGISTER))<a class="ti-btn ti-btn-primary-full !m-0" href="{{ route('cash-desk.show',$order) }}"><i class="las la-cash-register" aria-hidden="true"></i> {{ __('orders.editor.go_to_cash_desk') }}</a>@endif</x-slot:actions>
     <x-slot:stats>{{ $order->room_name }} · {{ $order->service_date->format('d/m/Y') }} · {{ ['open'=>__('cash_desk.open'),'paid'=>__('cash_desk.paid'),'cancelled'=>__('cash_desk.cancelled')][$order->status] }}</x-slot:stats>
     <x-slot:viewSwitch>
@@ -86,13 +93,19 @@
 @foreach($item->modifiers as $modifier)<p class="o-muted"><i @class(['las', 'la-plus' => $modifier->action === 'add', 'la-minus' => $modifier->action !== 'add']) aria-hidden="true"></i><span class="sr-only">{{ $modifier->action === 'add' ? __('orders.editor.add_ingredients') : __('orders.editor.remove_recipe_ingredients') }}</span> {{ $modifier->ingredient_name }} ({{ number_format($modifier->price_cents/100,2,',','.') }} €)</p>@endforeach
 @if($item->notes)<p class="o-muted">{{ __('cash_desk.print.notes') }} {{ $item->notes }}</p>@endif
 <div class="o-row mt-2">
-<span class="o-badge">{{ $item->statusLabel() }}</span>@if($editable)<div>
+<span class="o-badge">{{ $item->statusLabel() }}</span>@if($editable)<div class="flex flex-wrap justify-end gap-1">
 @php($itemMovable = !$course->sent_at && !$course->submission_key && !$course->rejected_at && !$item->production_ticket_id)
 @if($itemMovable && $previousCourse && !$previousCourse->sent_at && !$previousCourse->submission_key && !$previousCourse->rejected_at)
-<button type="button" class="ti-btn ti-btn-light ti-btn-icon !p-1" wire:click="moveItem('{{ $item->id }}','{{ $previousCourse->id }}')" wire:loading.attr="disabled" title="{{ __('orders.editor.move_to_previous_course', ['number' => $previousCourse->number]) }}" aria-label="{{ __('orders.editor.move_to_previous_course', ['number' => $previousCourse->number]) }}"><i class="las la-arrow-up" aria-hidden="true"></i></button>
+<x-manage-icon-action :action="$courseActions['previous']"
+    :description="__('orders.editor.move_to_previous_course', ['number' => $previousCourse->number])"
+    wire:click="moveItem('{{ $item->id }}','{{ $previousCourse->id }}')" wire:loading.attr="disabled"
+    class="ti-btn-light !p-1" />
 @endif
 @if($itemMovable && $nextCourse && !$nextCourse->sent_at && !$nextCourse->submission_key && !$nextCourse->rejected_at)
-<button type="button" class="ti-btn ti-btn-light ti-btn-icon !p-1" wire:click="moveItem('{{ $item->id }}','{{ $nextCourse->id }}')" wire:loading.attr="disabled" title="{{ __('orders.editor.move_to_next_course', ['number' => $nextCourse->number]) }}" aria-label="{{ __('orders.editor.move_to_next_course', ['number' => $nextCourse->number]) }}"><i class="las la-arrow-down" aria-hidden="true"></i></button>
+<x-manage-icon-action :action="$courseActions['next']"
+    :description="__('orders.editor.move_to_next_course', ['number' => $nextCourse->number])"
+    wire:click="moveItem('{{ $item->id }}','{{ $nextCourse->id }}')" wire:loading.attr="disabled"
+    class="ti-btn-light !p-1" />
 @endif
 <button class="ti-btn ti-btn-warning-full !p-1" wire:click="editItem('{{ $item->id }}')"><i class="las la-pen" aria-hidden="true"></i> {{ __('orders.editor.edit') }}</button>
 <button class="ti-btn ti-btn-danger !p-1" wire:click="removeItem('{{ $item->id }}')" wire:confirm="{{ __('orders.editor.remove_this_product_from_the_order') }}"><i class="las la-trash" aria-hidden="true"></i> {{ __('orders.editor.remove') }}</button>

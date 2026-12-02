@@ -32,4 +32,6 @@ return [
     'qr_codes' => 'Κωδικοί QR',
     'open_form' => 'Άνοιγμα φόρμας',
     'reset_all' => 'Επαναφορά όλων',
+    'previous_course' => 'Προηγ. σειρά',
+    'next_course' => 'Επόμ. σειρά',
 ];
