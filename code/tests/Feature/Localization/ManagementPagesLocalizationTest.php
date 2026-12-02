@@ -5,6 +5,8 @@ namespace Tests\Feature\Localization;
 use App\Livewire\Menu\IngredientIndex;
 use App\Models\CustomerOrderProposal;
 use App\Models\Department;
+use App\Models\DigitalMenuIngredient;
+use App\Models\DigitalMenuProduct;
 use App\Models\FiscalApiCall;
 use App\Models\FiscalOperation;
 use App\Models\Notification;
@@ -34,16 +36,36 @@ class ManagementPagesLocalizationTest extends TestCase
         $admin->assignRole(Role::findOrCreate('admin', 'web'));
         Room::create(['name' => 'Blue room', 'active' => true]);
         $department = Department::create(['name' => 'Kitchen', 'production' => true]);
+        DigitalMenuIngredient::create(['name' => ['it' => 'Burrata'], 'unit' => 'kg']);
+        DigitalMenuProduct::create(['name' => ['it' => 'Margherita'], 'price' => '9.00', 'vat' => 10, 'is_active' => true]);
         $order = Order::create(['service_date' => today(), 'reference' => 'OC-LANG', 'fulfillment' => 'pickup', 'source' => 'customer', 'fulfillment_status' => 'received', 'customer_name' => 'Anna', 'requested_at' => now()]);
         $course = $order->courses()->create(['number' => 1, 'sent_at' => now()]);
         ProductionTicket::create(['order_course_id' => $course->id, 'department_id' => $department->id, 'department_name' => $department->name, 'status' => 'queued', 'sent_at' => now()]);
 
-        foreach (['kds.index', 'bookings.rooms', 'customers-orders.index', 'menu.products', 'menu.ingredients', 'menu.menus', 'cash-desk.index', 'cash-desk.history', 'cash-desk.shifts', 'cash-desk.reconciliation', 'settings.customer-orders', 'marketing.forms.index'] as $route) {
+        $legendRoutes = [
+            'bookings.rooms', 'customers-orders.index', 'orders.index', 'kds.index',
+            'customers.index', 'menu.products', 'menu.ingredients', 'marketing.forms.index',
+            'personnel.permissions', 'settings.index', 'settings.message-channel-cases', 'settings.messages',
+            'settings.departments', 'settings.rooms', 'settings.room-tables',
+        ];
+        foreach ([...$legendRoutes, 'profile.edit', 'menu.menus', 'cash-desk.index', 'cash-desk.history', 'cash-desk.shifts', 'cash-desk.reconciliation', 'settings.customer-orders'] as $route) {
             $response = $this->actingAs($admin)->get(route($route))->assertOk();
             $this->assertSame($locale, app()->getLocale());
             if (in_array($route, ['kds.index', 'customers-orders.index', 'cash-desk.index', 'cash-desk.history', 'cash-desk.shifts', 'cash-desk.reconciliation', 'settings.customer-orders'], true)) {
                 $response->assertSee('title="'.__('bookings.fullscreen').'"', false);
                 $response->assertSee(__('bookings.fullscreen').'</span>', false);
+            }
+            if (in_array($route, $legendRoutes, true)) {
+                $response->assertSee('aria-label="'.__('icon_actions.legend').'"', false)
+                    ->assertSee('aria-haspopup="dialog"', false)
+                    ->assertSee('class="manage-icon-label"', false);
+            }
+            if (in_array($route, ['bookings.rooms', 'customers-orders.index', 'orders.index', 'kds.index'], true)) {
+                $response->assertSee('aria-label="'.__('icon_actions.refresh').'"', false);
+            }
+            if (in_array($route, ['bookings.rooms', 'customers-orders.index', 'orders.index'], true)) {
+                $response->assertSee('aria-label="'.__('icon_actions.previous_day').'"', false)
+                    ->assertSee('aria-label="'.__('icon_actions.next_day').'"', false);
             }
             foreach ($labels[$route] ?? [] as $label) {
                 $response->assertSee($label);

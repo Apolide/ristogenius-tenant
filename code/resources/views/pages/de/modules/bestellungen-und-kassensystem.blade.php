@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant-Bestellungen und Kassensystem: Bestellungen, Zahlungen und Belege | Risto Pilot
+Restaurant-Bestellungen und Kassensystem: Bestellungen, Zahlungen und Belege | Ristora.app
 @endsection
 
 @section('meta_description')
-Verwalten Sie Bestellungen und Kassensystem schnell und übersichtlich: Senden Sie Bestellungen in die Küche und kassieren Sie ohne Fehler. Mit Risto Pilot verbessern Sie den Service, reduzieren Wartezeiten und behalten alles unter Kontrolle.
+Verwalten Sie Bestellungen und Kassensystem schnell und übersichtlich: Senden Sie Bestellungen in die Küche und kassieren Sie ohne Fehler. Mit Ristora.app verbessern Sie den Service, reduzieren Wartezeiten und behalten alles unter Kontrolle.
 @endsection
 
 @section('og_title')
-Restaurant-Bestellungen und Kassensystem: Bestellungen, Zahlungen und Belege | Risto Pilot
+Restaurant-Bestellungen und Kassensystem: Bestellungen, Zahlungen und Belege | Ristora.app
 @endsection
 
 @section('og_description')
-Verwalten Sie Bestellungen und Kassensystem schnell und übersichtlich: Senden Sie Bestellungen in die Küche und kassieren Sie ohne Fehler. Mit Risto Pilot verbessern Sie den Service, reduzieren Wartezeiten und behalten alles unter Kontrolle.
+Verwalten Sie Bestellungen und Kassensystem schnell und übersichtlich: Senden Sie Bestellungen in die Küche und kassieren Sie ohne Fehler. Mit Ristora.app verbessern Sie den Service, reduzieren Wartezeiten und behalten alles unter Kontrolle.
 @endsection
 
 @section('meta_keywords')
@@ -121,7 +121,7 @@ restaurant bestellungen und kassensystem, bestellsoftware restaurant, bestell ap
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Mit Risto Pilot werden <strong>Bestellungen und Kasse</strong> zu einem einzigen Ablauf:
+          Mit Ristora.app werden <strong>Bestellungen und Kasse</strong> zu einem einzigen Ablauf:
           Was der Gastraum eingibt, kommt sofort dort an, wo es ankommen soll, die Gänge folgen einer logischen Reihenfolge,
           und an der Kasse hast du immer eine klare Situation, um schnell und sauber abzuschließen.
           Das Ergebnis? <strong>Weniger Verwirrung</strong>, <strong>weniger Fehler</strong>, <strong>mehr Rhythmus</strong>. ✅
@@ -140,7 +140,7 @@ restaurant bestellungen und kassensystem, bestellsoftware restaurant, bestell ap
           <a href="/registratore-telematico"
             class="font-semibold underline text-indigo-600 hover:text-indigo-700"
             title="Telematische Registrierkasse und elektronische Rechnungsstellung für Restaurants">
-            Telematische Registrierkasse</a> und elektronische Rechnungsstellung für Restaurants (2026) an, wo du mit praktischen Beispielen und dem vollständigen Kassenablauf sehen wirst, wie die Telematische Registrierkasse direkt in der Risto-Pilot-Software funktioniert.
+            Telematische Registrierkasse</a> und elektronische Rechnungsstellung für Restaurants (2026) an, wo du mit praktischen Beispielen und dem vollständigen Kassenablauf sehen wirst, wie die Telematische Registrierkasse direkt in Ristora.app funktioniert.
         </p>
       </div>
 
@@ -231,10 +231,10 @@ restaurant bestellungen und kassensystem, bestellsoftware restaurant, bestell ap
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Ablauf von Bestellungen und Kasse in der Risto-Pilot-App für Restaurantverwaltung</h3>
+          <h3 class="font-semibold mb-4">Ablauf von Bestellungen und Kasse in der Ristora.app-App für Restaurantverwaltung</h3>
           <h4 class="font-normal text-sm mb-4">Vom Gastraum mit Bestellungen oder Kundenbestellungen über die Küche mit KDS oder Druckern bis hin zur Ausgabe von Kassenbons und elektronischen Rechnungen an der Kasse.</h4>
           <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/comande-e-cassa/comande-e-cassa-ristorante-infografica-flow-ristopilot.jpg" alt="Infografik des Ablaufs von Bestellungen und Kasse in der Risto-Pilot-App für Restaurantverwaltung">
+              <img src="/assets/images/media/modules/comande-e-cassa/comande-e-cassa-ristorante-infografica-flow-ristopilot.jpg" alt="Infografik des Ablaufs von Bestellungen und Kasse in der Ristora.app-App für Restaurantverwaltung">
           </div>
       </div>
 
@@ -246,7 +246,7 @@ restaurant bestellungen und kassensystem, bestellsoftware restaurant, bestell ap
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Jedes Restaurant hat seine eigene Arbeitsweise: Es gibt solche, die Küche/Bar/Pizzeria mit KDS (Bestellmonitoren) arbeiten lassen wollen, solche, die in der Abteilung noch Papier bevorzugen,
-          und solche, die sich für einen intelligenten Mix entscheiden. Deshalb unterstützt Risto Pilot <strong>WLAN-Drucker, die mit dem Verwaltungssystem verbunden sind</strong>:
+          und solche, die sich für einen intelligenten Mix entscheiden. Deshalb unterstützt Ristora.app <strong>WLAN-Drucker, die mit dem Verwaltungssystem verbunden sind</strong>:
           Je nach Konfiguration kannst du entscheiden, <strong>was gedruckt wird</strong>, <strong>wo</strong> und <strong>wann</strong>.
         </p>
 
@@ -289,7 +289,7 @@ restaurant bestellungen und kassensystem, bestellsoftware restaurant, bestell ap
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Wenn es Zeit zum Bezahlen ist, gibt es nur ein Ziel: schnell und fehlerfrei abschließen.
-          Mit der <strong>Restaurant-Kasse</strong> von Risto Pilot musst du dich nicht „erinnern“, was konsumiert wurde:
+          Mit der <strong>Restaurant-Kasse</strong> von Ristora.app musst du dich nicht „erinnern“, was konsumiert wurde:
           Die Rechnung entsteht direkt aus dem, was bestellt und serviert wurde.
         </p>
 

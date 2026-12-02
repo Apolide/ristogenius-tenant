@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Statistiche ristorante: prenotazioni,clienti,incassi,marketing | Risto Pilot
+Statistiche ristorante: prenotazioni,clienti,incassi,marketing | Ristora.app
 @endsection
 
 @section('meta_description')
-Monitora l’andamento del ristorante con statistiche chiare: prenotazioni, clienti, performance, marketing e trend per giorno e fascia oraria. Con Risto Pilot trasformi i dati in decisioni migliori e gestione più profittevole.
+Monitora l’andamento del ristorante con statistiche chiare: prenotazioni, clienti, performance, marketing e trend per giorno e fascia oraria. Con Ristora.app trasformi i dati in decisioni migliori e gestione più profittevole.
 @endsection
 
 @section('og_title')
-Statistiche ristorante: prenotazioni,clienti,incassi,marketing | Risto Pilot
+Statistiche ristorante: prenotazioni,clienti,incassi,marketing | Ristora.app
 @endsection
 
 @section('og_description')
-Monitora l’andamento del ristorante con statistiche chiare: prenotazioni, clienti, performance, marketing e trend per giorno e fascia oraria. Con Risto Pilot trasformi i dati in decisioni migliori e gestione più profittevole.
+Monitora l’andamento del ristorante con statistiche chiare: prenotazioni, clienti, performance, marketing e trend per giorno e fascia oraria. Con Ristora.app trasformi i dati in decisioni migliori e gestione più profittevole.
 @endsection
 
 @section('meta_keywords')
@@ -107,13 +107,13 @@ statistiche ristorante, report ristorante, analisi vendite ristorante, dashboard
                 </h1>
 
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-                    Analizza report, metriche e grafici in un’unica dashboard con Risto Pilot 📊
+                    Analizza report, metriche e grafici in un’unica dashboard con Ristora.app 📊
                 </h2>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
                     Se gestisci un ristorante, sai già che “andare a sensazione” costa caro: un turno sottodimensionato, una sala
                     piena nel momento sbagliato, un giorno scarico per riempire le fasce vuote con una campagna mirata (vedi <a href="/gestione-clienti-e-marketing-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Gestione Clienti & Marketing">Gestione Clienti & Marketing</a>).
-                    Con l’<strong>analitica ristorante</strong> di Risto Pilot, hai <strong>statistiche e reports</strong>
+                    Con l’<strong>analitica ristorante</strong> di Ristora.app, hai <strong>statistiche e reports</strong>
                     chiari e consultabili in pochi click, direttamente dall’app.
                 </p>
 
@@ -154,7 +154,7 @@ statistiche ristorante, report ristorante, analisi vendite ristorante, dashboard
                 </ul>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    In Risto Pilot, l’<strong>analisi statistiche ristorante</strong> è pensata per essere letta velocemente:
+                    In Ristora.app, l’<strong>analisi statistiche ristorante</strong> è pensata per essere letta velocemente:
                     meno grafici “da consulente”, più indicatori utili per fare scelte pratiche per <a href="/gestione-tavoli-sale-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Gestione Tavoli e Sale ristorante">tavoli e sale</a>, in cucina e in cassa (e collegare vendite e incassi che arrivano da <a href="/comande-e-cassa-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Comande e Cassa">Comande e Cassa</a>).
                 </p>
             </div>
@@ -174,7 +174,7 @@ statistiche ristorante, report ristorante, analisi vendite ristorante, dashboard
                 </h2>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    La sezione <a href="/gestione-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Agenda digitale Prenotazioni in app Risto Pilot">prenotazioni</a> ti aiuta a leggere il flusso in modo chiaro. Non solo “quante prenotazioni”,
+                    La sezione <a href="/gestione-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Agenda digitale Prenotazioni in app Ristora.app">prenotazioni</a> ti aiuta a leggere il flusso in modo chiaro. Non solo “quante prenotazioni”,
                     ma <strong>come</strong> arrivano, <strong>quando</strong> arrivano e <strong>che qualità</strong> hanno.
                     Così puoi impostare regole più intelligenti e ridurre buchi e picchi ingestibili.
                 </p>
@@ -432,7 +432,7 @@ statistiche ristorante, report ristorante, analisi vendite ristorante, dashboard
             <div class="mx-auto pb-6 mt-10 max-w-3xl text-center sm:mt-20">
                 <h3 class="text-xl font-semibold text-gray-900">✅ Vuoi vedere le Statistiche del tuo ristorante in azione?</h3>
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Prova Risto Pilot con una demo guidata: ti mostriamo come leggere trend, performance e marketing
+                    Prova Ristora.app con una demo guidata: ti mostriamo come leggere trend, performance e marketing
                     in un’unica dashboard e come trasformare i numeri in scelte pratiche.
                 </p>
 

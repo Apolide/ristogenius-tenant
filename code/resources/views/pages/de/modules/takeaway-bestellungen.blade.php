@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant-Takeaway: Abholung und Lieferung präzise verwalten | Risto Pilot
+Restaurant-Takeaway: Abholung und Lieferung präzise verwalten | Ristora.app
 @endsection
 
 @section('meta_description')
-Verwalten Sie Takeaway und Abholung strukturiert: Nehmen Sie Bestellungen entgegen, koordinieren Sie Zeiten und Zubereitung und reduzieren Sie Fehler. Mit Risto Pilot steuern Sie den Bestellfluss stressfrei und verbessern den Service auch in Stoßzeiten.
+Verwalten Sie Takeaway und Abholung strukturiert: Nehmen Sie Bestellungen entgegen, koordinieren Sie Zeiten und Zubereitung und reduzieren Sie Fehler. Mit Ristora.app steuern Sie den Bestellfluss stressfrei und verbessern den Service auch in Stoßzeiten.
 @endsection
 
 @section('og_title')
-Restaurant-Takeaway: Abholung und Lieferung präzise verwalten | Risto Pilot
+Restaurant-Takeaway: Abholung und Lieferung präzise verwalten | Ristora.app
 @endsection
 
 @section('og_description')
-Verwalten Sie Takeaway und Abholung strukturiert: Nehmen Sie Bestellungen entgegen, koordinieren Sie Zeiten und Zubereitung und reduzieren Sie Fehler. Mit Risto Pilot steuern Sie den Bestellfluss stressfrei und verbessern den Service auch in Stoßzeiten.
+Verwalten Sie Takeaway und Abholung strukturiert: Nehmen Sie Bestellungen entgegen, koordinieren Sie Zeiten und Zubereitung und reduzieren Sie Fehler. Mit Ristora.app steuern Sie den Bestellfluss stressfrei und verbessern den Service auch in Stoßzeiten.
 @endsection
 
 @section('meta_keywords')
@@ -112,11 +112,11 @@ restaurant takeaway, takeaway verwaltung restaurant, abholung restaurant verwalt
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-            Entdecke, wie einfach du Online-Bestellungen, Abholung und Lieferungen mit Risto Pilot selbst verwalten kannst 🛵📦
+            Entdecke, wie einfach du Online-Bestellungen, Abholung und Lieferungen mit Ristora.app selbst verwalten kannst 🛵📦
         </h2>
         <p class="mt-4 text-lg leading-8 text-gray-700">
           Wenn das <strong>Restaurant-Takeaway</strong> heute zu einem zweiten Gastraum geworden ist, brauchst du ein System, das nicht noch mehr Chaos schafft.
-          Mit Risto Pilot kannst du <strong>Restaurant-Abholung</strong>, <strong>Restaurant-Lieferungen nach Hause</strong> und
+          Mit Ristora.app kannst du <strong>Restaurant-Abholung</strong>, <strong>Restaurant-Lieferungen nach Hause</strong> und
           <strong>Takeaway-Bestellungen</strong> mit klaren Regeln, kontrollierten Zeiten und einem integrierten Ablauf mit <a href="/de/funktionen/bestellungen-und-kassensystem" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Orders and Cash Register">Bestellungen und Kasse</a> verwalten.
         </p>
 
@@ -178,7 +178,7 @@ restaurant takeaway, takeaway verwaltung restaurant, abholung restaurant verwalt
           <h3 class="font-semibold mb-4">Restaurant-Abholung und -Lieferung von Bestellungen</h3>
           <h4 class="font-normal text-sm mb-4">Der Kunde bestellt und bezahlt, und du erhältst Benachrichtigungen direkt in der App und auf WhatsApp. Die Bereiche erhalten die Bestellungen zum richtigen Zeitpunkt auf dem <a href="/de/funktionen/kitchen-display-system" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="KDS">KDS</a> (mit Touch-Monitoren für Bestellungen in der Küche) oder auf einem Wi‑Fi-Drucker, und der Kunde erhält die Bestellung zum gewünschten Zeitpunkt.</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/takeaway/takeaway-ristorante-ristopilot-infografica-funzionamento.jpg" alt="Infographic showing how restaurant takeaway works in Risto Pilot">
+              <img src="/assets/images/media/modules/takeaway/takeaway-ristorante-ristopilot-infografica-funzionamento.jpg" alt="Infographic showing how restaurant takeaway works in Ristora.app">
           </div>
       </div>
 
@@ -232,7 +232,7 @@ restaurant takeaway, takeaway verwaltung restaurant, abholung restaurant verwalt
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Es geht nicht darum, „Takeaway zu haben“. Es geht darum, es <strong>gut zu verwalten</strong>.
-          Mit Risto Pilot legst du die Serviceregeln fest und arbeitest dann mit einer einfachen Routine:
+          Mit Ristora.app legst du die Serviceregeln fest und arbeitest dann mit einer einfachen Routine:
           Die Bestellungen kommen herein, das Team bereitet sie vor, die Kasse verwaltet sie und du hast alles im Blick.
         </p>
 
@@ -275,7 +275,7 @@ restaurant takeaway, takeaway verwaltung restaurant, abholung restaurant verwalt
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Der Unterschied zwischen „Takeaway, das funktioniert“ und „Takeaway, das dich auffrisst“ liegt in den Regeln.
-          Mit Risto Pilot kannst du die Einstellungen praxisnah konfigurieren, damit dein Tag planbar bleibt.
+          Mit Ristora.app kannst du die Einstellungen praxisnah konfigurieren, damit dein Tag planbar bleibt.
         </p>
 
         <div class="mt-8 rounded-2xl border border-gray-200 bg-gray-50 p-6">
@@ -305,9 +305,9 @@ restaurant takeaway, takeaway verwaltung restaurant, abholung restaurant verwalt
 
       <div class="container mt-4 text-center">
           <h3 class="font-semibold mb-4">Takeaway-Bestelloptimierung</h3>
-          <h4 class="font-normal text-sm mb-4">Mit Risto Pilot für Abholung kannst du Bestellungen aus verschiedenen Quellen einfach verwalten und den Status der Bestellung korrekt an Team und Kunde kommunizieren.</h4>
+          <h4 class="font-normal text-sm mb-4">Mit Ristora.app für Abholung kannst du Bestellungen aus verschiedenen Quellen einfach verwalten und den Status der Bestellung korrekt an Team und Kunde kommunizieren.</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/takeaway/takeaway-ristorante-ottimizzazione-ordini-ristopilot-infografica.jpg" alt="Infographic about restaurant takeaway order optimization in Risto Pilot">
+              <img src="/assets/images/media/modules/takeaway/takeaway-ristorante-ottimizzazione-ordini-ristopilot-infografica.jpg" alt="Infographic about restaurant takeaway order optimization in Ristora.app">
           </div>
       </div>
 
@@ -319,7 +319,7 @@ restaurant takeaway, takeaway verwaltung restaurant, abholung restaurant verwalt
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Einige Kunden möchten sofort bezahlen. Andere bevorzugen die Zahlung bei Lieferung oder Abholung.
-          Mit Risto Pilot kannst du beide Varianten verwalten: <strong>Online-Zahlung per Karte</strong> oder <strong>Barzahlung</strong>, und wenn du die Bestellung abschließt, kannst du bei Bedarf auch das korrekte Steuerdokument mit dem <a href="/registratore-telematico" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Telematic Cash Register">Telematischen Registrierkasse</a> erzeugen.
+          Mit Ristora.app kannst du beide Varianten verwalten: <strong>Online-Zahlung per Karte</strong> oder <strong>Barzahlung</strong>, und wenn du die Bestellung abschließt, kannst du bei Bedarf auch das korrekte Steuerdokument mit dem <a href="/registratore-telematico" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Telematic Cash Register">Telematischen Registrierkasse</a> erzeugen.
         </p>
 
         <p class="mt-4 text-base leading-7 text-gray-700">
@@ -335,7 +335,7 @@ restaurant takeaway, takeaway verwaltung restaurant, abholung restaurant verwalt
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Wenn eine Bestellung eingeht, muss sie in wenigen Sekunden operativ werden.
-          Risto Pilot hält den Ablauf geordnet: Das <strong>Restaurant-Takeaway</strong> lebt nicht „außerhalb“ der Verwaltungssoftware,
+          Ristora.app hält den Ablauf geordnet: Das <strong>Restaurant-Takeaway</strong> lebt nicht „außerhalb“ der Verwaltungssoftware,
           sondern innerhalb derselben Logik, mit der du Service, Bereiche und Abrechnung verwaltest.
         </p>
 
@@ -408,7 +408,7 @@ restaurant takeaway, takeaway verwaltung restaurant, abholung restaurant verwalt
       <!-- SEZIONE: In sintesi -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          Restaurant-Takeaway mit Risto Pilot: kurz zusammengefasst
+          Restaurant-Takeaway mit Ristora.app: kurz zusammengefasst
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">

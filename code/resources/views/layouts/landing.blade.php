@@ -6,20 +6,25 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         {{-- ===== Defaults ===== --}}
-        <title>@yield('title', 'Risto Pilot – Gestionale per ristorante con automazione e marketing')</title>
-        <meta name="description" content="@yield('meta_description', 'Scopri Risto Pilot, gestionale SAAS per ristoratori. Ottimizza prenotazioni, inventario e vendite per aumentare profitti e semplificare la gestione.')">
+        <title>@yield('title', 'Ristora.app – La piattaforma digitale per la ristorazione')</title>
+        <meta name="description" content="@yield('meta_description', 'Scopri Ristora.app: prenotazioni, sala, ordini e relazione con i clienti in un’unica piattaforma per la ristorazione.')">
         <meta name="keywords" content="@yield('meta_keywords', 'dashboard,admin dashboard,template dashboard,html,html dashboard,admin dashboard template,admin template,tailwind ui,admin panel,html and css,html admin template,tailwind framework,html css javascript,tailwind css dashboard,dashboard html css,admin,template admin panel,dashboard html template')">
 
         {{-- OG defaults --}}
-        <meta property="og:image" content="@yield('og_image', 'https://ristopilot.com/assets/images/brand-logos/ristopilot.jpg')">
-        <meta property="og:title" content="@yield('og_title', 'Risto Pilot – Gestionale per ristorante con automazione e marketing')">
-        <meta property="og:description" content="@yield('og_description', 'Scopri Risto Pilot, gestionale SAAS per ristoratori.')">
+        <meta property="og:image" content="@yield('og_image', url('/assets/ristora/icons/pwa-icon-1024.png'))">
+        <meta property="og:title" content="@yield('og_title', 'Ristora.app – La piattaforma digitale per la ristorazione')">
+        <meta property="og:description" content="@yield('og_description', 'Più ospitalità, meno complessità con Ristora.app.')">
 
         {{-- (Opzionale) twitter defaults --}}
         <meta name="twitter:card" content="@yield('twitter_card', 'summary_large_image')">
-        <meta name="twitter:image" content="@yield('twitter_image', 'https://ristopilot.com/assets/images/brand-logos/ristopilot.jpg')">
+        <meta name="twitter:image" content="@yield('twitter_image', url('/assets/ristora/icons/pwa-icon-1024.png'))">
 
-        <link rel="icon" href="/assets/images/brand-logos/favicon.ico" type="image/x-icon">
+        <meta name="theme-color" content="#0B5E66">
+        <link rel="icon" type="image/svg+xml" href="/assets/ristora/icons/favicon.svg">
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/ristora/icons/favicon-32.png">
+        <link rel="icon" sizes="32x32" href="/assets/ristora/icons/favicon-32.png">
+        <link rel="apple-touch-icon" href="/assets/ristora/icons/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
 
         {{-- ===== Override "secco": se la view pusha qui, sostituisce i defaults ===== --}}
         @stack('meta-override')
@@ -43,7 +48,7 @@
 
     </head>
 
-    <body class="landing-body">
+    <body class="landing-body ristora-public">
 
         <!-- ========== Switcher  ========== -->
         <div id="hs-overlay-switcher" class="hs-overlay hidden ti-offcanvas ti-offcanvas-right" tabindex="-1">

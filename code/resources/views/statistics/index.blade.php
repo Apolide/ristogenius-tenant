@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="content">
+<div class="content ristora-statistics">
     <div class="main-content">
         <div class="mb-6 page-header-breadcrumb">
             <h1 class="page-title text-[1.3125rem] font-medium">{{ __('statistics.title') }}</h1>
         </div>
 
-        <div class="box">
+        <div class="box ristora-statistics-filters">
             <form method="get" action="{{ route('statistics.index') }}" class="box-body">
                 <div class="grid grid-cols-12 gap-4">
                     <div class="col-span-12 md:col-span-3">
@@ -47,7 +47,7 @@
         </div>
 
         @if ($chart)
-            <section class="box" aria-labelledby="statistics-chart-title">
+            <section class="box ristora-statistics-chart" aria-labelledby="statistics-chart-title">
                 <div class="box-header">
                     <h2 class="box-title" id="statistics-chart-title">{{ __('statistics.metrics.'.$filters['metric']) }}</h2>
                 </div>
@@ -121,7 +121,7 @@
 
     const chart = {{ Illuminate\Support\Js::from($chart) }};
     const locale = document.documentElement.lang;
-    const colors = ['#635bdb', '#16856d', '#c06612', '#b44579', '#247abc', '#6a7b33', '#7951b0', '#a44d42'];
+    const colors = ['#0B5E66', '#2EC4A6', '#2466A5', '#167A61', '#9A680D', '#B63E49', '#627879', '#08474E'];
     const doughnut = chart.type === 'doughnut';
     const horizontal = chart.type === 'horizontal';
     const textColor = getComputedStyle(canvas.parentElement).color;

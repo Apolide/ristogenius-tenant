@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Comande e cassa ristorante: ordini, pagamenti e ricevute | Risto Pilot
+Comande e cassa ristorante: ordini, pagamenti e ricevute | Ristora.app
 @endsection
 
 @section('meta_description')
-Gestisci comande e cassa in modo veloce e ordinato: invia gli ordini in cucina e fai pagare senza errori. Con Risto Pilot migliori il servizio, riduci l’attesa e hai tutto sotto controllo.
+Gestisci comande e cassa in modo veloce e ordinato: invia gli ordini in cucina e fai pagare senza errori. Con Ristora.app migliori il servizio, riduci l’attesa e hai tutto sotto controllo.
 @endsection
 
 @section('og_title')
-Comande e cassa ristorante: ordini, pagamenti e ricevute | Risto Pilot
+Comande e cassa ristorante: ordini, pagamenti e ricevute | Ristora.app
 @endsection
 
 @section('og_description')
-Gestisci comande e cassa in modo veloce e ordinato: invia gli ordini in cucina e fai pagare senza errori. Con Risto Pilot migliori il servizio, riduci l’attesa e hai tutto sotto controllo.
+Gestisci comande e cassa in modo veloce e ordinato: invia gli ordini in cucina e fai pagare senza errori. Con Ristora.app migliori il servizio, riduci l’attesa e hai tutto sotto controllo.
 @endsection
 
 @section('meta_keywords')
@@ -117,7 +117,7 @@ comande e cassa ristorante, software comande ristorante, app comande ristorante,
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Con Risto Pilot, <strong>Comande e Cassa</strong> diventano un unico flusso:
+          Con Ristora.app, <strong>Comande e Cassa</strong> diventano un unico flusso:
           quello che inserisce la sala arriva subito dove deve arrivare, le uscite seguono un ordine logico,
           e in cassa trovi sempre una situazione chiara per chiudere in modo rapido e pulito.
           Risultato? <strong>Meno confusione</strong>, <strong>meno errori</strong>, <strong>più ritmo</strong>. ✅
@@ -136,7 +136,7 @@ comande e cassa ristorante, software comande ristorante, app comande ristorante,
           <a href="/registratore-telematico"
             class="font-semibold underline text-indigo-600 hover:text-indigo-700"
             title="Registratore Telematico e Fatturazione Elettronica Ristorante">
-            Registratore Telematico</a> e Fatturazione Elettronica per ristorante (2026) dove vedrai, con esempi pratici e flusso completo in cassa, come funziona il Registratore Telematico direttamente dal software Risto Pilot.
+            Registratore Telematico</a> e Fatturazione Elettronica per ristorante (2026) dove vedrai, con esempi pratici e flusso completo in cassa, come funziona il Registratore Telematico direttamente dal software Ristora.app.
         </p>
       </div>
 
@@ -227,7 +227,7 @@ comande e cassa ristorante, software comande ristorante, app comande ristorante,
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Flusso da Comande e Cassa sull'app di gestione ristoranti Ristopilot</h3>
+          <h3 class="font-semibold mb-4">Flusso da Comande e Cassa sull'app di gestione ristoranti Ristora.app</h3>
           <h4 class="font-normal text-sm mb-4">Dalla sala con Comande o Ordini Clienti, si passa per la cucina con il KDS o le stampanti, fino ad arrivare alla emissione di scontrini e fatture elettroniche in cassa.</h4>
           <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
               <img src="assets/images/media/modules/comande-e-cassa/comande-e-cassa-ristorante-infografica-flow-ristopilot.jpg">
@@ -242,7 +242,7 @@ comande e cassa ristorante, software comande ristorante, app comande ristorante,
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Ogni ristorante ha il suo modo di lavorare: c’è chi vuole cucina/bar/puzzeria che lavorano su KDS (i monitor con le comande), chi vuole ancora la carta in reparto,
-          e chi sceglie un mix intelligente. Per questo Risto Pilot supporta <strong>stampanti WiFi collegate al gestionale</strong>:
+          e chi sceglie un mix intelligente. Per questo Ristora.app supporta <strong>stampanti WiFi collegate al gestionale</strong>:
           in base alle configurazioni puoi decidere <strong>cosa stampare</strong>, <strong>dove</strong> e <strong>quando</strong>.
         </p>
 
@@ -285,7 +285,7 @@ comande e cassa ristorante, software comande ristorante, app comande ristorante,
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Quando arriva il momento di pagare, l’obiettivo è uno: chiudere veloce e senza errori.
-          Con la <strong>Cassa ristorante</strong> di Risto Pilot non devi “ricordarti” cosa è stato consumato:
+          Con la <strong>Cassa ristorante</strong> di Ristora.app non devi “ricordarti” cosa è stato consumato:
           il conto nasce direttamente da ciò che è stato ordinato e servito.
         </p>
 

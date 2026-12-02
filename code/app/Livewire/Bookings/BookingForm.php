@@ -5,6 +5,7 @@ namespace App\Livewire\Bookings;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Rules\ValidPhoneNumber;
+use App\Services\BookingClosures;
 use App\Services\BookingService;
 use App\Services\CustomerLanguageService;
 use App\Services\Messaging\BookingMessageService;
@@ -161,13 +162,15 @@ class BookingForm extends Component
                 'send_booking_proposal' => __('bookings.proposal_requires_changes'),
             ]);
         }
-        $service->ensureCapacity($data['booking_date'], $data['booking_time'], $data['pax'], $this->booking?->id);
         $email = $data['email'] ?: null;
         $phone = $phoneNumbers->normalize($data['phone'] ?? null, $data['phone_region'] ?? 'IT');
         $this->validateUniqueContacts($email, $phone);
 
         try {
-            DB::transaction(function () use ($data, $email, $phone, $messages, $isCreating, $originalStatus): void {
+            DB::transaction(function () use ($data, $email, $phone, $messages, $isCreating, $originalStatus, $service): void {
+                app(BookingClosures::class)->lockToday($data['booking_date']);
+                $service->ensureCapacity($data['booking_date'], $data['booking_time'], $data['pax'], $this->booking?->id);
+
                 $customerData = [
                     'firstname' => $data['firstname'], 'lastname' => $data['lastname'] ?: null,
                     'display_name' => trim($data['firstname'].' '.($data['lastname'] ?? '')), 'email' => $email,
@@ -226,7 +229,7 @@ class BookingForm extends Component
     public function render(BookingService $service, CustomerLanguageService $languages, PhoneCountryService $countries)
     {
         return view('livewire.bookings.booking-form', [
-            'slots' => $service->slots($this->booking_date), 'statuses' => config('bookings.statuses'),
+            'slots' => $service->slots($this->booking_date, BookingService::retainedTime($this->booking_date, $this->booking, $this->pax)), 'statuses' => config('bookings.statuses'),
             'languages' => $languages->enabled(), 'countries' => $countries->countries(),
             'tables' => $this->tablePickerOpen
                 ? $service->availableTables($this->booking_date, $this->booking_time, $this->booking?->id, $this->searchTable)

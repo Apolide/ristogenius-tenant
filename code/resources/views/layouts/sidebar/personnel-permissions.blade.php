@@ -40,4 +40,7 @@
         <li class="slide"><a href="{{ route($destination) }}" class="side-menu__item"><i class="{{ $icon }} side-menu__icon"></i><span class="side-menu__label">{{ __($label) }}</span></a></li>
         @endif
     @endforeach
+    @if ($permissionService->can(auth()->user(), \App\Services\Personnel\PersonnelPermissionsService::SHOPPING))
+        @include('layouts.sidebar.shopping')
+    @endif
 </ul>

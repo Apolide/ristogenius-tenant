@@ -5,6 +5,7 @@ namespace App\Services\MarketingForms;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\MarketingForm;
+use App\Services\BookingClosures;
 use App\Services\BookingService;
 use App\Services\Messaging\BookingMessageService;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +30,7 @@ class PublicFormSubmissionService
         }
 
         return DB::transaction(function () use ($form, $payload, $language, $couponAssignment, $idempotencyKey): Booking {
+            app(BookingClosures::class)->lockToday($payload['date']);
             MarketingForm::whereKey($form->id)->lockForUpdate()->firstOrFail();
             if ($idempotencyKey && $previous = $form->submissions()->where('idempotency_key', $idempotencyKey)->first()) {
                 return $previous->booking;
@@ -36,7 +38,15 @@ class PublicFormSubmissionService
             if ($form->type === 'event' && ($form->schedule['mode'] ?? null) !== 'standard') {
                 $this->eventSchedules->ensureAvailable($form, $payload['date'], $payload['time'], (int) $payload['guests']);
             } else {
-                $this->bookings->ensureCapacity($payload['date'], $payload['time'], (int) $payload['guests']);
+                try {
+                    $this->bookings->ensureCapacity($payload['date'], $payload['time'], (int) $payload['guests']);
+                } catch (ValidationException $exception) {
+                    $errors = $exception->errors();
+                    throw ValidationException::withMessages(array_filter([
+                        'answers.time' => $errors['booking_time'] ?? [],
+                        'answers.guests' => $errors['pax'] ?? [],
+                    ]));
+                }
             }
             $customer = $couponAssignment ? $couponAssignment->customer : $this->customer($payload, $language);
             if ($couponAssignment) {

@@ -1,4 +1,4 @@
-FROM php:8.2-fpm-alpine3.19
+FROM php:8.2.36-fpm-alpine3.24
 
 ENV PHP_OPCACHE_ENABLE=1
 ENV PHP_OPCACHE_ENABLE_CLI=1
@@ -54,8 +54,6 @@ RUN apk add --no-cache \
 RUN apk add --no-cache linux-headers
 RUN docker-php-ext-install sockets
 
-RUN apk add --no-cache supervisor
-
 RUN docker-php-ext-install pcntl
 
 RUN apk add --no-cache autoconf build-base
@@ -70,25 +68,21 @@ COPY docker-files/production/php/docker-php-ext-opcache.ini /usr/local/etc/php/c
 COPY docker-files/production/php/php.ini /usr/local/etc/php/php.ini
 COPY docker-files/production/php/www.conf /usr/local/etc/php-fpm.d/www.conf
 
-RUN mkdir -p /etc/supervisor.d/
-
-COPY docker-files/supervisord/supervisord_jobs.ini /etc/supervisord.d/supervisord.ini
-
 # Installing composer
 RUN curl -sS https://getcomposer.org/installer -o composer-setup.php
 RUN php composer-setup.php --install-dir=/usr/local/bin --filename=composer
 RUN rm -rf composer-setup.php
 
 # Building process
-COPY --chown=www-data ./code .
+COPY ./code .
 RUN composer install
 RUN composer clear-cache
 
-RUN php artisan storage:link
-RUN php artisan config:clear
-RUN mkdir -p /var/www/html/public/tenant-assets /var/www/html/public/marketing-assets
-RUN chown -R www-data /var/www/html/storage /var/www/html/public/tenant-assets /var/www/html/public/marketing-assets
-RUN chown -R www-data /var/www/html/bootstrap
+RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views \
+        storage/logs storage/app/private storage/app/public bootstrap/cache \
+        public/tenant-assets public/marketing-assets \
+    && ln -s /var/www/html/storage/app/public public/storage \
+    && chown -R www-data:www-data storage bootstrap/cache public/tenant-assets public/marketing-assets
 
 
 # Remove Alpine apk cache
@@ -97,5 +91,4 @@ RUN rm -rf /var/cache/apk/*
 # Expose port 9000 and start php-fpm server
 EXPOSE 9000
 
-#CMD ["php-fpm"]
-CMD ["supervisord", "-c", "/etc/supervisord.d/supervisord.ini"]
+CMD ["php-fpm"]

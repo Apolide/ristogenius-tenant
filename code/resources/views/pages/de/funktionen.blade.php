@@ -2,15 +2,15 @@
 
 
 @section('title')
-Funktionen der Restaurantsoftware: Reservierungen, Kasse, Marketing und Verwaltung | Risto Pilot
+Funktionen der Restaurantsoftware: Reservierungen, Kasse, Marketing und Verwaltung | Ristora.app
 @endsection
 
 @section('meta_description')
-Entdecken Sie die Funktionen von Risto Pilot: Reservierungen, Telefonzentrale, Tischverwaltung, Kassensystem, KDS, Take-away, automatisiertes Marketing, Treueprogramme, Geschenkkarten und KI-Tools.
+Entdecken Sie die Funktionen von Ristora.app: Reservierungen, Telefonzentrale, Tischverwaltung, Kassensystem, KDS, Take-away, automatisiertes Marketing, Treueprogramme, Geschenkkarten und KI-Tools.
 @endsection
 
 @section('og_title')
-Funktionen der Restaurantsoftware: Reservierungen, Kasse, Marketing und Verwaltung | Risto Pilot
+Funktionen der Restaurantsoftware: Reservierungen, Kasse, Marketing und Verwaltung | Ristora.app
 @endsection
 
 @section('og_description')
@@ -64,7 +64,7 @@ restaurant management software, restaurant software, restaurant software feature
                         <div class="py-4 pb-lg-0 text-center">
                             <div class="mb-3 hidden lg:block md:block">
                                 <h5 class="font-semibold text-fixed-white op-9">
-                                    Die Funktionen von Risto Pilot: mehr Kontrolle, weniger Komplexität im Lokal
+                                    Die Funktionen von Ristora.app: mehr Kontrolle, weniger Komplexität im Lokal
                                 </h5>
                             </div>
                             <p class="landing-banner-heading mb-3 cursor-default">
@@ -89,7 +89,7 @@ restaurant management software, restaurant software, restaurant software feature
     <section class="section text-defaulttextcolor dark:text-defaulttextcolor/70 section-bg !pt-2" id="features">
         <div class="container">
             <h1 class="text-3xl font-semibold tracking-tight text-gray-900 md:text-4xl">
-               Was sind die Funktionen von Risto Pilot?
+               Was sind die Funktionen von Ristora.app?
             </h1>
 
             <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl mb-2">
@@ -104,13 +104,13 @@ restaurant management software, restaurant software, restaurant software feature
                                 <div class="swiper-wrapper">
                                     <div class="swiper-slide">
                                         <div class="rtl:dir-rtl">
-                                            <a href="/de/funktionen/statistiken" title="Statistiken im Risto Pilot Verwaltungssystem für Restaurants">
-                                                <img alt="Statistiken in der Risto Pilot Restaurant-Suite" class="block-full"
+                                            <a href="/de/funktionen/statistiken" title="Statistiken im Ristora.app Verwaltungssystem für Restaurants">
+                                                <img alt="Statistiken in der Ristora.app Restaurant-Suite" class="block-full"
                                                      src="{{asset('assets/images/media/categories-home/statistiche-ristorante-per-decisioni-consapevoli-in-app-ristorante.jpg')}}"
-                                                     title="Statistiche nel gestionale per ristoranti Risto Pilot" />
+                                                     title="Statistiche nel gestionale per ristoranti Ristora.app" />
                                                 <div class="blog-caption text-start bg-black bg-opacity-50 !px-[0.75rem] !py-[0.75rem]">
                                                     <p class="mb-2 text-xs">
-                                                        Die Restaurant-App Risto Pilot zeigt Berichte und Diagramme zu Verkäufen, Kosten und Leistung, um zu verstehen, was funktioniert, was verbessert werden sollte und um schnellere, fundiertere Entscheidungen zu treffen.
+                                                        Die Restaurant-App Ristora.app zeigt Berichte und Diagramme zu Verkäufen, Kosten und Leistung, um zu verstehen, was funktioniert, was verbessert werden sollte und um schnellere, fundiertere Entscheidungen zu treffen.
                                                     </p>
                                                     <h6 class="text-base font-semibold mb-2">Statistiken und grafische Berichte</h6>
                                                 </div>
@@ -127,33 +127,33 @@ restaurant management software, restaurant software, restaurant software feature
                     <div class="grid grid-cols-12 gap-x-6">
                         <div class="xxl:col-span-6 xl:col-span-6 lg:col-span-6 md:col-span-6 col-span-12">
                             <div class="box">
-                                <a href="/de/funktionen/reservierungen" title="Reservierungsverwaltung im Risto Pilot Verwaltungssystem für Restaurants">
-                                    <img alt="Reservierungsverwaltung in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                <a href="/de/funktionen/reservierungen" title="Reservierungsverwaltung im Ristora.app Verwaltungssystem für Restaurants">
+                                    <img alt="Reservierungsverwaltung in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                          src="{{asset('assets/images/media/categories-home/prenotazioni-ristorante-app-gestione-ristorante.jpg')}}"
-                                         title="Gestione Prenotazioni nel gestionale per ristoranti Risto Pilot" />
+                                         title="Gestione Prenotazioni nel gestionale per ristoranti Ristora.app" />
                                 </a>
                                 <div class="box-body">
-                                    <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/reservierungen" title="Reservierungsverwaltung im Risto Pilot Verwaltungssystem für Restaurants">Reservierungsverwaltung</a>
+                                    <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/reservierungen" title="Reservierungsverwaltung im Ristora.app Verwaltungssystem für Restaurants">Reservierungsverwaltung</a>
                                     <p class="card-text text-textmuted mb-3">
                                         Das Restaurant-Reservierungssystem ermöglicht es Kunden, online zu reservieren, eine automatische Bestätigung zu erhalten, und erlaubt dem Restaurantbetreiber, Tische, Zeiten und Verfügbarkeiten auf einfache Weise zu verwalten.
                                     </p>
-                                    <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/reservierungen" title="Reservierungsverwaltung entdecken - Risto Pilot">Mehr erfahren</a>
+                                    <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/reservierungen" title="Reservierungsverwaltung entdecken - Ristora.app">Mehr erfahren</a>
                                 </div>
                             </div>
                         </div>
                         <div class="xxl:col-span-6 xl:col-span-6 lg:col-span-6 md:col-span-6 col-span-12">
                             <div class="box">
-                                <a href="/de/funktionen/telefonanlage-mit-automatische-reservierungen" title="Telefonzentrale im Risto Pilot Verwaltungssystem für Restaurants">
-                                    <img alt="Telefonzentrale in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                <a href="/de/funktionen/telefonanlage-mit-automatische-reservierungen" title="Telefonzentrale im Ristora.app Verwaltungssystem für Restaurants">
+                                    <img alt="Telefonzentrale in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                          src="{{asset('assets/images/media/categories-home/centralino-telefonico-prenotazioni-ristorante-ristopilot.jpg')}}"
-                                         title="Centralino Telefonico nel gestionale per ristoranti Risto Pilot" />
+                                         title="Centralino Telefonico nel gestionale per ristoranti Ristora.app" />
                                 </a>
                                 <div class="box-body">
                                     <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/telefonanlage-mit-automatische-reservierungen"
-                                       title="Telefonzentrale im Risto Pilot Verwaltungssystem für Restaurants">Telefonzentrale</a>
+                                       title="Telefonzentrale im Ristora.app Verwaltungssystem für Restaurants">Telefonzentrale</a>
                                     <p class="card-text text-textmuted mb-3">
                                         Die Telefonzentrale des Verwaltungssystems beantwortet Anrufe, leitet Kunden zu automatischen Reservierungen oder Informationen weiter und reduziert die telefonische Belastung des Personals. </p>
-                                    <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/telefonanlage-mit-automatische-reservierungen" title="Telefonzentrale entdecken - Risto Pilot">Mehr erfahren</a>
+                                    <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/telefonanlage-mit-automatische-reservierungen" title="Telefonzentrale entdecken - Ristora.app">Mehr erfahren</a>
                                 </div>
                             </div>
                         </div>
@@ -165,50 +165,50 @@ restaurant management software, restaurant software, restaurant software feature
                             <div class="grid grid-cols-12 gap-x-6">
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/tisch-und-raumverwaltung" title="Intuitive Tischverwaltung im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Intuitive Tischverwaltung in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/tisch-und-raumverwaltung" title="Intuitive Tischverwaltung im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Intuitive Tischverwaltung in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/sala-tavoli-ristorante-app-gestione-ristorante.jpg')}}"
-                                                 title="Gestione Tavoli Intuitiva nel gestionale per ristoranti Risto Pilot" />
+                                                 title="Gestione Tavoli Intuitiva nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
                                             <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/tisch-und-raumverwaltung"
-                                               title="Intuitive Tischverwaltung im Risto Pilot Verwaltungssystem für Restaurants">Gastraum- und Tischverwaltung</a>
+                                               title="Intuitive Tischverwaltung im Ristora.app Verwaltungssystem für Restaurants">Gastraum- und Tischverwaltung</a>
                                             <p class="card-text text-textmuted mb-3">
-                                                Die Risto Pilot App ermöglicht es, Gasträume und Tische einfach zu konfigurieren, um den Platz zu optimieren, den Servicefluss zu verbessern und die Wartezeiten der Kunden zu verkürzen.
+                                                Die Ristora.app App ermöglicht es, Gasträume und Tische einfach zu konfigurieren, um den Platz zu optimieren, den Servicefluss zu verbessern und die Wartezeiten der Kunden zu verkürzen.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/tisch-und-raumverwaltung" title="Intuitive Tischverwaltung entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/tisch-und-raumverwaltung" title="Intuitive Tischverwaltung entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/lieferantenbestellungen-und-einkaufsliste" title="Intelligente Einkaufsliste im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Intelligente Einkaufsliste in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/lieferantenbestellungen-und-einkaufsliste" title="Intelligente Einkaufsliste im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Intelligente Einkaufsliste in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/lista-della-spesa-e-ordini-fornitori-ristorante-app-gestione-ristorante.jpg')}}"
-                                                 title="Lista Spesa Intelligente nel gestionale per ristoranti Risto Pilot" />
+                                                 title="Lista Spesa Intelligente nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/lieferantenbestellungen-und-einkaufsliste" title="Intelligente Einkaufsliste im Risto Pilot Verwaltungssystem für Restaurants">Intelligente Einkaufsliste</a>
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/lieferantenbestellungen-und-einkaufsliste" title="Intelligente Einkaufsliste im Ristora.app Verwaltungssystem für Restaurants">Intelligente Einkaufsliste</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Direkt in der App erstellt sie automatische Einkaufslisten, schlägt Nachbestellungen bei Lieferanten vor, vergleicht Preise und hilft, Verschwendung, Engpässe und Beschaffungskosten zu reduzieren.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/lieferantenbestellungen-und-einkaufsliste" title="Intelligente Einkaufsliste entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/lieferantenbestellungen-und-einkaufsliste" title="Intelligente Einkaufsliste entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/kalender-mit-erinnerungen" title="Kalender im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Kalender in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/kalender-mit-erinnerungen" title="Kalender im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Kalender in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/calendario-scadenze--ed-eventi-ristorante-app-gestionale-ristorante.jpg')}}"
-                                                 title="Calendario nel gestionale per ristoranti Risto Pilot" />
+                                                 title="Calendario nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/kalender-mit-erinnerungen" title="Kalender im Risto Pilot Verwaltungssystem für Restaurants">Kalender</a>
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/kalender-mit-erinnerungen" title="Kalender im Ristora.app Verwaltungssystem für Restaurants">Kalender</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Direkt aus der Anwendung organisierst du Veranstaltungen, Fristen und operative Aktivitäten und sendest automatische Erinnerungen, um Vergesslichkeit, Verzögerungen und organisatorische Probleme im Lokal zu vermeiden.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/kalender-mit-erinnerungen" title="Kalender entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/kalender-mit-erinnerungen" title="Kalender entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
@@ -222,50 +222,50 @@ restaurant management software, restaurant software, restaurant software feature
                             <div class="grid grid-cols-12 gap-x-6">
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/mitarbeiter-zeiterfassung" title="Zeiterfassung &amp; Mitarbeiter im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Zeiterfassung &amp; Mitarbeiter in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/mitarbeiter-zeiterfassung" title="Zeiterfassung &amp; Mitarbeiter im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Zeiterfassung &amp; Mitarbeiter in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/timbrature-ore-lavoro-personale-app-gestione-ristorante.jpg')}}"
-                                                 title="Timbrature &amp; Dipendenti nel gestionale per ristoranti Risto Pilot" />
+                                                 title="Timbrature &amp; Dipendenti nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
                                             <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/mitarbeiter-zeiterfassung"
-                                               title="Zeiterfassung &amp; Mitarbeiter im Risto Pilot Verwaltungssystem für Restaurants">Zeiterfassung &amp; Mitarbeiter</a>
+                                               title="Zeiterfassung &amp; Mitarbeiter im Ristora.app Verwaltungssystem für Restaurants">Zeiterfassung &amp; Mitarbeiter</a>
                                             <p class="card-text text-textmuted mb-3">
-                                                Mit der Risto Pilot App erfasst du die Anwesenheit des Personals, berechnest die geleisteten Stunden, schätzt die Stundenkosten und erstellst nützliche Berichte für die Personalverwaltung.
+                                                Mit der Ristora.app App erfasst du die Anwesenheit des Personals, berechnest die geleisteten Stunden, schätzt die Stundenkosten und erstellst nützliche Berichte für die Personalverwaltung.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/mitarbeiter-zeiterfassung" title="Zeiterfassung &amp; Mitarbeiter entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/mitarbeiter-zeiterfassung" title="Zeiterfassung &amp; Mitarbeiter entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/dienstplan" title="Dienstplan im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Dienstplan in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/dienstplan" title="Dienstplan im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Dienstplan in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/turni-personale-ristorante-app-gestione-ristorante.jpg')}}"
-                                                 title="Agenda Turni nel gestionale per ristoranti Risto Pilot" />
+                                                 title="Agenda Turni nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/dienstplan" title="Dienstplan im Risto Pilot Verwaltungssystem für Restaurants">Dienstplan</a>
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/dienstplan" title="Dienstplan im Ristora.app Verwaltungssystem für Restaurants">Dienstplan</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Die Restaurantsoftware ermöglicht es dir, Schichten zu planen, Änderungen und Vertretungen zu verwalten und klar mit dem Team zu kommunizieren, um Fehler und Überschneidungen zu vermeiden.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/dienstplan" title="Dienstplan entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/dienstplan" title="Dienstplan entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/bestellungen-und-kassensystem" title="Bestellungen und Kasse im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Bestellungen und Kasse in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/bestellungen-und-kassensystem" title="Bestellungen und Kasse im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Bestellungen und Kasse in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/comande-e-cassa-ristorante-app-gestione-ristorante.jpg')}}"
-                                                 title="Comande e Cassa nel gestionale per ristoranti Risto Pilot" />
+                                                 title="Comande e Cassa nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/bestellungen-und-kassensystem" title="Bestellungen und Kasse im Risto Pilot Verwaltungssystem für Restaurants">Bestellungen und Kasse</a>
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/bestellungen-und-kassensystem" title="Bestellungen und Kasse im Ristora.app Verwaltungssystem für Restaurants">Bestellungen und Kasse</a>
                                             <p class="card-text text-textmuted mb-3">
-                                                Die Anwendung Risto Pilot ermöglicht es, digitale Bestellungen zu erstellen, den Bestellstatus zu überwachen und Konsum, Zahlungen und Belege in Echtzeit an der Kasse zu prüfen.
+                                                Die Anwendung Ristora.app ermöglicht es, digitale Bestellungen zu erstellen, den Bestellstatus zu überwachen und Konsum, Zahlungen und Belege in Echtzeit an der Kasse zu prüfen.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/bestellungen-und-kassensystem" title="Bestellungen und Kasse entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/bestellungen-und-kassensystem" title="Bestellungen und Kasse entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
@@ -279,49 +279,49 @@ restaurant management software, restaurant software, restaurant software feature
                             <div class="grid grid-cols-12 gap-x-6">
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/kundenbestellungen" title="Kundenbestellungen im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Tischbestellungen von Kunden in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/kundenbestellungen" title="Kundenbestellungen im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Tischbestellungen von Kunden in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/ordine-clienti-al-tavolo-del-ristorante-app-gestione-ristorante.jpg')}}"
-                                                 title="Ordini al tavolo dai Clienti nel gestionale per ristoranti Risto Pilot" />
+                                                 title="Ordini al tavolo dai Clienti nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/kundenbestellungen" title="Kundenbestellungen im Risto Pilot Verwaltungssystem für Restaurants">Kundenbestellungen</a>
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/kundenbestellungen" title="Kundenbestellungen im Ristora.app Verwaltungssystem für Restaurants">Kundenbestellungen</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Kunden bestellen am Tisch über digitale Menüs, senden die Bestellung an die Küche, und das Restaurantverwaltungssystem steuert automatisch den Ablauf zwischen Gastraum, Küche und Kasse.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/kundenbestellungen" title="Kundenbestellungen entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/kundenbestellungen" title="Kundenbestellungen entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/kitchen-display-system" title="KDS im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="KDS in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/kitchen-display-system" title="KDS im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="KDS in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/kds-e-stampante-reparti-ristorante-app-gestione-ristorante.jpg')}}"
-                                                 title="KDS nel gestionale per ristoranti Risto Pilot" />
+                                                 title="KDS nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/kitchen-display-system" title="KDS im Risto Pilot Verwaltungssystem für Restaurants">KDS</a>
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/kitchen-display-system" title="KDS im Ristora.app Verwaltungssystem für Restaurants">KDS</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Das Kitchen Display System empfängt Bestellungen in Echtzeit, organisiert die Produktionsprioritäten und hilft der Küche, schneller, geordneter und fehlerfrei zu arbeiten.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/kitchen-display-system" title="KDS entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/kitchen-display-system" title="KDS entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/takeaway-bestellungen" title="Takeaway im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Takeaway in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/takeaway-bestellungen" title="Takeaway im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Takeaway in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/takeaway-ristorante-app-gestione-ristorante.jpg')}}"
-                                                 title="Takeaway nel gestionale per ristoranti Risto Pilot" />
+                                                 title="Takeaway nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/takeaway-bestellungen" title="Takeaway im Risto Pilot Verwaltungssystem für Restaurants">Takeaway</a>
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/takeaway-bestellungen" title="Takeaway im Ristora.app Verwaltungssystem für Restaurants">Takeaway</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Kunden bestellen von zu Hause, zahlen mit Karte oder bar, wählen Lieferung oder Abholung im Restaurant, und das Restaurantverwaltungssystem organisiert jede Bestellung automatisch.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/takeaway-bestellungen" title="Takeaway entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/takeaway-bestellungen" title="Takeaway entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
@@ -335,49 +335,49 @@ restaurant management software, restaurant software, restaurant software feature
                             <div class="grid grid-cols-12 gap-x-6">
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/treuekarte" title="Treuekarte im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Treuekarte in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/treuekarte" title="Treuekarte im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Treuekarte in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/fidelity-card-ristorante-app-gestione-ristorante.jpg')}}"
-                                                 title="Fidelity Card nel gestionale per ristoranti Risto Pilot" />
+                                                 title="Fidelity Card nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/treuekarte" title="Treuekarte im Risto Pilot Verwaltungssystem für Restaurants">Treuekarte</a>
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/treuekarte" title="Treuekarte im Ristora.app Verwaltungssystem für Restaurants">Treuekarte</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Das Restaurantverwaltungssystem verwaltet digitale Treuekarten, vergibt bei jedem Besuch Punkte und motiviert Kunden, häufiger wiederzukommen, indem die Kundenbindung erhöht wird.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/treuekarte" title="Treuekarte entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/treuekarte" title="Treuekarte entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/kundenumfragen" title="Kundenumfrage im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Kundenumfrage in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/kundenumfragen" title="Kundenumfrage im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Kundenumfrage in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/sondaggio-ristorante-app-gestione-ristorante.jpg')}}"
-                                                 title="Sondaggio Clienti nel gestionale per ristoranti Risto Pilot" />
+                                                 title="Sondaggio Clienti nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/kundenumfragen" title="Kundenumfrage im Risto Pilot Verwaltungssystem für Restaurants">Kundenumfrage</a>
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/kundenumfragen" title="Kundenumfrage im Ristora.app Verwaltungssystem für Restaurants">Kundenumfrage</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Das Restaurantverwaltungssystem sendet Umfragen nach dem Service, sammelt Feedback, belohnt das Ausfüllen mit Gutscheinen und verwandelt zufriedene Kunden in positive Bewertungen.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/kundenumfragen" title="Kundenumfrage entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/kundenumfragen" title="Kundenumfrage entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/ki-assistent" title="KI-Assistent im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Restaurant-KI-Assistent in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/ki-assistent" title="KI-Assistent im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Restaurant-KI-Assistent in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/assistente-ai-ristorante-in-app-gestione-ristorante.jpg')}}" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/ki-assistent" title="KI-Assistent im Risto Pilot Verwaltungssystem für Restaurants">KI-
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/ki-assistent" title="KI-Assistent im Ristora.app Verwaltungssystem für Restaurants">KI-
                                                 Assistent</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Der KI-Assistent analysiert Daten, schlägt operative Maßnahmen vor und automatisiert Antworten, um dem Restaurantbetreiber zu helfen, jeden Tag besser, schneller und mit weniger Fehlern zu arbeiten.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/ki-assistent" title="Restaurant-KI-Assistent entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/ki-assistent" title="Restaurant-KI-Assistent entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
@@ -393,51 +393,51 @@ restaurant management software, restaurant software, restaurant software feature
                             <div class="grid grid-cols-12 gap-x-6">
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/kunden-und-marketing" title="Kundenverwaltung &amp; Marketing im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Kundenverwaltung &amp; Marketing in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/kunden-und-marketing" title="Kundenverwaltung &amp; Marketing im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Kundenverwaltung &amp; Marketing in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/marketing-clienti-ristorante-app-gestione-ristorante.jpg')}}" />
                                         </a>
                                         <div class="box-body">
                                             <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/kunden-und-marketing"
-                                               title="Kundenverwaltung &amp; Marketing im Risto Pilot Verwaltungssystem für Restaurants">Automatisches Kundenmarketing</a>
+                                               title="Kundenverwaltung &amp; Marketing im Ristora.app Verwaltungssystem für Restaurants">Automatisches Kundenmarketing</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Die Restaurant-App ermöglicht es dir, personalisierte Promotionen mit E-Mail-Marketing und gezielten Gutscheinen zu erstellen, um Kunden basierend auf ihren Vorlieben oder Besuchen zu binden.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/kunden-und-marketing" title="Restaurant-Kundenmarketing entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/kunden-und-marketing" title="Restaurant-Kundenmarketing entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
 {{--
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/telematische-kasse" title="Telematische Kasse und elektronischer Beleg im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Kundenverwaltung &amp; Marketing in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/telematische-kasse" title="Telematische Kasse und elektronischer Beleg im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Kundenverwaltung &amp; Marketing in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                  src="{{asset('assets/images/media/categories-home/registratore-telematico-scontrino-elettronico-app-gestione-ristorante.jpg')}}" />
                                         </a>
                                         <div class="box-body">
                                             <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/telematische-kasse"
-                                               title="Verwaltung von elektronischem Beleg und telematischer Kasse im Risto Pilot Verwaltungssystem für Restaurants">Kasse mit telematischer Kasse</a>
+                                               title="Verwaltung von elektronischem Beleg und telematischer Kasse im Ristora.app Verwaltungssystem für Restaurants">Kasse mit telematischer Kasse</a>
                                             <p class="card-text text-textmuted mb-3">
-                                                Ristopilot umfasst die Kasse mit der telematischen Kasse (gemäß den ab 2026 geltenden Vorschriften), den elektronischen Beleg, elektronische Rechnungen und das an die RT angeschlossene POS.
+                                                Ristora.app umfasst die Kasse mit der telematischen Kasse (gemäß den ab 2026 geltenden Vorschriften), den elektronischen Beleg, elektronische Rechnungen und das an die RT angeschlossene POS.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/telematische-kasse" title="Telematische Kasse und elektronischen Beleg für Restaurants entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/telematische-kasse" title="Telematische Kasse und elektronischen Beleg für Restaurants entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
 --}}
                                 <div class="xxl:col-span-4 xl:col-span-4 lg:col-span-12 md:col-span-12 col-span-12">
                                     <div class="box">
-                                        <a href="/de/funktionen/geschenkgutschein" title="Gift Card im Risto Pilot Verwaltungssystem für Restaurants">
-                                            <img alt="Gift Card in der Risto Pilot Restaurant-Suite" class="card-img-top !rounded-t"
+                                        <a href="/de/funktionen/geschenkgutschein" title="Gift Card im Ristora.app Verwaltungssystem für Restaurants">
+                                            <img alt="Gift Card in der Ristora.app Restaurant-Suite" class="card-img-top !rounded-t"
                                                 src="{{asset('assets/images/media/categories-home/gift-card-ristorante-infografica-flow-ristopilot.jpg')}}"
-                                                title="Gift Card nel gestionale per ristoranti Risto Pilot" />
+                                                title="Gift Card nel gestionale per ristoranti Ristora.app" />
                                         </a>
                                         <div class="box-body">
-                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/geschenkgutschein" title="Gift Card im Risto Pilot Verwaltungssystem für Restaurants">Gift Card</a>
+                                            <a class="font-semibold text-[0.875rem] text-dark mb-1" href="/de/funktionen/geschenkgutschein" title="Gift Card im Ristora.app Verwaltungssystem für Restaurants">Gift Card</a>
                                             <p class="card-text text-textmuted mb-3">
                                                 Das Restaurantverwaltungssystem verwaltet digitale und physische Gift Cards, ermöglicht sofortige Einnahmen und verwandelt ein Geschenk in einen sicheren Besuch im Lokal, wodurch Reservierungen und Wiederkehr erhöht werden.
                                             </p>
-                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/geschenkgutschein" title="Gift Card entdecken - Risto Pilot">Mehr erfahren</a>
+                                            <a class="ti-btn ti-btn-primary !font-medium !mb-0" href="/de/funktionen/geschenkgutschein" title="Gift Card entdecken - Ristora.app">Mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>
@@ -468,7 +468,7 @@ restaurant management software, restaurant software, restaurant software feature
                 </p>
 
                 <p class="mt-6 text-lg leading-8 text-gray-700">
-                    Risto Pilot ist eine <strong>Management-Software für Restaurants</strong>, die dafür entwickelt wurde, Ordnung zu schaffen: Reservierungen, Gastraum, Kasse, Produktion,
+                    Ristora.app ist eine <strong>Management-Software für Restaurants</strong>, die dafür entwickelt wurde, Ordnung zu schaffen: Reservierungen, Gastraum, Kasse, Produktion,
                     Marketing, Lieferanten, Personal und Analysen... alles in einem einzigen Fluss. Das Ergebnis? <strong>weniger operatives Chaos</strong>, mehr Kontrolle
                     und ein Management, das endlich „rund läuft“. 😄
                 </p>
@@ -491,7 +491,7 @@ restaurant management software, restaurant software, restaurant software feature
                 <p class="mt-6 text-base leading-7 text-gray-700">
                     Eine wirklich nützliche Anwendung muss drei praktische Anforderungen abdecken:
                     <strong>den Gastraum organisieren</strong>, <strong>die Produktion reibungslos laufen lassen</strong> und <strong>Kunden zurückbringen</strong>.
-                    Risto Pilot wurde mit genau dieser Logik entwickelt: eine vollständige, klare Suite mit Automatisierungen und integrierten Werkzeugen, die repetitive Aufgaben reduziert.
+                    Ristora.app wurde mit genau dieser Logik entwickelt: eine vollständige, klare Suite mit Automatisierungen und integrierten Werkzeugen, die repetitive Aufgaben reduziert.
                 </p>
 
                 <ul class="mt-6 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">

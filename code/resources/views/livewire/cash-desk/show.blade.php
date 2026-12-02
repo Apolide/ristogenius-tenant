@@ -2,7 +2,7 @@
 <div class="main-content">
 @include('orders.styles')
 @include('orders.workspace-styles')
-<x-orders.workspace :title="$order->fulfillment === 'dine_in' ? __('cash_desk.table').$order->table_name : $order->reference.' · '.$order->fulfillmentLabel()" icon="la-cash-register">
+<x-orders.workspace :responsive-actions="true" :title="$order->fulfillment === 'dine_in' ? __('cash_desk.table').$order->table_name : $order->reference.' · '.$order->fulfillmentLabel()" icon="la-cash-register">
     <x-slot:actions><a class="ti-btn ti-btn-light !m-0" href="{{ route('cash-desk.index') }}"><i class="las la-arrow-left" aria-hidden="true"></i> {{ __('cash_desk.cash_desk') }}</a><a class="ti-btn ti-btn-info-full !m-0" href="{{ route('cash-desk.fiscal',$order) }}"><i class="las la-file-invoice" aria-hidden="true"></i> {{ __('cash_desk.receipts_sandbox') }}</a><a class="ti-btn ti-btn-primary-full !m-0" href="{{ route('cash-desk.print',$order) }}" target="_blank" rel="noopener"><i class="las la-print" aria-hidden="true"></i> {{ __('cash_desk.bill.print_preliminary_bill') }}</a></x-slot:actions>
     <x-slot:stats>{{ $order->room_name }} · {{ ['open'=>__('cash_desk.open'),'paid'=>__('cash_desk.paid'),'cancelled'=>__('cash_desk.cancelled')][$order->status] }}</x-slot:stats>
     <x-slot:tabs>@include('orders.cash-tabs')</x-slot:tabs>

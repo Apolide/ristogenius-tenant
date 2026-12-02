@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant-Marketing: Kunden verwalten und Reservierungen steigern | Risto Pilot
+Restaurant-Marketing: Kunden verwalten und Reservierungen steigern | Ristora.app
 @endsection
 
 @section('meta_description')
-Sammeln Sie Kundendaten und erstellen Sie gezielte Marketingkampagnen, damit Ihre Gäste häufiger wiederkommen. Mit Risto Pilot verwalten Sie CRM, Kundenbindung und Werbeaktionen einfach und messbar.
+Sammeln Sie Kundendaten und erstellen Sie gezielte Marketingkampagnen, damit Ihre Gäste häufiger wiederkommen. Mit Ristora.app verwalten Sie CRM, Kundenbindung und Werbeaktionen einfach und messbar.
 @endsection
 
 @section('og_title')
-Restaurant-Marketing: Kunden verwalten und Reservierungen steigern | Risto Pilot
+Restaurant-Marketing: Kunden verwalten und Reservierungen steigern | Ristora.app
 @endsection
 
 @section('og_description')
-Sammeln Sie Kundendaten und erstellen Sie gezielte Marketingkampagnen, damit Ihre Gäste häufiger wiederkommen. Mit Risto Pilot verwalten Sie CRM, Kundenbindung und Werbeaktionen einfach und messbar.
+Sammeln Sie Kundendaten und erstellen Sie gezielte Marketingkampagnen, damit Ihre Gäste häufiger wiederkommen. Mit Ristora.app verwalten Sie CRM, Kundenbindung und Werbeaktionen einfach und messbar.
 @endsection
 
 @section('meta_keywords')
@@ -117,7 +117,7 @@ kundenverwaltung restaurant, restaurant marketing, restaurant marketing software
                 </p>
 
                 <p class="mt-6 text-lg leading-8 text-gray-700">
-                    Mit Risto Pilot arbeiten <strong>Kundenverwaltung für Restaurants</strong> und <strong>Restaurantmarketing in der App</strong> zusammen:
+                    Mit Ristora.app arbeiten <strong>Kundenverwaltung für Restaurants</strong> und <strong>Restaurantmarketing in der App</strong> zusammen:
                     Kontakte werden geordnet erfasst, Einwilligungen sind klar, und du kannst Kampagnen über <strong>E-Mail oder Telegram</strong> erstellen, <strong>Gutscheine</strong> hinzufügen, <a href="/de/funktionen/kundenumfragen" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Kundenumfrage">Umfragen nach dem Service</a> nutzen, um Reputation und Kundenbindung zu verbessern, die <strong>elektronische Treuekarte</strong> aktivieren und messen, was wirklich funktioniert.
                     Das Ergebnis? <strong>Weniger leere Tische</strong>, mehr Wiederkehrer, weniger verlorene Zeit. 😄
                 </p>
@@ -154,10 +154,10 @@ kundenverwaltung restaurant, restaurant marketing, restaurant marketing software
 
             <div class="container mt-4 text-center">
 
-                <h3 class="font-semibold mb-4">Infografik zur Funktionsweise von Kundenverwaltung und Marketing in der Risto-Pilot-App</h3>
+                <h3 class="font-semibold mb-4">Infografik zur Funktionsweise von Kundenverwaltung und Marketing in der Ristora.app-App</h3>
                 <h4 class="font-normal text-sm mb-4">Konfiguriere und nutze die Kundenreaktionen auf den automatischen Versand von Umfragen, Gutscheinen, Treuekarten und begrüße Kunden bei ihrer Rückkehr.</h4>
                 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-                    <img src="/assets/images/media/modules/gestione-clienti-marketing/gestione-clienti--e-marketing-ristoranti-con-ristopilot.jpg" alt="Funktionsweise von Kundenverwaltung und Restaurantmarketing mit Risto Pilot">
+                    <img src="/assets/images/media/modules/gestione-clienti-marketing/gestione-clienti--e-marketing-ristoranti-con-ristopilot.jpg" alt="Funktionsweise von Kundenverwaltung und Restaurantmarketing mit Ristora.app">
                 </div>
 
             </div>
@@ -175,7 +175,7 @@ kundenverwaltung restaurant, restaurant marketing, restaurant marketing software
                 </p>
 
                 <p class="mt-6 text-base leading-7 text-gray-700">
-                    Das Schöne daran ist, dass du nicht wahllos an alle sendest: Mit der <strong>Restaurant-Marketingverwaltung</strong> von Risto Pilot kannst du Kommunikation erstellen,
+                    Das Schöne daran ist, dass du nicht wahllos an alle sendest: Mit der <strong>Restaurant-Marketingverwaltung</strong> von Ristora.app kannst du Kommunikation erstellen,
                     die dank <strong>dynamischer Variablen</strong> wie handgeschrieben wirkt.
                     Das Ergebnis: ein menschlicherer Ton, eine glaubwürdigere Nachricht und eine höhere Wahrscheinlichkeit, dass der Kunde tatsächlich reserviert. 🙂
                 </p>
@@ -197,7 +197,7 @@ kundenverwaltung restaurant, restaurant marketing, restaurant marketing software
                     </h3>
                     <p class="mt-3 text-base leading-7 text-gray-700">
                         Kampagnen ohne Messung zu machen ist wie die Speisekarte zu ändern, ohne auf die Kunden zu hören.
-                        Risto Pilot enthält einen Analysebereich, der dir hilft, den Status der Kampagnen zu verstehen: wie viele Nachrichten gesendet wurden, wie viele gelesen wurden und welche Kommunikation
+                        Ristora.app enthält einen Analysebereich, der dir hilft, den Status der Kampagnen zu verstehen: wie viele Nachrichten gesendet wurden, wie viele gelesen wurden und welche Kommunikation
                         die besten Ergebnisse erzielt, sodass du <a href="/de/funktionen/statistiken" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistiken und Berichte">messen kannst, was wirklich funktioniert</a>, ohne raten zu müssen.
                     </p>
                 </div>
@@ -246,7 +246,7 @@ kundenverwaltung restaurant, restaurant marketing, restaurant marketing software
                             <!-- Immagine -->
                             <img
                                 src="/assets/images/media/modules/gestione-clienti-marketing/sondaggio-ristopilot-invito-cliente-a-compilare-sondaggio-per-clienti-e-marketing-ristorante.jpg"
-                                alt="Automatische WhatsApp-Nachricht von Risto Pilot mit Umfrageanfrage an den Kunden"
+                                alt="Automatische WhatsApp-Nachricht von Ristora.app mit Umfrageanfrage an den Kunden"
                                 class="w-80 max-w-sm h-auto object-contain"
                             />
 
@@ -278,7 +278,7 @@ kundenverwaltung restaurant, restaurant marketing, restaurant marketing software
                         <!-- Testo -->
                         <div class="md:w-7/12">
                             <p class="mt-6 text-base leading-7 text-gray-700">
-                                Die elektronische <a href="/de/funktionen/treuekarte" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Elektronische Risto-Pilot-Treuekarte">Treuekarte</a> ist das direkteste Werkzeug, um einen
+                                Die elektronische <a href="/de/funktionen/treuekarte" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Elektronische Ristora.app-Treuekarte">Treuekarte</a> ist das direkteste Werkzeug, um einen
                                 „zufriedenen“ Kunden in einen „Stammkunden“ zu verwandeln. Es geht nicht um zufällige Rabatte, sondern um einen klaren und
                                 motivierenden Mechanismus: Der Kunde sammelt Punkte und sieht, dass sich Wiederkommen lohnt. Du hingegen hast ein geordnetes
                                 und automatisiertes System, das <strong>Treue belohnt</strong>, ohne dein Leben komplizierter zu machen.
@@ -380,7 +380,7 @@ kundenverwaltung restaurant, restaurant marketing, restaurant marketing software
                     <div class="md:w-7/12">
                         <p class="mt-6 text-base leading-7 text-gray-700">
                             <strong>Kundenverwaltung für Restaurants</strong> funktioniert, wenn die Daten mühelos eingehen.
-                            Kontakte können automatisch aus der <a href="/de/funktionen/reservierungen" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Digitale Reservierungsagenda in der Risto-Pilot-App">Reservierungsverwaltung</a>, Treueprogrammen, Gutscheinen, Umfragen und Online-Formularen gesammelt werden.
+                            Kontakte können automatisch aus der <a href="/de/funktionen/reservierungen" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Digitale Reservierungsagenda in der Ristora.app-App">Reservierungsverwaltung</a>, Treueprogrammen, Gutscheinen, Umfragen und Online-Formularen gesammelt werden.
                             So wächst die Kundendatenbank auf natürliche Weise, während du einfach deine Arbeit machst: Gäste willkommen heißen und sie gut bedienen.
                         </p>
 
@@ -401,7 +401,7 @@ kundenverwaltung restaurant, restaurant marketing, restaurant marketing software
                         <!-- Immagine -->
                         <img
                             src="/assets/images/media/modules/gestione-clienti-marketing/dettaglio-lista-prenotazioni-ristorante-accettate-e-pax-per-slot-orario-del-giorno-ristopilot.jpg"
-                            alt="Detailansicht der Risto-Pilot-App für Restaurantreservierungen, Liste akzeptierter Reservierungen und Pax pro Zeitfenster"
+                            alt="Detailansicht der Ristora.app-App für Restaurantreservierungen, Liste akzeptierter Reservierungen und Pax pro Zeitfenster"
                             class="w-auto max-w-sm h-auto object-contain"
                         />
 

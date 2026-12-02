@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant reservations call center: stop missing calls | Risto Pilot
+Restaurant reservations call center: stop missing calls | Ristora.app
 @endsection
 
 @section('meta_description')
-Manage calls and reservations without chaos: Risto Pilot Call Center helps your restaurant avoid missing requests, record customer details, and coordinate tables and availability quickly and professionally.
+Manage calls and reservations without chaos: Ristora.app Call Center helps your restaurant avoid missing requests, record customer details, and coordinate tables and availability quickly and professionally.
 @endsection
 
 @section('og_title')
-Restaurant reservations call center: stop missing calls | Risto Pilot
+Restaurant reservations call center: stop missing calls | Ristora.app
 @endsection
 
 @section('og_description')
-Manage calls and reservations without chaos: Risto Pilot Call Center helps your restaurant avoid missing requests, record customer details, and coordinate tables and availability quickly and professionally.
+Manage calls and reservations without chaos: Ristora.app Call Center helps your restaurant avoid missing requests, record customer details, and coordinate tables and availability quickly and professionally.
 @endsection
 
 @section('meta_keywords')
@@ -29,7 +29,7 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
 
 @include('layouts.sidebar.landing')
 
-<div class="main-content !p-0 landing-main dark:text-defaulttextcolor/70">
+<div class="main-content ristora-public-feature !p-0 landing-main dark:text-defaulttextcolor/70">
 
     <style>
         [data-nav-layout=horizontal] .landing-body .landing-banner:before {
@@ -115,7 +115,7 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
                 </h1>
 
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-                    Discover how to intercept more customers and save time with Risto Pilot’s innovative restaurant booking system ☎️📲
+                    Discover how to intercept more customers and save time with Ristora.app’s innovative restaurant booking system ☎️📲
                 </h2>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -124,14 +124,14 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
                 </p>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
-                    With <strong>Risto Pilot</strong> you can turn the classic phone call into a modern and automatic process: <strong>Telephone Switchboard (IVR) + WhatsApp + electronic booking calendar</strong>. The result? 📌 More
+                    With <strong>Ristora.app</strong> you can turn the classic phone call into a modern and automatic process: <strong>Telephone Switchboard (IVR) + WhatsApp + electronic booking calendar</strong>. The result? 📌 More
                     requests intercepted, less time on the phone, fewer lost requests, and <a href="/en/features/bookings" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Booking Calendar">bookings</a> organized inside the app, plus useful contacts to bring customers back with <a href="/en/features/customers-management-and-marketing" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Customer Management & Marketing">targeted campaigns</a>.
                 </p>
 
                 <ul class="mt-8 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">
                     <li>✅ The customer chooses: book independently or speak with an operator</li>
                     <li>✅ Bookings, changes, and cancellations managed via WhatsApp</li>
-                    <li>✅ Notifications to the restaurant on the Risto Pilot app, WhatsApp, and/or Telegram</li>
+                    <li>✅ Notifications to the restaurant on the Ristora.app app, WhatsApp, and/or Telegram</li>
                     <li>✅ Electronic booking calendar always updated and accessible to the team</li>
                     <li>✅ Fewer no-shows and more control over covers and time slots thanks to <a href="/en/features/statistics" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistics">statistics and reports</a></li>
                 </ul>
@@ -149,13 +149,13 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
                     The point is not “making more calls.” The point is <strong>turning every call into an organized booking channel</strong>, without making everything depend on immediate availability. This is exactly
-                    where the <strong>restaurant telephone switchboard</strong> by Risto Pilot comes in.
+                    where the <strong>restaurant telephone switchboard</strong> by Ristora.app comes in.
                 </p>
             </div>
 
             <div class="mx-auto mt-10 max-w-4xl sm:mt-16">
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-                    Restaurant Booking Telephone Switchboard: how Risto Pilot’s IVR works 📞➡️📲
+                    Restaurant Booking Telephone Switchboard: how Ristora.app’s IVR works 📞➡️📲
                 </h2>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
@@ -175,7 +175,7 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
                 <div class="container mt-4 text-center">
                     <h3 class="font-semibold mb-4">Infographic showing how the Restaurant Booking Telephone Switchboard works</h3>
                     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-                        <img src="/assets/images/media/modules/centralino-telefonico-prenotazioni/ristopilot-infografica-centralino-telefonico-prenotazioni.jpg" alt="Infographic of how the Risto Pilot restaurant booking telephone switchboard works">
+                        <img src="/assets/images/media/modules/centralino-telefonico-prenotazioni/ristopilot-infografica-centralino-telefonico-prenotazioni.jpg" alt="Infographic of how the Ristora.app restaurant booking telephone switchboard works">
                     </div>
                 </div>
 
@@ -217,7 +217,7 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    With <strong>Restaurant Bookings from the Switchboard</strong> by Risto Pilot, every request ends up in the electronic booking calendar: the staff’s working tool. And the team receives notifications on the <strong>Risto Pilot app</strong>, <strong>WhatsApp</strong>, and/or <strong>Telegram</strong>, so there is no need to “stay by the phone” to understand what is happening.
+                    With <strong>Restaurant Bookings from the Switchboard</strong> by Ristora.app, every request ends up in the electronic booking calendar: the staff’s working tool. And the team receives notifications on the <strong>Ristora.app app</strong>, <strong>WhatsApp</strong>, and/or <strong>Telegram</strong>, so there is no need to “stay by the phone” to understand what is happening.
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
@@ -229,7 +229,7 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
                     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
                         <iframe
                                 src="https://www.youtube.com/embed/Ng6npCmn3wE"
-                                title="How to manage bookings with Risto Pilot"
+                                title="How to manage bookings with Ristora.app"
                                 frameborder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen
@@ -317,7 +317,7 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
                     <div class="mt-6 md:mt-0 md:w-1/3 flex justify-center">
                         <img
                             src="/assets/images/media/modules/centralino-telefonico-prenotazioni/ristopilot-whatsapp-user-prenotazione-accettata-modificabile-in-autonomia.jpg"
-                            alt="Customer-managed booking handling through Risto Pilot WhatsApp interactive messaging"
+                            alt="Customer-managed booking handling through Ristora.app WhatsApp interactive messaging"
                             class="max-w-full h-auto"
                         />
                     </div>
@@ -380,7 +380,7 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
                         </p>
 
                         <p class="mt-4 text-base leading-7 text-gray-700">
-                            With Risto Pilot, when the customer has given
+                            With Ristora.app, when the customer has given
                             <strong>authorization for marketing communications</strong>,
                             you can use that data for smart campaigns inside the app:
                         </p>
@@ -400,7 +400,7 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
                     <div class="mt-6 md:mt-0 md:w-1/3 flex justify-center">
                         <img
                             src="/assets/images/media/modules/centralino-telefonico-prenotazioni/ristopilot-centralino-telefonico-invio-messaggio-whatsapp-al-cliente-per-prenotare.jpg"
-                            alt="Restaurant Booking Telephone Switchboard by Risto Pilot sending a WhatsApp message to the customer to book"
+                            alt="Restaurant Booking Telephone Switchboard by Ristora.app sending a WhatsApp message to the customer to book"
                             class="max-w-full h-auto"
                         />
                     </div>
@@ -431,7 +431,7 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
                     <li><strong>Set up redirection</strong> to the operator (number chosen by the restaurant)</li>
                     <li><strong>Customize the WhatsApp message</strong> and the link to the booking form</li>
                     <li><strong>Configure covers and time slots</strong> to avoid overbooking with <a href="/en/features/tables-and-rooms-management" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Table and Dining Room Management">table and dining room management</a></li>
-                    <li><strong>Activate notifications</strong> on the Risto Pilot app, WhatsApp, and/or Telegram for the team</li>
+                    <li><strong>Activate notifications</strong> on the Ristora.app app, WhatsApp, and/or Telegram for the team</li>
                     <li><strong>Connect the forms</strong> also to your channels (Google, social, website) for multichannel bookings</li>
                 </ol>
 
@@ -558,7 +558,7 @@ restaurant reservations call center, restaurant phone system, restaurant call ma
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    <strong>👉 Try Risto Pilot now:</strong> available trial versions are limited.                    
+                    <strong>👉 Try Ristora.app now:</strong> available trial versions are limited.
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">

@@ -239,8 +239,15 @@ class OrderWorkflowTest extends TestCase
         foreach (['orders.index', 'cash-desk.index', 'cash-desk.history', 'kds.index'] as $route) {
             $this->get(route($route))->assertOk();
         }
-        $this->get(route('orders.show', $order))->assertOk()->assertSee('Margherita');
-        $this->get(route('cash-desk.show', $order))->assertOk()->assertSee('Registra incasso');
+        $this->get(route('cash-desk.index'))->assertOk()
+            ->assertSee('aria-label="'.__('icon_actions.legend').'"', false)
+            ->assertSee('aria-label="'.__('icon_actions.previous_day').'"', false)
+            ->assertSee('aria-label="'.__('icon_actions.next_day').'"', false);
+        $this->get(route('orders.show', $order))->assertOk()->assertSee('Margherita')
+            ->assertSee('aria-label="'.__('icon_actions.legend').'"', false);
+        $this->get(route('cash-desk.show', $order))->assertOk()->assertSee('Registra incasso')
+            ->assertSee('aria-label="'.__('icon_actions.legend').'"', false)
+            ->assertSee('aria-label="'.__('icon_actions.refresh').'"', false);
         $this->get(route('cash-desk.print', $order))->assertOk()->assertSee('Documento non fiscale');
         $this->get(route('kds.show', $this->pizza->department_id))->assertOk()->assertSee('Margherita');
     }
@@ -269,6 +276,50 @@ class OrderWorkflowTest extends TestCase
         $this->send($order);
         Livewire::test(Show::class, ['order' => $order])->set('method', 'cash')->call('pay')->assertHasNoErrors()->assertSee('Pagamento registrato');
         $this->assertSame('paid', $order->fresh()->status);
+    }
+
+    public function test_editor_moves_a_draft_item_to_an_adjacent_draft_course(): void
+    {
+        $order = $this->open();
+        $this->add($order);
+        $item = $order->items()->first();
+        $this->service->addCourse($order->id);
+        $target = $order->courses()->get()->last();
+
+        Livewire::test(Editor::class, ['order' => $order])
+            ->assertSeeHtml('<span class="manage-icon-label">'.__('icon_actions.next_course').'</span>')
+            ->call('moveItem', $item->id, $target->id)
+            ->assertHasNoErrors()
+            ->assertSeeHtml('<span class="manage-icon-label">'.__('icon_actions.previous_course').'</span>');
+
+        $this->assertSame($target->id, $item->fresh()->order_course_id);
+        $this->assertDatabaseHas('order_events', [
+            'order_id' => $order->id,
+            'action' => 'item_moved',
+        ]);
+    }
+
+    public function test_editor_removes_empty_courses_and_renumbers_the_remaining_course(): void
+    {
+        $order = $this->open();
+        $this->add($order);
+        $this->service->addCourse($order->id);
+        $this->service->addCourse($order->id);
+        $courses = $order->courses()->get();
+        $first = $courses->get(0);
+        $second = $courses->get(1);
+        $third = $courses->get(2);
+        $item = $order->items()->first();
+        $this->service->moveItem($order->id, $item->id, $third->id);
+
+        Livewire::test(Editor::class, ['order' => $order])
+            ->call('removeCourse', $first->id)->assertHasNoErrors()
+            ->call('removeCourse', $second->id)->assertHasNoErrors();
+
+        $this->assertSame(1, $order->courses()->count());
+        $this->assertSame(1, $third->fresh()->number);
+        $this->assertSame($third->id, $item->fresh()->order_course_id);
+        $this->assertSame(2, $order->events()->where('action', 'course_removed')->count());
     }
 
     public function test_room_calendar_navigation_keeps_open_orders_visible(): void

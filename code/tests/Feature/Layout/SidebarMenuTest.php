@@ -27,14 +27,29 @@ class SidebarMenuTest extends TestCase
 
         $html = (string) $this->actingAs($admin)->view('layouts.sidebar.base');
 
+        $this->assertStringContainsString('/assets/ristora/logos/logo-primary.svg', $html);
+        $this->assertStringContainsString('/assets/ristora/logos/logo-on-dark.svg', $html);
+        $this->assertStringContainsString('aria-label="Ristora.app"', $html);
+
         foreach ([
-            '/manage/bookings', '/manage/personnel', '/manage/personnel/permissions',
-            '/manage/users/calendar', '/admin/calendar', '/manage/customers',
-            '/manage/contacts', '/leads', '/manage/leads', '/manage/users',
+            '/manage/bookings', 
+            '/manage/personnel', 
+            '/manage/personnel/permissions',
+            // TODO uncomment CALENDAR from admin.blade.php sidebar
+            // '/manage/users/calendar', 
+            // '/admin/calendar', 
+            '/manage/customers',
+            // TODO uncomment CRM from admin.blade.php sidebar
+            // '/manage/contacts', 
+            // '/leads', 
+            // '/manage/leads', 
+            // '/manage/users',
             route('settings.index'), route('profile.edit'),
             route('settings.message-channel-cases'), route('settings.messages'),
             route('settings.departments'), route('settings.rooms'),
-            route('settings.room-tables'), '/settings/tracking',
+            route('settings.room-tables'), 
+            // TODO uncomment TRACKING from admin.blade.php sidebar
+            // '/settings/tracking',
         ] as $link) {
             $this->assertStringContainsString('href="'.$link.'"', $html);
         }

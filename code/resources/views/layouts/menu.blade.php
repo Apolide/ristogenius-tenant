@@ -8,9 +8,9 @@
     <title>Ristopilot Bin Telegram Operator</title>
     {{-- <meta name="description" content="A Tailwind CSS admin template is a pre-designed web page for an admin dashboard. Optimizing it for SEO includes using meta descriptions and ensuring it's responsive and fast-loading.">
     <meta name="keywords" content="dashboard,admin dashboard,template dashboard,html,html dashboard,admin dashboard template,admin template,tailwind ui,admin panel,html and css,html admin template,tailwind framework,html css javascript,tailwind css dashboard,dashboard html css,admin,template admin panel,dashboard html template"> --}}
-    <meta property="og:image" content="https://ristopilot.com/assets/images/brand-logos/ristopilot.jpg">
+    <meta property="og:image" content="{{ url('/assets/ristora/icons/pwa-icon-1024.png') }}">
     <!-- Favicon -->
-    <link rel="shortcut icon" href="/assets/images/brand-logos/favicon.ico">
+    <link rel="shortcut icon" sizes="32x32" href="/assets/ristora/icons/favicon-32.png">
 
     <!-- Main JS -->
     <script src="/assets/js/main.js"></script>
@@ -90,7 +90,7 @@
         
         
         <!-- Footer Start -->
-        @include('layouts.footer.base')
+        {{-- @include('layouts.footer.base') --}}
         <!-- Footer End -->
 
     </div>

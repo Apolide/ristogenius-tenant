@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Takeaway ristorante: gestisci asporto e consegna con precisione | Risto Pilot
+Takeaway ristorante: gestisci asporto e consegna con precisione | Ristora.app
 @endsection
 
 @section('meta_description')
-Gestisci takeaway e asporto in modo ordinato: ricevi ordini, organizza tempi e preparazioni e riduci errori. Con Risto Pilot gestisci il flusso ordini senza stress e migliori il servizio anche nelle ore di punta.
+Gestisci takeaway e asporto in modo ordinato: ricevi ordini, organizza tempi e preparazioni e riduci errori. Con Ristora.app gestisci il flusso ordini senza stress e migliori il servizio anche nelle ore di punta.
 @endsection
 
 @section('og_title')
-Takeaway ristorante: gestisci asporto e consegna con precisione | Risto Pilot
+Takeaway ristorante: gestisci asporto e consegna con precisione | Ristora.app
 @endsection
 
 @section('og_description')
-Gestisci takeaway e asporto in modo ordinato: ricevi ordini, organizza tempi e preparazioni e riduci errori. Con Risto Pilot gestisci il flusso ordini senza stress e migliori il servizio anche nelle ore di punta.
+Gestisci takeaway e asporto in modo ordinato: ricevi ordini, organizza tempi e preparazioni e riduci errori. Con Ristora.app gestisci il flusso ordini senza stress e migliori il servizio anche nelle ore di punta.
 @endsection
 
 @section('meta_keywords')
@@ -107,11 +107,11 @@ takeaway ristorante, gestione takeaway ristorante, gestione asporto ristorante, 
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-            Scopri quanto è facile gestire gli ordini online, asporto o consegne a domicilio in autonomia con Risto Pilot 🛵📦
+            Scopri quanto è facile gestire gli ordini online, asporto o consegne a domicilio in autonomia con Ristora.app 🛵📦
         </h2>
         <p class="mt-4 text-lg leading-8 text-gray-700">
           Se il <strong>Takeaway ristorante</strong> oggi è diventato una seconda sala, serve un sistema che non aggiunga caos.
-          Con Risto Pilot puoi gestire <strong>asporto ristorante</strong>, <strong>consegne a domicilio ristorante</strong> e
+          Con Ristora.app puoi gestire <strong>asporto ristorante</strong>, <strong>consegne a domicilio ristorante</strong> e
           <strong>ordini takeaway</strong> con regole chiare, tempi sotto controllo e un flusso integrato con <a href="/comande-e-cassa-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Comande e Cassa">Comande e Cassa</a>.
         </p>
 
@@ -227,7 +227,7 @@ takeaway ristorante, gestione takeaway ristorante, gestione asporto ristorante, 
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Il punto non è “avere il takeaway”. Il punto è <strong>gestirlo bene</strong>.
-          Con Risto Pilot imposti le regole del servizio e poi lavori con una routine semplice:
+          Con Ristora.app imposti le regole del servizio e poi lavori con una routine semplice:
           gli ordini entrano, lo staff li prepara, la cassa li gestisce, e tu hai tutto tracciato.
         </p>
 
@@ -270,7 +270,7 @@ takeaway ristorante, gestione takeaway ristorante, gestione asporto ristorante, 
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           La differenza tra “takeaway che funziona” e “takeaway che ti mangia vivo” sta nelle regole.
-          Risto Pilot ti permette di configurare le impostazioni in modo pratico, così la tua giornata resta prevedibile.
+          Ristora.app ti permette di configurare le impostazioni in modo pratico, così la tua giornata resta prevedibile.
         </p>
 
         <div class="mt-8 rounded-2xl border border-gray-200 bg-gray-50 p-6">
@@ -300,7 +300,7 @@ takeaway ristorante, gestione takeaway ristorante, gestione asporto ristorante, 
 
       <div class="container mt-4 text-center">
           <h3 class="font-semibold mb-4">Takeaway Ottimizzazione Ordini</h3>
-          <h4 class="font-normal text-sm mb-4">Con l'asporto ristopilot riesci a gestire con facilità ordini provenienti da diverse fonti e a comunicare correttamente allo staff e al cliente lo stato dell'ordine.</h4>
+          <h4 class="font-normal text-sm mb-4">Con l'asporto Ristora.app riesci a gestire con facilità ordini provenienti da diverse fonti e a comunicare correttamente allo staff e al cliente lo stato dell'ordine.</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
               <img src="assets/images/media/modules/takeaway/takeaway-ristorante-ottimizzazione-ordini-ristopilot-infografica.jpg">
           </div>
@@ -314,7 +314,7 @@ takeaway ristorante, gestione takeaway ristorante, gestione asporto ristorante, 
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Alcuni clienti vogliono pagare subito. Altri preferiscono pagare alla consegna o al ritiro.
-          Con Risto Pilot puoi gestire entrambe le modalità: <strong>pagamento con carta online</strong> oppure <strong>pagamento in contanti</strong> e quando chiudi l’ordine, se serve, generi anche il documento fiscale corretto con il <a href="/registratore-telematico" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Registratore Telematico">Registratore Telematico</a>.
+          Con Ristora.app puoi gestire entrambe le modalità: <strong>pagamento con carta online</strong> oppure <strong>pagamento in contanti</strong> e quando chiudi l’ordine, se serve, generi anche il documento fiscale corretto con il <a href="/registratore-telematico" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Registratore Telematico">Registratore Telematico</a>.
         </p>
 
         <p class="mt-4 text-base leading-7 text-gray-700">
@@ -330,7 +330,7 @@ takeaway ristorante, gestione takeaway ristorante, gestione asporto ristorante, 
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Quando l’ordine entra, deve diventare operativo in pochi secondi.
-          Risto Pilot mantiene il flusso ordinato: il <strong>takeaway ristorante</strong> non vive “fuori” dal gestionale,
+          Ristora.app mantiene il flusso ordinato: il <strong>takeaway ristorante</strong> non vive “fuori” dal gestionale,
           ma dentro la stessa logica con cui gestisci servizio, reparti e incasso.
         </p>
 
@@ -403,7 +403,7 @@ takeaway ristorante, gestione takeaway ristorante, gestione asporto ristorante, 
       <!-- SEZIONE: In sintesi -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          Takeaway ristorante con Risto Pilot: in sintesi
+          Takeaway ristorante con Ristora.app: in sintesi
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">

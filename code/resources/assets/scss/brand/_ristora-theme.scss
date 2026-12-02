@@ -1,0 +1,329 @@
+// The adapter is deliberately scoped to platform-owned UI. Tenant public
+// forms and digital menus keep their own --tenant-form-* / menu palettes.
+.landing-body,
+.ristora-manage,
+.ristora-auth {
+  --primary: 11 94 102;
+  --primary-rgb: 11, 94, 102;
+  --body-bg: 246 250 249;
+  --light: 240 247 245;
+  --default-text-color: 32 54 56;
+  --default-border: 220 233 230;
+  --default-background: 240, 247, 245;
+  --custom-bg-color: 246 250 249;
+  --bootstrap-card-border: 220 233 230;
+  --list-hover-focus-bg: 240 247 245;
+  --text-muted: 98 120 121;
+  --input-border: 220 233 230;
+  --success: 22 122 97;
+  --warning: 154 104 13;
+  --danger: 182 62 73;
+  --info: 36 102 165;
+  color: var(--rs-text);
+  background: var(--rs-canvas);
+  font-family: var(--rs-font-body);
+}
+
+.dark .landing-body,
+.dark .ristora-manage,
+.dark .ristora-auth {
+  --body-bg: 14 32 36;
+  --dark-bg: 20 43 48;
+  --light: 24 55 59;
+  --default-text-color: 231 243 239;
+  --default-border: 49 80 86;
+  --default-background: 20, 43, 48;
+  --custom-bg-color: 14 32 36;
+  --bootstrap-card-border: 49 80 86;
+  --list-hover-focus-bg: 24 55 59;
+  --text-muted: 173 195 191;
+  --input-border: 49 80 86;
+  --form-control-bg: 20, 43, 48;
+}
+
+.landing-body :is(h1, h2, h3, h4, h5, h6),
+.ristora-manage :is(h1, h2, h3, h4, h5, h6),
+.ristora-auth :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--rs-font-heading);
+  letter-spacing: -0.025em;
+}
+
+.landing-body :is(a, button, input, select, textarea):focus-visible,
+.ristora-manage :is(a, button, input, select, textarea):focus-visible,
+.ristora-auth :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--rs-focus) 45%, transparent);
+  outline-offset: 3px;
+}
+
+.landing-body :is(.ti-btn-primary, .ti-btn-primary-full),
+.ristora-manage :is(.ti-btn-primary, .ti-btn-primary-full),
+.ristora-auth :is(.ti-btn-primary, .ti-btn-primary-full) {
+  border-color: var(--rs-primary);
+  border-radius: var(--rs-radius-sm);
+  background: var(--rs-primary);
+  color: var(--rs-primary-contrast);
+}
+
+.landing-body :is(.ti-btn-primary, .ti-btn-primary-full):hover,
+.ristora-manage :is(.ti-btn-primary, .ti-btn-primary-full):hover,
+.ristora-auth :is(.ti-btn-primary, .ti-btn-primary-full):hover {
+  border-color: var(--rs-primary-hover);
+  background: var(--rs-primary-hover);
+}
+
+.landing-body :is(.box, .card),
+.ristora-manage :is(.box, .card) {
+  border: 1px solid var(--rs-border);
+  border-radius: var(--rs-radius-card);
+  background-color: var(--rs-surface);
+  box-shadow: var(--rs-shadow-card);
+}
+
+/* Public marketing shell */
+.landing-body {
+  min-height: 100%;
+  background-color: var(--rs-canvas);
+}
+
+.landing-body .landing-page-wrapper {
+  background: var(--rs-canvas);
+}
+
+.landing-body .app-header,
+.landing-body .app-sidebar {
+  border-color: var(--rs-border);
+  background: color-mix(in srgb, var(--rs-surface) 94%, transparent);
+  box-shadow: 0 8px 30px rgba(7, 57, 57, 0.07);
+  backdrop-filter: blur(16px);
+}
+
+.landing-body .side-menu__item,
+.landing-body .side-menu__label {
+  color: var(--rs-text);
+  font-weight: 600;
+}
+
+.landing-body .side-menu__item:hover,
+.landing-body .side-menu__item.active {
+  color: var(--rs-primary);
+}
+
+.landing-body select {
+  border-color: var(--rs-border);
+  border-radius: var(--rs-radius-sm);
+  background-color: var(--rs-surface);
+  color: var(--rs-text);
+}
+
+[data-nav-layout="horizontal"] .landing-body .landing-banner::before {
+  background: linear-gradient(110deg, rgba(6, 54, 61, 0.94), rgba(11, 94, 102, 0.75) 58%, rgba(46, 196, 166, 0.3)) !important;
+}
+
+.landing-body .landing-banner-heading {
+  max-width: 58rem;
+  margin-inline: auto;
+  font-family: var(--rs-font-heading);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.landing-body .section-bg,
+.landing-body section[class~="bg-white"] {
+  background-color: var(--rs-canvas) !important;
+}
+
+.landing-body .landing-section-heading {
+  color: var(--rs-primary) !important;
+}
+
+.landing-body .main-content > section:not(.landing-banner) {
+  color: var(--rs-text);
+}
+
+.landing-body .main-content > section :is([class~="text-gray-900"], [class~="text-dark"]) {
+  color: var(--rs-text) !important;
+}
+
+.landing-body .main-content > section :is([class~="text-gray-500"], [class~="text-gray-700"], [class~="text-textmuted"]) {
+  color: var(--rs-muted) !important;
+}
+
+.landing-body .main-features,
+.landing-body .feature-card {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.landing-body .main-features:hover,
+.landing-body .feature-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--rs-primary) 34%, var(--rs-border));
+  box-shadow: var(--rs-shadow-float);
+}
+
+.landing-body .badge {
+  border-radius: var(--rs-radius-sm);
+}
+
+.landing-body .scrollToTop {
+  background: var(--rs-primary);
+  color: var(--rs-primary-contrast);
+}
+
+/* Management shell */
+.ristora-manage .page,
+.ristora-manage .main-content {
+  background-color: var(--rs-canvas);
+}
+
+.ristora-manage .app-header,
+.ristora-manage .main-header {
+  border-color: var(--rs-border);
+  background: color-mix(in srgb, var(--rs-surface) 95%, transparent);
+  box-shadow: 0 4px 24px rgba(7, 57, 57, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+.ristora-manage .app-sidebar,
+.ristora-manage .main-sidebar-header,
+.ristora-manage .main-sidebar {
+  border-color: var(--rs-border);
+  background: var(--rs-surface);
+}
+
+.ristora-manage .app-sidebar :is(.side-menu__item, .side-menu__label, .category-name, .side-menu__angle) {
+  color: var(--rs-muted);
+}
+
+.ristora-manage .app-sidebar .side-menu__item:hover,
+.ristora-manage .app-sidebar .side-menu__item.active,
+.ristora-manage .app-sidebar .slide.open > .side-menu__item {
+  border-radius: var(--rs-radius-sm);
+  background: var(--rs-mint-100);
+  color: var(--rs-brand-700);
+}
+
+.ristora-manage .app-sidebar .side-menu__item.active {
+  background-color: color-mix(in srgb, var(--rs-aqua-500) 17%, var(--rs-surface)) !important;
+  font-weight: 700;
+
+  &::before {
+    display: none;
+  }
+}
+
+.ristora-manage .app-sidebar :is(.simplebar-content, .simplebar-content-wrapper) {
+  background: var(--rs-surface);
+}
+
+.dark .ristora-manage .app-sidebar,
+.dark .ristora-manage .main-sidebar-header,
+.dark .ristora-manage .main-sidebar {
+  border-color: var(--rs-border);
+  background: #0a1a1e;
+}
+
+.dark .ristora-manage .app-sidebar :is(.simplebar-content, .simplebar-content-wrapper) {
+  background: #0a1a1e;
+}
+
+.dark .ristora-manage .app-sidebar :is(.side-menu__item, .side-menu__label, .category-name, .side-menu__angle) {
+  color: rgba(231, 243, 239, 0.78);
+}
+
+.dark .ristora-manage .app-sidebar .side-menu__item:hover,
+.dark .ristora-manage .app-sidebar .side-menu__item.active,
+.dark .ristora-manage .app-sidebar .slide.open > .side-menu__item {
+  background: rgba(109, 221, 198, 0.13);
+  color: #fff;
+}
+
+.dark .ristora-manage .app-sidebar .side-menu__item.active {
+  background-color: rgba(109, 221, 198, 0.22) !important;
+  color: #fff !important;
+
+  .side-menu__label {
+    color: inherit !important;
+  }
+}
+
+.dark .ristora-manage .profile-logo-input::file-selector-button {
+  color-scheme: light;
+  color: #000;
+}
+
+.ristora-manage :is(.form-control, .form-select) {
+  border-color: var(--rs-border);
+  border-radius: var(--rs-radius-sm);
+  background-color: var(--rs-surface);
+  color: var(--rs-text);
+}
+
+.ristora-manage :is(.box-header, .box-body) {
+  border-color: var(--rs-border);
+}
+
+.ristora-manage .page-title {
+  color: var(--rs-text);
+  font-weight: 800;
+}
+
+.ristora-manage .table-responsive {
+  border-radius: var(--rs-radius-md);
+}
+
+.ristora-manage table thead {
+  background: var(--rs-surface-soft);
+}
+
+.ristora-manage table :is(th, td) {
+  border-color: var(--rs-border);
+}
+
+.ristora-manage .ristora-statistics-filters {
+  border-top: 4px solid var(--rs-accent);
+}
+
+.ristora-manage .ristora-statistics-chart .box-header {
+  background: linear-gradient(90deg, var(--rs-mint-50), transparent);
+}
+
+.dark .ristora-manage .ristora-statistics-chart .box-header {
+  background: linear-gradient(90deg, var(--rs-surface-soft), transparent);
+}
+
+.ristora-manage .scrollToTop {
+  background: var(--rs-primary);
+  color: var(--rs-primary-contrast);
+}
+
+/* Authentication */
+.ristora-auth {
+  background: radial-gradient(circle at top right, var(--rs-mint-100), transparent 35%), var(--rs-canvas);
+}
+
+.ristora-auth .box,
+.ristora-auth .card {
+  border: 1px solid var(--rs-border);
+  border-radius: var(--rs-radius-card);
+  box-shadow: var(--rs-shadow-card);
+}
+
+@media (max-width: 767px) {
+  .landing-body .landing-banner-heading {
+    font-size: clamp(2rem, 10vw, 3.25rem);
+    line-height: 1.05;
+  }
+
+  .landing-body .section {
+    padding-inline: 0;
+  }
+
+  .landing-body .main-content > section [class~="container"],
+  .landing-body .main-content > section > [class~="mx-auto"] {
+    padding-inline: 1rem;
+  }
+
+  .ristora-manage :is(.box, .card) {
+    border-radius: var(--rs-radius-md);
+  }
+}

@@ -9,8 +9,8 @@
             <div class="header-element">
                 <div class="horizontal-logo">
                     <a href="{{ $landingHomeUrl }}" class="header-logo">
-                        <img src="/assets/images/brand-logos/toggle-logo.png" alt="logo" class="toggle-logo">
-                        <img src="/assets/images/brand-logos/toggle-dark.png" alt="logo" class="toggle-dark">
+                        <img src="/assets/ristora/logos/symbol-primary.svg" alt="Ristora.app" class="toggle-logo">
+                        <img src="/assets/ristora/logos/symbol-on-dark.svg" alt="Ristora.app" class="toggle-dark">
                     </a>
                 </div>
             </div>
@@ -67,8 +67,8 @@
             <nav class="main-menu-container nav nav-pills flex-column sub-open">
                 <div class="landing-logo-container my-auto hidden lg:block">
                     <div class="responsive-logo">
-                        <a class="responsive-logo-light" href="{{ $landingHomeUrl }}" aria-label="Brand"><img src="/assets/images/brand-logos/desktop-logo.png" alt="logo"></a>
-                        <a class="responsive-logo-dark" href="{{ $landingHomeUrl }}" aria-label="Brand"><img src="/assets/images/brand-logos/desktop-full-white.png" alt="logo"></a>
+                        <a class="responsive-logo-light" href="{{ $landingHomeUrl }}" aria-label="Ristora.app"><img src="/assets/ristora/logos/logo-primary.svg" alt="Ristora.app"></a>
+                        <a class="responsive-logo-dark" href="{{ $landingHomeUrl }}" aria-label="Ristora.app"><img src="/assets/ristora/logos/logo-on-dark.svg" alt="Ristora.app"></a>
                     </div>
                 </div>
                 <div class="slide-left hidden" id="slide-left">

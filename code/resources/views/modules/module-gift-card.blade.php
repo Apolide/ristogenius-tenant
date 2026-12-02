@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Gift card ristorante: incassi anticipati e clienti che tornano | Risto Pilot
+Gift card ristorante: incassi anticipati e clienti che tornano | Ristora.app
 @endsection
 
 @section('meta_description')
-Attiva le Gift Card per il tuo ristorante con Risto Pilot: vendi online o in cassa, incassa subito e porta nuovi clienti al tavolo. Gestione semplice del credito, utilizzo fluido in cassa e più prenotazioni nel tempo.
+Attiva le Gift Card per il tuo ristorante con Ristora.app: vendi online o in cassa, incassa subito e porta nuovi clienti al tavolo. Gestione semplice del credito, utilizzo fluido in cassa e più prenotazioni nel tempo.
 @endsection
 
 @section('og_title')
-Gift card ristorante: incassi anticipati e clienti che tornano | Risto Pilot
+Gift card ristorante: incassi anticipati e clienti che tornano | Ristora.app
 @endsection
 
 @section('og_description')
-Con le Gift Card Risto Pilot trasformi un regalo in una visita sicura al tuo ristorante. Vendita online o in cassa, credito sempre tracciato e più clienti predisposti_attach spendere e tornare.
+Con le Gift Card Ristora.app trasformi un regalo in una visita sicura al tuo ristorante. Vendita online o in cassa, credito sempre tracciato e più clienti predisposti_attach spendere e tornare.
 @endsection
 
 @section('meta_keywords')
@@ -104,7 +104,7 @@ gift card ristorante, buoni regalo ristorante, gift card ristoranti digitali, in
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Con RistoPilot crei una <strong>gift card elettronica</strong> che porta nuovi ospiti, anticipa cassa e ti aiuta
+          Con Ristora crei una <strong>gift card elettronica</strong> che porta nuovi ospiti, anticipa cassa e ti aiuta
           a riempire il locale nei momenti giusti, senza impazzire tra screenshot, codici sparsi e “te lo giro quando lo trovo”.
         </p>
 
@@ -168,7 +168,7 @@ gift card ristorante, buoni regalo ristorante, gift card ristoranti digitali, in
 
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Gift Card elettronica di Risto Pilot</h3>
+          <h3 class="font-semibold mb-4">Gift Card elettronica di Ristora.app</h3>
           <h4 class="font-normal text-sm mb-4">La carta regalo elettronica potrà essere acquistata e pagata direttamente dai clienti: incasserai subito per ricevere successivamente nuovi clienti.</h4>
           <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
               <img src="assets/images/media/modules/gift-card/gift-card-ristorante-infografica-flow-ristopilot.jpg">
@@ -183,7 +183,7 @@ gift card ristorante, buoni regalo ristorante, gift card ristoranti digitali, in
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Dopo l’acquisto, la <strong>gift card elettronica</strong> deve essere chiara e “a prova di distrazione”.
-          Per questo RistoPilot invia automaticamente le comunicazioni fondamentali su WhatsApp:
+          Per questo Ristora invia automaticamente le comunicazioni fondamentali su WhatsApp:
           <strong>conferma</strong>, <strong>buono pronto</strong>, <strong>link sempre recuperabile</strong>.
         </p>
 
@@ -219,7 +219,7 @@ gift card ristorante, buoni regalo ristorante, gift card ristoranti digitali, in
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Quando il destinatario arriva nel tuo ristorante, la <strong>Gift Card per ristorante</strong> deve essere
-          facile da verificare e da chiudere correttamente. Nel gestionale RistoPilot la gift card è tracciata,
+          facile da verificare e da chiudere correttamente. Nel gestionale Ristora la gift card è tracciata,
           con stato e dettagli, così sai sempre se è disponibile o già utilizzata.
         </p>
 
@@ -279,7 +279,7 @@ gift card ristorante, buoni regalo ristorante, gift card ristoranti digitali, in
       <!-- IN SINTESI -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          Gift Card ristorante: in sintesi, cosa ottieni con RistoPilot ✅
+          Gift Card ristorante: in sintesi, cosa ottieni con Ristora ✅
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">

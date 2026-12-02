@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Assistente AI per ristorante: analisi e supporto in 1 click | Risto Pilot
+Assistente AI per ristorante: analisi e supporto in 1 click | Ristora.app
 @endsection
 
 @section('meta_description')
-Un assistente AI pensato per la ristorazione: ti aiuta a organizzare attività, ridurre errori e velocizzare la gestione del locale. Con Risto Pilot trasformi dati e operazioni in azioni pratiche, senza complicazioni.
+Un assistente AI pensato per la ristorazione: ti aiuta a organizzare attività, ridurre errori e velocizzare la gestione del locale. Con Ristora.app trasformi dati e operazioni in azioni pratiche, senza complicazioni.
 @endsection
 
 @section('og_title')
-Assistente AI per ristorante: analisi e supporto in 1 click | Risto Pilot
+Assistente AI per ristorante: analisi e supporto in 1 click | Ristora.app
 @endsection
 
 @section('og_description')
-Un assistente AI pensato per la ristorazione: ti aiuta a organizzare attività, ridurre errori e velocizzare la gestione del locale. Con Risto Pilot trasformi dati e operazioni in azioni pratiche, senza complicazioni.
+Un assistente AI pensato per la ristorazione: ti aiuta a organizzare attività, ridurre errori e velocizzare la gestione del locale. Con Ristora.app trasformi dati e operazioni in azioni pratiche, senza complicazioni.
 @endsection
 
 @section('meta_keywords')
@@ -69,7 +69,7 @@ assistente ai ristorante, ai per ristoranti, assistente ai gestione ristorante, 
                                 Assistente AI ristorante: analisi e reportistica in pochi secondi
                             </p>
                             <div class="fs-16 mb-1 text-fixed-white op-7">
-                                I dati del gestionale diventano report chiari e pronti da usare. Fai una domanda (anche vocale) e Risto Pilot analizza clienti, prenotazioni, personale, ordini e magazzino.
+                                I dati del gestionale diventano report chiari e pronti da usare. Fai una domanda (anche vocale) e Ristora.app analizza clienti, prenotazioni, personale, ordini e magazzino.
                             </div>
                             <div class="fs-16 mb-5 text-fixed-white op-7">
                                 <strong>Risultato? Meno tempo sui numeri, più controllo sul ristorante e decisioni più rapide.</strong>
@@ -106,11 +106,11 @@ assistente ai ristorante, ai per ristoranti, assistente ai gestione ristorante, 
             <div class="mx-auto max-w-3xl">
 
                 <h1 class="text-3xl font-semibold tracking-tight text-gray-900 md:text-4xl">
-                    Assistente AI nell'app Risto Pilot
+                    Assistente AI nell'app Ristora.app
                 </h1>
 
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-                    Scopri come ottenere supporto, reportistica e analisi dei dati con l'ausilio dell'intelligenza artificiale su app Risto Pilot 🤖📊
+                    Scopri come ottenere supporto, reportistica e analisi dei dati con l'ausilio dell'intelligenza artificiale su app Ristora.app 🤖📊
                 </h2>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -121,7 +121,7 @@ assistente ai ristorante, ai per ristoranti, assistente ai gestione ristorante, 
                 </p>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
-                    <strong>AI Risto Pilot</strong> nasce per questo: fai una domanda (scritta o vocale) e l’assistente AI interroga i dati del tuo ristorante,
+                    <strong>AI Ristora.app</strong> nasce per questo: fai una domanda (scritta o vocale) e l’assistente AI interroga i dati del tuo ristorante,
                     creando <a href="/statistiche" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="statistiche e report">statistiche e report</a> dinamici, in modo rapido e leggibile. Risultato? Meno “ore di fogli”, più controllo.
                 </p>
 
@@ -154,7 +154,7 @@ assistente ai ristorante, ai per ristoranti, assistente ai gestione ristorante, 
 
 
             <div class="container mt-4 text-center">
-                <h3 class="font-semibold mb-4">Assistenti di Intelligenza Artificiale nel gestionale Risto Pilot</h3>
+                <h3 class="font-semibold mb-4">Assistenti di Intelligenza Artificiale nel gestionale Ristora.app</h3>
                 <h4 class="font-normal text-sm mb-4">Ottieni reportistica, analisi, suggerimenti sul tuo ristorante semplicemente attraverso una richiesta vocale o un messaggio.</h4>
                 <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
                     <img src="assets/images/media/modules/assistente-ai/assistente-ai-gestione-ristoranti-infografica-reportistica-ai.jpg">
@@ -164,7 +164,7 @@ assistente ai ristorante, ai per ristoranti, assistente ai gestione ristorante, 
             <!-- COME FUNZIONA -->
             <div class="mx-auto mt-10 max-w-4xl sm:mt-16">
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-                    Come funziona AI Risto Pilot (senza tecnicismi) 🎙️🧠
+                    Come funziona AI Ristora.app (senza tecnicismi) 🎙️🧠
                 </h2>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
@@ -199,7 +199,7 @@ assistente ai ristorante, ai per ristoranti, assistente ai gestione ristorante, 
             <!-- COSA PUOI ANALIZZARE -->
             <div class="mx-auto mt-10 sm:mt-16">
                 <h2 class="mx-auto max-w-4xl text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-                    Cosa può analizzare AI Risto Pilot per il tuo ristorante 📊🍽️
+                    Cosa può analizzare AI Ristora.app per il tuo ristorante 📊🍽️
                 </h2>
 
                 <p class="mx-auto mt-6 max-w-4xl text-base leading-7 text-gray-700">
@@ -226,7 +226,7 @@ assistente ai ristorante, ai per ristoranti, assistente ai gestione ristorante, 
 
                     <div class="p-6">
                         <h3 class="text-lg font-semibold text-gray-900">
-                            Analisi dei dati con l'aiuto dell'IA Risto Pilot: clienti e comportamento (anagrafica, presenze, no-show, ordini) 👥
+                            Analisi dei dati con l'aiuto dell'IA Ristora.app: clienti e comportamento (anagrafica, presenze, no-show, ordini) 👥
                         </h3>
                         <p class="mt-3 text-base leading-7 text-gray-700">
                             Se nel gestionale hai un’anagrafica clienti con storico prenotazioni, presenze, no-show e ordini (anche da QR),
@@ -313,7 +313,7 @@ assistente ai ristorante, ai per ristoranti, assistente ai gestione ristorante, 
 
 
             <div class="container mt-4 text-center">
-                <h3 class="font-semibold mb-4">Assistenti AI Risto Pilot in app</h3>
+                <h3 class="font-semibold mb-4">Assistenti AI Ristora.app in app</h3>
                 <h4 class="font-normal text-sm mb-4">Interroga l'IA sui dati del tuo gestionale per ottenere informazioni, report e analisi immediate utili a prendere subito decisioni.</h4>
                 <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
                     <img src="assets/images/media/modules/assistente-ai/assistente-ai-reportistica-analisi-gestione-ristoranti-infografica.jpg">

@@ -1,0 +1,122 @@
+<pre><font color="#4E9A06"><b>toni@toni-ThinkPad-T14-Gen-1</b></font>:<font color="#3667A6"><b>~/Projects/ristopilot/saas-infra/ristopilot-tenant</b></font>$ git diff code/tests/Feature/PublicLandingPagesTest.php
+<b>diff --git a/code/tests/Feature/PublicLandingPagesTest.php b/code/tests/Feature/PublicLandingPagesTest.php</b>
+<b>index 43e2e50f..494e68a2 100644</b>
+<b>--- a/code/tests/Feature/PublicLandingPagesTest.php</b>
+<b>+++ b/code/tests/Feature/PublicLandingPagesTest.php</b>
+<font color="#06989A">@@ -8,92 +8,51 @@</font>
+ class PublicLandingPagesTest extends TestCase
+ {
+     #[DataProvider(&apos;homepages&apos;)]
+<font color="#CC1A12">-    public function test_localized_homepages_are_available(</font>
+<font color="#4E9A06">+    public function test_temporary_localized_homepages_are_available(</font>
+         string $uri,
+         string $view,
+<font color="#CC1A12">-        string $locale,</font>
+<font color="#4E9A06">+        string $htmlLocale,</font>
+         string $expectedText,
+     ): void {
+         $this-&gt;get($uri)
+             -&gt;assertOk()
+             -&gt;assertViewIs($view)
+<font color="#CC1A12">-            -&gt;assertSee(&apos;lang=&quot;&apos;.$locale.&apos;&quot;&apos;, false)</font>
+<font color="#CC1A12">-            -&gt;assertSee(&apos;id=&quot;locale&quot;&apos;, false)</font>
+<font color="#4E9A06">+            -&gt;assertSee(&apos;lang=&quot;&apos;.$htmlLocale.&apos;&quot;&apos;, false)</font>
+             -&gt;assertSee(&apos;/assets/ristora/logos/logo-primary.svg&apos;, false)
+             -&gt;assertSee(&apos;/assets/ristora/icons/favicon.svg&apos;, false)
+<font color="#CC1A12">-            -&gt;assertSee($expectedText);</font>
+<font color="#4E9A06">+            -&gt;assertSee(&apos;/build/assets/ristora-public-home-&apos;, false)</font>
+<font color="#4E9A06">+            -&gt;assertSee(&apos;href=&quot;/gr&quot;&apos;, false)</font>
+<font color="#4E9A06">+            -&gt;assertSee($expectedText)</font>
+<font color="#4E9A06">+            -&gt;assertDontSee(&apos;href=&quot;/caratteristiche&quot;&apos;, false)</font>
+<font color="#4E9A06">+            -&gt;assertDontSee(&apos;href=&quot;/en/features&quot;&apos;, false)</font>
+<font color="#4E9A06">+            -&gt;assertDontSee(&apos;href=&quot;/de/funktionen&quot;&apos;, false);</font>
+     }
+ 
+     public static function homepages(): array
+     {
+         return [
+<font color="#CC1A12">-            &apos;Italian&apos; =&gt; [&apos;/it&apos;, &apos;welcome&apos;, &apos;it&apos;, &apos;Centralino Telefonico&apos;],</font>
+<font color="#CC1A12">-            &apos;English&apos; =&gt; [&apos;/en&apos;, &apos;pages.en.welcome&apos;, &apos;en&apos;, &apos;AI Restaurant Management Software&apos;],</font>
+<font color="#CC1A12">-            &apos;German&apos; =&gt; [&apos;/de&apos;, &apos;pages.de.welcome&apos;, &apos;de&apos;, &apos;Die Suite für erfolgreiche Lokale.&apos;],</font>
+<font color="#4E9A06">+            &apos;Italian&apos; =&gt; [&apos;/it&apos;, &apos;pages.public-home.it&apos;, &apos;it&apos;, &apos;Più ospitalità.&apos;],</font>
+<font color="#4E9A06">+            &apos;English&apos; =&gt; [&apos;/en&apos;, &apos;pages.public-home.en&apos;, &apos;en&apos;, &apos;More hospitality.&apos;],</font>
+<font color="#4E9A06">+            &apos;German&apos; =&gt; [&apos;/de&apos;, &apos;pages.public-home.de&apos;, &apos;de&apos;, &apos;Mehr Gastfreundschaft.&apos;],</font>
+<font color="#4E9A06">+            &apos;Greek&apos; =&gt; [&apos;/gr&apos;, &apos;pages.public-home.gr&apos;, &apos;el&apos;, &apos;Περισσότερη φιλοξενία.&apos;],</font>
+         ];
+     }
+ 
+<font color="#CC1A12">-    #[DataProvider(&apos;featureIndexes&apos;)]</font>
+<font color="#CC1A12">-    public function test_localized_feature_indexes_are_available(</font>
+<font color="#CC1A12">-        string $uri,</font>
+<font color="#CC1A12">-        string $view,</font>
+<font color="#CC1A12">-        string $locale,</font>
+<font color="#CC1A12">-        string $navigationLabel,</font>
+<font color="#CC1A12">-    ): void {</font>
+<font color="#CC1A12">-        $this-&gt;get($uri)</font>
+<font color="#CC1A12">-            -&gt;assertOk()</font>
+<font color="#CC1A12">-            -&gt;assertViewIs($view)</font>
+<font color="#CC1A12">-            -&gt;assertSee(&apos;lang=&quot;&apos;.$locale.&apos;&quot;&apos;, false)</font>
+<font color="#CC1A12">-            -&gt;assertSee(&apos;id=&quot;locale&quot;&apos;, false)</font>
+<font color="#CC1A12">-            -&gt;assertSee(&apos;/assets/ristora/logos/logo-primary.svg&apos;, false)</font>
+<font color="#CC1A12">-            -&gt;assertSee($navigationLabel);</font>
+<font color="#CC1A12">-    }</font>
+<font color="#CC1A12">-</font>
+<font color="#CC1A12">-    public static function featureIndexes(): array</font>
+<font color="#4E9A06">+    #[DataProvider(&apos;disabledMarketingPages&apos;)]</font>
+<font color="#4E9A06">+    public function test_previous_marketing_pages_are_temporarily_disabled(string $uri): void</font>
+     {
+<font color="#CC1A12">-        return [</font>
+<font color="#CC1A12">-            &apos;Italian&apos; =&gt; [&apos;/caratteristiche&apos;, &apos;categories-home&apos;, &apos;it&apos;, &apos;Caratteristiche&apos;],</font>
+<font color="#CC1A12">-            &apos;English&apos; =&gt; [&apos;/en/features&apos;, &apos;pages.en.features&apos;, &apos;en&apos;, &apos;Features&apos;],</font>
+<font color="#CC1A12">-            &apos;German&apos; =&gt; [&apos;/de/funktionen&apos;, &apos;pages.de.funktionen&apos;, &apos;de&apos;, &apos;Funktionen&apos;],</font>
+<font color="#CC1A12">-        ];</font>
+<font color="#CC1A12">-    }</font>
+<font color="#CC1A12">-</font>
+<font color="#CC1A12">-    #[DataProvider(&apos;featurePages&apos;)]</font>
+<font color="#CC1A12">-    public function test_one_localized_feature_page_is_available(</font>
+<font color="#CC1A12">-        string $uri,</font>
+<font color="#CC1A12">-        string $view,</font>
+<font color="#CC1A12">-        string $locale,</font>
+<font color="#CC1A12">-        string $expectedText,</font>
+<font color="#CC1A12">-    ): void {</font>
+<font color="#CC1A12">-        $this-&gt;get($uri)</font>
+<font color="#CC1A12">-            -&gt;assertOk()</font>
+<font color="#CC1A12">-            -&gt;assertViewIs($view)</font>
+<font color="#CC1A12">-            -&gt;assertSee(&apos;lang=&quot;&apos;.$locale.&apos;&quot;&apos;, false)</font>
+<font color="#CC1A12">-            -&gt;assertSee(&apos;/assets/ristora/logos/logo-primary.svg&apos;, false)</font>
+<font color="#CC1A12">-            -&gt;assertSee($expectedText);</font>
+<font color="#4E9A06">+        $this-&gt;get($uri)-&gt;assertNotFound();</font>
+     }
+ 
+<font color="#CC1A12">-    public static function featurePages(): array</font>
+<font color="#4E9A06">+    public static function disabledMarketingPages(): array</font>
+     {
+         return [
+<font color="#CC1A12">-            &apos;Italian&apos; =&gt; [</font>
+<font color="#CC1A12">-                &apos;/centralino-telefonico-prenotazioni-ristorante&apos;,</font>
+<font color="#CC1A12">-                &apos;modules.module-centralino-elettronico&apos;,</font>
+<font color="#CC1A12">-                &apos;it&apos;,</font>
+<font color="#CC1A12">-                &apos;Centralino Telefonico Prenotazioni Ristorante&apos;,</font>
+<font color="#CC1A12">-            ],</font>
+<font color="#CC1A12">-            &apos;English&apos; =&gt; [</font>
+<font color="#CC1A12">-                &apos;/en/features/phone-switchboard-for-automatic-reservations&apos;,</font>
+<font color="#CC1A12">-                &apos;pages.en.modules.phone-switchboard-for-automatic-reservations&apos;,</font>
+<font color="#CC1A12">-                &apos;en&apos;,</font>
+<font color="#CC1A12">-                &apos;Telephone Switchboard: more bookings&apos;,</font>
+<font color="#CC1A12">-            ],</font>
+<font color="#CC1A12">-            &apos;German&apos; =&gt; [</font>
+<font color="#CC1A12">-                &apos;/de/funktionen/telefonanlage-mit-automatische-reservierungen&apos;,</font>
+<font color="#CC1A12">-                &apos;pages.de.modules.telefonanlage-mit-automatische-reservierungen&apos;,</font>
+<font color="#CC1A12">-                &apos;de&apos;,</font>
+<font color="#CC1A12">-                &apos;Restaurant-Reservierungs-Telefonzentrale&apos;,</font>
+<font color="#CC1A12">-            ],</font>
+<font color="#4E9A06">+            &apos;Italian features&apos; =&gt; [&apos;/caratteristiche&apos;],</font>
+<font color="#4E9A06">+            &apos;Italian feature detail&apos; =&gt; [&apos;/centralino-telefonico-prenotazioni-ristorante&apos;],</font>
+<font color="#4E9A06">+            &apos;English features&apos; =&gt; [&apos;/en/features&apos;],</font>
+<font color="#4E9A06">+            &apos;English feature detail&apos; =&gt; [&apos;/en/features/phone-switchboard-for-automatic-reservations&apos;],</font>
+<font color="#4E9A06">+            &apos;German features&apos; =&gt; [&apos;/de/funktionen&apos;],</font>
+<font color="#4E9A06">+            &apos;German feature detail&apos; =&gt; [&apos;/de/funktionen/telefonanlage-mit-automatische-reservierungen&apos;],</font>
+         ];
+     }
+ }
+</pre>

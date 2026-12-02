@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-KDS ristorante: ordini in cucina su schermo, sotto controllo | Risto Pilot
+KDS ristorante: ordini in cucina su schermo, sotto controllo | Ristora.app
 @endsection
 
 @section('meta_description')
-Digitalizza la cucina con il KDS Risto Pilot: le comande arrivano live su schermo, con priorità chiare e meno errori. Miglior servizio e comunicazione sala-cucina con meno tempi di attesa.
+Digitalizza la cucina con il KDS Ristora.app: le comande arrivano live su schermo, con priorità chiare e meno errori. Miglior servizio e comunicazione sala-cucina con meno tempi di attesa.
 @endsection
 
 @section('og_title')
-KDS ristorante: ordini in cucina su schermo, sotto controllo | Risto Pilot
+KDS ristorante: ordini in cucina su schermo, sotto controllo | Ristora.app
 @endsection
 
 @section('og_description')
-Digitalizza la cucina con il KDS Risto Pilot: le comande arrivano live su schermo, con priorità chiare e meno errori. Miglior servizio e comunicazione sala-cucina con meno tempi di attesa.
+Digitalizza la cucina con il KDS Ristora.app: le comande arrivano live su schermo, con priorità chiare e meno errori. Miglior servizio e comunicazione sala-cucina con meno tempi di attesa.
 @endsection
 
 @section('meta_keywords')
@@ -109,7 +109,7 @@ kds ristorante, kds per ristoranti, kitchen display system ristorante, monitor c
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-          Come inviare le comande in tempo reale ai reparti del ristorante (cucina, pizzeria, bar) con Risto Pilot 🍽️⚡
+          Come inviare le comande in tempo reale ai reparti del ristorante (cucina, pizzeria, bar) con Ristora.app 🍽️⚡
         </h2>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -118,7 +118,7 @@ kds ristorante, kds per ristoranti, kitchen display system ristorante, monitor c
           organizza per stato di lavorazione.
         </p>
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Con <strong>KDS reparti ristoranti</strong> di Risto Pilot, cucina e sala si parlano meglio: i reparti vedono cosa
+          Con <strong>KDS reparti ristoranti</strong> di Ristora.app, cucina e sala si parlano meglio: i reparti vedono cosa
           fare, quando farlo e cosa è già pronto. E tu hai più controllo, meno confusione e un servizio più fluido. ✅
         </p>
       </div>
@@ -145,7 +145,7 @@ kds ristorante, kds per ristoranti, kitchen display system ristorante, monitor c
       <!-- SEZIONE: COME FUNZIONA IN RISTOPILOT -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          Kds per reparti ristorante: come funziona il flusso comande → produzione (in Risto Pilot) 🔁
+          Kds per reparti ristorante: come funziona il flusso comande → produzione (in Ristora.app) 🔁
         </h2>
         <p class="mt-4 text-base leading-7 text-gray-700">
           Il flusso è lineare, e soprattutto ripetibile (che è ciò che rende un servizio “solido” anche nelle serate piene):
@@ -230,7 +230,7 @@ kds ristorante, kds per ristoranti, kitchen display system ristorante, monitor c
         </h2>
         <p class="mt-4 text-base leading-7 text-gray-700">
           Nei locali con più reparti, il rischio è sempre lo stesso: “tutto arriva a tutti” e nessuno sa cosa è davvero suo.
-          Con Risto Pilot puoi avere <strong>KDS per reparti ristorante</strong> separati: ogni reparto riceve le sue uscite,
+          Con Ristora.app puoi avere <strong>KDS per reparti ristorante</strong> separati: ogni reparto riceve le sue uscite,
           con contesto (tavolo/sala) e tempi.
         </p>
         <ul class="mt-6 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">

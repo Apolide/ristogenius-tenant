@@ -32,7 +32,12 @@
         </div></section>
     </div>
     @if($ingredientLine!==null && $ingredientProduct)
-        <div class="o-modal"><section class="o-dialog"><h2 class="text-xl font-semibold">{{ __('customer_orders.proposal_editor.ingredients_label') }} {{ $ingredientProduct->translatedName() }}</h2>@include('orders.errors')
+        <div class="o-modal" wire:click.self="$set('ingredientLine',null)"><section class="o-dialog">
+            <div class="flex items-start justify-between gap-3">
+                <h2 class="text-xl font-semibold">{{ __('customer_orders.proposal_editor.ingredients_label') }} {{ $ingredientProduct->translatedName() }}</h2>
+                <x-modal-close-button wire:click="$set('ingredientLine',null)" />
+            </div>
+            @include('orders.errors')
             <fieldset class="o-field"><legend class="font-semibold">{{ __('customer_orders.proposal_editor.remove_from_recipe') }}</legend>@foreach($ingredientProduct->ingredients as $ingredient)<label class="block my-2"><input class="form-check-input" type="checkbox" wire:model="removed" value="{{ $ingredient->id }}"> {{ $ingredient->translatedName() }}</label>@endforeach</fieldset>
             <fieldset class="o-field"><legend class="font-semibold">{{ __('customer_orders.proposal_editor.add') }}</legend><div style="max-height:230px;overflow:auto">@foreach($ingredients as $ingredient)<label class="block my-2"><input class="form-check-input" type="checkbox" wire:model="added" value="{{ $ingredient->id }}"> {{ $ingredient->translatedName() }} · {{ number_format($ingredient->add_price,2,',','.') }} €</label>@endforeach</div></fieldset>
             <div class="o-row"><button class="ti-btn ti-btn-light" wire:click="$set('ingredientLine',null)"><i class="las la-times" aria-hidden="true"></i> {{ __('customer_orders.proposal_editor.close') }}</button><button class="ti-btn ti-btn-primary-full" wire:click="saveIngredients"><i class="las la-check" aria-hidden="true"></i> {{ __('customer_orders.proposal_editor.save_ingredients') }}</button></div>

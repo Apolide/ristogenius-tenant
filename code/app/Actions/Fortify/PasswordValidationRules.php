@@ -6,6 +6,8 @@ use Illuminate\Validation\Rules\Password;
 
 trait PasswordValidationRules
 {
+    public const MIN_PASSWORD_LENGTH = 8;
+
     /**
      * Get the validation rules used to validate passwords.
      *
@@ -13,6 +15,6 @@ trait PasswordValidationRules
      */
     protected function passwordRules(): array
     {
-        return ['required', 'string', Password::default(), 'confirmed'];
+        return ['required', 'string', Password::min(self::MIN_PASSWORD_LENGTH), 'confirmed'];
     }
 }

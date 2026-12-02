@@ -1,6 +1,6 @@
 <div class="h-screen w-full overflow-hidden bg-bodybg text-defaultsize">
     <header class="fixed inset-x-0 top-0 z-50 h-[68px] p-4 terms-heading-cover flex items-center text-white bg-primary h5 font-semibold mb-0 shadow-md">
-        <span>Privacy Policy – RISTOPILOT</span>
+        <span>Privacy Policy – RISTORA</span>
         <button type="button" onclick="window.close()" class="ms-auto inline-flex h-9 w-9 items-center justify-center rounded-md text-2xl text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/70" aria-label="Chiudi">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -16,17 +16,17 @@
                                     La presente Informativa è resa ai sensi dell’art. 13 del Regolamento (UE) 2016/679 (“GDPR”) e del
                                     D.lgs. 196/2003 e s.m.i. ed è rivolta agli utenti finali, in qualità di interessati (di seguito “Utenti”
                                     o singolarmente “Utente”), che utilizzano i servizi del ristorante (di seguito “Cliente”) tramite la
-                                    piattaforma “RISTOPILOT”.
+                                    piattaforma “RISTORA”.
                                 </p>
                                 <p class="mb-4 opacity-[0.7]">
                                     Il Cliente tratta i dati dell’Utente in qualità di Titolare del trattamento per le finalità connesse
-                                    all’erogazione dei propri servizi. Webofficine Srls, proprietaria della piattaforma “RISTOPILOT”,
+                                    all’erogazione dei propri servizi. Ristora.app Srls, proprietaria della piattaforma “RISTORA”,
                                     tratta i dati con ruoli differenti a seconda delle finalità: come Responsabile del trattamento per conto
                                     del Cliente limitatamente ai servizi “core” e come Titolare autonomo esclusivamente per specifiche finalità
                                     di marketing di network e analytics statistiche di network, come indicato nella sezione 4.B.
                                 </p>
                                 <p class="mb-4 opacity-[0.7]">
-                                    Non si configura co-titolarità ex art. 26 GDPR: il Cliente e Webofficine determinano finalità e mezzi in modo
+                                    Non si configura co-titolarità ex art. 26 GDPR: il Cliente e Ristora.app determinano finalità e mezzi in modo
                                     indipendente per i rispettivi trattamenti.
                                 </p>
                                 <p class="mb-4 opacity-[0.7]">
@@ -51,14 +51,14 @@
                                 </p>
 
                                 <p class="mb-4 opacity-[0.7]">
-                                    <strong>2.B – Titolare autonomo: Webofficine Srls (RISTOPILOT)</strong><br>
-                                    Per le finalità indicate al punto 4.B, Titolare autonomo è Webofficine Srls (P. IVA 02613570973),
-                                    con sede legale in Viale Guglielmo Marconi 50/15, 59100 Prato (PO), Email: info@webofficine.com.
+                                    <strong>2.B – Titolare autonomo: Ristora.app Srls (RISTORA)</strong><br>
+                                    Per le finalità indicate al punto 4.B, Titolare autonomo è Ristora.app Srls (P. IVA 9fdsfff87097),
+                                    con sede legale in Via Mecenate 10, Roma (RM), Email: info@ristora.app.
                                 </p>
 
                                 <p class="mb-4 opacity-[0.7]">
                                     <strong>2.C – Ruolo di Responsabile (processor)</strong><br>
-                                    Webofficine Srls opera anche come Responsabile del trattamento per conto del ristorante/Cliente in relazione ai servizi core
+                                    Ristora.app Srls opera anche come Responsabile del trattamento per conto del ristorante/Cliente in relazione ai servizi core
                                     (es. prenotazioni, lista d’attesa, carta fedeltà, invii transazionali). Tale rapporto è disciplinato da apposita Data Processing
                                     Agreement (DPA) ex art. 28 GDPR.
                                 </p>
@@ -90,10 +90,10 @@
                                 <p class="mb-4 opacity-[0.7]">
                                     <strong>Chiarimento importante sui dati particolari</strong>: eventuali dati relativi alla salute (es. allergie) restano nella
                                     disponibilità del ristorante e sono utilizzati solo per l’erogazione del servizio richiesto dall’Utente. Tali dati non vengono
-                                    trasferiti a Webofficine Srls per finalità di marketing di network o analytics di network.
+                                    trasferiti a Ristora.app Srls per finalità di marketing di network o analytics di network.
                                 </p>
                                 <p class="mb-4 opacity-[0.7]">
-                                    In caso di adesione dell’Utente alle finalità di cui al punto 4.B, il ristorante comunica a Webofficine Srls solo i dati necessari:
+                                    In caso di adesione dell’Utente alle finalità di cui al punto 4.B, il ristorante comunica a Ristora.app Srls solo i dati necessari:
                                     dati identificativi e di contatto (nome, cognome, e-mail, telefono) e metadati non eccedenti (es. ristorante di prima raccolta,
                                     città/area, frequenza media delle prenotazioni). Eventuali dati particolari non sono condivisi per tali finalità.
                                 </p>
@@ -133,13 +133,13 @@
                                     </li>
                                 </ol>
 
-                                <p class="mb-2 opacity-[0.7]"><strong>4.B – Trattamenti di Webofficine Srls (Titolare autonomo)</strong></p>
+                                <p class="mb-2 opacity-[0.7]"><strong>4.B – Trattamenti di Ristora.app Srls (Titolare autonomo)</strong></p>
                                 <p class="mb-4 opacity-[0.7]">
-                                    Webofficine Srls tratta i dati come Titolare autonomo solo per le finalità seguenti, in presenza dei presupposti indicati.
+                                    Ristora.app Srls tratta i dati come Titolare autonomo solo per le finalità seguenti, in presenza dei presupposti indicati.
                                 </p>
                                 <ol class="list-decimal list-inside space-y-2 mb-4 opacity-[0.7] ml-4">
                                     <li>
-                                        <strong>Marketing “RISTOPILOT” network</strong>: invio di comunicazioni promozionali relative a ristoranti aderenti al network diversi
+                                        <strong>Marketing “RISTORA” network</strong>: invio di comunicazioni promozionali relative a ristoranti aderenti al network diversi
                                         da quello presso cui l’Utente ha conferito i dati (es. offerte, sconti, iniziative). <strong>Base giuridica</strong>: consenso
                                         (art. 6, par. 1, lett. a GDPR); per canali elettronici si applica l’art. 130 Codice Privacy.
                                     </li>
@@ -150,7 +150,7 @@
                                     <li>
                                         <strong>Analytics network-wide</strong>: elaborazioni statistiche aggregate o anonimizzate per misurare performance del network e creare
                                         benchmark per i Clienti aderenti. <strong>Base giuridica</strong>: interesse legittimo (art. 6, par. 1, lett. f GDPR) con minimizzazione
-                                        e anonimizzazione; ove non sia tecnicamente possibile l’anonimizzazione, Webofficine si avvale del consenso dell’Utente.
+                                        e anonimizzazione; ove non sia tecnicamente possibile l’anonimizzazione, Ristora.app si avvale del consenso dell’Utente.
                                     </li>
                                 </ol>
 
@@ -162,12 +162,12 @@
                                 </p>
                                 <ul class="list-disc list-inside space-y-2 mb-4 opacity-[0.7] ml-4">
                                     <li>
-                                        <strong>Servizi core</strong>: il ristorante utilizza RISTOPILOT per l’erogazione dei servizi core; in tale ambito Webofficine opera come
+                                        <strong>Servizi core</strong>: il ristorante utilizza RISTORA per l’erogazione dei servizi core; in tale ambito Ristora.app opera come
                                         Responsabile del trattamento ex art. 28 GDPR.
                                     </li>
                                     <li>
-                                        <strong>Data Sharing verso Webofficine (Titolare autonomo)</strong>: solo in presenza del consenso dell’Utente al “Marketing RISTOPILOT network”,
-                                        il ristorante comunica a Webofficine i dati identificativi e di contatto e metadati non eccedenti indicati al punto 3, per le finalità di cui al punto 4.B.
+                                        <strong>Data Sharing verso Ristora.app (Titolare autonomo)</strong>: solo in presenza del consenso dell’Utente al “Marketing RISTORA network”,
+                                        il ristorante comunica a Ristora.app i dati identificativi e di contatto e metadati non eccedenti indicati al punto 3, per le finalità di cui al punto 4.B.
                                         Eventuali dati particolari (es. allergie) non sono trasferiti per tali finalità.
                                     </li>
                                     <li>
@@ -228,14 +228,14 @@
                                 <p class="mb-4 opacity-[0.7]">
                                     La presente Informativa può essere soggetta a modifiche o aggiornamenti, anche a seguito dell’introduzione di nuovi servizi o di variazioni normative.
                                     In caso di modifiche sostanziali, il Titolare ne darà adeguata comunicazione agli Utenti. Si invita l’Utente a consultare periodicamente la presente Informativa.<br><br>
-                                    <strong>Ultima modifica: 14/12/2025</strong>
+                                    <strong>Ultima modifica: 18/11/2026</strong>
                                 </p>
 
                                 <!-- Sezione 11 -->
                                 <h2 class="text-xl font-semibold mb-2">11. Come contattare il Titolare</h2>
                                 <p class="mb-4 opacity-[0.7]">
                                     Per esercitare i diritti sopra indicati o per ottenere ulteriori informazioni sul trattamento dei dati personali, l’Utente può contattare il Titolare
-                                    (ristorante/Cliente) tramite i recapiti resi disponibili dal medesimo. Per le finalità di cui al punto 4.B, l’Utente può inoltre contattare Webofficine Srls
+                                    (ristorante/Cliente) tramite i recapiti resi disponibili dal medesimo. Per le finalità di cui al punto 4.B, l’Utente può inoltre contattare Ristora.app Srls
                                     ai recapiti indicati nella sezione 2.B.
                                 </p>
     </div>

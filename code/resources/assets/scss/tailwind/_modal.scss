@@ -10,7 +10,7 @@
             @apply hs-overlay-open:opacity-100 hs-overlay-open:duration-500 opacity-0 transition-all sm:max-w-lg sm:w-full m-3 sm:mx-auto;
         }
         .ti-modal-content {
-            @apply flex flex-col bg-white border shadow-sm rounded-sm dark:dark:bg-bodybg dark:border-white/10 dark:shadow-black/[0.05];
+            @apply flex flex-col bg-white border shadow-sm rounded-sm dark:bg-bodybg dark:text-defaulttextcolor dark:border-white/10 dark:shadow-black/[0.05];
         }
         .ti-modal-title {
             @apply font-bold text-gray-800 dark:text-white;

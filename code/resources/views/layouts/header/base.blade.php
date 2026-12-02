@@ -6,12 +6,12 @@
           <!-- Start::header-element -->
           <div class="header-element">
             <div class="horizontal-logo">
-              <a href="/" class="header-logo">
-                <img src="/assets/images/brand-logos/desktop-logo.png" alt="logo" class="desktop-logo">
-                <img src="/assets/images/brand-logos/toggle-logo.png" alt="logo" class="toggle-logo">
-                <img src="/assets/images/brand-logos/desktop-dark.png" alt="logo" class="desktop-dark">
-                <img src="/assets/images/brand-logos/toggle-dark.png" alt="logo" class="toggle-dark">
-                <img src="/assets/images/brand-logos/desktop-white.png" alt="logo" class="desktop-white">
+              <a href="/manage" class="header-logo" aria-label="Ristora.app">
+                <img src="/assets/ristora/logos/logo-primary.svg" alt="Ristora.app" class="desktop-logo">
+                <img src="/assets/ristora/logos/symbol-primary.svg" alt="" class="toggle-logo">
+                <img src="/assets/ristora/logos/logo-on-dark.svg" alt="Ristora.app" class="desktop-dark">
+                <img src="/assets/ristora/logos/symbol-on-dark.svg" alt="" class="toggle-dark">
+                <img src="/assets/ristora/logos/logo-on-dark.svg" alt="Ristora.app" class="desktop-white">
               </a>
             </div>
           </div>
@@ -332,7 +332,7 @@
           */ ?>
 
           <!-- Start::header-element -->
-          <div class="header-element header-sidebar !hidden md:!flex">
+          {{-- <div class="header-element header-sidebar !hidden md:!flex">
             <!-- Start::header-link-->
             <a href="javascript:void(0);" class="header-link hs-dropdown-toggle" data-hs-overlay="#hs-overlay-chat">
               <svg xmlns="http://www.w3.org/2000/svg" class="header-link-icon" viewBox="0 0 24 24" fill="none"
@@ -343,7 +343,7 @@
               </svg>
             </a>
             <!-- End::header-link-->
-          </div>
+          </div> --}}
           <!-- End::header-element -->
 
           @auth
@@ -372,8 +372,13 @@
                 </li>
                 <li><a class="dropdown-item text-defaulttextcolor flex" href="{{ route('account.profile') }}">
                     <i class="bx bx-user-circle text-[1.125rem] me-2 opacity-[0.7]" aria-hidden="true"></i>{{ __('interface.my_profile') }}</a></li>
-                <li><a class="dropdown-item text-defaulttextcolor flex border-block-end" href="{{ route('notifications.index') }}">
+                <li><a class="dropdown-item text-defaulttextcolor flex" href="{{ route('notifications.index') }}">
                     <i class="bx bxs-inbox text-[1.125rem] me-2 opacity-[0.7]" aria-hidden="true"></i>{{ __('interface.inbox') }}</a></li>
+                <li>
+                  <button type="button" data-pwa-install class="dropdown-item text-defaulttextcolor border-block-end hidden w-full text-left">
+                    <i class="bx bx-download text-[1.125rem] me-2 opacity-[0.7]" aria-hidden="true"></i>{{ __('pwa.install_app') }}
+                  </button>
+                </li>
 
                 <li>
                   <form method="POST" action="{{ route('logout') }}">
@@ -415,3 +420,7 @@
       </div>
     </nav>
   </header>
+
+  @auth
+    @include('layouts.partials.install-app')
+  @endauth

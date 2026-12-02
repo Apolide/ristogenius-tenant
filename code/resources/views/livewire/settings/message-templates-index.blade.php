@@ -1,6 +1,13 @@
 <div class="content">
+    @php
+        $iconActions = [
+            'refresh' => ['la-redo-alt', 'icon_actions.refresh'],
+            'edit' => ['la-pen', 'icon_actions.edit'],
+            'reset' => ['la-redo-alt', 'icon_actions.reset'],
+        ];
+    @endphp
     <div class="main-content">
-        <div class="md:flex block items-center justify-between mb-6 page-header-breadcrumb">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 page-header-breadcrumb">
             <div class="my-auto">
                 <h5 class="page-title text-[1.3125rem] font-medium text-defaulttextcolor mb-0">
                     {{ __('message_settings.title') }}
@@ -22,12 +29,9 @@
                 </nav>
             </div>
 
-            <div class="flex xl:my-auto right-content align-items-center">
-                <div class="pe-1 xl:mb-0">
-                    <a href="{{ route('settings.messages') }}" title="{{ __('message_settings.refresh') }}" class="ti-btn ti-btn-warning-full text-white ti-btn-icon">
-                        <i class="las text-3xl la-redo-alt"></i>
-                    </a>
-                </div>
+            <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+                <x-manage-icon-action :action="$iconActions['refresh']" :href="route('settings.messages')" class="ti-btn-warning-full text-white" />
+                <x-manage-icon-legend id="message-templates-index-icon-legend" :actions="$iconActions" />
             </div>
         </div>
 
@@ -58,17 +62,8 @@
                                 @forelse ($templates as $templateKey => $template)
                                     <tr class="!border-defaultborder dark:!border-defaultborder/10">
                                         <td class="whitespace-nowrap text-sm font-medium">
-                                            <div class="flex space-x-5">
-                                                <div class="hs-tooltip ti-main-tooltip">
-                                                    <button type="button"
-                                                            wire:click="edit('{{ $templateKey }}')"
-                                                            class="ti-btn ti-btn-icon hs-tooltip-toggle inline-flex items-center gap-x-2 text-sm font-semibold rounded-sm bg-warning text-white hover:bg-warning">
-                                                        <i class="las text-3xl la-pen"></i>
-                                                        <span class="hs-tooltip-content ti-main-tooltip-content py-1 px-2 !bg-black !text-xs !font-medium !text-white shadow-sm" role="tooltip">
-                                                            {{ __('message_settings.edit') }}
-                                                        </span>
-                                                    </button>
-                                                </div>
+                                            <div class="flex flex-wrap gap-2">
+                                                <x-manage-icon-action :action="$iconActions['edit']" wire:click="edit('{{ $templateKey }}')" class="bg-warning text-white hover:bg-warning" />
                                             </div>
                                         </td>
                                         <td class="whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">
@@ -103,9 +98,7 @@
                                 @endforeach
                             </div>
                         </div>
-                        <button type="button" wire:click="resetTemplate" title="{{ __('message_settings.reset') }}" class="ti-btn ti-btn-warning-full text-white ti-btn-icon">
-                            <i class="las text-3xl la-redo-alt"></i>
-                        </button>
+                        <x-manage-icon-action :action="$iconActions['reset']" wire:click="resetTemplate" :description="__('message_settings.reset')" class="ti-btn-warning-full text-white" />
                     </div>
                 </div>
 

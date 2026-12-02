@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Kundenbestellungen im Restaurant: QR-Code-Self-Order, weniger Fehler | Risto Pilot
+Kundenbestellungen im Restaurant: QR-Code-Self-Order, weniger Fehler | Ristora.app
 @endsection
 
 @section('meta_description')
-Lassen Sie Ihre Gäste selbstständig direkt am Tisch bestellen: weniger Wartezeiten, weniger Fehler und ein reibungsloserer Service. Mit Risto Pilot sind Bestellungen mit Küche und Kassensystem integriert – auch bei vollem Gastraum.
+Lassen Sie Ihre Gäste selbstständig direkt am Tisch bestellen: weniger Wartezeiten, weniger Fehler und ein reibungsloserer Service. Mit Ristora.app sind Bestellungen mit Küche und Kassensystem integriert – auch bei vollem Gastraum.
 @endsection
 
 @section('og_title')
-Kundenbestellungen im Restaurant: QR-Code-Self-Order, weniger Fehler | Risto Pilot
+Kundenbestellungen im Restaurant: QR-Code-Self-Order, weniger Fehler | Ristora.app
 @endsection
 
 @section('og_description')
-Lassen Sie Ihre Gäste selbstständig direkt am Tisch bestellen: weniger Wartezeiten, weniger Fehler und ein reibungsloserer Service. Mit Risto Pilot sind Bestellungen mit Küche und Kassensystem integriert – auch bei vollem Gastraum.
+Lassen Sie Ihre Gäste selbstständig direkt am Tisch bestellen: weniger Wartezeiten, weniger Fehler und ein reibungsloserer Service. Mit Ristora.app sind Bestellungen mit Küche und Kassensystem integriert – auch bei vollem Gastraum.
 @endsection
 
 @section('meta_keywords')
@@ -119,7 +119,7 @@ kundenbestellungen restaurant, bestellungen am tisch restaurant, self ordering r
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Mit den <strong>Kundenbestellungen am Restauranttisch</strong> von Risto Pilot scannt der Kunde einen QR-Code,
+          Mit den <strong>Kundenbestellungen am Restauranttisch</strong> von Ristora.app scannt der Kunde einen QR-Code,
           blättert durch das <strong>digitale Menü</strong>, bestellt selbstständig und die Bestellung wird Teil deines operativen Ablaufs
           <strong>wie eine Bestellung</strong>: Produktionsabteilungen und Kasse erhalten sie geordnet.
           Das Ergebnis? <strong>Weniger Wartezeiten</strong>, <strong>weniger Fehler</strong>, <strong>mehr Rhythmus</strong>. ✅
@@ -163,7 +163,7 @@ kundenbestellungen restaurant, bestellungen am tisch restaurant, self ordering r
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">
-          Risto Pilot ermöglicht es dir, <strong>Kundenbestellungen am Restauranttisch</strong> für einen bestimmten Saal zu aktivieren.
+          Ristora.app ermöglicht es dir, <strong>Kundenbestellungen am Restauranttisch</strong> für einen bestimmten Saal zu aktivieren.
           So kannst du entscheiden, wo es sinnvoll ist, sie zu nutzen (zum Beispiel in einem Innenraum, auf der Terrasse, in einem Veranstaltungsbereich) und wo du lieber traditionell arbeitest.
         </p>
 
@@ -204,7 +204,7 @@ kundenbestellungen restaurant, bestellungen am tisch restaurant, self ordering r
           <h3 class="font-semibold mb-4">Bestellungen von Restaurantkunden</h3>
           <h4 class="font-normal text-sm mb-4">Aktiviere QR-Codes an den Tischen, um Bestellungen mit direkten Kundenbestellungen im Saal zu integrieren.</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/ordine-dai-clienti/ordine-dai-clienti-del-ristorante-flow-ristopilot-infografica.jpg" alt="Bestellablauf von Restaurantkunden Risto Pilot Infografik">
+              <img src="/assets/images/media/modules/ordine-dai-clienti/ordine-dai-clienti-del-ristorante-flow-ristopilot-infografica.jpg" alt="Bestellablauf von Restaurantkunden Ristora.app Infografik">
           </div>
       </div>
       
@@ -260,7 +260,7 @@ kundenbestellungen restaurant, bestellungen am tisch restaurant, self ordering r
               Kundenbestellungen in der App: WiFi-Drucker für Abteilungen und Kasse (wenn du Papier bevorzugst) 📶🧾
             </h3>
             <p class="mt-3 text-base leading-7 text-gray-700">
-              Wenn du möchtest, kann jede Produktionsabteilung ihren eigenen <strong>WiFi-Drucker</strong> haben, der mit Risto Pilot verbunden ist:
+              Wenn du möchtest, kann jede Produktionsabteilung ihren eigenen <strong>WiFi-Drucker</strong> haben, der mit Ristora.app verbunden ist:
               Wenn die Bestellung gesendet wird, kann sie automatisch <strong>nur in der richtigen Abteilung</strong>
               (Küche, Pizzeria, Bar) mit Notizen und Mengen ausgedruckt werden. Das ist praktisch, wenn das Team an Papier gewöhnt ist oder du eine doppelte Kontrolle möchtest.
             </p>

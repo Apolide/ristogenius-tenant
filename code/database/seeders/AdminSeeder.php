@@ -21,9 +21,10 @@ class AdminSeeder extends Seeder
                 'region_id' => 13,
                 'province_id' => 16,
                 'comuni_id' => 6017,
-                'password' => Hash::make('!C0PP13TT3!'),
+                'password' => Hash::make('!M1va-Grand3!'),
             ]
         );
+
         $newUser->syncRoles(['admin']);
 
         $newUser = User::query()->updateOrCreate(
@@ -33,9 +34,10 @@ class AdminSeeder extends Seeder
                 'region_id' => 13,
                 'province_id' => 16,
                 'comuni_id' => 6017,
-                'password' => Hash::make('!C0PP13TT3!'),
+                'password' => Hash::make('!M1va-Grand3!'),
             ]
         );
+
         $newUser->syncRoles(['admin']);
     }
 }

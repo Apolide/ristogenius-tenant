@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant customer surveys: improve service and reviews | Risto Pilot
+Restaurant customer surveys: improve service and reviews | Ristora.app
 @endsection
 
 @section('meta_description')
-Collect real feedback from your customers with digital surveys. With Risto Pilot, you understand what to improve, increase satisfaction and loyalty, and improve your online reviews.
+Collect real feedback from your customers with digital surveys. With Ristora.app, you understand what to improve, increase satisfaction and loyalty, and improve your online reviews.
 @endsection
 
 @section('og_title')
-Restaurant customer surveys: improve service and reviews | Risto Pilot
+Restaurant customer surveys: improve service and reviews | Ristora.app
 @endsection
 
 @section('og_description')
-Collect real feedback from your customers with digital surveys. With Risto Pilot, you understand what to improve, increase satisfaction and loyalty, and improve your online reviews.
+Collect real feedback from your customers with digital surveys. With Ristora.app, you understand what to improve, increase satisfaction and loyalty, and improve your online reviews.
 @endsection
 
 @section('meta_keywords')
@@ -112,7 +112,7 @@ restaurant surveys, surveys for restaurants, restaurant customer feedback, resta
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-          Collect feedback, reduce negative online reviews, and improve your reputation with Risto Pilot ⭐️🛡️
+          Collect feedback, reduce negative online reviews, and improve your reputation with Ristora.app ⭐️🛡️
         </h2>        
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -121,7 +121,7 @@ restaurant surveys, surveys for restaurants, restaurant customer feedback, resta
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          With Risto Pilot’s <strong>post-service surveys</strong>, you automatically send a short questionnaire after the visit,
+          With Ristora.app’s <strong>post-service surveys</strong>, you automatically send a short questionnaire after the visit,
           measure sentiment, thank the customer with a <strong>complimentary coupon</strong> for completing it, and when the customer is satisfied,
           invite them to leave a review on the channels that matter. Result? <strong>more control, more quality, more reputation</strong>. 😄
         </p>
@@ -189,7 +189,7 @@ restaurant surveys, surveys for restaurants, restaurant customer feedback, resta
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           A good <strong>restaurant customer survey</strong> should not be long: it should be useful.
-          In Risto Pilot, you can create custom questions (ratings, quick choices, text responses) to measure
+          In Ristora.app, you can create custom questions (ratings, quick choices, text responses) to measure
           different aspects: food quality, speed, welcome, cleanliness, service organization, and any element
           that is decisive for you.
         </p>
@@ -208,7 +208,7 @@ restaurant surveys, surveys for restaurants, restaurant customer feedback, resta
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Completing a survey is a favor. That is why you can pair a <strong>complimentary coupon</strong> with completion:
-          a simple gesture that increases responses and, above all, creates a real bridge to the next visit (great together with <a href="/en/features/loyalty-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Risto Pilot digital Loyalty Card">Loyalty Card</a>).
+          a simple gesture that increases responses and, above all, creates a real bridge to the next visit (great together with <a href="/en/features/loyalty-card" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Ristora.app digital Loyalty Card">Loyalty Card</a>).
           The coupon is not “loud marketing”: it is a clean, useful, measurable thank-you.
         </p>
 
@@ -223,7 +223,7 @@ restaurant surveys, surveys for restaurants, restaurant customer feedback, resta
           <h3 class="font-semibold mb-4">Restaurant Customer Survey</h3>
           <h4 class="font-normal text-sm mb-4">Send a post-service survey to customers for feedback and to improve reviews on social platforms.</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/sondaggio-cliente/sondaggio-cliente-post-visita-infografica-ristopilot.jpg" alt="Risto Pilot post-visit customer survey infographic">
+              <img src="/assets/images/media/modules/sondaggio-cliente/sondaggio-cliente-post-visita-infografica-ristopilot.jpg" alt="Ristora.app post-visit customer survey infographic">
           </div>
       </div>
 

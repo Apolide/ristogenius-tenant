@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant customer orders: QR code self-ordering, fewer errors | Risto Pilot
+Restaurant customer orders: QR code self-ordering, fewer errors | Ristora.app
 @endsection
 
 @section('meta_description')
-Let customers order independently from the table: less waiting, fewer errors, and smoother service. With Risto Pilot, orders are integrated with the kitchen and POS, even when the dining room is busy.
+Let customers order independently from the table: less waiting, fewer errors, and smoother service. With Ristora.app, orders are integrated with the kitchen and POS, even when the dining room is busy.
 @endsection
 
 @section('og_title')
-Restaurant customer orders: QR code self-ordering, fewer errors | Risto Pilot
+Restaurant customer orders: QR code self-ordering, fewer errors | Ristora.app
 @endsection
 
 @section('og_description')
-Let customers order independently from the table: less waiting, fewer errors, and smoother service. With Risto Pilot, orders are integrated with the kitchen and POS, even when the dining room is busy.
+Let customers order independently from the table: less waiting, fewer errors, and smoother service. With Ristora.app, orders are integrated with the kitchen and POS, even when the dining room is busy.
 @endsection
 
 @section('meta_keywords')
@@ -121,7 +121,7 @@ customer orders, restaurant customer orders, restaurant table ordering, restaura
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          With <strong>Customer Orders at the restaurant table</strong> by Risto Pilot, the customer scans a QR Code,
+          With <strong>Customer Orders at the restaurant table</strong> by Ristora.app, the customer scans a QR Code,
           browses the <strong>digital menu</strong>, orders independently, and the order enters your operational flow
           <strong>like a regular order ticket</strong>: production departments and checkout receive it in an organized way.
           Result? <strong>Less waiting</strong>, <strong>fewer errors</strong>, <strong>more rhythm</strong>. ✅
@@ -165,7 +165,7 @@ customer orders, restaurant customer orders, restaurant table ordering, restaura
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">
-          Risto Pilot allows you to enable <strong>Customer Orders at the restaurant table</strong> for a specific dining room.
+          Ristora.app allows you to enable <strong>Customer Orders at the restaurant table</strong> for a specific dining room.
           This way you can decide where it makes sense to use them (for example an indoor room, a terrace, an event area) and where you prefer to work in the traditional way.
         </p>
 
@@ -262,7 +262,7 @@ customer orders, restaurant customer orders, restaurant table ordering, restaura
               Customer Orders in app: WiFi printers for departments and checkout (if you prefer paper) 📶🧾
             </h3>
             <p class="mt-3 text-base leading-7 text-gray-700">
-              If you want, each production department can have its own <strong>WiFi printer</strong> connected to Risto Pilot:
+              If you want, each production department can have its own <strong>WiFi printer</strong> connected to Ristora.app:
               when the order is sent, the order ticket can be printed automatically <strong>only in the correct department</strong>
               (kitchen, pizzeria, bar), with notes and quantities. It is convenient when the team is used to paper or you want an extra check.
             </p>

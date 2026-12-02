@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Einkaufsliste für Restaurants: Einkäufe organisieren und Verschwendung reduzieren | Risto Pilot
+Einkaufsliste für Restaurants: Einkäufe organisieren und Verschwendung reduzieren | Ristora.app
 @endsection
 
 @section('meta_description')
-Erstellen und verwalten Sie die Einkaufsliste Ihres Restaurants übersichtlich und gemeinsam. Mit Risto Pilot vermeiden Sie Vergesslichkeit, reduzieren Verschwendung und behalten Einkäufe unter Kontrolle, wodurch Organisation und Küchenabläufe verbessert werden.
+Erstellen und verwalten Sie die Einkaufsliste Ihres Restaurants übersichtlich und gemeinsam. Mit Ristora.app vermeiden Sie Vergesslichkeit, reduzieren Verschwendung und behalten Einkäufe unter Kontrolle, wodurch Organisation und Küchenabläufe verbessert werden.
 @endsection
 
 @section('og_title')
-Einkaufsliste für Restaurants: Einkäufe organisieren und Verschwendung reduzieren | Risto Pilot
+Einkaufsliste für Restaurants: Einkäufe organisieren und Verschwendung reduzieren | Ristora.app
 @endsection
 
 @section('og_description')
-Erstellen und verwalten Sie die Einkaufsliste Ihres Restaurants übersichtlich und gemeinsam. Mit Risto Pilot vermeiden Sie Vergesslichkeit, reduzieren Verschwendung und behalten Einkäufe unter Kontrolle, wodurch Organisation und Küchenabläufe verbessert werden.
+Erstellen und verwalten Sie die Einkaufsliste Ihres Restaurants übersichtlich und gemeinsam. Mit Ristora.app vermeiden Sie Vergesslichkeit, reduzieren Verschwendung und behalten Einkäufe unter Kontrolle, wodurch Organisation und Küchenabläufe verbessert werden.
 @endsection
 
 @section('meta_keywords')
@@ -111,7 +111,7 @@ einkaufsliste restaurant, digitale einkaufsliste restaurant, verwaltung einkaufs
         </h1>
 
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-            Entdecke, wie du Lieferantenbestellungen aufgibst, Preise vergleichst und mit Risto Pilot intelligent einkaufst 🛒📦
+            Entdecke, wie du Lieferantenbestellungen aufgibst, Preise vergleichst und mit Ristora.app intelligent einkaufst 🛒📦
         </h2>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -120,7 +120,7 @@ einkaufsliste restaurant, digitale einkaufsliste restaurant, verwaltung einkaufs
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Mit der <strong>Verwaltung der Restaurant-Einkaufsliste</strong> von Risto Pilot arbeitest du im Marketplace-Stil: Du suchst Produkte, legst sie in den Warenkorb,
+          Mit der <strong>Verwaltung der Restaurant-Einkaufsliste</strong> von Ristora.app arbeitest du im Marketplace-Stil: Du suchst Produkte, legst sie in den Warenkorb,
           änderst Mengen im Handumdrehen und <strong>erstellst dann automatisch nach Lieferant aufgeteilte Bestellungen</strong>.
           Jeder Lieferant erhält seine Bestellung klar und nachvollziehbar, und du behältst den Verlauf immer im Blick (auch nützlich in <a href="/de/funktionen/statistiken" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistiken">Statistiken und Berichten</a>).
           Das Ergebnis? Mehr Kontrolle, weniger Vergessenes, weniger Fehler. ✅
@@ -213,7 +213,7 @@ einkaufsliste restaurant, digitale einkaufsliste restaurant, verwaltung einkaufs
                             <!-- Immagine -->
                             <img
                                 src="/assets/images/media/modules/lista-spesa/ristopilot-calendario-tempi-ordini-consegne-fornitori-lista-spesa.jpg"
-                                alt="Automatische WhatsApp-Anfrage zur Kundenumfrage von Risto Pilot"
+                                alt="Automatische WhatsApp-Anfrage zur Kundenumfrage von Ristora.app"
                                 class="w-80 max-w-sm h-auto object-contain"
                             />
 
@@ -264,7 +264,7 @@ einkaufsliste restaurant, digitale einkaufsliste restaurant, verwaltung einkaufs
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Verwaltung von Lieferantenbestellungen mit der Einkaufsliste von Risto Pilot</h3>
+          <h3 class="font-semibold mb-4">Verwaltung von Lieferantenbestellungen mit der Einkaufsliste von Ristora.app</h3>
           <h4 class="font-normal text-sm mb-4">Ermögliche deinem Personal Einkäufe, um fehlende Produkte schnell zu beschaffen, informiere Lieferanten automatisch, damit dir nie ein Produkt für dein Restaurant fehlt</h4>
           <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
               <img src="/assets/images/media/modules/lista-spesa/lista-della-spesa-ristorante-ristopilot-infografica.jpg">
@@ -335,7 +335,7 @@ einkaufsliste restaurant, digitale einkaufsliste restaurant, verwaltung einkaufs
             <p class="mt-4 text-base leading-7 text-gray-700">
               Außerdem erhält jeder Lieferant automatisch:
               <strong>eine WhatsApp-Nachricht</strong> an die für Bestellungen vorgesehene Nummer und <strong>eine E-Mail</strong> an die konfigurierte Adresse für eingehende Bestellungen,
-              mit dem <strong>direkten Link</strong> zur Bestellseite auf Risto Pilot.
+              mit dem <strong>direkten Link</strong> zur Bestellseite auf Ristora.app.
             </p>
           </div>
           

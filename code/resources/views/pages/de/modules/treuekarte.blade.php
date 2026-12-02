@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Treuekarte für Restaurants: automatische Punkte und Prämien für Kunden | Risto Pilot
+Treuekarte für Restaurants: automatische Punkte und Prämien für Kunden | Ristora.app
 @endsection
 
 @section('meta_description')
-Erstellen Sie die digitale Treuekarte für Ihr Restaurant und belohnen Sie Ihre Kunden mit Punkten und Prämien. Mit Risto Pilot stärken Sie die Kundenbindung ohne Komplikationen, erhöhen die Zahl der Wiederbesuche und bauen eine stärkere Beziehung zu Ihren Kunden auf.
+Erstellen Sie die digitale Treuekarte für Ihr Restaurant und belohnen Sie Ihre Kunden mit Punkten und Prämien. Mit Ristora.app stärken Sie die Kundenbindung ohne Komplikationen, erhöhen die Zahl der Wiederbesuche und bauen eine stärkere Beziehung zu Ihren Kunden auf.
 @endsection
 
 @section('og_title')
-Treuekarte für Restaurants: automatische Punkte und Prämien für Kunden | Risto Pilot
+Treuekarte für Restaurants: automatische Punkte und Prämien für Kunden | Ristora.app
 @endsection
 
 @section('og_description')
-Erstellen Sie die digitale Treuekarte für Ihr Restaurant und belohnen Sie Ihre Kunden mit Punkten und Prämien. Mit Risto Pilot stärken Sie die Kundenbindung ohne Komplikationen, erhöhen die Zahl der Wiederbesuche und bauen eine stärkere Beziehung zu Ihren Kunden auf.
+Erstellen Sie die digitale Treuekarte für Ihr Restaurant und belohnen Sie Ihre Kunden mit Punkten und Prämien. Mit Ristora.app stärken Sie die Kundenbindung ohne Komplikationen, erhöhen die Zahl der Wiederbesuche und bauen eine stärkere Beziehung zu Ihren Kunden auf.
 @endsection
 
 @section('meta_keywords')
@@ -123,7 +123,7 @@ treuekarte restaurant, digitale treuekarte restaurant, punktekarte restaurant, k
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Mit Risto Pilot ist die <strong>Restaurant-Treuekarte</strong> nicht „nur eine weitere Karte“: Sie ist ein integrierter Ablauf.
+          Mit Ristora.app ist die <strong>Restaurant-Treuekarte</strong> nicht „nur eine weitere Karte“: Sie ist ein integrierter Ablauf.
           Der Kunde hat alles auf seinem Smartphone, während du <strong>Punkte, Schwellenwerte, Nachrichten und Nachverfolgung</strong> in einer einzigen Suite hast.
           Das Ergebnis? Mehr Wiederkehrer, mehr Kontinuität, weniger Improvisation 😄
         </p>
@@ -198,10 +198,10 @@ treuekarte restaurant, digitale treuekarte restaurant, punktekarte restaurant, k
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Restaurant-Treuekarte von Risto Pilot</h3>
+          <h3 class="font-semibold mb-4">Restaurant-Treuekarte von Ristora.app</h3>
           <h4 class="font-normal text-sm mb-4">Die Treuekarte, die über deine Anwendung verwaltet wird, um alte Kunden zurückzugewinnen und neue zu überzeugen.</h4>
           <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/fidelity-card/fidelity-card-infografica-funzionamento-ristopilot.jpg" alt="Infografik zur Funktionsweise der Restaurant-Treuekarte von Risto Pilot">
+              <img src="/assets/images/media/modules/fidelity-card/fidelity-card-infografica-funzionamento-ristopilot.jpg" alt="Infografik zur Funktionsweise der Restaurant-Treuekarte von Ristora.app">
           </div>
       </div>      
 
@@ -213,7 +213,7 @@ treuekarte restaurant, digitale treuekarte restaurant, punktekarte restaurant, k
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Eine wirksame <strong>Restaurant-Treuekarte</strong> ist klar: wenige Parameter, aber gut gewählt.
-          In Risto Pilot kannst du die Regeln an den Stil deines Lokals und die tatsächlichen Margen anpassen.
+          In Ristora.app kannst du die Regeln an den Stil deines Lokals und die tatsächlichen Margen anpassen.
         </p>
 
         <ul class="mt-6 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">
@@ -293,7 +293,7 @@ treuekarte restaurant, digitale treuekarte restaurant, punktekarte restaurant, k
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Wenn du eine <strong>Restaurant-Treuekarte</strong> möchtest, die nicht nur „eine nette Idee“ bleibt, sondern zu einem praktischen Werkzeug wird,
-          um Kunden zurückzubringen, dann ist Risto Pilot genau dafür entwickelt: einfach für den Kunden, nachhaltig für den Gastronomen.
+          um Kunden zurückzubringen, dann ist Ristora.app genau dafür entwickelt: einfach für den Kunden, nachhaltig für den Gastronomen.
         </p>
       </div>
 

@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-KI-Assistent für Restaurants: Analyse und Unterstützung mit 1 Klick | Risto Pilot
+KI-Assistent für Restaurants: Analyse und Unterstützung mit 1 Klick | Ristora.app
 @endsection
 
 @section('meta_description')
-Ein KI-Assistent für die Gastronomie: Er hilft Ihnen, Abläufe zu organisieren, Fehler zu reduzieren und das Management Ihres Lokals zu beschleunigen. Mit Risto Pilot verwandeln Sie Daten und Prozesse ohne Komplikationen in konkrete Maßnahmen.
+Ein KI-Assistent für die Gastronomie: Er hilft Ihnen, Abläufe zu organisieren, Fehler zu reduzieren und das Management Ihres Lokals zu beschleunigen. Mit Ristora.app verwandeln Sie Daten und Prozesse ohne Komplikationen in konkrete Maßnahmen.
 @endsection
 
 @section('og_title')
-KI-Assistent für Restaurants: Analyse und Unterstützung mit 1 Klick | Risto Pilot
+KI-Assistent für Restaurants: Analyse und Unterstützung mit 1 Klick | Ristora.app
 @endsection
 
 @section('og_description')
-Ein KI-Assistent für die Gastronomie: Er hilft Ihnen, Abläufe zu organisieren, Fehler zu reduzieren und das Management Ihres Lokals zu beschleunigen. Mit Risto Pilot verwandeln Sie Daten und Prozesse ohne Komplikationen in konkrete Maßnahmen.
+Ein KI-Assistent für die Gastronomie: Er hilft Ihnen, Abläufe zu organisieren, Fehler zu reduzieren und das Management Ihres Lokals zu beschleunigen. Mit Ristora.app verwandeln Sie Daten und Prozesse ohne Komplikationen in konkrete Maßnahmen.
 @endsection
 
 @section('meta_keywords')
@@ -73,7 +73,7 @@ ki assistent restaurant, ki für restaurants, ki assistent restaurant management
                                 KI-Assistent für Restaurants: Analysen und Berichte in wenigen Sekunden
                             </p>
                             <div class="fs-16 mb-1 text-fixed-white op-7">
-                                Die Daten aus dem Verwaltungssystem werden zu klaren, sofort nutzbaren Berichten. Stellen Sie eine Frage (auch per Sprache) und Risto Pilot analysiert Kunden, Reservierungen, Personal, Bestellungen und Lagerbestand.
+                                Die Daten aus dem Verwaltungssystem werden zu klaren, sofort nutzbaren Berichten. Stellen Sie eine Frage (auch per Sprache) und Ristora.app analysiert Kunden, Reservierungen, Personal, Bestellungen und Lagerbestand.
                             </div>
                             <div class="fs-16 mb-5 text-fixed-white op-7">
                                 <strong>Das Ergebnis? Weniger Zeit für Zahlen, mehr Kontrolle über das Restaurant und schnellere Entscheidungen.</strong>
@@ -110,11 +110,11 @@ ki assistent restaurant, ki für restaurants, ki assistent restaurant management
             <div class="mx-auto max-w-3xl">
 
                 <h1 class="text-3xl font-semibold tracking-tight text-gray-900 md:text-4xl">
-                    KI-Assistent in der Risto Pilot App
+                    KI-Assistent in der Ristora.app App
                 </h1>
 
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-                    Entdecken Sie, wie Sie mit Hilfe künstlicher Intelligenz Unterstützung, Berichte und Datenanalysen in der Risto Pilot App erhalten 🤖📊
+                    Entdecken Sie, wie Sie mit Hilfe künstlicher Intelligenz Unterstützung, Berichte und Datenanalysen in der Ristora.app App erhalten 🤖📊
                 </h2>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -125,7 +125,7 @@ ki assistent restaurant, ki für restaurants, ki assistent restaurant management
                 </p>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
-                    <strong>AI Risto Pilot</strong> wurde genau dafür entwickelt: Stellen Sie eine Frage (schriftlich oder per Spracheingabe), und der KI-Assistent greift auf die Daten Ihres Restaurants zu
+                    <strong>AI Ristora.app</strong> wurde genau dafür entwickelt: Stellen Sie eine Frage (schriftlich oder per Spracheingabe), und der KI-Assistent greift auf die Daten Ihres Restaurants zu
                     und erstellt dynamische <a href="/de/funktionen/statistiken" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistiken und Berichte">Statistiken und Berichte</a> schnell und übersichtlich. Das Ergebnis? Weniger „Tabellenstunden“, mehr Kontrolle.
                 </p>
 
@@ -158,7 +158,7 @@ ki assistent restaurant, ki für restaurants, ki assistent restaurant management
 
 
             <div class="container mt-4 text-center">
-                <h3 class="font-semibold mb-4">Assistenten für künstliche Intelligenz im Risto Pilot Verwaltungssystem</h3>
+                <h3 class="font-semibold mb-4">Assistenten für künstliche Intelligenz im Ristora.app Verwaltungssystem</h3>
                 <h4 class="font-normal text-sm mb-4">Erhalten Sie Berichte, Analysen und Empfehlungen für Ihr Restaurant einfach per Sprachbefehl oder Nachricht.</h4>
                 <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
                     <img src="/assets/images/media/modules/assistente-ai/assistente-ai-gestione-ristoranti-infografica-reportistica-ai.jpg" alt="KI-Infografik für Berichte in der Restaurantverwaltung">
@@ -168,7 +168,7 @@ ki assistent restaurant, ki für restaurants, ki assistent restaurant management
             <!-- COME FUNZIONA -->
             <div class="mx-auto mt-10 max-w-4xl sm:mt-16">
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-                    So funktioniert AI Risto Pilot (ohne Fachjargon) 🎙️🧠
+                    So funktioniert AI Ristora.app (ohne Fachjargon) 🎙️🧠
                 </h2>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
@@ -203,7 +203,7 @@ ki assistent restaurant, ki für restaurants, ki assistent restaurant management
             <!-- COSA PUOI ANALIZZARE -->
             <div class="mx-auto mt-10 sm:mt-16">
                 <h2 class="mx-auto max-w-4xl text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-                    Was AI Risto Pilot für Ihr Restaurant analysieren kann 📊🍽️
+                    Was AI Ristora.app für Ihr Restaurant analysieren kann 📊🍽️
                 </h2>
 
                 <p class="mx-auto mt-6 max-w-4xl text-base leading-7 text-gray-700">
@@ -230,7 +230,7 @@ ki assistent restaurant, ki für restaurants, ki assistent restaurant management
 
                     <div class="p-6">
                         <h3 class="text-lg font-semibold text-gray-900">
-                            Datenanalyse mit Hilfe von AI Risto Pilot: Kunden und Verhalten (Stammdaten, Besuche, No-Shows, Bestellungen) 👥
+                            Datenanalyse mit Hilfe von AI Ristora.app: Kunden und Verhalten (Stammdaten, Besuche, No-Shows, Bestellungen) 👥
                         </h3>
                         <p class="mt-3 text-base leading-7 text-gray-700">
                             Wenn Ihr Verwaltungssystem über Kundendaten mit Reservierungshistorie, Besuchen, No-Shows und Bestellungen (auch per QR) verfügt,
@@ -317,7 +317,7 @@ ki assistent restaurant, ki für restaurants, ki assistent restaurant management
 
 
             <div class="container mt-4 text-center">
-                <h3 class="font-semibold mb-4">Risto Pilot KI-Assistenten in der App</h3>
+                <h3 class="font-semibold mb-4">Ristora.app KI-Assistenten in der App</h3>
                 <h4 class="font-normal text-sm mb-4">Befragen Sie die KI zu den Daten Ihres Verwaltungssystems, um sofort Informationen, Berichte und Analysen zu erhalten, die Ihnen helfen, direkt Entscheidungen zu treffen.</h4>
                 <div style="position: relative;  overflow: hidden; max-width: 100%; background-color: #000;">
                     <img src="/assets/images/media/modules/assistente-ai/assistente-ai-reportistica-analisi-gestione-ristoranti-infografica.jpg" alt="KI-Infografik für Berichte und Analysen in der Restaurantverwaltung">

@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Reservierungszentrale für Restaurants: keine verpassten Anrufe mehr | Risto Pilot
+Reservierungszentrale für Restaurants: keine verpassten Anrufe mehr | Ristora.app
 @endsection
 
 @section('meta_description')
-Verwalten Sie Anrufe und Reservierungen ohne Chaos: Die Risto Pilot Reservierungszentrale hilft dem Restaurant, keine Anfragen zu verlieren, Kundendaten zu erfassen und Tische sowie Verfügbarkeiten schnell und professionell zu koordinieren.
+Verwalten Sie Anrufe und Reservierungen ohne Chaos: Die Ristora.app Reservierungszentrale hilft dem Restaurant, keine Anfragen zu verlieren, Kundendaten zu erfassen und Tische sowie Verfügbarkeiten schnell und professionell zu koordinieren.
 @endsection
 
 @section('og_title')
-Reservierungszentrale für Restaurants: keine verpassten Anrufe mehr | Risto Pilot
+Reservierungszentrale für Restaurants: keine verpassten Anrufe mehr | Ristora.app
 @endsection
 
 @section('og_description')
-Verwalten Sie Anrufe und Reservierungen ohne Chaos: Die Risto Pilot Reservierungszentrale hilft dem Restaurant, keine Anfragen zu verlieren, Kundendaten zu erfassen und Tische sowie Verfügbarkeiten schnell und professionell zu koordinieren.
+Verwalten Sie Anrufe und Reservierungen ohne Chaos: Die Ristora.app Reservierungszentrale hilft dem Restaurant, keine Anfragen zu verlieren, Kundendaten zu erfassen und Tische sowie Verfügbarkeiten schnell und professionell zu koordinieren.
 @endsection
 
 @section('meta_keywords')
@@ -115,7 +115,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
                 </h1>
 
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 md:text-2xl">
-                    Entdecke, wie du mit dem innovativen Restaurant-Reservierungssystem von Risto Pilot mehr Kunden erreichst und Zeit sparst ☎️📲
+                    Entdecke, wie du mit dem innovativen Restaurant-Reservierungssystem von Ristora.app mehr Kunden erreichst und Zeit sparst ☎️📲
                 </h2>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
@@ -124,14 +124,14 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
                 </p>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
-                    Mit <strong>Risto Pilot</strong> kannst du den klassischen Anruf in einen modernen und automatischen Prozess verwandeln: <strong>Telefonzentrale (IVR) + WhatsApp + elektronischer Reservierungskalender</strong>. Das Ergebnis? 📌 Mehr
+                    Mit <strong>Ristora.app</strong> kannst du den klassischen Anruf in einen modernen und automatischen Prozess verwandeln: <strong>Telefonzentrale (IVR) + WhatsApp + elektronischer Reservierungskalender</strong>. Das Ergebnis? 📌 Mehr
                     abgefangene Anfragen, weniger Zeit am Telefon, weniger verlorene Anfragen und <a href="/de/funktionen/reservierungen" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Reservierungskalender">Reservierungen</a> ordentlich in der App, plus nützliche Kontakte, um Kunden mit <a href="/de/funktionen/kunden-und-marketing" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Kundenverwaltung & Marketing">gezielten Kampagnen</a> zurückzubringen.
                 </p>
 
                 <ul class="mt-8 list-disc space-y-3 pl-6 text-base leading-7 text-gray-700">
                     <li>✅ Der Kunde wählt: selbstständig reservieren oder mit einem Mitarbeiter sprechen</li>
                     <li>✅ Reservierungen, Änderungen und Stornierungen per WhatsApp verwaltbar</li>
-                    <li>✅ Benachrichtigungen an das Restaurant über die Risto-Pilot-App, WhatsApp und/oder Telegram</li>
+                    <li>✅ Benachrichtigungen an das Restaurant über die Ristora.app-App, WhatsApp und/oder Telegram</li>
                     <li>✅ Elektronischer Reservierungskalender immer aktuell und für das Team einsehbar</li>
                     <li>✅ Weniger No-Shows und mehr Kontrolle über Sitzplätze und Zeitfenster dank <a href="/de/funktionen/statistiken" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Statistiken">Statistiken und Berichten</a></li>
                 </ul>
@@ -151,7 +151,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
                     Es geht nicht darum, „mehr Anrufe zu machen“. Es geht darum, <strong>jeden Anruf in einen geordneten Reservierungskanal zu verwandeln</strong>, ohne dass alles von der unmittelbaren Verfügbarkeit abhängt. Genau
-                    hier kommt die <strong>Restaurant-Telefonzentrale</strong> von Risto Pilot ins Spiel.
+                    hier kommt die <strong>Restaurant-Telefonzentrale</strong> von Ristora.app ins Spiel.
                 </p>
             </div>
 
@@ -159,7 +159,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
             <!-- SEZIONE 2 -->
             <div class="mx-auto mt-10 max-w-4xl sm:mt-16">
                 <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-                    Restaurant-Reservierungs-Telefonzentrale: So funktioniert das IVR von Risto Pilot 📞➡️📲
+                    Restaurant-Reservierungs-Telefonzentrale: So funktioniert das IVR von Ristora.app 📞➡️📲
                 </h2>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
@@ -181,7 +181,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
 
                     <h3 class="font-semibold mb-4">Infografik zur Funktionsweise der Restaurant-Reservierungs-Telefonzentrale</h3>
                     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-                        <img src="/assets/images/media/modules/centralino-telefonico-prenotazioni/ristopilot-infografica-centralino-telefonico-prenotazioni.jpg" alt="Infografik zur Funktionsweise der Restaurant-Reservierungs-Telefonzentrale von Risto Pilot">
+                        <img src="/assets/images/media/modules/centralino-telefonico-prenotazioni/ristopilot-infografica-centralino-telefonico-prenotazioni.jpg" alt="Infografik zur Funktionsweise der Restaurant-Reservierungs-Telefonzentrale von Ristora.app">
                     </div>
 
                 </div>
@@ -228,7 +228,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Mit <strong>Restaurant-Reservierungen über die Telefonzentrale</strong> von Risto Pilot landet jede Anfrage im elektronischen Reservierungskalender: dem Arbeitsinstrument des Personals. Und das Team erhält Benachrichtigungen über die <strong>Risto-Pilot-App</strong>, <strong>WhatsApp</strong> und/oder <strong>Telegram</strong>, sodass man nicht „am Telefon sitzen“ muss, um zu verstehen, was passiert.
+                    Mit <strong>Restaurant-Reservierungen über die Telefonzentrale</strong> von Ristora.app landet jede Anfrage im elektronischen Reservierungskalender: dem Arbeitsinstrument des Personals. Und das Team erhält Benachrichtigungen über die <strong>Ristora.app-App</strong>, <strong>WhatsApp</strong> und/oder <strong>Telegram</strong>, sodass man nicht „am Telefon sitzen“ muss, um zu verstehen, was passiert.
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
@@ -242,7 +242,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
                     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
                         <iframe
                                 src="https://www.youtube.com/embed/Ng6npCmn3wE"
-                                title="Wie man Reservierungen mit Risto Pilot verwaltet"
+                                title="Wie man Reservierungen mit Ristora.app verwaltet"
                                 frameborder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen
@@ -337,7 +337,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
                     <div class="mt-6 md:mt-0 md:w-1/3 flex justify-center">
                         <img
                             src="/assets/images/media/modules/centralino-telefonico-prenotazioni/ristopilot-whatsapp-user-prenotazione-accettata-modificabile-in-autonomia.jpg"
-                            alt="Eigenständige Verwaltung von Reservierungen durch den Kunden über interaktive WhatsApp-Nachrichten von Risto Pilot"
+                            alt="Eigenständige Verwaltung von Reservierungen durch den Kunden über interaktive WhatsApp-Nachrichten von Ristora.app"
                             class="max-w-full h-auto"
                         />
                     </div>
@@ -409,7 +409,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
                     </p>
 
                     <p class="mt-4 text-base leading-7 text-gray-700">
-                        Mit Risto Pilot kannst du, wenn der Kunde
+                        Mit Ristora.app kannst du, wenn der Kunde
                         <strong>die Zustimmung zu Marketingkommunikation</strong> gegeben hat,
                         diese Daten für intelligente Kampagnen innerhalb der App nutzen:
                     </p>
@@ -430,7 +430,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
                 <div class="mt-6 md:mt-0 md:w-1/3 flex justify-center">
                     <img
                         src="/assets/images/media/modules/centralino-telefonico-prenotazioni/ristopilot-centralino-telefonico-invio-messaggio-whatsapp-al-cliente-per-prenotare.jpg"
-                        alt="Restaurant-Reservierungs-Telefonzentrale von Risto Pilot, die dem Kunden eine WhatsApp-Nachricht zum Reservieren sendet"
+                        alt="Restaurant-Reservierungs-Telefonzentrale von Ristora.app, die dem Kunden eine WhatsApp-Nachricht zum Reservieren sendet"
                         class="max-w-full h-auto"
                     />
                 </div>
@@ -465,7 +465,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
                     <li><strong>Richte die Weiterleitung ein</strong> an den Mitarbeiter (vom Restaurant gewählte Nummer)</li>
                     <li><strong>Personalisiere die WhatsApp-Nachricht</strong> und den Link zum Reservierungsformular</li>
                     <li><strong>Konfiguriere Plätze und Zeitfenster</strong>, um Überbuchungen zu vermeiden, mit der Verwaltung von <a href="/de/funktionen/tisch-und-raumverwaltung" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Tisch- und Saalverwaltung">Tischen und Sälen</a></li>
-                    <li><strong>Aktiviere Benachrichtigungen</strong> in der Risto-Pilot-App, auf WhatsApp und/oder Telegram für das Team</li>
+                    <li><strong>Aktiviere Benachrichtigungen</strong> in der Ristora.app-App, auf WhatsApp und/oder Telegram für das Team</li>
                     <li><strong>Verbinde die Formulare</strong> auch mit deinen Kanälen (Google, soziale Medien, Website) für Multichannel-Reservierungen</li>
                 </ol>
 
@@ -598,7 +598,7 @@ reservierungszentrale restaurant, telefonzentrale restaurant, anrufmanagement re
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    <strong>👉 Teste Risto Pilot jetzt:</strong> Die verfügbaren Testversionen sind begrenzt.                    
+                    <strong>👉 Teste Ristora.app jetzt:</strong> Die verfügbaren Testversionen sind begrenzt.
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">

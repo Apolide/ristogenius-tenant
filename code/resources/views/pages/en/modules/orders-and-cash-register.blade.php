@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant orders and register: orders, payments, and receipts | Risto Pilot
+Restaurant orders and register: orders, payments, and receipts | Ristora.app
 @endsection
 
 @section('meta_description')
-Manage orders and POS quickly and efficiently: send orders to the kitchen and process payments without errors. With Risto Pilot, you improve service, reduce waiting times, and keep everything under control.
+Manage orders and POS quickly and efficiently: send orders to the kitchen and process payments without errors. With Ristora.app, you improve service, reduce waiting times, and keep everything under control.
 @endsection
 
 @section('og_title')
-Restaurant orders and POS: orders, payments, and receipts | Risto Pilot
+Restaurant orders and POS: orders, payments, and receipts | Ristora.app
 @endsection
 
 @section('og_description')
-Manage orders and POS quickly and efficiently: send orders to the kitchen and process payments without errors. With Risto Pilot, you improve service, reduce waiting times, and keep everything under control.
+Manage orders and POS quickly and efficiently: send orders to the kitchen and process payments without errors. With Ristora.app, you improve service, reduce waiting times, and keep everything under control.
 @endsection
 
 @section('meta_keywords')
@@ -122,7 +122,7 @@ restaurant orders and POS, restaurant order software, restaurant order app, rest
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          With Risto Pilot, <strong>Orders and Cash Register</strong> become a single flow:
+          With Ristora.app, <strong>Orders and Cash Register</strong> become a single flow:
           what the dining room enters immediately reaches the right destination, courses follow a logical order,
           and at the cash register you always have a clear situation to close out quickly and cleanly.
           The result? <strong>Less confusion</strong>, <strong>fewer mistakes</strong>, <strong>better pace</strong>. ✅
@@ -141,7 +141,7 @@ restaurant orders and POS, restaurant order software, restaurant order app, rest
           <a href="/registratore-telematico"
             class="font-semibold underline text-indigo-600 hover:text-indigo-700"
             title="Telematic Cash Register and Electronic Invoicing for Restaurants">
-            Telematic Cash Register</a> and Electronic Invoicing for restaurants (2026), where you will see, with practical examples and the complete cash desk workflow, how the Telematic Cash Register works directly within the Risto Pilot software.
+            Telematic Cash Register</a> and Electronic Invoicing for restaurants (2026), where you will see, with practical examples and the complete cash desk workflow, how the Telematic Cash Register works directly within the Ristora.app software.
         </p>
       </div>
 
@@ -232,10 +232,10 @@ restaurant orders and POS, restaurant order software, restaurant order app, rest
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Orders and cash register workflow in the Risto Pilot restaurant management app</h3>
+          <h3 class="font-semibold mb-4">Orders and cash register workflow in the Ristora.app restaurant management app</h3>
           <h4 class="font-normal text-sm mb-4">From the dining room with Orders or Customer Orders, through the kitchen with KDS or printers, all the way to issuing receipts and electronic invoices at the cash register.</h4>
           <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/comande-e-cassa/comande-e-cassa-ristorante-infografica-flow-ristopilot.jpg" alt="Infographic of the orders and cash register workflow in the Risto Pilot restaurant management app">
+              <img src="/assets/images/media/modules/comande-e-cassa/comande-e-cassa-ristorante-infografica-flow-ristopilot.jpg" alt="Infographic of the orders and cash register workflow in the Ristora.app restaurant management app">
           </div>
       </div>
 
@@ -247,7 +247,7 @@ restaurant orders and POS, restaurant order software, restaurant order app, rest
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Every restaurant has its own way of working: some want kitchen/bar/pizzeria to work on KDS (order monitors), some still prefer paper in the department,
-          and some choose an intelligent mix. That is why Risto Pilot supports <strong>WiFi printers connected to the management system</strong>:
+          and some choose an intelligent mix. That is why Ristora.app supports <strong>WiFi printers connected to the management system</strong>:
           depending on your configuration, you can decide <strong>what to print</strong>, <strong>where</strong>, and <strong>when</strong>.
         </p>
 
@@ -290,7 +290,7 @@ restaurant orders and POS, restaurant order software, restaurant order app, rest
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           When it is time to pay, there is one goal: close quickly and without errors.
-          With the <strong>restaurant cash register</strong> in Risto Pilot, you do not have to “remember” what was consumed:
+          With the <strong>restaurant cash register</strong> in Ristora.app, you do not have to “remember” what was consumed:
           the bill comes directly from what was ordered and served.
         </p>
 

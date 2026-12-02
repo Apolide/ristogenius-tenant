@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Gestione prenotazioni ristorante: online e telefono, meno no-show | Risto Pilot
+Gestione prenotazioni ristorante: online e telefono, meno no-show | Ristora.app
 @endsection
 
 @section('meta_description')
-Gestisci le prenotazioni in modo semplice e professionale: tavoli, orari e richieste clienti sempre sotto controllo. Con Risto Pilot riduci il caos ed eviti errori con meno no-show.
+Gestisci le prenotazioni in modo semplice e professionale: tavoli, orari e richieste clienti sempre sotto controllo. Con Ristora.app riduci il caos ed eviti errori con meno no-show.
 @endsection
 
 @section('og_title')
-Gestione prenotazioni ristorante: online e telefono, meno no-show | Risto Pilot
+Gestione prenotazioni ristorante: online e telefono, meno no-show | Ristora.app
 @endsection
 
 @section('og_description')
-Gestisci le prenotazioni in modo semplice e professionale: tavoli, orari e richieste clienti sempre sotto controllo. Con Risto Pilot riduci il caos ed eviti errori con meno no-show.
+Gestisci le prenotazioni in modo semplice e professionale: tavoli, orari e richieste clienti sempre sotto controllo. Con Ristora.app riduci il caos ed eviti errori con meno no-show.
 @endsection
 
 @section('meta_keywords')
@@ -119,7 +119,7 @@ gestione prenotazioni ristorante, software prenotazioni ristorante, prenotazioni
                 </p>
 
                 <p class="mt-4 text-lg leading-8 text-gray-700">
-                    Con Risto Pilot, la <strong>Gestione prenotazioni ristorante</strong> diventa un sistema completo:
+                    Con Ristora.app, la <strong>Gestione prenotazioni ristorante</strong> diventa un sistema completo:
                     <strong>Form Prenotazioni</strong> e telefono del <strong><a href="/centralino-telefonico-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Centralino Telefonico">centralino telefonico</a></strong> condivisibili ovunque, profilazione intelligente dei clienti,
                     notifiche operative, e un flusso che permette al cliente di <strong>modificare o annullare</strong> senza “ping-pong” di messaggi.
                     Risultato? Meno caos, meno no-show, più controllo.
@@ -149,14 +149,14 @@ gestione prenotazioni ristorante, software prenotazioni ristorante, prenotazioni
                 <p class="mt-4 text-base leading-7 text-gray-700">
                     Un sistema moderno di <strong>agenda prenotazioni ristorante</strong> fa due cose bene:
                     <strong>rende facile prenotare</strong> (per il cliente) e <strong>rende facile gestire</strong> (per il ristorante).
-                    È qui che entra in gioco l’approccio di Risto Pilot: un’unica regia per prenotazioni, agenda e comunicazioni operative.
+                    È qui che entra in gioco l’approccio di Ristora.app: un’unica regia per prenotazioni, agenda e comunicazioni operative.
                 </p>
             </div>
 
             <div class="container mt-4 text-center">
     
-                <h3 class="font-semibold mb-4">Gestione Prenotazioni Ristoranti automatica con app Risto Pilot</h3>
-                <h4 class="font-normal text-sm mb-4">Ricevi più prenotazioni in automatico con l'<strong>80% di chiamate in meno</strong>, grazie al <a href="/centralino-telefonico-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Prenotazioni con il Centralino Telefonico Risto Pilot">centralino telefonico</a>, ottenendo dati dai clienti consultabili in ogni momento.</h4>
+                <h3 class="font-semibold mb-4">Gestione Prenotazioni Ristoranti automatica con app Ristora.app</h3>
+                <h4 class="font-normal text-sm mb-4">Ricevi più prenotazioni in automatico con l'<strong>80% di chiamate in meno</strong>, grazie al <a href="/centralino-telefonico-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Prenotazioni con il Centralino Telefonico Ristora.app">centralino telefonico</a>, ottenendo dati dai clienti consultabili in ogni momento.</h4>
                 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
                     <img src="assets/images/media/modules/gestione-prenotazioni/infografica-gestione-prenotazioni-ristoranti-app-ristopilot.jpg">
                 </div>
@@ -176,7 +176,7 @@ gestione prenotazioni ristorante, software prenotazioni ristorante, prenotazioni
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Con Risto Pilot, le <strong>Prenotazioni Ristorante Online</strong> non sono un “pezzo a parte”:
+                    Con Ristora.app, le <strong>Prenotazioni Ristorante Online</strong> non sono un “pezzo a parte”:
                     finiscono direttamente nell’agenda elettronica del ristorante, dove il team lavora ogni giorno.
                 </p>
             </div>
@@ -227,7 +227,7 @@ gestione prenotazioni ristorante, software prenotazioni ristorante, prenotazioni
                     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
                         <iframe
                                 src="https://www.youtube.com/embed/Ng6npCmn3wE"
-                                title="Come gestire le prenotazioni con Risto Pilot"
+                                title="Come gestire le prenotazioni con Ristora.app"
                                 frameborder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen
@@ -275,7 +275,7 @@ gestione prenotazioni ristorante, software prenotazioni ristorante, prenotazioni
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Con Risto Pilot, le <strong>Prenotazioni Ristorante da Internet</strong> diventano parte dello stesso flusso operativo:
+                    Con Ristora.app, le <strong>Prenotazioni Ristorante da Internet</strong> diventano parte dello stesso flusso operativo:
                     clic, form, richiesta in agenda, notifica al team. Niente salti, niente “dove l’abbiamo segnata?”.
                 </p>
             </div>
@@ -288,7 +288,7 @@ gestione prenotazioni ristorante, software prenotazioni ristorante, prenotazioni
                 </h2>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    Ogni richiesta arriva in modo chiaro al personale: <strong>app Risto Pilot</strong>, <strong>WhatsApp</strong> o <strong>Telegram</strong>.
+                    Ogni richiesta arriva in modo chiaro al personale: <strong>app Ristora.app</strong>, <strong>WhatsApp</strong> o <strong>Telegram</strong>.
                     In un click si apre la prenotazione, si controlla lo storico del cliente e si decide:
                     <strong>accetta</strong>, <strong>modifica</strong> o <strong>rifiuta</strong>.
                 </p>
@@ -336,7 +336,7 @@ gestione prenotazioni ristorante, software prenotazioni ristorante, prenotazioni
                 <p class="mt-4 text-base leading-7 text-gray-700">
                     Una buona gestione non significa “prendere più prenotazioni e poi si vede”.
                     Significa distribuire bene i coperti, evitare picchi ingestibili e proteggere il servizio.
-                    Con Risto Pilot puoi configurare <strong>posti prenotabili per ogni slot orario della settimana</strong>:
+                    Con Ristora.app puoi configurare <strong>posti prenotabili per ogni slot orario della settimana</strong>:
                     così eviti overbooking e rendi la sala più prevedibile.
                 </p>
 
@@ -560,7 +560,7 @@ gestione prenotazioni ristorante, software prenotazioni ristorante, prenotazioni
                 </p>
 
                 <p class="mt-4 text-base leading-7 text-gray-700">
-                    <strong>👉 Testa subito Risto Pilot:</strong> le versioni di test disponibili sono limitate.
+                    <strong>👉 Testa subito Ristora.app:</strong> le versioni di test disponibili sono limitate.
                     Se vuoi assicurarti un accesso di prova, fallo ora e porta ordine nelle prenotazioni prima del prossimo servizio “da battaglia”. 😄
                 </p>
 

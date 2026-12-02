@@ -16,7 +16,12 @@ class BookingService
 
     public function __construct(private TenantSettingsService $settings) {}
 
-    public function slots(string $date): array
+    public function slots(string $date, ?string $retainedTime = null): array
+    {
+        return app(BookingClosures::class)->filterSlots($this->scheduledSlots($date), $date, $retainedTime);
+    }
+
+    public function scheduledSlots(string $date): array
     {
         $bookingDate = Carbon::parse($date)->startOfDay();
         $today = now()->startOfDay();
@@ -43,14 +48,14 @@ class BookingService
         return $result;
     }
 
-    public function availableSlots(string $date, int $pax = 1, ?string $ignore = null): array
+    public function availableSlots(string $date, int $pax = 1, ?string $ignore = null, ?string $retainedTime = null): array
     {
         if ($date === '') {
             return [];
         }
 
         try {
-            $slots = $this->slots($date);
+            $slots = $this->slots($date, $retainedTime);
         } catch (\Throwable) {
             return [];
         }
@@ -80,10 +85,18 @@ class BookingService
 
     public function ensureCapacity(string $date, string $time, int $pax, ?string $ignore = null): void
     {
-        $slots = $this->slots($date);
+        $slots = $this->scheduledSlots($date);
         if (! isset($slots[$time])) {
             throw ValidationException::withMessages(['booking_time' => 'Orario non disponibile per questo giorno.']);
         }
+        $openSlots = app(BookingClosures::class)->filterSlots([$time => $slots[$time]], $date);
+        if ($openSlots === []) {
+            $existing = $ignore ? Booking::query()->find($ignore) : null;
+            if (self::retainedTime($date, $existing, $pax) !== $time) {
+                throw ValidationException::withMessages(['booking_time' => __('bookings.closures.unavailable')]);
+            }
+        }
+
         $settings = $this->settings->settings()['reservations'];
         $day = array_keys(TenantSettingsService::DAYS)[Carbon::parse($date)->dayOfWeekIso - 1];
         $capacity = $this->slotCapacity($settings, $day, $time, $slots[$time]);
@@ -92,6 +105,15 @@ class BookingService
         if ($capacity > 0 && $used + $pax > $capacity) {
             throw ValidationException::withMessages(['pax' => 'Capienza dello slot superata (disponibili: '.max(0, $capacity - $used).').']);
         }
+    }
+
+    public static function retainedTime(string $date, ?Booking $booking, int $pax): ?string
+    {
+        if ($booking && $booking->booking_date->toDateString() === $date && $pax <= $booking->pax) {
+            return substr((string) $booking->booking_time, 0, 5);
+        }
+
+        return null;
     }
 
     private function slotCapacity(array $settings, string $day, string $time, array $slot): int

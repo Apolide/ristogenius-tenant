@@ -1,4 +1,28 @@
 <div class="content booking-room-page"><div wire:poll.30s class="main-content booking-room-main">
+    @php
+        $iconActions = [
+            'list_view' => ['la-calendar', 'icon_actions.list_view'],
+            'waitlist' => ['la-hourglass-half', 'icon_actions.waitlist'],
+            'new' => ['la-plus', 'icon_actions.new'],
+            'refresh' => ['la-redo-alt', 'icon_actions.refresh'],
+            'previous_day' => ['la-arrow-left', 'icon_actions.previous_day'],
+            'next_day' => ['la-arrow-right', 'icon_actions.next_day'],
+            'details' => ['la-cog', 'icon_actions.details'],
+            'accept' => ['la-check', 'icon_actions.accept'],
+            'deny' => ['la-times', 'icon_actions.deny'],
+            'tables' => ['la-chair', 'icon_actions.tables'],
+            'seat' => ['la-user-check', 'icon_actions.seat'],
+            'no_show' => ['la-user-slash', 'icon_actions.no_show'],
+            'finalize' => ['la-check-double', 'icon_actions.finalize'],
+            'edit' => ['la-edit', 'icon_actions.edit'],
+            'notes' => ['la-comment', 'icon_actions.notes'],
+            'remove_table' => ['la-times', 'icon_actions.remove_table'],
+            'add_table' => ['la-plus', 'icon_actions.add_table'],
+            'close' => ['la-times', 'icon_actions.close'],
+            ['la-expand', 'bookings.fullscreen'],
+            ['la-compress', 'bookings.exit_fullscreen'],
+        ];
+    @endphp
     <style>
         [x-cloak]{display:none!important}.rooms-tabs{display:flex;gap:.5rem;overflow-x:auto;border-bottom:1px solid #e5e7eb;padding:0 .25rem}.rooms-tab{padding:.8rem 1.15rem;border-bottom:3px solid transparent;white-space:nowrap;font-weight:600;color:#64748b}.rooms-tab.active{color:#2563eb;border-color:#2563eb}.room-workspace{display:flex;gap:1rem;min-height:560px}.booking-sidebar{width:330px;flex:0 0 330px;transition:width .2s,opacity .2s}.booking-sidebar.hidden-panel{width:0;flex-basis:0;opacity:0;overflow:hidden}.booking-scroll-wrap{position:relative}.booking-scroll-shadow{position:absolute;left:0;right:.25rem;height:36px;z-index:30;display:flex;align-items:center;justify-content:center;color:#475569;pointer-events:none;transition:opacity .15s ease}.booking-scroll-shadow svg{width:18px;height:18px;padding:3px;border-radius:9999px;background:rgba(255,255,255,.92);filter:drop-shadow(0 1px 2px rgba(15,23,42,.2))}.booking-scroll-shadow-top{top:0;align-items:flex-start;background:linear-gradient(to bottom,#fff 0,rgba(255,255,255,.94) 45%,rgba(255,255,255,0) 100%)}.booking-scroll-shadow-bottom{bottom:0;align-items:flex-end;background:linear-gradient(to top,#fff 0,rgba(255,255,255,.94) 45%,rgba(255,255,255,0) 100%)}.booking-card{border:1px solid #e5e7eb;border-radius:.65rem;padding:.75rem;margin-bottom:.6rem;background:#fff;transition:.2s;cursor:default;touch-action:pan-y;user-select:none}.booking-drag-handle{cursor:grab;touch-action:none;user-select:none}.booking-drag-handle:active{cursor:grabbing}.booking-card.is-drag-origin{opacity:.4}.booking-card.highlighted{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.2);background:#eff6ff}.room-layout{position:relative;flex:1;min-width:0;overflow:auto;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:.75rem}.room-inner{position:relative;margin:1rem;min-width:700px;min-height:520px;background:#e9edf2}.table-item{position:absolute;user-select:none;touch-action:none;border:2px solid #475569;background:#99c08c;cursor:pointer;box-sizing:border-box;overflow:visible;border-radius:.5rem;transition:background-color .2s,border-color .2s,box-shadow .2s}.table-circle{border-radius:9999px}.table-free{background:#99c08c;border-color:#3e4552}.table-arriving{background:#fef08a;border-color:#ca8a04}.table-due{background:#fdba74;border-color:#c2410c}.table-seated{background:#fca5a5;border-color:#b91c1c}.table-drop-hover{box-shadow:0 0 0 4px rgba(59,130,246,.45)}.table-add-mode-target{box-shadow:0 0 0 4px rgba(245,158,11,.45)}.table-header{position:absolute;top:5px;left:7px;right:5px;display:flex;justify-content:center;gap:5px;align-items:center;color:#111;z-index:20;white-space:nowrap}.table-countdown{position:absolute;right:0;padding:2px 4px;border-radius:999px;background:rgba(255,255,255,.82);font-size:10px;font-weight:700}.table-number{font-size:15px}.table-capacity{font-size:11px}.table-bookings{position:absolute;top:28px;left:5px;right:5px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;z-index:10}.table-booking-row{width:max-content;min-width:100%;padding:3px 4px;border-radius:4px;background:rgba(255,255,255,.95);color:#111827;box-shadow:0 1px 3px rgba(0,0,0,.16);font-size:10px;line-height:1.25;white-space:nowrap;overflow:visible;cursor:grab;touch-action:none}.table-booking-row.is-drag-origin{opacity:.35}.booking-drag-preview{position:fixed;z-index:80;pointer-events:none;padding:6px 9px;border-radius:6px;background:#111827;color:#fff;font-size:12px}.booking-context-menu{position:fixed;z-index:90;transform:translate(-50%,-100%);display:flex;gap:6px;padding:6px;border:1px solid #d1d5db;border-radius:999px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.2)}.booking-menu-btn{width:32px;height:32px;border:0;border-radius:999px;font-weight:700;cursor:pointer}.booking-menu-btn-remove{background:#fee2e2;color:#b91c1c}.booking-menu-btn-add{background:#dcfce7;color:#15803d}.room-floating-hint{position:fixed;z-index:85;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 14px;border-radius:999px;background:#111827;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}.modal-tab{padding:.6rem .8rem;border-bottom:2px solid transparent}.modal-tab.active{color:#2563eb;border-color:#2563eb}@media(max-width:900px){.room-workspace{display:block}.booking-sidebar{width:100%;margin-bottom:1rem}.booking-sidebar.hidden-panel{display:none}.room-layout{min-height:500px}}
         .booking-room-controls-box{margin-bottom:0;border-bottom-right-radius:0;border-bottom-left-radius:0;box-shadow:none!important}
@@ -41,13 +65,16 @@
         }
     </style>
 
-    <div class="flex items-center justify-between mb-6 page-header-breadcrumb">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6 page-header-breadcrumb">
         <h5 class="page-title text-[1.3125rem] font-medium"><i class="las la-chair"></i> {{ __('bookings.room_and_bookings') }}</h5>
-        <div class="flex gap-3">
-            <a href="{{ route('bookings.index', ['date'=>$date, 'meal'=>$meal]) }}" class="ti-btn ti-btn-primary-full text-white ti-btn-icon" title="{{ __('bookings.list_view') }}"><i class="las text-3xl la-calendar"></i></a>
-            <a href="{{ route('bookings.waitlist') }}" class="ti-btn ti-btn-warning-full text-white ti-btn-icon" title="{{ __('bookings.waitlist_label') }}"><i class="las text-3xl la-hourglass-half"></i></a>
-            <a href="{{ route('bookings.create') }}" class="ti-btn ti-btn-info-full text-white ti-btn-icon" title="{{ __('bookings.new') }}"><i class="las text-3xl la-plus"></i></a>
-            <button wire:click="$refresh" class="ti-btn ti-btn-warning-full text-white ti-btn-icon" title="{{ __('bookings.reload') }}"><i class="las text-3xl la-redo-alt"></i></button>
+        <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+            <x-manage-icon-action :action="$iconActions['list_view']" :href="route('bookings.index', ['date' => $date, 'meal' => $meal])"
+                :description="__('bookings.list_view')" class="ti-btn-primary-full text-white" />
+            <x-manage-icon-action :action="$iconActions['waitlist']" :href="route('bookings.waitlist')" class="ti-btn-warning-full text-white" />
+            <x-manage-icon-action :action="$iconActions['new']" :href="route('bookings.create')"
+                :description="__('bookings.new')" class="ti-btn-info-full text-white" />
+            <x-manage-icon-action :action="$iconActions['refresh']" wire:click="$refresh" class="ti-btn-warning-full text-white" />
+            <x-manage-icon-legend id="booking-room-icon-legend" :actions="$iconActions" />
         </div>
     </div>
 
@@ -95,24 +122,16 @@
                     <svg x-show="!controlsOpen" class="w-3 h-3" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 5L8.16086 10.6869C8.35239 10.8637 8.64761 10.8637 8.83914 10.6869L15 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                     <svg x-show="controlsOpen" x-cloak class="w-3 h-3" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 11L8.16086 5.31305C8.35239 5.13625 8.64761 5.13625 8.83914 5.31305L15 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 </button>
-                <button
-                    type="button"
-                    class="ti-btn ti-btn-light ti-btn-icon !m-0"
-                    @click="toggleFullscreen()"
-                    :aria-pressed="isFullscreen.toString()"
-                    :title="isFullscreen ? @js(__('bookings.exit_fullscreen')) : @js(__('bookings.fullscreen'))"
-                >
-                    <i class="las text-xl" :class="isFullscreen ? 'la-compress' : 'la-expand'" aria-hidden="true"></i>
-                    <span class="sr-only" x-text="isFullscreen ? @js(__('bookings.exit_fullscreen')) : @js(__('bookings.fullscreen'))"></span>
-                </button>
+                <x-manage-fullscreen-action />
             </div>
         </div>
 
         <div id="booking-room-controls" x-show="controlsOpen" x-transition x-cloak class="pt-4 mt-2 border-t dark:border-white/10">
-            <div class="grid grid-cols-3 gap-3">
-                <div><button wire:click="previousDay" class="ti-btn ti-btn-primary"><i class="las la-arrow-left text-3xl"></i><span class="hidden md:block">{{ __('bookings.back') }}</span></button></div>
-                <div class="flex justify-center gap-2"><input type="date" wire:model.live="date" class="form-control" style="max-width:190px" onchange="this.blur()"><button wire:click="selectToday" class="ti-btn ti-btn-primary">{{ __('bookings.today') }}</button></div>
-                <div class="flex justify-end"><button wire:click="nextDay" class="ti-btn ti-btn-primary"><span class="hidden md:block">{{ __('bookings.next') }}</span><i class="las la-arrow-right text-3xl"></i></button></div>
+            <x-manage-date-navigation-styles />
+            <div class="manage-date-navigation grid grid-cols-3 gap-3">
+                <div><x-manage-icon-action :action="$iconActions['previous_day']" wire:click="previousDay" class="ti-btn-primary" /></div>
+                <div class="manage-date-controls flex justify-center gap-2"><input type="date" wire:model.live="date" class="form-control" onchange="this.blur()"><button wire:click="selectToday" class="ti-btn ti-btn-primary">{{ __('bookings.today') }}</button></div>
+                <div class="flex justify-end"><x-manage-icon-action :action="$iconActions['next_day']" wire:click="nextDay" class="ti-btn-primary flex-row-reverse" /></div>
             </div>
             <div x-data="{ open: $wire.entangle('timeslotAccordionOpen').live }" class="mb-1 mt-5">
                 <div class="overflow-hidden bg-white border -mt-px first:rounded-t-sm last:rounded-b-sm dark:bg-bodybg dark:border-white/10">
@@ -210,12 +229,27 @@
                             </div>
                             <div class="flex flex-wrap items-center gap-1 mt-1 text-sm"><span><i class="las la-users"></i> {{ $booking->pax }} pax</span><span class="badge bg-{{ $status['color'] }}/10 text-{{ $status['color'] }}">{{ __('bookings.statuses.'.$booking->status) }}</span></div>
                             <div class="flex flex-wrap gap-1 mt-2 booking-card-actions">
-                                <a href="{{ route('bookings.show',$booking) }}" class="ti-btn ti-btn-icon !w-8 !h-8 bg-info text-white" title="{{ __('bookings.manage') }}"><i class="las la-cog text-xl"></i></a>
-                                @if(in_array($booking->status,['pending','waiting']))<button wire:click="openAction('accept','{{ $booking->id }}')" class="ti-btn ti-btn-icon !w-8 !h-8 bg-success text-white" title="{{ __('bookings.actions.accept') }}"><i class="las la-check text-xl"></i></button><button wire:click="openAction('deny','{{ $booking->id }}')" class="ti-btn ti-btn-icon !w-8 !h-8 bg-danger text-white" title="{{ __('bookings.reject') }}"><i class="las la-times text-xl"></i></button>@endif
-                                @if($booking->status==='accepted')<button type="button" class="ti-btn ti-btn-icon !w-8 !h-8 bg-green-500 text-white" title="{{ __('bookings.assign_by_dragging_card') }}"><i class="las la-chair text-xl"></i></button>@if($booking->booking_date->isToday()||$booking->booking_date->isPast())<button wire:click="openAction('seat','{{ $booking->id }}')" class="ti-btn ti-btn-icon !w-8 !h-8 bg-green-500 text-white" title="{{ __('bookings.seat_customer') }}"><i class="las la-user-check text-xl"></i></button><button wire:click="openAction('no-show','{{ $booking->id }}')" class="ti-btn ti-btn-icon !w-8 !h-8 bg-red-500 text-white" title="{{ __('bookings.no_show') }}"><i class="las la-user-slash text-xl"></i></button>@endif @endif
-                                @if($booking->status==='seated')<button wire:click="openAction('finalize','{{ $booking->id }}')" class="ti-btn ti-btn-icon !w-8 !h-8 bg-green-500 text-white" title="{{ __('bookings.finalize') }}"><i class="las la-check-double text-xl"></i></button>@endif
-                                @unless($booking->isWalkIn())<a href="{{ route('bookings.edit',$booking) }}" class="ti-btn ti-btn-icon !w-8 !h-8 bg-orange-500 text-white" title="{{ __('bookings.edit_action') }}"><i class="las la-edit text-xl"></i></a>@endunless
-                                @if($booking->note)<button wire:click="openAction('note','{{ $booking->id }}')" class="ti-btn ti-btn-icon !w-8 !h-8 bg-info text-white" title="{{ __('bookings.form.notes') }}"><i class="las la-comment text-xl"></i></button>@endif
+                                <x-manage-icon-action :action="$iconActions['details']" :href="route('bookings.show', $booking)" class="!w-8 !h-8 bg-info text-white" />
+                                @if (in_array($booking->status, ['pending', 'waiting']))
+                                    <x-manage-icon-action :action="$iconActions['accept']" wire:click="openAction('accept','{{ $booking->id }}')" class="!w-8 !h-8 bg-success text-white" />
+                                    <x-manage-icon-action :action="$iconActions['deny']" wire:click="openAction('deny','{{ $booking->id }}')" class="!w-8 !h-8 bg-danger text-white" />
+                                @endif
+                                @if ($booking->status === 'accepted')
+                                    <x-manage-icon-action :action="$iconActions['tables']" :description="__('bookings.assign_by_dragging_card')" class="!w-8 !h-8 bg-green-500 text-white" />
+                                    @if ($booking->booking_date->isToday() || $booking->booking_date->isPast())
+                                        <x-manage-icon-action :action="$iconActions['seat']" wire:click="openAction('seat','{{ $booking->id }}')" class="!w-8 !h-8 bg-green-500 text-white" />
+                                        <x-manage-icon-action :action="$iconActions['no_show']" wire:click="openAction('no-show','{{ $booking->id }}')" class="!w-8 !h-8 bg-red-500 text-white" />
+                                    @endif
+                                @endif
+                                @if ($booking->status === 'seated')
+                                    <x-manage-icon-action :action="$iconActions['finalize']" wire:click="openAction('finalize','{{ $booking->id }}')" class="!w-8 !h-8 bg-green-500 text-white" />
+                                @endif
+                                @unless ($booking->isWalkIn())
+                                    <x-manage-icon-action :action="$iconActions['edit']" :href="route('bookings.edit', $booking)" class="!w-8 !h-8 bg-orange-500 text-white" />
+                                @endunless
+                                @if ($booking->note)
+                                    <x-manage-icon-action :action="$iconActions['notes']" wire:click="openAction('note','{{ $booking->id }}')" class="!w-8 !h-8 bg-info text-white" />
+                                @endif
                             </div>
                             <div class="border-t mt-2 pt-2"><div class="flex flex-wrap items-center gap-1 text-xs"><i class="las la-chair"></i>@forelse($booking->tables as $table)<span class="badge booking-table-badge bg-secondary/10 text-black">{{ $table->name }}</span>@empty<span class="text-danger">{{ __('bookings.table_unassigned') }}</span>@endforelse</div>
                                 @if($booking->status==='seated')<div class="progress mt-2 !h-2"><div class="progress-bar {{ $progress<60?'!bg-success':($progress<85?'!bg-warning':'!bg-danger') }}" style="width:{{ $progress }}%"></div></div><div class="text-right text-[11px] mt-1">{{ __('bookings.stay_duration') }} {{ $progress }}%</div>@endif
@@ -236,11 +270,16 @@
             </section>
         </div>
         <div x-show="dragPreview.visible" x-cloak class="booking-drag-preview" :style="`left:${dragPreview.x}px;top:${dragPreview.y}px`" x-text="dragPreview.label"></div>
-        <div x-show="bookingMenu.open" x-cloak class="booking-context-menu" :style="`left:${bookingMenu.x}px;top:${bookingMenu.y}px`" @click.outside="closeBookingMenu()" @pointerdown.stop><button x-show="bookingMenu.canDetach" class="booking-menu-btn booking-menu-btn-remove" type="button" title="{{ __('bookings.unlink_from_table') }}" aria-label="{{ __('bookings.unlink_from_table') }}" @click="detachBookingFromMenu()"><i class="las la-times text-xl" aria-hidden="true"></i></button><button class="booking-menu-btn booking-menu-btn-add" type="button" title="{{ __('bookings.add_to_another_table') }}" aria-label="{{ __('bookings.add_to_another_table') }}" @click="beginAddTableMode()"><i class="las la-plus text-xl" aria-hidden="true"></i></button></div>
+        <div x-ref="bookingContextMenu" x-show="bookingMenu.open" x-cloak class="booking-context-menu" :style="`left:${bookingMenu.x}px;top:${bookingMenu.y}px`" @click.outside="closeBookingMenu()" @pointerdown.stop>
+            <x-manage-icon-action :action="$iconActions['remove_table']" :description="__('bookings.unlink_from_table')"
+                x-show="bookingMenu.canDetach" x-on:click="detachBookingFromMenu()" class="booking-menu-btn booking-menu-btn-remove !w-8 !h-8 !m-0" />
+            <x-manage-icon-action :action="$iconActions['add_table']" :description="__('bookings.add_to_another_table')"
+                x-on:click="beginAddTableMode()" class="booking-menu-btn booking-menu-btn-add !w-8 !h-8 !m-0" />
+        </div>
         <div x-show="addTableMode.active" x-cloak class="room-floating-hint"><span x-text="@js(__('bookings.select_another_table_for_booking')).replace(':booking', addTableMode.label)"></span> <button class="ml-2" @click="cancelAddTableMode()">{{ __('bookings.cancel') }}</button></div>
 
         <div x-show="tableModalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center"><div class="absolute inset-0 bg-black/50" @click="closeTableModal()"></div><div class="relative z-10 bg-white dark:bg-bodybg rounded-xl shadow-2xl p-6 w-full max-w-xl" @click.stop>
-            <div class="flex justify-between"><h2 class="text-xl font-bold" x-text="selectedTable ? @js(__('bookings.table_number')).replace(':number', selectedTable.number) : @js(__('bookings.table'))"></h2><button type="button" @click="closeTableModal()" aria-label="{{ __('bookings.close') }}"><i class="las la-times text-xl" aria-hidden="true"></i></button></div>
+            <div class="flex justify-between"><h2 class="text-xl font-bold" x-text="selectedTable ? @js(__('bookings.table_number')).replace(':number', selectedTable.number) : @js(__('bookings.table'))"></h2><x-manage-icon-action :action="$iconActions['close']" x-on:click="closeTableModal()" class="ti-btn-light !m-0" /></div>
             <div class="flex border-b mt-4"><button class="modal-tab" :class="{active:tableModalTab==='assign'}" @click="tableModalTab='assign'">{{ __('bookings.form.assign_tables') }}</button><button class="modal-tab" :class="{active:tableModalTab==='create'}" @click="tableModalTab='create'">{{ __('bookings.new') }}</button><button class="modal-tab" :class="{active:tableModalTab==='bookings'}" @click="tableModalTab='bookings'">{{ __('bookings.table_bookings') }}</button></div>
             <div x-show="selectedTable" class="py-4">
                 <div x-show="tableModalTab==='assign'">
@@ -267,21 +306,23 @@
                     </div>
                 </div>
                 <div x-show="tableModalTab==='create'"><p class="mb-3">{{ __('bookings.create_booking_for_date', ['date' => \Carbon\Carbon::parse($date)->format('d/m/Y')]) }}</p><a href="{{ route('bookings.create', ['date'=>$date]) }}" class="ti-btn ti-btn-primary"><i class="las la-plus text-xl" aria-hidden="true"></i> {{ __('bookings.new') }}</a></div>
-                <div x-show="tableModalTab==='bookings'" class="space-y-2"><template x-for="booking in (selectedTable?.allBookings || [])" :key="booking.id"><div class="flex items-center gap-2 border rounded p-3" :class="booking.isPast?'opacity-70 bg-gray-50':''"><button type="button" class="min-w-0 flex-1 text-left" @click="closeTableModal();onBookingRowClick(booking.id)"><span class="flex items-center justify-between gap-3"><span><strong x-text="booking.time"></strong> · <span x-text="booking.customer"></span> · <span x-text="`${booking.pax} pax`"></span></span><span class="badge bg-secondary/10 text-black" x-text="booking.statusLabel"></span></span></button><button x-show="booking.canDetach" type="button" class="ti-btn ti-btn-icon !m-0 !w-8 !h-8 bg-danger text-white shrink-0" title="{{ __('bookings.actions.remove_from_table') }}" @click="detachBooking(booking.id, selectedTableId)"><i class="las la-times text-xl"></i><span class="sr-only">{{ __('bookings.actions.remove_from_table') }}</span></button></div></template><p x-show="!(selectedTable?.allBookings || []).length" class="text-textmuted">{{ __('bookings.no_table_bookings_for_date') }}</p></div>
+                <div x-show="tableModalTab==='bookings'" class="space-y-2"><template x-for="booking in (selectedTable?.allBookings || [])" :key="booking.id"><div class="flex items-center gap-2 border rounded p-3" :class="booking.isPast?'opacity-70 bg-gray-50 dark:bg-bodybg2':''"><button type="button" class="min-w-0 flex-1 text-left" @click="closeTableModal();onBookingRowClick(booking.id)"><span class="flex items-center justify-between gap-3"><span><strong x-text="booking.time"></strong> · <span x-text="booking.customer"></span> · <span x-text="`${booking.pax} pax`"></span></span><span class="badge bg-secondary/10 text-black dark:text-defaulttextcolor" x-text="booking.statusLabel"></span></span></button><x-manage-icon-action :action="$iconActions['remove_table']" :description="__('bookings.actions.remove_from_table')"
+                    x-show="booking.canDetach" x-on:click="detachBooking(booking.id, selectedTableId)" class="!m-0 !w-8 !h-8 bg-danger text-white shrink-0" /></div></template><p x-show="!(selectedTable?.allBookings || []).length" class="text-textmuted">{{ __('bookings.no_table_bookings_for_date') }}</p></div>
             </div>
         </div></div>
     </div></div>
     @if($modal)
         @php $modalBooking=$bookings->firstWhere('id',$selectedBookingId); @endphp
-        <div class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4" wire:click.self="closeModal"><div class="bg-white dark:bg-bodybg rounded-lg shadow-xl p-5 w-full max-w-md">
+        <div class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4" wire:click.self="closeModal"><div class="relative bg-white dark:bg-bodybg rounded-lg shadow-xl p-5 w-full max-w-md">
+            <x-modal-close-button wire:click="closeModal" class="absolute end-2 top-2" />
             @if($modal==='note')
-                <h2 class="text-xl font-bold mb-3">{{ __('bookings.booking_notes') }}</h2><p class="whitespace-pre-wrap">{{ $modalBooking?->note }}</p>
+                <h2 class="text-xl font-bold mb-3 pe-10">{{ __('bookings.booking_notes') }}</h2><p class="whitespace-pre-wrap">{{ $modalBooking?->note }}</p>
             @else
                 @php $confirmationKey = str_replace('-', '_', $modal); @endphp
-                <h2 class="text-xl font-bold mb-3">{{ __("bookings.actions.confirmations.{$confirmationKey}.title") }}</h2><p class="mb-4">{{ __("bookings.actions.confirmations.{$confirmationKey}.prompt") }} <strong>{{ $modalBooking?->customer?->display_name ?: 'Walk In' }}</strong>?</p>
+                <h2 class="text-xl font-bold mb-3 pe-10">{{ __("bookings.actions.confirmations.{$confirmationKey}.title") }}</h2><p class="mb-4">{{ __("bookings.actions.confirmations.{$confirmationKey}.prompt") }} <strong>{{ $modalBooking?->customer?->display_name ?: 'Walk In' }}</strong>?</p>
                 <button wire:click="changeStatus('{{ ['accept'=>'accepted','deny'=>'denied','no-show'=>'no-show','seat'=>'seated','finalize'=>'finalized'][$modal] }}')" class="ti-btn ti-btn-primary">{{ __('bookings.confirm') }}</button>
             @endif
-            <button wire:click="closeModal" class="ti-btn ti-btn-secondary">{{ __('bookings.close') }}</button>
+            <button wire:click="closeModal" class="ti-btn ti-btn-secondary dark:bg-gray-300 dark:text-gray-900 dark:hover:bg-gray-200 dark:hover:text-gray-900">{{ __('bookings.close') }}</button>
         </div></div>
     @endif
     </div>
@@ -309,7 +350,23 @@ window.roomBookingDnD = function(config) { config=config||{}; return {
     async onGlobalPointerUp(event){let s=this.pointerSession;if(!s||event.pointerId!==s.pointerId)return;this.clearLongPressTimer(s);this.releasePointerCapture(s,event.pointerId);this.removePointerListeners();let target=s.dragStarted?this.findDropTableIdAtPoint(event.clientX,event.clientY):null,dragged=s.dragStarted,menuOpened=s.menuOpened;this.pointerSession=null;this.dragPreview.visible=false;this.hoverTableId=null;if(menuOpened){this.suppressClicksUntil=Date.now()+250;return}if(!dragged){this.dragging=null;return}this.suppressClicksUntil=Date.now()+250;if(!target||target===s.fromTableId){this.dragging=null;return}if(s.fromTableId===null)await this.assignListBooking(s.bookingId,target);else await this.moveBooking(s.bookingId,s.fromTableId,target);this.dragging=null},
     onGlobalPointerCancel(event){let s=this.pointerSession;if(!s||event.pointerId!==s.pointerId)return;this.clearLongPressTimer(s);this.releasePointerCapture(s,event.pointerId);this.removePointerListeners();this.pointerSession=null;this.dragging=null;this.hoverTableId=null;this.dragPreview.visible=false},
     clearLongPressTimer(s){if(s?.longPressTimer){window.clearTimeout(s.longPressTimer);s.longPressTimer=null}},releasePointerCapture(s,id){let el=s?.rowEl;if(el?.releasePointerCapture&&el.hasPointerCapture?.(id))el.releasePointerCapture(id)},removePointerListeners(){if(!this.pointerListeners)return;window.removeEventListener('pointermove',this.pointerListeners.move);window.removeEventListener('pointerup',this.pointerListeners.up);window.removeEventListener('pointercancel',this.pointerListeners.cancel);this.pointerListeners=null},findDropTableIdAtPoint(x,y){return document.elementFromPoint(x,y)?.closest?.('[data-drop-table-id]')?.dataset.dropTableId||null},
-    openBookingMenu(state,rowEl){this.clearLongPressTimer(state);let rect=rowEl.getBoundingClientRect();this.suppressClicksUntil=Date.now()+350;this.bookingMenu={open:true,x:rect.left+rect.width/2,y:rect.top-6,bookingId:state.bookingId,tableId:state.fromTableId,label:state.label,canDetach:state.canDetach}},closeBookingMenu(){this.bookingMenu.open=false},
+    openBookingMenu(state, rowEl) {
+        this.clearLongPressTimer(state);
+        const row = rowEl.getBoundingClientRect();
+        this.suppressClicksUntil = Date.now() + 350;
+        this.bookingMenu = {
+            open: true, x: row.left + row.width / 2, y: row.top - 6,
+            bookingId: state.bookingId, tableId: state.fromTableId, label: state.label,
+            canDetach: state.canDetach
+        };
+        this.$nextTick(() => {
+            if (!this.bookingMenu.open) return;
+            const menu = this.$refs.bookingContextMenu.getBoundingClientRect();
+            const viewportWidth = document.documentElement.clientWidth;
+            this.bookingMenu.x += Math.max(0, 8 - menu.left) - Math.max(0, menu.right - viewportWidth + 8);
+        });
+    },
+    closeBookingMenu(){this.bookingMenu.open=false},
     beginAddTableMode(){this.addTableMode={active:true,bookingId:this.bookingMenu.bookingId,fromTableId:this.bookingMenu.tableId,label:this.bookingMenu.label};this.closeBookingMenu()},cancelAddTableMode(){this.addTableMode={active:false,bookingId:null,fromTableId:null,label:''}},
     async onTableClick(id){if(!this.addTableMode.active)return;if(id===this.addTableMode.fromTableId)return;let m={...this.addTableMode};if(this.hasBookingOnTable(m.bookingId,id))return;this.cancelAddTableMode();await this.attachBooking(m.bookingId,m.fromTableId,id)},
     async moveBooking(id,from,to){let snapshot=JSON.stringify({tables:this.tables,bookings:this.bookings});this.moveLocal(id,from,to);try{await this.$wire.moveBookingToTable(id,from,to)}catch(e){let state=JSON.parse(snapshot);this.tables=state.tables;this.bookings=state.bookings;throw e}},

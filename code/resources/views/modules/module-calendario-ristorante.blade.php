@@ -1,7 +1,7 @@
 @extends('layouts.landing')
 
 @section('title')
-Calendario ristorante: eventi, scadenze e promemoria automatici | Risto Pilot
+Calendario ristorante: eventi, scadenze e promemoria automatici | Ristora.app
 @endsection
 
 @section('meta_description')
@@ -9,7 +9,7 @@ Organizza eventi e scadenze del locale in un unico calendario e ricevi promemori
 @endsection
 
 @section('og_title')
-Calendario ristorante: eventi, scadenze e promemoria automatici | Risto Pilot
+Calendario ristorante: eventi, scadenze e promemoria automatici | Ristora.app
 @endsection
 
 @section('og_description')
@@ -117,7 +117,7 @@ calendario ristorante, calendario gestionale ristorante, calendario ristorante o
         </p>
 
         <p class="mt-6 text-lg leading-8 text-gray-700">
-          Con il <strong>Calendario ristorante con reminder automatici</strong> di Risto Pilot crei eventi e scadenze, li assegni (anche al team)
+          Con il <strong>Calendario ristorante con reminder automatici</strong> di Ristora.app crei eventi e scadenze, li assegni (anche al team)
           e ricevi notifiche <strong>in app o via WhatsApp</strong> il giorno dell’attività e <strong>1 ora prima</strong>.
           Risultato? Meno dimenticanze, più ordine operativo e responsabilità più chiare. 😄
         </p>
@@ -256,7 +256,7 @@ calendario ristorante, calendario gestionale ristorante, calendario ristorante o
               Calendario ristorante con reminder automatici: sala, reputazione e amministrazione 💼⭐
             </h3>
             <ul class="mt-3 list-disc space-y-2 pl-6 text-base leading-7 text-gray-700">
-              <li>Briefing pre-servizio (<a href="/gestione-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Agenda Prenotazioni in app Risto Pilot">prenotazioni</a>, allergeni, fuori carta) – ogni servizio.</li>
+              <li>Briefing pre-servizio (<a href="/gestione-prenotazioni-ristorante" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Agenda Prenotazioni in app Ristora.app">prenotazioni</a>, allergeni, fuori carta) – ogni servizio.</li>
               <li>Controllo recensioni e risposte – giornaliero/settimanale (o raccolta feedback post-servizio con <a href="/sondaggi" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Sondaggio Clienti">Sondaggio Clienti</a>).</li>
               <li>Pagamenti ricorrenti (affitti, utenze, lista spesa fornitori) – mensile.</li>
               <li>Scadenze fiscali e F24 (commercialista, IVA, INPS, ecc.) – calendario annuale con reminder anticipati.</li>

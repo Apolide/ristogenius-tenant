@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant-Geschenkkarten: Vorauszahlungen und wiederkehrende Kunden | Risto Pilot
+Restaurant-Geschenkkarten: Vorauszahlungen und wiederkehrende Kunden | Ristora.app
 @endsection
 
 @section('meta_description')
-Aktivieren Sie Geschenkkarten für Ihr Restaurant mit Risto Pilot: Verkaufen Sie sie online oder an der Kasse, erhalten Sie sofort Zahlungen und bringen Sie neue Gäste an Ihre Tische. Einfache Guthabenverwaltung, reibungslose Nutzung an der Kasse und mehr Reservierungen im Laufe der Zeit.
+Aktivieren Sie Geschenkkarten für Ihr Restaurant mit Ristora.app: Verkaufen Sie sie online oder an der Kasse, erhalten Sie sofort Zahlungen und bringen Sie neue Gäste an Ihre Tische. Einfache Guthabenverwaltung, reibungslose Nutzung an der Kasse und mehr Reservierungen im Laufe der Zeit.
 @endsection
 
 @section('og_title')
-Restaurant-Geschenkkarten: Vorauszahlungen und wiederkehrende Kunden | Risto Pilot
+Restaurant-Geschenkkarten: Vorauszahlungen und wiederkehrende Kunden | Ristora.app
 @endsection
 
 @section('og_description')
-Mit den Risto Pilot Geschenkkarten verwandeln Sie ein Geschenk in einen sicheren Besuch in Ihrem Restaurant. Verkauf online oder an der Kasse, Guthaben stets nachvollziehbar und mehr Gäste, die bereit sind auszugeben und wiederzukommen.
+Mit den Ristora.app Geschenkkarten verwandeln Sie ein Geschenk in einen sicheren Besuch in Ihrem Restaurant. Verkauf online oder an der Kasse, Guthaben stets nachvollziehbar und mehr Gäste, die bereit sind auszugeben und wiederzukommen.
 @endsection
 
 @section('meta_keywords')
@@ -108,7 +108,7 @@ restaurant geschenkkarten, restaurant geschenkgutscheine, digitale restaurant ge
         </p>
 
         <p class="mt-4 text-lg leading-8 text-gray-700">
-          Mit RistoPilot erstellst du eine <strong>elektronische Gift Card</strong>, die neue Gäste bringt, frühzeitig Liquidität schafft und dir hilft,
+          Mit Ristora erstellst du eine <strong>elektronische Gift Card</strong>, die neue Gäste bringt, frühzeitig Liquidität schafft und dir hilft,
           dein Lokal zu den richtigen Zeiten zu füllen, ohne zwischen Screenshots, verstreuten Codes und „ich leite es dir weiter, wenn ich es finde“ verrückt zu werden.
         </p>
 
@@ -171,10 +171,10 @@ restaurant geschenkkarten, restaurant geschenkgutscheine, digitale restaurant ge
       </div>
 
       <div class="container mt-4 text-center">
-          <h3 class="font-semibold mb-4">Elektronische Gift Card von Risto Pilot</h3>
+          <h3 class="font-semibold mb-4">Elektronische Gift Card von Ristora.app</h3>
           <h4 class="font-normal text-sm mb-4">Die elektronische Gift Card kann direkt von Kunden gekauft und bezahlt werden: Du kassierst sofort und gewinnst später neue Kunden.</h4>
           <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
-              <img src="/assets/images/media/modules/gift-card/gift-card-ristorante-infografica-flow-ristopilot.jpg" alt="Ablauf-Infografik der Restaurant-Gift-Card von Risto Pilot">
+              <img src="/assets/images/media/modules/gift-card/gift-card-ristorante-infografica-flow-ristopilot.jpg" alt="Ablauf-Infografik der Restaurant-Gift-Card von Ristora.app">
           </div>
       </div> 
 
@@ -186,7 +186,7 @@ restaurant geschenkkarten, restaurant geschenkgutscheine, digitale restaurant ge
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Nach dem Kauf muss die <strong>elektronische Gift Card</strong> klar und „ablenkungssicher“ sein.
-          Deshalb sendet RistoPilot automatisch die wichtigsten Mitteilungen per WhatsApp:
+          Deshalb sendet Ristora automatisch die wichtigsten Mitteilungen per WhatsApp:
           <strong>Bestätigung</strong>, <strong>Gutschein bereit</strong>, <strong>jederzeit wieder abrufbarer Link</strong>.
         </p>
 
@@ -222,7 +222,7 @@ restaurant geschenkkarten, restaurant geschenkgutscheine, digitale restaurant ge
 
         <p class="mt-4 text-base leading-7 text-gray-700">
           Wenn der Empfänger in dein Restaurant kommt, muss die <strong>Gift Card für Restaurants</strong>
-          leicht zu überprüfen und korrekt abzuschließen sein. In der RistoPilot-Verwaltung wird die Gift Card nachverfolgt,
+          leicht zu überprüfen und korrekt abzuschließen sein. In der Ristora-Verwaltung wird die Gift Card nachverfolgt,
           mit Status und Details, sodass du immer weißt, ob sie verfügbar oder bereits verwendet ist.
         </p>
 
@@ -282,7 +282,7 @@ restaurant geschenkkarten, restaurant geschenkgutscheine, digitale restaurant ge
       <!-- IN SINTESI -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-          Restaurant-Gift-Card: Zusammengefasst – was du mit RistoPilot bekommst ✅
+          Restaurant-Gift-Card: Zusammengefasst – was du mit Ristora bekommst ✅
         </h2>
 
         <p class="mt-4 text-base leading-7 text-gray-700">

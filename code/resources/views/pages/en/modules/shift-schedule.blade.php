@@ -1,19 +1,19 @@
 @extends('layouts.landing')
 
 @section('title')
-Restaurant shift scheduling software: plan and send from one dashboard | Risto Pilot
+Restaurant shift scheduling software: plan and send from one dashboard | Ristora.app
 @endsection
 
 @section('meta_description')
-Plan staff shifts simply and flexibly: assignments, replacements, and coverage always under control in a single dashboard. With Risto Pilot Shift Planner, you reduce errors, stress, and wasted time.
+Plan staff shifts simply and flexibly: assignments, replacements, and coverage always under control in a single dashboard. With Ristora.app Shift Planner, you reduce errors, stress, and wasted time.
 @endsection
 
 @section('og_title')
-Restaurant shift scheduling software: plan and send from one dashboard | Risto Pilot
+Restaurant shift scheduling software: plan and send from one dashboard | Ristora.app
 @endsection
 
 @section('og_description')
-Plan staff shifts simply and flexibly: assignments, replacements, and coverage always under control in a single dashboard. With Risto Pilot Shift Planner, you reduce errors, stress, and wasted time.
+Plan staff shifts simply and flexibly: assignments, replacements, and coverage always under control in a single dashboard. With Ristora.app Shift Planner, you reduce errors, stress, and wasted time.
 @endsection
 
 @section('meta_keywords')
@@ -119,11 +119,11 @@ restaurant shift planner, restaurant shift scheduling software, restaurant staff
       <p class="mt-4 text-lg leading-8 text-gray-700">
         Shifts are not “just a table”: they are organization, team peace of mind, and service that starts without friction.
         The problem begins when shifts are scattered across spreadsheets, chats, and last-minute changes: time is wasted and confusion is created.
-        With Risto Pilot you will be able to compare shifts with the actual hours in <a href="/en/features/staff-time-tracking" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Employee Time Tracking">Employee Time Tracking</a>.
+        With Ristora.app you will be able to compare shifts with the actual hours in <a href="/en/features/staff-time-tracking" class="underline text-blue-600 hover:text-blue-800 visited:text-purple-600" title="Employee Time Tracking">Employee Time Tracking</a>.
       </p>
 
       <p class="mt-4 text-lg leading-8 text-gray-700">
-        With <strong>Restaurant staff shift management</strong> by Risto Pilot, you build the week flexibly,
+        With <strong>Restaurant staff shift management</strong> by Ristora.app, you build the week flexibly,
         filtering by department, assigning times and roles, and then you can <strong>send a shift notification</strong> to those who need to receive it.
         The result? Clear scheduling, fewer “rapid-fire” messages, and more control in a single dashboard. 🙂
       </p>

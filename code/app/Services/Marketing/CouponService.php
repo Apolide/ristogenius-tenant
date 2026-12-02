@@ -164,8 +164,7 @@ class CouponService
 
                 return $existing;
             }
-            $max = array_key_exists('max_uses', $assignment->snapshot['rules']) ? $assignment->snapshot['rules']['max_uses'] : 1;
-            $this->check($max === null || $assignment->uses_count < $max, 'uses_exhausted');
+            $this->check($assignment->hasRemainingUses(), 'uses_exhausted');
             $this->check($coupon->max_total_uses === null || $coupon->uses_count < $coupon->max_total_uses, 'uses_exhausted');
             $this->check((int) ($context['children'] ?? $assignment->profile['children'] ?? 0) <= $booking->pax, 'invalid_pax');
             $this->check(! in_array($booking->status, ['canceled', 'cancelled', 'denied', 'no-show', 'finalized'], true), 'unavailable');

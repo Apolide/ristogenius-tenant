@@ -1,7 +1,10 @@
 @if($assignmentModal)
-<div class="o-modal" x-data x-on:keydown.escape.window="$wire.set('assignmentModal', false)">
+<div class="o-modal" wire:click.self="$set('assignmentModal', false)" x-data x-on:keydown.escape.window="$wire.set('assignmentModal', false)">
 <div class="o-dialog" role="dialog" aria-modal="true" aria-labelledby="cash-assignment-title" tabindex="-1" x-ref="dialog" x-init="$nextTick(() => $refs.dialog.focus())">
-<h2 id="cash-assignment-title" class="o-title">{{ __('cash_desk.assign_items.payers_items') }}</h2>
+<div class="flex items-start justify-between gap-3">
+    <h2 id="cash-assignment-title" class="o-title">{{ __('cash_desk.assign_items.payers_items') }}</h2>
+    <x-modal-close-button wire:click="$set('assignmentModal', false)" />
+</div>
 @if($errors->any())<div class="o-error mt-3" role="alert">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
 <form wire:submit="saveAssignment">
 <label class="o-field"><span>{{ __('cash_desk.assign_items.payer_name') }}</span><input class="form-control" wire:model="shareLabel" maxlength="100" required></label>

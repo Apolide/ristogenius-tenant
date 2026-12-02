@@ -8,7 +8,7 @@
     <meta name="robots" content="max-image-preview:large">
     <title>{{config('app.name')}} Management</title>
     @yield('meta')
-    <link rel="icon" type="image/png" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/ristora/icons/favicon-32.png">
     <meta name="author" content="{{config('app.name')}}" />
     
 </head>

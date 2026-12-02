@@ -32,6 +32,8 @@ class PersonnelPermissionsService
 
     public const ROOMS = 'personnel-manage-rooms';
 
+    public const SHOPPING = 'personnel-manage-shopping';
+
     public const SHIFTS = 'personnel-manage-shifts';
 
     /** @var array<string, string> */
@@ -48,6 +50,7 @@ class PersonnelPermissionsService
         self::BOOKINGS => 'bookings',
         self::PRODUCTS => 'products',
         self::ROOMS => 'rooms',
+        self::SHOPPING => 'shopping',
         self::SHIFTS => 'shifts',
     ];
 

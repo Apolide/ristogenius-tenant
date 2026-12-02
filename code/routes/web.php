@@ -65,13 +65,40 @@ use Illuminate\Support\HtmlString;
 */
 
 Route::domain(env('DOMAIN'))->group(function () {
+    Route::controller(\App\Http\Controllers\ShoppingController::class)
+        ->middleware(['signed', 'throttle:60,1'])->name('shopping.public.')->group(function () {
+            Route::get('/supplier-order/{uuid}', 'publicOrder')->whereUuid('uuid')->name('order');
+            Route::get('/supplier-receipt/{uuid}', 'publicReceipt')->whereUuid('uuid')->name('receipt');
+        });
+
     Route::redirect('/', '/it');
 
-    Route::view('/it', 'welcome')
-        ->defaults('locale', 'it')
-        ->name('welcome-italian');
+    // Route::view('/it', 'welcome')
+    //     ->defaults('locale', 'it')
+    //     ->name('welcome-italian');
+
+        foreach (['it', 'en', 'de', 'gr'] as $locale) {
+        Route::view('/'.$locale, 'pages.public-home.'.$locale)
+            ->defaults('locale', $locale)
+            ->name('public-home.'.$locale);
+    }
+
+    Route::get('/{locale}/contact', [\App\Http\Controllers\PublicContactController::class, 'show'])
+        ->whereIn('locale', ['it', 'en', 'de', 'gr'])->name('contact.show');
+    Route::post('/{locale}/contact', [\App\Http\Controllers\PublicContactController::class, 'store'])
+        ->whereIn('locale', ['it', 'en', 'de', 'gr'])->middleware('throttle:5,1')->name('contact.store');
 
     // International homepage and static feature pages.
+
+    /*
+     * Temporarily disabled marketing pages.
+     *
+     * The previous landing views remain in the repository, but only the four
+     * new localized homepages are exposed while the public site is rebuilt.
+     * Tenant-facing public routes below (forms, menus, coupons and signed
+     * booking links) intentionally remain available because they are product
+     * functionality rather than marketing pages.
+     *
     Route::prefix('{locale}')
         ->whereIn('locale', ['en', 'de'])
         ->group(function () {
@@ -114,6 +141,7 @@ Route::domain(env('DOMAIN'))->group(function () {
     foreach ($italianFeaturePages as $uri => $view) {
         Route::view($uri, $view)->defaults('locale', 'it');
     }
+    */
 
     Route::get('/privacy-policy', function (Request $request) {
         $language = strtolower((string) $request->query('language', app()->getLocale()));
@@ -184,6 +212,35 @@ Route::domain(env('DOMAIN'))->group(function () {
         });
 
     Route::group(['middleware' => ['auth:sanctum']], function () {
+        Route::controller(\App\Http\Controllers\ShoppingController::class)
+            ->prefix('manage/supplier')->name('shopping.')
+            ->middleware('personnel.permission:'.PersonnelPermissionsService::SHOPPING)
+            ->group(function () {
+                Route::get('/', 'suppliers')->name('suppliers');
+                Route::get('/create', 'supplierForm')->name('supplier.create');
+                Route::post('/', 'saveSupplier')->name('supplier.store');
+                Route::get('/{supplier}/edit', 'supplierForm')->whereNumber('supplier')->name('supplier.edit');
+                Route::post('/{supplier}', 'saveSupplier')->whereNumber('supplier')->name('supplier.update');
+                Route::get('/products', 'products')->name('products');
+                Route::get('/products/create', 'productForm')->name('product.create');
+                Route::post('/products', 'saveProduct')->name('product.store');
+                Route::get('/products/{product}/edit', 'productForm')->whereNumber('product')->name('product.edit');
+                Route::post('/products/{product}', 'saveProduct')->whereNumber('product')->name('product.update');
+                Route::get('/import', 'import')->name('import');
+                Route::get('/import/template', 'template')->name('import.template');
+                Route::post('/import/preview', 'previewImport')->name('import.preview')->block();
+                Route::post('/import/confirm', 'confirmImport')->name('import.confirm')->block();
+                Route::get('/agenda', 'agenda')->name('agenda');
+                Route::get('/cart', 'cart')->name('cart')->block();
+                Route::post('/cart/{product}', 'cartItem')->whereNumber('product')->name('cart.item')->block();
+                Route::post('/checkout', 'checkout')->name('checkout')->block(120);
+                Route::get('/orders', 'orders')->name('orders');
+                Route::get('/orders/{order}', 'order')->whereNumber('order')->name('order');
+                Route::post('/orders/{order}/receive', 'receipt')->whereNumber('order')->name('receipt');
+                Route::post('/documents/{document}/retry', 'retry')->whereNumber('document')->name('document.retry');
+                Route::post('/documents/{document}/revoke', 'revoke')->whereNumber('document')->name('document.revoke');
+            });
+
         Route::get('/manage/account/profile', AccountProfile::class)->name('account.profile');
         Route::get('/manage/notifications', [NotificationController::class, 'index'])->name('notifications.index');
         Route::get('/manage/notifications/{notification}', [NotificationController::class, 'show'])
@@ -254,6 +311,7 @@ Route::domain(env('DOMAIN'))->group(function () {
         });
         Route::middleware('personnel.permission:'.PersonnelPermissionsService::CUSTOMER_ORDERS)->group(function () {
             Route::get('/manage/customers-orders', \App\Livewire\CustomerOrders\Index::class)->name('customers-orders.index');
+            Route::get('/manage/customers-orders/create', \App\Livewire\CustomerOrders\Create::class)->name('customers-orders.create');
             Route::get('/manage/customers-orders/{order}/proposal', \App\Livewire\CustomerOrders\ProposalEditor::class)->name('customers-orders.proposal');
             Route::get('/manage/customers-orders/{order}', \App\Livewire\CustomerOrders\Show::class)->name('customers-orders.show');
             Route::get('/manage/customers-orders/{order}/print', \App\Http\Controllers\CustomerOrderPrintController::class)->name('customers-orders.print');

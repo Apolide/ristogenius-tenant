@@ -5,11 +5,12 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Valex - Bootstrap 5 Premium Admin & Dashboard Template </title>
-    <meta name="Description" content="Bootstrap Responsive Admin Web Dashboard HTML5 Template">
-    <meta name="Author" content="Spruko Technologies Private Limited">
+    <title>Ristora.app</title>
+    <meta name="description" content="Accedi a Ristora.app">
     <!-- Favicon -->
-    <link rel="icon" href="/assets/images/brand-logos/favicon.ico" type="image/x-icon">
+    <meta name="theme-color" content="#0B5E66">
+    <link rel="icon" type="image/svg+xml" href="/assets/ristora/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/ristora/icons/favicon-32.png">
 
     <!-- Main Theme Js -->
     <script src="/assets/js/authentication-main.js"></script>
@@ -33,13 +34,14 @@
 
 </head>
 
-<body class="bg-white dark:!bg-bodybg">
+<body class="ristora-auth bg-white dark:!bg-bodybg">
 
-   
+    @error('turnstile')<div class="alert alert-danger fixed top-4 left-1/2 z-50 -translate-x-1/2" role="alert">{{ $message }}</div>@enderror
     @yield('content')
 
     <!-- Show Password JS -->
     <script src="/assets/js/show-password.js"></script>
+    <x-turnstile-script />
 
 </body>
 
