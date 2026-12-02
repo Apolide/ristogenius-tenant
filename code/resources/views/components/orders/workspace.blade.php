@@ -15,12 +15,12 @@
 <div class="service-workspace" x-ref="serviceWorkspace"
      x-data="{
          controlsOpen: false, isFullscreen: false, sidebarOpen: @js($sidebarOpen),
-         viewMode: 'classic', mobileOrderOpen: false,
+         viewMode: 'waiter', mobileOrderOpen: false,
          init() {
              try {
-                 this.viewMode = localStorage.getItem('ristopilot-order-editor-layout') || (window.matchMedia('(max-width: 1024px)').matches ? 'waiter' : 'classic');
+                 this.viewMode = localStorage.getItem('ristopilot-order-editor-layout') || 'waiter';
              } catch (error) {
-                 this.viewMode = window.matchMedia('(max-width: 1024px)').matches ? 'waiter' : 'classic';
+                 this.viewMode = 'waiter';
              }
          },
          setViewMode(value) {

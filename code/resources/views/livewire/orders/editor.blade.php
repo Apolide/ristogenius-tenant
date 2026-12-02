@@ -8,11 +8,11 @@
     <x-slot:viewSwitch>
         <div class="o-layout-switch o-layout-switch-toolbar" role="group" aria-label="{{ __('orders.editor.view_mode') }}">
             <span class="o-layout-switch-label">{{ __('orders.editor.view_mode') }}</span>
-            <button type="button" class="o-layout-option" :class="{ 'active': viewMode === 'classic' }" :aria-pressed="(viewMode === 'classic').toString()" @click="setViewMode('classic')">
-                <i class="las la-columns" aria-hidden="true"></i><span>{{ __('orders.editor.classic_view') }}</span>
-            </button>
             <button type="button" class="o-layout-option" :class="{ 'active': viewMode === 'waiter' }" :aria-pressed="(viewMode === 'waiter').toString()" @click="setViewMode('waiter')">
                 <i class="las la-tablet-alt" aria-hidden="true"></i><span>{{ __('orders.editor.waiter_view') }}</span>
+            </button>
+            <button type="button" class="o-layout-option" :class="{ 'active': viewMode === 'classic' }" :aria-pressed="(viewMode === 'classic').toString()" @click="setViewMode('classic')">
+                <i class="las la-columns" aria-hidden="true"></i><span>{{ __('orders.editor.classic_view') }}</span>
             </button>
         </div>
     </x-slot:viewSwitch>
