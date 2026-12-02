@@ -11,6 +11,7 @@ use App\Services\CustomerLanguageService;
 use App\Services\Marketing\CouponService;
 use App\Services\Marketing\MarketingAccess;
 use App\Services\Marketing\MarketingContent;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
@@ -75,6 +76,13 @@ class CouponEdit extends Component
             $this->maxDiscount = empty($this->data['benefit']['max_discount']) ? '' : number_format($this->data['benefit']['max_discount'] / 100, 2, '.', '');
             $max = $this->data['rules']['max_uses'] ?? null;
             $this->usageMode = $max === null ? 'unlimited' : ($max === 1 ? 'single' : 'limited');
+        }
+    }
+
+    public function updatedData($value, $key): void
+    {
+        if ($this->couponId === null && $key === 'name' && is_string($value)) {
+            $this->data['slug'] = rtrim(Str::substr(Str::slug($value), 0, 120), '-');
         }
     }
 

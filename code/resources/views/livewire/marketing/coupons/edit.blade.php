@@ -4,7 +4,7 @@
 @if($coupon && $coupon->assigned_count)<p class="alert alert-info">{{ __('marketing.version_notice') }}</p>@endif
 <form wire:submit="save" class="space-y-5">
 <div class="box"><div class="box-header"><h2 class="box-title">{{ __('marketing.internal_name') }} / {{ __('marketing.type') }}</h2></div><div class="box-body grid grid-cols-1 md:grid-cols-2 gap-6">
-<label class="block mb-2 font-medium">{{ __('marketing.internal_name') }}<input class="form-control mt-2" wire:model="data.name" required maxlength="255"></label>
+<label class="block mb-2 font-medium">{{ __('marketing.internal_name') }}<input class="form-control mt-2" @if($coupon) wire:model="data.name" @else wire:model.live.debounce.300ms="data.name" @endif required maxlength="255"></label>
 <label class="block mb-2 font-medium">{{ __('marketing.slug') }}<input class="form-control mt-2" wire:model="data.slug" required maxlength="120"></label>
 <label class="block mb-2 font-medium"><input type="checkbox" class="form-check-input" wire:model="data.is_active"> {{ __('marketing.active') }}</label><label class="block mb-2 font-medium"><input type="checkbox" class="form-check-input" wire:model="data.show_in_menu"> {{ __('marketing.show_menu') }}</label>
 <label class="block mb-2 font-medium">{{ __('marketing.image') }}<input type="file" class="form-control mt-2" wire:model="image" accept="image/jpeg,image/png,image/webp"></label>
