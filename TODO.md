@@ -1,7 +1,7 @@
 - Gestione Fornitori
     - FoodCost ?
 
-- Gestione Privacy Policy Nei form
+- Gestione Privacy Policy avanzata nei form
     - check separati (marketing ristorante, profilazione per filtraggio, marketing ristora.app)
     - copia anche documentazione
 
@@ -18,7 +18,13 @@ http://localhost:8002/order/it/menu-bar
 
 - Meta for Business Partner
 
-- 
+- Stripe 
+    - carta a garanzia (costi a consumo - messaggi e ai)
+    - connect (in caso di commissioni)
+
+
+- supervisord (rimozione da compose dev e prod)
+
 
 
 
@@ -37,3 +43,6 @@ ssh -i /home/toni/.ssh/id_ed25519_apolide ubuntu@148.113.247.226
 
 verbose!!!
 ssh -vvv -i /home/toni/.ssh/id_ed25519_apolide ubuntu@148.113.247.226
+
+---> BUILD ASSETS (check docker-compose-dev.yml for commands and container)
+docker compose -f docker-compose-dev.yml run --rm npm run build
