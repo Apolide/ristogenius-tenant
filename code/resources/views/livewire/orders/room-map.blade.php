@@ -13,7 +13,10 @@
         <strong><i class="las la-chair" aria-hidden="true"></i> {{ $rooms->firstWhere('id', $roomId)?->name ?? __('orders.room_map.no_room') }}</strong>
         <strong><i class="las la-receipt" aria-hidden="true"></i> {{ __('orders.room_map.open_orders') }} {{ $orders->where('status', 'open')->count() }}</strong>
     </x-slot:stats>
-    <x-slot:controls><x-orders.date-navigation /></x-slot:controls>
+    <x-slot:controls>
+        <x-manage-date-navigation-styles />
+        <x-orders.date-navigation class="manage-date-navigation" />
+    </x-slot:controls>
     <x-slot:tabs>
         @if($cash)<div class="px-4 pt-3">@include('orders.cash-tabs')</div>@endif
         <nav class="service-tabs" aria-label="{{ __('cash_desk.dining_room') }}">

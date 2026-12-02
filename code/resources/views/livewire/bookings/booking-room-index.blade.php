@@ -127,9 +127,10 @@
         </div>
 
         <div id="booking-room-controls" x-show="controlsOpen" x-transition x-cloak class="pt-4 mt-2 border-t dark:border-white/10">
-            <div class="grid grid-cols-3 gap-3">
+            <x-manage-date-navigation-styles />
+            <div class="manage-date-navigation grid grid-cols-3 gap-3">
                 <div><x-manage-icon-action :action="$iconActions['previous_day']" wire:click="previousDay" class="ti-btn-primary" /></div>
-                <div class="flex justify-center gap-2"><input type="date" wire:model.live="date" class="form-control" style="max-width:190px" onchange="this.blur()"><button wire:click="selectToday" class="ti-btn ti-btn-primary">{{ __('bookings.today') }}</button></div>
+                <div class="manage-date-controls flex justify-center gap-2"><input type="date" wire:model.live="date" class="form-control" onchange="this.blur()"><button wire:click="selectToday" class="ti-btn ti-btn-primary">{{ __('bookings.today') }}</button></div>
                 <div class="flex justify-end"><x-manage-icon-action :action="$iconActions['next_day']" wire:click="nextDay" class="ti-btn-primary flex-row-reverse" /></div>
             </div>
             <div x-data="{ open: $wire.entangle('timeslotAccordionOpen').live }" class="mb-1 mt-5">
