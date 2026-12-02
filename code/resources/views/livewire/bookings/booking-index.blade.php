@@ -21,7 +21,25 @@
             'notes' => ['la-comment', 'icon_actions.notes'],
         ];
     @endphp
-    <style>:is(.dark .booking-table-badge){color:#f8fafc!important}</style>
+    <style>
+        :is(.dark .booking-table-badge) { color: #f8fafc !important; }
+        #selectedDate { max-width: 190px; }
+
+        @media (max-width: 767.98px) {
+            .booking-date-navigation {
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                gap: 0.25rem;
+            }
+
+            .booking-date-controls { gap: 0.25rem; }
+            .booking-date-controls > button { flex-shrink: 0; }
+            #selectedDate {
+                min-width: 0;
+                max-width: none;
+                padding-inline: 0.375rem;
+            }
+        }
+    </style>
     <div class="flex flex-wrap items-center justify-between gap-2 mb-6 page-header-breadcrumb">
         <div><h5 class="page-title text-[1.3125rem] font-medium">{{ __('bookings.title') }}</h5></div>
         <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
@@ -37,12 +55,12 @@
     </div>
     @if(session('success'))<div class="alert alert-success mb-5">{{ session('success') }}</div>@endif
     <div class="box"><div wire:poll.15s class="box-body">
-        <div class="grid grid-cols-3 gap-3">
+        <div class="booking-date-navigation grid grid-cols-3 gap-3">
             <div class="flex justify-start">
                 <x-manage-icon-action :action="$iconActions['previous_day']" wire:click="previousDay" class="ti-btn-primary" />
             </div>
-            <div class="flex justify-center gap-2">
-                <input type="date" wire:model.live="date" id="selectedDate" class="form-control" style="max-width:190px" onchange="this.blur()">
+            <div class="booking-date-controls flex justify-center gap-2">
+                <input type="date" wire:model.live="date" id="selectedDate" class="form-control" onchange="this.blur()">
                 <button type="button" wire:click="selectToday" class="ti-btn ti-btn-primary" title="{{ __('bookings.today') }}">{{ __('bookings.today') }}</button>
             </div>
             <div class="flex justify-end">
