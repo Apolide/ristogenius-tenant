@@ -26,6 +26,14 @@ http://localhost:8002/order/it/menu-bar
 - supervisord (rimozione da compose dev e prod)
 
 
+=====================================
+
+Vorrei che tutti i modal abbiano il pulstante "X" in alto a destra come in http://localhost:8002/manage/bookings/rooms (vedi il div x-show="tableModalOpen") e che possano essere chiusi cliccando fuori dal modal (come è possibile fare in questa stessa vista, dove c'è il div apposito con  @click=closeTableModal()).
+
+Esistono anche modal in div class="o-modal" (ad esempio in http://localhost:8002/manage/customers-orders/create?date=2026-12-02) che dovrebbero avere le stesse funzionalità e comportamento riguardo la chiusura del modal.
+
+===========================================
+
 
 
 ---> LOCAL CODEX RUN

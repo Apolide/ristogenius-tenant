@@ -1,6 +1,24 @@
 <?php
 
 return [
+    'create' => [
+        'title' => 'New customer order',
+        'customer_search' => 'Search by name, phone or email (at least 4 characters)',
+        'no_customers' => 'No matching customers.',
+        'new_customer' => 'New customer',
+        'search_existing' => 'Find an existing customer',
+        'change_customer' => 'Change customer',
+        'choose_customer' => 'Select a customer or create a new one.',
+        'fulfillment' => 'Pickup or delivery',
+        'delivery_address' => 'Full address and house number',
+        'neighborhood' => 'Neighborhood',
+        'product_unavailable' => 'A product or ingredient is no longer available.',
+        'summary' => 'Order summary',
+        'add_products' => 'Add products from the catalog.',
+        'delivery_fee' => 'Delivery fee',
+        'save' => 'Save order',
+        'saved' => 'Order created.',
+    ],
     'accept' => 'Accept',
     'cash_desk_pickup_and_deliveries' => 'Cash desk · Pickup and deliveries',
     'customer_orders' => 'Customer orders',

@@ -30,23 +30,7 @@
      :class="{ 'is-waiter': viewMode === 'waiter', 'is-classic': viewMode === 'classic', 'mobile-order-open': mobileOrderOpen }"
      @keydown.escape.window="mobileOrderOpen = false">
 <div class="o-grid o-editor-grid">
-<section class="box o-catalog-panel"><div class="box-body">
-<div class="o-toolbar">
-<select aria-label="{{ __('orders.editor.menu') }}" class="form-control" wire:model.live="menuId">@forelse($menus as $menu)<option value="{{ $menu->id }}">{{ $menu->translatedName() }}</option>@empty
-<option>{{ __('orders.editor.no_visible_menus') }}</option>@endforelse
-</select>
-<input class="form-control" type="search" placeholder="{{ __('orders.editor.search_for_a_product') }}" aria-label="{{ __('orders.editor.search_product') }}" wire:model.live.debounce.300ms="search">
-</div>
-<div class="o-categories">@foreach($categories as $category)<button class="o-chip {{ $categoryId === $category->id ? 'active' : '' }}" wire:click="$set('categoryId','{{ $category->id }}')">{{ $category->translatedName() }}</button>@endforeach
-</div>
-<div class="o-products">@forelse($products as $productRow)<button class="o-product" wire:click="chooseProduct('{{ $productRow->id }}')" @disabled($order->status !== 'open')>
-<strong>{{ $productRow->translatedName() }}</strong>
-<span class="text-primary font-semibold">{{ number_format($productRow->pivot->menu_price ?? $productRow->price,2,',','.') }} € <i class="las la-plus float-end" aria-hidden="true"></i>
-</span>
-</button>@empty
-<p class="o-empty">{{ __('orders.editor.no_products_available') }}</p>@endforelse
-</div>
-</div></section>
+@include('orders.catalog', ['catalogDisabled' => $order->status !== 'open'])
 <button type="button" class="o-mobile-order-button" @click="mobileOrderOpen = true" :aria-expanded="mobileOrderOpen.toString()" aria-controls="order-editor-summary">
     <i class="las la-receipt" aria-hidden="true"></i>
     <span>{{ __('orders.editor.open_order') }}</span>
@@ -123,41 +107,12 @@
 </div></section>
 </div>
 </div>
-@if($productModal)
-<div class="o-modal">
-<form wire:submit="saveItem" class="o-dialog">
-<h2 class="text-xl font-semibold">{{ $editingItemId ? __('orders.editor.edit_product') : $product?->translatedName() }}</h2>
-@include('orders.errors')
-<label class="o-field">
-<span>{{ __('cash_desk.assign_items.quantity') }}</span>
-<input type="number" min="1" max="1000" wire:model="quantity" class="form-control">
-</label>
-<label class="o-field">
-<span>{{ __('orders.editor.department_notes') }}</span>
-<textarea wire:model="notes" maxlength="2000" class="form-control w-full" rows="3">
-</textarea>
-</label>
-@if($product)
-@if($product->ingredients->isNotEmpty())<fieldset class="o-field">
-<legend class="font-semibold mb-2">{{ __('orders.editor.remove_recipe_ingredients') }}</legend>@foreach($product->ingredients as $ingredient)<label class="block mb-2">
-<input class="form-check-input" type="checkbox" value="{{ $ingredient->id }}" wire:model="removed"> {{ $ingredient->translatedName() }} <span class="o-muted">{{ number_format($ingredient->remove_price,2,',','.') }} €</span>
-</label>@endforeach
-</fieldset>@endif
-<fieldset class="o-field">
-<legend class="font-semibold mb-2">{{ __('orders.editor.add_ingredients') }}</legend>
-<div style="max-height:200px;overflow:auto">@foreach($ingredients as $ingredient)<label class="block mb-2">
-<input class="form-check-input" type="checkbox" value="{{ $ingredient->id }}" wire:model="added"> {{ $ingredient->translatedName() }} <span class="o-muted">+{{ number_format($ingredient->add_price,2,',','.') }} €</span>
-</label>@endforeach
-</div>
-</fieldset>
-@endif
-<div class="o-row mt-4">
-<button type="button" class="ti-btn ti-btn-light" wire:click="$set('productModal',false)"><i class="las la-times" aria-hidden="true"></i> {{ __('cash_desk.checkout.close') }}</button>
-<button class="ti-btn ti-btn-primary-full" wire:loading.attr="disabled"><i class="las la-save" aria-hidden="true"></i> {{ $editingItemId ? __('orders.editor.save') : __('orders.editor.add_to_selected_course') }}</button>
-</div>
-</form>
-</div>
-@endif
+@include('orders.product-editor', [
+    'editingProduct' => $editingItemId !== null,
+    'maxQuantity' => 1000,
+    'notesField' => 'notes',
+    'addLabel' => __('orders.editor.add_to_selected_course'),
+])
 </x-orders.workspace>
 </div>
 </div>

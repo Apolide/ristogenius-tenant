@@ -2,9 +2,8 @@
 
 namespace App\Livewire\Orders;
 
-use App\Models\DigitalMenu;
+use App\Livewire\Orders\Concerns\WithOrderCatalog;
 use App\Models\DigitalMenuCategory;
-use App\Models\DigitalMenuIngredient;
 use App\Models\Order;
 use App\Services\Orders\OrderService;
 use Livewire\Attributes\Locked;
@@ -12,14 +11,10 @@ use Livewire\Component;
 
 class Editor extends Component
 {
+    use WithOrderCatalog;
+
     #[Locked]
     public string $orderId;
-
-    public string $menuId = '';
-
-    public string $categoryId = '';
-
-    public string $search = '';
 
     public string $courseId = '';
 
@@ -54,20 +49,8 @@ class Editor extends Component
         abort_unless($order->fulfillment === 'dine_in', 404);
         $this->orderId = $order->id;
         $this->covers = $order->covers;
-        $this->menuId = (string) DigitalMenu::where('is_visible', true)->orderBy('position')->value('id');
-        $this->selectFirstCategory();
+        $this->initializeCatalog();
         $this->courseId = (string) $order->courses()->whereNull('sent_at')->whereNull('submission_key')->reorder('number', 'desc')->value('id');
-    }
-
-    private function selectFirstCategory(): void
-    {
-        $this->categoryId = (string) DigitalMenuCategory::where('digital_menu_id', $this->menuId)->where('is_enabled', true)->orderBy('position')->value('id');
-    }
-
-    public function updatedMenuId(): void
-    {
-        $this->selectFirstCategory();
-        $this->search = '';
     }
 
     public function addCourse(): void
@@ -145,15 +128,7 @@ class Editor extends Component
     public function render()
     {
         $order = Order::with(['courses.items.modifiers', 'courses.items.ticket', 'courses.tickets'])->findOrFail($this->orderId);
-        $menu = DigitalMenu::where('is_visible', true)->find($this->menuId);
-        $categories = $menu ? $menu->categories()->where('is_enabled', true)->get() : collect();
-        $category = $categories->firstWhere('id', $this->categoryId);
-        $products = $category ? $category->products()->where('is_active', true)->wherePivot('is_visible', true)->get()->filter(fn ($p) => $this->search === '' || mb_stripos($p->translatedName(), $this->search) !== false) : collect();
-        $product = $this->productModal && $this->productId !== '' ? \App\Models\DigitalMenuProduct::with('ingredients')->find($this->productId) : null;
-
-        return view('livewire.orders.editor', compact('order', 'categories', 'products', 'product') + [
-            'menus' => DigitalMenu::where('is_visible', true)->orderBy('position')->get(),
-            'ingredients' => $product ? DigitalMenuIngredient::all()->sortBy(fn ($i) => $i->translatedName()) : collect(),
-        ])->title(__('orders.order').$order->table_name);
+        return view('livewire.orders.editor', $this->catalogData() + ['order' => $order])
+            ->title(__('orders.order').$order->table_name);
     }
 }

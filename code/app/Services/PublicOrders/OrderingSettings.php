@@ -3,6 +3,7 @@
 namespace App\Services\PublicOrders;
 
 use App\Services\Settings\TenantSettingsService;
+use Illuminate\Validation\ValidationException;
 
 class OrderingSettings
 {
@@ -20,6 +21,18 @@ class OrderingSettings
     public function save(array $data): void
     {
         app(TenantSettingsService::class)->updateSection('customer_orders', $this->normalize($data));
+    }
+
+    public function deliveryFee(int $subtotal): int
+    {
+        $settings = $this->get();
+        if ($subtotal < $settings['delivery_minimum_cents']) {
+            throw ValidationException::withMessages([
+                'order' => __('customer_orders.messages.the_delivery_minimum_has_not_be_reached'),
+            ]);
+        }
+
+        return $settings['delivery_free_over_cents'] > 0 && $subtotal >= $settings['delivery_free_over_cents'] ? 0 : $settings['delivery_fee_cents'];
     }
 
     private function normalize(array $data): array

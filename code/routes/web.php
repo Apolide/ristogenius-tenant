@@ -311,6 +311,7 @@ Route::domain(env('DOMAIN'))->group(function () {
         });
         Route::middleware('personnel.permission:'.PersonnelPermissionsService::CUSTOMER_ORDERS)->group(function () {
             Route::get('/manage/customers-orders', \App\Livewire\CustomerOrders\Index::class)->name('customers-orders.index');
+            Route::get('/manage/customers-orders/create', \App\Livewire\CustomerOrders\Create::class)->name('customers-orders.create');
             Route::get('/manage/customers-orders/{order}/proposal', \App\Livewire\CustomerOrders\ProposalEditor::class)->name('customers-orders.proposal');
             Route::get('/manage/customers-orders/{order}', \App\Livewire\CustomerOrders\Show::class)->name('customers-orders.show');
             Route::get('/manage/customers-orders/{order}/print', \App\Http\Controllers\CustomerOrderPrintController::class)->name('customers-orders.print');

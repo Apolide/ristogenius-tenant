@@ -3,6 +3,9 @@
     @include('orders.workspace-styles')
     <x-orders.workspace :responsive-actions="!$cash" :date-navigation="!$cash" :title="$cash ? __('customer_orders.cash_desk_pickup_and_deliveries') : __('customer_orders.customer_orders')" icon="la-shopping-bag" :summary="\Carbon\Carbon::parse($date)->format('d/m/Y')">
         <x-slot:actions>
+            @unless($cash)
+                <a class="ti-btn ti-btn-primary-full !m-0" href="{{ route('customers-orders.create', ['date' => $date]) }}"><i class="las la-plus" aria-hidden="true"></i> {{ __('customer_orders.create.title') }}</a>
+            @endunless
             @if(!$cash && auth()->user()->hasRole('admin'))<a class="ti-btn ti-btn-primary-full !m-0" href="{{ route('settings.customer-orders') }}"><i class="las la-cog" aria-hidden="true"></i> {{ __('customer_orders.list.settings') }}</a>@endif
         </x-slot:actions>
         <x-slot:stats>
