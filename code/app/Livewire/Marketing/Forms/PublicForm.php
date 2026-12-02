@@ -45,7 +45,7 @@ class PublicForm extends Component
 
     public function updatedAnswers(mixed $value, string $key): void
     {
-        if (! in_array($this->form->type, ['booking', 'event'], true)) {
+        if (!in_array($this->form->type, ['booking', 'event'], true)) {
             return;
         }
 
@@ -57,7 +57,7 @@ class PublicForm extends Component
 
         if ($key === 'guests' && filled($this->answers['time'] ?? null)) {
             $availableSlots = $this->bookingSlots();
-            if (! isset($availableSlots[$this->answers['time']])) {
+            if (!isset($availableSlots[$this->answers['time']])) {
                 $this->answers['time'] = '';
             }
         }
@@ -105,8 +105,8 @@ class PublicForm extends Component
                 if ($f->required) {
                     $r[] = 'min:1';
                 }
-                $rules['answers.'.$f->key] = $r;
-                $rules['answers.'.$f->key.'.*'] = [Rule::in($localizedOptions)];
+                $rules['answers.' . $f->key] = $r;
+                $rules['answers.' . $f->key . '.*'] = [Rule::in($localizedOptions)];
 
                 continue;
             }
@@ -126,7 +126,7 @@ class PublicForm extends Component
                 default => ['string', 'max:5000'],
             };
             $r = [...$r, ...$typeRules];
-            $rules['answers.'.$f->key] = $r;
+            $rules['answers.' . $f->key] = $r;
         }
         if ($this->form->fields()->where('visible', true)->where('key', 'phone')->exists()) {
             $rules['answers.phone_region'] = ['required_with:answers.phone', Rule::in(array_column(app(PhoneCountryService::class)->countries(), 'region'))];
@@ -170,7 +170,7 @@ class PublicForm extends Component
 
     private function bookingSlots(): array
     {
-        if (! in_array($this->form->type, ['booking', 'event'], true)) {
+        if (!in_array($this->form->type, ['booking', 'event'], true)) {
             return [];
         }
 
@@ -193,7 +193,7 @@ class PublicForm extends Component
         $rules = $key === 'date' ? ['date', 'after_or_equal:today'] : ['date'];
         if ($key === 'date' && $this->form->type === 'event' && ($this->form->schedule['mode'] ?? null) !== 'standard') {
             $rules[] = function (string $attribute, mixed $value, \Closure $fail): void {
-                if (! app(EventScheduleService::class)->dateIsAvailable($this->form, (string) $value)) {
+                if (!app(EventScheduleService::class)->dateIsAvailable($this->form, (string) $value)) {
                     $fail(__('marketing_forms.event_date_unavailable'));
                 }
             };
@@ -204,7 +204,7 @@ class PublicForm extends Component
 
     private function numberRules(string $key): array
     {
-        if ($key !== 'guests' || $this->form->type !== 'event' || ! $this->eventUsesCustomSlots()) {
+        if ($key !== 'guests' || $this->form->type !== 'event' || !$this->eventUsesCustomSlots()) {
             return ['integer', 'min:1'];
         }
 

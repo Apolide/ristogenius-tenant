@@ -24,22 +24,22 @@ class SendConfirmation implements ShouldQueue
 
     public function handle(): void
     {
-        $lock = Cache::lock('marketing-confirmation:'.$this->outboxId, 120);
-        if (! $lock->get()) {
+        $lock = Cache::lock('marketing-confirmation:' . $this->outboxId, 120);
+        if (!$lock->get()) {
             $this->release(30);
 
             return;
         }
         try {
             $outbox = MessageOutbox::find($this->outboxId);
-            if (! $outbox || isset($outbox->payload['smtp_status'])) {
+            if (!$outbox || isset($outbox->payload['smtp_status'])) {
                 return;
             }
             if (str_starts_with($outbox->deduplication_key, 'coupon-claim:')) {
                 \App\Models\CouponClaim::whereKey($outbox->aggregate_id)->whereNull('coupon_assignment_id')->update(['expires_at' => now()->addMinutes(30)]);
             }
             $data = $outbox->payload;
-            if (isset($data['poll_invitation_id']) && ! app(\App\Services\Polls\PollDelivery::class)->canSend($data)) {
+            if (isset($data['poll_invitation_id']) && !app(\App\Services\Polls\PollDelivery::class)->canSend($data)) {
                 $data['smtp_status'] = 'skipped';
                 $outbox->update(['payload' => $data]);
 

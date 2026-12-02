@@ -58,7 +58,7 @@ class MarketingPublicController extends Controller
 
         return response($pdf->render($assignment, $language, $branding))->withHeaders([
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="'.$pdf->filename($assignment, $branding, $language).'"',
+            'Content-Disposition' => 'attachment; filename="' . $pdf->filename($assignment, $branding, $language) . '"',
             'Cache-Control' => 'private, no-store',
             'Referrer-Policy' => 'no-referrer',
             'X-Robots-Tag' => 'noindex, nofollow',
@@ -75,16 +75,16 @@ class MarketingPublicController extends Controller
         $qr = preg_replace('/<svg /', '<svg x="230" y="120" ', $qr, 1);
         $title = htmlspecialchars(mb_substr($assignment->snapshot['translations'][$language]['title'] ?? $assignment->snapshot['name'], 0, 55), ENT_XML1 | ENT_QUOTES, 'UTF-8');
         $code = htmlspecialchars($assignment->id, ENT_XML1 | ENT_QUOTES, 'UTF-8');
-        $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="460" viewBox="0 0 700 460"><rect width="700" height="460" fill="white"/><text x="350" y="70" text-anchor="middle" font-family="Arial" font-size="24">'.$title.'</text>'.$qr.'<text x="350" y="410" text-anchor="middle" font-family="Arial" font-size="15">'.$code.'</text></svg>';
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="460" viewBox="0 0 700 460"><rect width="700" height="460" fill="white"/><text x="350" y="70" text-anchor="middle" font-family="Arial" font-size="24">' . $title . '</text>' . $qr . '<text x="350" y="410" text-anchor="middle" font-family="Arial" font-size="15">' . $code . '</text></svg>';
 
-        return response($svg)->header('Content-Type', 'image/svg+xml')->header('Cache-Control', 'no-store')->header('Content-Disposition', ($request->boolean('download') ? 'attachment' : 'inline').'; filename="coupon.svg"');
+        return response($svg)->header('Content-Type', 'image/svg+xml')->header('Cache-Control', 'no-store')->header('Content-Disposition', ($request->boolean('download') ? 'attachment' : 'inline') . '; filename="coupon.svg"');
     }
 
     public function click(Request $request, CampaignDelivery $delivery)
     {
         abort_unless($request->hasValidSignature(), 403);
         $this->locale($delivery->language);
-        if (! $delivery->clicked_at) {
+        if (!$delivery->clicked_at) {
             $delivery->update(['clicked_at' => now()]);
         }
         session(['marketing.delivery' => $delivery->id]);

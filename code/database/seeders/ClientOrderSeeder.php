@@ -54,7 +54,7 @@ class ClientOrderSeeder extends Seeder
                 $delivery = $fulfillment === 'delivery';
                 $index = ($dayOffset + 2) * 2 + (int) $delivery;
                 $customer = $customers[$index % $customers->count()];
-                $reference = 'OC-DEMO-'.$date->format('Ymd').'-'.strtoupper($fulfillment);
+                $reference = 'OC-DEMO-' . $date->format('Ymd') . '-' . strtoupper($fulfillment);
                 $requestedAt = $date->copy()->setTimeFromTimeString($time);
                 $submittedAt = $requestedAt->copy()->subHour()->min($now);
                 $language = $customer->lang ?: 'it';
@@ -111,7 +111,7 @@ class ClientOrderSeeder extends Seeder
                         'created_at' => $submittedAt,
                     ]);
 
-                    if (! $order->wasRecentlyCreated) {
+                    if (!$order->wasRecentlyCreated) {
                         return;
                     }
 

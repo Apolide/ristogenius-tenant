@@ -13,7 +13,7 @@ class AvailabilityService
     public function slots(string $date, string $type): array
     {
         $settings = app(OrderingSettings::class)->get();
-        if (! $settings['enabled'] || ! in_array($type, ['pickup', 'delivery']) || ! $settings[$type.'_enabled']) {
+        if (!$settings['enabled'] || !in_array($type, ['pickup', 'delivery']) || !$settings[$type . '_enabled']) {
             return [];
         }
         try {
@@ -21,7 +21,7 @@ class AvailabilityService
         } catch (\Throwable) {
             return [];
         }
-        if (! $day || $day->format('Y-m-d') !== $date || $day->isBefore(today()) || $day->isAfter(today()->addDays($settings['advance_days']))) {
+        if (!$day || $day->format('Y-m-d') !== $date || $day->isBefore(today()) || $day->isAfter(today()->addDays($settings['advance_days']))) {
             return [];
         }
         $earliest = CarbonImmutable::now()->addMinutes(max($settings['lead_minutes'], $settings['preparation_minutes']));
@@ -52,7 +52,7 @@ class AvailabilityService
 
     public function validate(string $date, string $time, string $type, int $subtotal, ?int $neighborhoodId): array
     {
-        if (! in_array($time, $this->slots($date, $type), true)) {
+        if (!in_array($time, $this->slots($date, $type), true)) {
             throw ValidationException::withMessages(['order' => __('customer_orders.messages.time_no_longer_available_choose_another_time')]);
         }
         $fee = 0;
@@ -60,11 +60,11 @@ class AvailabilityService
         if ($type === 'delivery') {
             $fee = app(OrderingSettings::class)->deliveryFee($subtotal);
             $neighborhood = CustomerOrderNeighborhood::where('active', true)->find($neighborhoodId);
-            if (! $neighborhood) {
+            if (!$neighborhood) {
                 throw ValidationException::withMessages(['order' => __('customer_orders.messages.select_a_served_neighborhood')]);
             }
         }
 
-        return ['requested_at' => CarbonImmutable::parse($date.' '.$time), 'delivery_fee_cents' => $fee, 'delivery_neighborhood' => $neighborhood?->name];
+        return ['requested_at' => CarbonImmutable::parse($date . ' ' . $time), 'delivery_fee_cents' => $fee, 'delivery_neighborhood' => $neighborhood?->name];
     }
 }

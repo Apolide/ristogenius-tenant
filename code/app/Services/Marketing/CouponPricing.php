@@ -9,11 +9,11 @@ class CouponPricing
     /** Monetary effects are per line and in cents; original production prices remain intact. */
     public function discounts(Order $order, array $lines): array
     {
-        if (! $order->booking_id || $order->coupon_disabled) {
+        if (!$order->booking_id || $order->coupon_disabled) {
             return [];
         }
         $usage = \App\Models\CouponUsage::where('booking_id', $order->booking_id)->first();
-        if (! $usage) {
+        if (!$usage) {
             return [];
         }
         // A booking can span multiple orders; its benefit belongs to one bill only.
@@ -27,7 +27,7 @@ class CouponPricing
             if (in_array($line['id'], ['covers', 'service', 'delivery'], true)) {
                 continue;
             }
-            if (! empty($benefit['product_ids']) && ! in_array($line['product_id'], $benefit['product_ids'], true)) {
+            if (!empty($benefit['product_ids']) && !in_array($line['product_id'], $benefit['product_ids'], true)) {
                 continue;
             }
             $eligible[$line['id']] = $line;
@@ -50,7 +50,7 @@ class CouponPricing
                 $discounts[$id] = $units * $line['unit_price_cents'];
                 $quantity -= $units;
             }
-            if (! empty($benefit['max_discount']) && array_sum($discounts) > (int) $benefit['max_discount']) {
+            if (!empty($benefit['max_discount']) && array_sum($discounts) > (int) $benefit['max_discount']) {
                 return $this->allocate((int) $benefit['max_discount'], $discounts);
             }
 
@@ -62,7 +62,7 @@ class CouponPricing
             'fixed_price' => max(0, $gross - $value * (($benefit['basis'] ?? 'package') === 'person' ? $order->covers : (($benefit['basis'] ?? 'package') === 'item' ? array_sum(array_column($eligible, 'quantity')) : 1))),
             default => 0,
         };
-        if (! empty($benefit['max_discount'])) {
+        if (!empty($benefit['max_discount'])) {
             $target = min($target, (int) $benefit['max_discount']);
         }
 
@@ -72,18 +72,18 @@ class CouponPricing
     public function reason(Order $order, ?array $snapshot = null): ?string
     {
         $snapshot ??= \App\Models\CouponUsage::where('booking_id', $order->booking_id)->first()?->snapshot;
-        if (! $snapshot) {
+        if (!$snapshot) {
             return null;
         }
         $date = $order->service_date->toDateString();
         $rules = $snapshot['rules'];
-        if ((! empty($snapshot['valid_from']) && $date < $snapshot['valid_from']) || (! empty($snapshot['valid_until']) && $date > $snapshot['valid_until'])) {
+        if ((!empty($snapshot['valid_from']) && $date < $snapshot['valid_from']) || (!empty($snapshot['valid_until']) && $date > $snapshot['valid_until'])) {
             return 'invalid_date';
         }
-        if (! empty($rules['weekdays']) && ! in_array($order->service_date->dayOfWeekIso, array_map('intval', $rules['weekdays']), true)) {
+        if (!empty($rules['weekdays']) && !in_array($order->service_date->dayOfWeekIso, array_map('intval', $rules['weekdays']), true)) {
             return 'invalid_day';
         }
-        if ($order->covers < ($rules['min_pax'] ?? 1) || (! empty($rules['max_pax']) && $order->covers > $rules['max_pax']) || ($snapshot['context']['children'] ?? 0) > $order->covers) {
+        if ($order->covers < ($rules['min_pax'] ?? 1) || (!empty($rules['max_pax']) && $order->covers > $rules['max_pax']) || ($snapshot['context']['children'] ?? 0) > $order->covers) {
             return 'invalid_pax';
         }
 
@@ -114,11 +114,11 @@ class CouponPricing
         app(\App\Services\Orders\OrderService::class)->authorize(\App\Services\Personnel\PersonnelPermissionsService::CASH_REGISTER);
         \Illuminate\Support\Facades\DB::transaction(function () use ($order) {
             $order = Order::lockForUpdate()->findOrFail($order->id);
-            app(CouponService::class)->check($order->status === 'open' && ! $order->cash_snapshot && ! $order->payments()->exists(), 'bill_locked');
+            app(CouponService::class)->check($order->status === 'open' && !$order->cash_snapshot && !$order->payments()->exists(), 'bill_locked');
             if ($order->fidelity_reward && $order->coupon_disabled) {
                 throw \Illuminate\Validation\ValidationException::withMessages(['order' => __('fidelity.existing_discount')]);
             }
-            $order->update(['coupon_disabled' => ! $order->coupon_disabled]);
+            $order->update(['coupon_disabled' => !$order->coupon_disabled]);
             $order->events()->create(['user_id' => auth()->id(), 'action' => 'coupon_toggled', 'details' => ['disabled' => $order->coupon_disabled]]);
         });
     }

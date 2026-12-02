@@ -26,7 +26,7 @@ class BookingIndexShowAllTest extends TestCase
             'lastname' => $name[1],
             'display_name' => implode(' ', $name),
             'email' => "booking-filter-{$index}@example.test",
-            'phone' => '+39333000000'.$index,
+            'phone' => '+39333000000' . $index,
             'registration_source' => 'test',
             'lang' => 'it',
         ]));

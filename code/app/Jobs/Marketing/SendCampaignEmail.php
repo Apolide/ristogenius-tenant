@@ -37,14 +37,14 @@ class SendCampaignEmail implements \Illuminate\Contracts\Queue\ShouldBeUnique, S
     {
         $delivery = DB::transaction(function () {
             $delivery = CampaignDelivery::lockForUpdate()->find($this->deliveryId);
-            if (! $delivery || $delivery->status !== 'pending') {
+            if (!$delivery || $delivery->status !== 'pending') {
                 return null;
             }
             $run = $delivery->run;
             if ($run->status !== 'running') {
                 return null;
             }
-            if (! app(CampaignAudience::class)->allowed($delivery->customer) || strtolower(trim($delivery->customer->email)) !== $delivery->email) {
+            if (!app(CampaignAudience::class)->allowed($delivery->customer) || strtolower(trim($delivery->customer->email)) !== $delivery->email) {
                 $delivery->update(['status' => 'skipped', 'error' => 'marketing.ineligible']);
 
                 return null;
@@ -60,7 +60,7 @@ class SendCampaignEmail implements \Illuminate\Contracts\Queue\ShouldBeUnique, S
 
             return $delivery;
         }, 3);
-        if (! $delivery) {
+        if (!$delivery) {
             return;
         }
         try {

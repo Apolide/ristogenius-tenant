@@ -31,7 +31,7 @@ class OpenapiFiscalProvider implements FiscalProvider
             }
         }
         [$method, $path, $payload] = $this->command($action, $data);
-        $tariff = config('fiscal.environment') === 'sandbox' ? 0 : config('fiscal.tariffs_micros.'.$action);
+        $tariff = config('fiscal.environment') === 'sandbox' ? 0 : config('fiscal.tariffs_micros.' . $action);
         // Persist the attempt BEFORE sending: a process crash cannot erase its cost trail.
         $call = FiscalApiCall::create([
             'fiscal_operation_id' => $operationId, 'user_id' => auth()->id(), 'provider' => 'openapi', 'environment' => 'sandbox',
@@ -52,7 +52,7 @@ class OpenapiFiscalProvider implements FiscalProvider
             }
             // Intentionally no retry(), including for provisioning, returns and closes.
             $options = $method === 'GET' ? ['query' => $payload] : (in_array($action, ['send_invoice', 'validate_invoice'], true) ? ['body' => $data['xml']] : ['json' => $payload ?: new \stdClass]);
-            $response = $request->send($method, self::BASE.$path, $options);
+            $response = $request->send($method, self::BASE . $path, $options);
         } catch (ConnectionException) {
             $call->update(['outcome' => 'unknown', 'duration_ms' => (int) ((microtime(true) - $started) * 1000)]);
             throw new FiscalFailure(true, __('fiscal.messages.verify_outcome_after_connection_loss'));
@@ -60,22 +60,22 @@ class OpenapiFiscalProvider implements FiscalProvider
         $call->update(['http_status' => $response->status(), 'duration_ms' => (int) ((microtime(true) - $started) * 1000)]);
         $body = $response->json();
         $details = FiscalErrorDetails::extract(is_array($body) ? $body : null, (string) config('fiscal.openapi.token'));
-        if (! $response->successful()) {
+        if (!$response->successful()) {
             $emailConflict = $action === 'create_cashier' && $response->status() === 409 && $details['error_code'] === '652';
-            $uncertain = ! $emailConflict && ! in_array($response->status(), [400, 401, 402, 403, 404, 405, 422, 429], true);
+            $uncertain = !$emailConflict && !in_array($response->status(), [400, 401, 402, 403, 404, 405, 422, 429], true);
             $call->update(['outcome' => $uncertain ? 'unknown' : 'rejected'] + $details);
             $message = match (true) {
                 $emailConflict => __('fiscal.messages.cashier_creation_rejected_duplicate_email'),
                 $response->status() === 404 && $action === 'configuration' => __('fiscal.messages.sandbox_company_unavailable'),
-                $response->status() === 401 => __('fiscal.messages.authentication_not_accepted_for').$method.' '.$path.__('fiscal.messages.check_sandbox_token_expiry_and_scopes_for_this_route'),
+                $response->status() === 401 => __('fiscal.messages.authentication_not_accepted_for') . $method . ' ' . $path . __('fiscal.messages.check_sandbox_token_expiry_and_scopes_for_this_route'),
                 $response->status() === 422 && $action === 'configure' && $details['error_code'] === '112' => __('fiscal.messages.vat_number_already_configured'),
                 $response->status() === 422 => __('fiscal.messages.the_fiscal_service_rejected_the_submitted_data'),
                 $uncertain => __('fiscal.messages.fiscal_outcome_requires_manual_verification'),
                 default => __('fiscal.messages.fiscal_operation_rejected'),
             };
-            $message .= ' HTTP '.$response->status().($details['error_code'] !== null ? __('fiscal.messages.openapi_code').$details['error_code'] : '').'.';
+            $message .= ' HTTP ' . $response->status() . ($details['error_code'] !== null ? __('fiscal.messages.openapi_code') . $details['error_code'] : '') . '.';
             if ($details['error_message'] !== null) {
-                $message .= __('fiscal.messages.openapi_details').$details['error_message'];
+                $message .= __('fiscal.messages.openapi_details') . $details['error_message'];
             }
             throw new FiscalFailure($uncertain, $message, $response->status(), $details['error_code']);
         }
@@ -87,20 +87,20 @@ class OpenapiFiscalProvider implements FiscalProvider
             }
             $message = __('fiscal.messages.issued_document_pdf_unavailable');
             if (is_array($body) && ($body['success'] ?? null) === false && $details['error_message']) {
-                $message .= __('fiscal.messages.openapi_details').$details['error_message'];
+                $message .= __('fiscal.messages.openapi_details') . $details['error_message'];
             }
             $call->update(['outcome' => 'invalid_format', 'error_code' => $details['error_code'] ?? 'PDF_FORMAT', 'error_message' => $message]);
             throw new FiscalFailure(false, $message, $response->status(), $details['error_code']);
         }
-        if ($action === 'invoice_xml' && str_contains($response->body(), 'FatturaElettronica') && ! str_contains($response->body(), '<!DOCTYPE')) {
+        if ($action === 'invoice_xml' && str_contains($response->body(), 'FatturaElettronica') && !str_contains($response->body(), '<!DOCTYPE')) {
             $call->update(['outcome' => 'succeeded']);
 
             return ['xml' => $response->body()];
         }
-        if (! is_array($body) || (($body['success'] ?? null) !== true && ! (in_array($action, ['send_invoice', 'invoice', 'validate_invoice', 'invoices'], true) && ! array_key_exists('success', $body) && is_array($body['data'] ?? null)))) {
+        if (!is_array($body) || (($body['success'] ?? null) !== true && !(in_array($action, ['send_invoice', 'invoice', 'validate_invoice', 'invoices'], true) && !array_key_exists('success', $body) && is_array($body['data'] ?? null)))) {
             // Even a malformed 2xx can follow a successful fiscal mutation.
             $call->update(['outcome' => 'unknown'] + $details);
-            throw new FiscalFailure(true, __('fiscal.messages.inconclusive_fiscal_response').($details['error_message'] ? __('fiscal.messages.openapi_details').$details['error_message'] : ''));
+            throw new FiscalFailure(true, __('fiscal.messages.inconclusive_fiscal_response') . ($details['error_message'] ? __('fiscal.messages.openapi_details') . $details['error_message'] : ''));
         }
         try {
             $result = $this->normalize($action, $body);
@@ -124,25 +124,25 @@ class OpenapiFiscalProvider implements FiscalProvider
                 'e_receipts' => true, 'receipts' => false, 'customer_invoice' => false, 'supplier_invoice' => false, 'legal_storage' => false,
                 'merchant_address' => $data['address'], 'stores' => $data['stores'],
             ]],
-            'enable_invoices' => ['PATCH', '/IT-configurations/'.$fiscal, ['customer_invoice' => true]],
+            'enable_invoices' => ['PATCH', '/IT-configurations/' . $fiscal, ['customer_invoice' => true]],
             'send_invoice' => ['POST', '/IT-invoices', []],
             'validate_invoice' => ['POST', '/IT-invoices_validate', []],
-            'invoice', 'invoice_pdf', 'invoice_xml' => ['GET', '/IT-invoices/'.$id, []],
+            'invoice', 'invoice_pdf', 'invoice_xml' => ['GET', '/IT-invoices/' . $id, []],
             'invoices' => ['GET', '/IT-invoices', ['fiscal_id' => $data['fiscal_id'], 'document_number' => $data['number'], 'direction' => 'outgoing', 'skip' => $data['skip'] ?? 0, 'limit' => 100]],
-            'add_store' => ['PATCH', '/IT-configurations/'.$fiscal, ['e_receipts' => true, 'stores' => $data['stores']]],
+            'add_store' => ['PATCH', '/IT-configurations/' . $fiscal, ['e_receipts' => true, 'stores' => $data['stores']]],
             'connection' => ['GET', '/IT-configurations', []],
-            'configuration' => ['GET', '/IT-configurations/'.$fiscal, []],
+            'configuration' => ['GET', '/IT-configurations/' . $fiscal, []],
             'create_cashier' => ['POST', '/IT-cashiers', Arr::only($data, ['fiscal_id', 'name', 'email'])],
             'cashiers' => ['GET', '/IT-cashiers', []],
-            'cashier' => ['GET', '/IT-cashiers/'.$id, []],
+            'cashier' => ['GET', '/IT-cashiers/' . $id, []],
             'issue' => ['POST', '/IT-e-receipts', $this->receiptPayload($data)],
-            'receipt' => ['GET', '/IT-e-receipts/'.$id, []],
-            'receipt_pdf' => ['GET', '/IT-e-receipts/'.$id, []],
+            'receipt' => ['GET', '/IT-e-receipts/' . $id, []],
+            'receipt_pdf' => ['GET', '/IT-e-receipts/' . $id, []],
             'receipts' => ['GET', '/IT-e-receipts', Arr::only($data, ['fiscal_id', 'store_id', 'parent_receipt_id', 'type', 'skip']) + ['limit' => 100]],
-            'returnable' => ['GET', '/IT-e-receipts/'.$id.'/returnable-items', []],
-            'return' => ['PATCH', '/IT-e-receipts/'.$id, ['cashier_id' => $data['cashier_id'], 'cr_id' => $data['register_id'], 'items' => $data['items']]],
-            'void' => ['DELETE', '/IT-e-receipts/'.$id, ['cashier_id' => $data['cashier_id'], 'cr_id' => $data['register_id']]],
-            'close' => ['POST', '/IT-store/'.$id.'/close', []],
+            'returnable' => ['GET', '/IT-e-receipts/' . $id . '/returnable-items', []],
+            'return' => ['PATCH', '/IT-e-receipts/' . $id, ['cashier_id' => $data['cashier_id'], 'cr_id' => $data['register_id'], 'items' => $data['items']]],
+            'void' => ['DELETE', '/IT-e-receipts/' . $id, ['cashier_id' => $data['cashier_id'], 'cr_id' => $data['register_id']]],
+            'close' => ['POST', '/IT-store/' . $id . '/close', []],
             'store_events' => ['GET', '/IT-store-events', ['store_id' => $data['store_id'], 'fiscal_id' => $data['fiscal_id'], 'limit' => 100]],
             default => throw new \InvalidArgumentException('Unsupported fiscal command.'),
         };

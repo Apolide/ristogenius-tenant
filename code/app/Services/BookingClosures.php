@@ -29,7 +29,7 @@ class BookingClosures
 
         return array_filter(
             $slots,
-            fn (string $time): bool => $time === $retainedTime || (! isset($closed[self::DAY]) && ! isset($closed[$time])),
+            fn (string $time): bool => $time === $retainedTime || (!isset($closed[self::DAY]) && !isset($closed[$time])),
             ARRAY_FILTER_USE_KEY,
         );
     }

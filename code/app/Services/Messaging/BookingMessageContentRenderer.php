@@ -17,7 +17,7 @@ class BookingMessageContentRenderer
     {
         $template = $this->templates->messageTemplate($messageCase);
 
-        if (! $template) {
+        if (!$template) {
             throw new \InvalidArgumentException("Missing message template [{$messageCase}].");
         }
 
@@ -44,7 +44,7 @@ class BookingMessageContentRenderer
                 'de' => 'Notizen des Restaurants',
                 default => 'Note del ristorante',
             };
-            $content['additional_note'] = trim(($content['additional_note'] ?? '')."\n\n{$label}: {$booking->restaurant_note}");
+            $content['additional_note'] = trim(($content['additional_note'] ?? '') . "\n\n{$label}: {$booking->restaurant_note}");
         }
 
         return $content;

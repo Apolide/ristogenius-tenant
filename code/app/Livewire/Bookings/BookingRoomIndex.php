@@ -141,7 +141,7 @@ class BookingRoomIndex extends Component
     public function render(TenantSettingsService $settings)
     {
         $rooms = Room::query()->where('active', true)->orderBy('order')->orderBy('name')->get();
-        if ($rooms->isNotEmpty() && ! $rooms->contains('id', $this->roomId)) {
+        if ($rooms->isNotEmpty() && !$rooms->contains('id', $this->roomId)) {
             $this->roomId = (string) $rooms->first()->id;
         }
 
@@ -187,7 +187,7 @@ class BookingRoomIndex extends Component
                     'pax' => $booking->pax,
                     'status' => $booking->status,
                     'canDetach' => in_array($booking->status, ['pending', 'waiting', 'accepted'], true),
-                    'arrivalTimestamp' => Carbon::parse($booking->booking_date->toDateString().' '.substr((string) $booking->booking_time, 0, 5))->timestamp * 1000,
+                    'arrivalTimestamp' => Carbon::parse($booking->booking_date->toDateString() . ' ' . substr((string) $booking->booking_time, 0, 5))->timestamp * 1000,
                 ])->values()->all(),
                 'allBookings' => collect($allAssignedByTable->get($table->id, []))
                     ->map(function (array $assignment): array {
@@ -200,10 +200,10 @@ class BookingRoomIndex extends Component
                             'customer' => $this->customerName($booking),
                             'pax' => $booking->pax,
                             'status' => $booking->status,
-                            'statusLabel' => __('bookings.statuses.'.$booking->status),
+                            'statusLabel' => __('bookings.statuses.' . $booking->status),
                             'canDetach' => in_array($booking->status, ['pending', 'waiting', 'accepted'], true),
-                            'arrivalTimestamp' => Carbon::parse($booking->booking_date->toDateString().' '.substr((string) $booking->booking_time, 0, 5))->timestamp * 1000,
-                            'isPast' => Carbon::parse($booking->booking_date->toDateString().' '.substr((string) $booking->booking_time, 0, 5))->isPast(),
+                            'arrivalTimestamp' => Carbon::parse($booking->booking_date->toDateString() . ' ' . substr((string) $booking->booking_time, 0, 5))->timestamp * 1000,
+                            'isPast' => Carbon::parse($booking->booking_date->toDateString() . ' ' . substr((string) $booking->booking_time, 0, 5))->isPast(),
                         ];
                     })->values()->all(),
             ])->values()->all(),
@@ -213,9 +213,9 @@ class BookingRoomIndex extends Component
                 'customer' => $this->customerName($booking),
                 'pax' => $booking->pax,
                 'status' => $booking->status,
-                'statusLabel' => __('bookings.statuses.'.$booking->status),
+                'statusLabel' => __('bookings.statuses.' . $booking->status),
                 'canDetach' => in_array($booking->status, ['pending', 'waiting', 'accepted'], true),
-                'arrivalTimestamp' => Carbon::parse($booking->booking_date->toDateString().' '.substr((string) $booking->booking_time, 0, 5))->timestamp * 1000,
+                'arrivalTimestamp' => Carbon::parse($booking->booking_date->toDateString() . ' ' . substr((string) $booking->booking_time, 0, 5))->timestamp * 1000,
                 'tableIds' => $booking->tables->pluck('id')->values()->all(),
             ])->values()->all(),
             'statuses' => config('bookings.statuses'),
@@ -238,9 +238,9 @@ class BookingRoomIndex extends Component
                 ->whereTime('booking_time', '>=', $hours['start'])
                 ->whereTime('booking_time', '<', $hours['end']))
             ->when(trim($this->search), fn (Builder $query) => $query->whereHas('customer', fn (Builder $customer) => $customer
-                ->where('display_name', 'like', '%'.trim($this->search).'%')
-                ->orWhere('firstname', 'like', '%'.trim($this->search).'%')
-                ->orWhere('lastname', 'like', '%'.trim($this->search).'%')))
+                ->where('display_name', 'like', '%' . trim($this->search) . '%')
+                ->orWhere('firstname', 'like', '%' . trim($this->search) . '%')
+                ->orWhere('lastname', 'like', '%' . trim($this->search) . '%')))
             ->orderBy('booking_time')->get();
     }
 
@@ -268,7 +268,7 @@ class BookingRoomIndex extends Component
     private function customerName(Booking $booking): string
     {
         return $booking->customer?->display_name
-            ?: trim(($booking->customer?->firstname ?? '').' '.($booking->customer?->lastname ?? ''))
+            ?: trim(($booking->customer?->firstname ?? '') . ' ' . ($booking->customer?->lastname ?? ''))
             ?: 'Walk In';
     }
 

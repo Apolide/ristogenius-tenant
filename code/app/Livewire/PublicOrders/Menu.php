@@ -124,7 +124,7 @@ class Menu extends Component
 
     private function cartKey(): string
     {
-        return 'public-order-cart.'.hash('sha256', $this->menuId.'|'.$this->tableToken.'|'.session('customer_order_session'));
+        return 'public-order-cart.' . hash('sha256', $this->menuId . '|' . $this->tableToken . '|' . session('customer_order_session'));
     }
 
     public function requestAccess(): void
@@ -217,7 +217,7 @@ class Menu extends Component
     {
         $menu = $this->context();
         $access = app(CustomerAccessService::class)->current($this->tableToken);
-        $menu->load(['categories' => fn ($q) => $q->where('is_enabled', true)->with(['products' => fn ($q) => $q->where('is_active', true)->wherePivot('is_visible', true)->when(! $this->tableToken, fn ($q) => $q->where('disallow_takeaway', false))->with(['tags', 'recommendations' => fn ($q) => $q->where('is_active', true)->with('recommendedProduct')])])]);
+        $menu->load(['categories' => fn ($q) => $q->where('is_enabled', true)->with(['products' => fn ($q) => $q->where('is_active', true)->wherePivot('is_visible', true)->when(!$this->tableToken, fn ($q) => $q->where('disallow_takeaway', false))->with(['tags', 'recommendations' => fn ($q) => $q->where('is_active', true)->with('recommendedProduct')])])]);
         $quote = ['lines' => [], 'subtotal' => 0];
         $fee = 0;
         $percentage = 0;

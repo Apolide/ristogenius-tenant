@@ -11,6 +11,7 @@ class CustomerImport extends Component
     use WithFileUploads;
 
     public $file = null;
+
     public bool $isVisible = false;
 
     public function render()

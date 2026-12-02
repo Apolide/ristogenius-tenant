@@ -33,9 +33,9 @@ class FidelityController extends Controller
             'booking_url' => 'nullable|url:http,https|max:2048',
         ];
         foreach (array_keys($languages->enabled()) as $language) {
-            $rules['copy.'.$language] = 'sometimes|array:'.implode(',', self::COPY_FIELDS);
+            $rules['copy.' . $language] = 'sometimes|array:' . implode(',', self::COPY_FIELDS);
             foreach (self::COPY_FIELDS as $field) {
-                $rules['copy.'.$language.'.'.$field] = str_ends_with($field, '_subject') ? 'nullable|string|max:160|not_regex:/[\r\n]/' : 'nullable|string|max:4000';
+                $rules['copy.' . $language . '.' . $field] = str_ends_with($field, '_subject') ? 'nullable|string|max:160|not_regex:/[\r\n]/' : 'nullable|string|max:4000';
             }
         }
         $data = $request->validate($rules);

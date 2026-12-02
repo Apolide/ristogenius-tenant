@@ -17,7 +17,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
      */
     public function update(User $user, array $input): void
     {
-        if (! $user->hasRole('admin')) {
+        if (!$user->hasRole('admin')) {
             $data = Validator::make($input, [
                 'name' => ['required', 'string', 'max:255'],
             ])->validateWithBag('updateProfileInformation');

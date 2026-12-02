@@ -2,18 +2,19 @@
 
 namespace App\Services\Notifications;
 
-use App\Services\Message\MessageService;
-use App\Services\Funds\TenantFundsService;
 use App\Jobs\Notifications\SendMailJob;
 use App\Jobs\Notifications\SendSmsJob;
-use App\Jobs\Notifications\SendWhatsappTemplateJob;
 use App\Jobs\Notifications\SendTelegramMessageJob;
+use App\Jobs\Notifications\SendWhatsappTemplateJob;
+use App\Services\Funds\TenantFundsService;
+use App\Services\Message\MessageService;
 use Illuminate\Support\Facades\Log;
 
 // TODO remove
 class NotificationDispatcherService
 {
     protected MessageService $messageService;
+
     protected TenantFundsService $fundsService;
 
     public function __construct(MessageService $messageService, TenantFundsService $fundsService)
@@ -34,17 +35,17 @@ class NotificationDispatcherService
     {
         $channels = json_decode($data["channels"], true);
         $contactId = $data["contact_id"];
-        
+
         $results = [
             'sent' => [],
             'failed' => [],
             'insufficient_funds' => [],
-            'skipped' => []
+            'skipped' => [],
         ];
 
         // EMAIL
         if ($channels["messages_channels"]["email"] ?? false) {
-            $result = $this->processChannel($contactId, 'email', $reason, function() use ($data) {
+            $result = $this->processChannel($contactId, 'email', $reason, function () use ($data) {
                 SendMailJob::dispatch($data);
             });
             $this->categorizeResult($result, 'email', $results);
@@ -52,7 +53,7 @@ class NotificationDispatcherService
 
         // WHATSAPP
         if ($channels["messages_channels"]["whatsapp"] ?? false) {
-            $result = $this->processChannel($contactId, 'whatsapp', $reason, function() use ($data) {
+            $result = $this->processChannel($contactId, 'whatsapp', $reason, function () use ($data) {
                 SendWhatsappTemplateJob::dispatch($data);
             });
             $this->categorizeResult($result, 'whatsapp', $results);
@@ -60,7 +61,7 @@ class NotificationDispatcherService
 
         // TELEGRAM
         if ($channels["messages_channels"]["telegram"] ?? false) {
-            $result = $this->processChannel($contactId, 'telegram', $reason, function() use ($data) {
+            $result = $this->processChannel($contactId, 'telegram', $reason, function () use ($data) {
                 SendTelegramMessageJob::dispatch($data);
             });
             $this->categorizeResult($result, 'telegram', $results);
@@ -82,33 +83,33 @@ class NotificationDispatcherService
     }
 
     /**
-     * Processa un singolo canale di notifica
+     * Processa un singolo canale di notifica.
      */
     protected function processChannel(string $contactId, string $channel, string $reason, callable $sendCallback): array
     {
         try {
             // Verifica se può inviare
             $canSend = $this->messageService->canSendMessage($contactId, $channel, $reason);
-            
+
             if (!$canSend['can_send']) {
                 return [
                     'status' => 'insufficient_funds',
                     'channel' => $channel,
                     'required' => $canSend['cost'],
                     'available' => $canSend['current_balance'] ?? 0,
-                    'reason' => $canSend['reason']
+                    'reason' => $canSend['reason'],
                 ];
             }
 
             // Tenta l'invio con decurtazione fondi
             $result = $this->messageService->sendMessage($contactId, $channel, $reason);
-            
+
             if (!$result['success']) {
                 return [
                     'status' => 'failed',
                     'channel' => $channel,
                     'error' => $result['error'] ?? 'unknown_error',
-                    'cost' => $result['cost'] ?? 0
+                    'cost' => $result['cost'] ?? 0,
                 ];
             }
 
@@ -119,23 +120,23 @@ class NotificationDispatcherService
                 'status' => 'sent',
                 'channel' => $channel,
                 'cost' => $result['cost'],
-                'message_id' => $result['message']->id ?? null
+                'message_id' => $result['message']->id ?? null,
             ];
 
         } catch (\Exception $e) {
             Log::error("Error processing {$channel} channel for contact {$contactId}: " . $e->getMessage());
-            
+
             return [
                 'status' => 'failed',
                 'channel' => $channel,
                 'error' => 'processing_exception',
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ];
         }
     }
 
     /**
-     * Processa il canale SMS con gestione dei blocchi multipli
+     * Processa il canale SMS con gestione dei blocchi multipli.
      */
     protected function processSmsChannel(string $contactId, array $data, string $reason): array
     {
@@ -144,7 +145,7 @@ class NotificationDispatcherService
                 return [
                     'status' => 'skipped',
                     'channel' => 'sms',
-                    'reason' => 'missing_sms_body'
+                    'reason' => 'missing_sms_body',
                 ];
             }
 
@@ -152,7 +153,7 @@ class NotificationDispatcherService
             $body = $data['sms_body'];
             $length = mb_strlen($body);
             $chunks = (int) ceil($length / 150);
-            
+
             // Verifica fondi per tutti i blocchi
             $totalCost = 0;
             for ($i = 0; $i < $chunks; $i++) {
@@ -164,7 +165,7 @@ class NotificationDispatcherService
                         'required' => $canSend['cost'] * $chunks,
                         'available' => $canSend['current_balance'] ?? 0,
                         'chunks' => $chunks,
-                        'reason' => 'insufficient_funds_for_all_chunks'
+                        'reason' => 'insufficient_funds_for_all_chunks',
                     ];
                 }
                 $totalCost += $canSend['cost'];
@@ -185,13 +186,13 @@ class NotificationDispatcherService
             if ($processedChunks === $chunks) {
                 // Tutti i blocchi processati, invia SMS
                 SendSmsJob::dispatch($data);
-                
+
                 return [
                     'status' => 'sent',
                     'channel' => 'sms',
                     'cost' => $totalCost,
                     'chunks' => $chunks,
-                    'processed_chunks' => $processedChunks
+                    'processed_chunks' => $processedChunks,
                 ];
             } else {
                 return [
@@ -200,24 +201,24 @@ class NotificationDispatcherService
                     'error' => 'partial_chunk_processing',
                     'chunks' => $chunks,
                     'processed_chunks' => $processedChunks,
-                    'cost' => $processedChunks * ($totalCost / $chunks) // Costo dei blocchi processati
+                    'cost' => $processedChunks * ($totalCost / $chunks), // Costo dei blocchi processati
                 ];
             }
 
         } catch (\Exception $e) {
             Log::error("Error processing SMS channel for contact {$contactId}: " . $e->getMessage());
-            
+
             return [
                 'status' => 'failed',
                 'channel' => 'sms',
                 'error' => 'processing_exception',
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ];
         }
     }
 
     /**
-     * Categorizza il risultato nei bucket appropriati
+     * Categorizza il risultato nei bucket appropriati.
      */
     protected function categorizeResult(array $result, string $channel, array &$results): void
     {
@@ -238,7 +239,7 @@ class NotificationDispatcherService
     }
 
     /**
-     * Log dei risultati dell'invio
+     * Log dei risultati dell'invio.
      */
     protected function logResults(string $contactId, array $results, string $context, array $data): void
     {
@@ -246,7 +247,7 @@ class NotificationDispatcherService
             'sent_count' => count($results['sent']),
             'failed_count' => count($results['failed']),
             'insufficient_funds_count' => count($results['insufficient_funds']),
-            'skipped_count' => count($results['skipped'])
+            'skipped_count' => count($results['skipped']),
         ];
 
         if ($summary['sent_count'] > 0) {
@@ -255,7 +256,7 @@ class NotificationDispatcherService
                 'context' => $context,
                 'summary' => $summary,
                 'sent_channels' => array_column($results['sent'], 'channel'),
-                'reference_data' => $this->extractReferenceData($data)
+                'reference_data' => $this->extractReferenceData($data),
             ]);
         }
 
@@ -264,7 +265,7 @@ class NotificationDispatcherService
                 'contact_id' => $contactId,
                 'context' => $context,
                 'summary' => $summary,
-                'failed_details' => $results['failed']
+                'failed_details' => $results['failed'],
             ]);
         }
 
@@ -273,13 +274,13 @@ class NotificationDispatcherService
                 'contact_id' => $contactId,
                 'context' => $context,
                 'summary' => $summary,
-                'insufficient_funds_details' => $results['insufficient_funds']
+                'insufficient_funds_details' => $results['insufficient_funds'],
             ]);
         }
     }
 
     /**
-     * Gestisce casi speciali come tutti i canali bloccati
+     * Gestisce casi speciali come tutti i canali bloccati.
      */
     protected function handleSpecialCases(string $contactId, array $results, array $data): void
     {
@@ -295,14 +296,14 @@ class NotificationDispatcherService
     }
 
     /**
-     * Gestisce il caso in cui tutti i canali sono bloccati
+     * Gestisce il caso in cui tutti i canali sono bloccati.
      */
     protected function handleAllChannelsBlocked(string $contactId, array $insufficientFunds, array $data): void
     {
         Log::critical("All notification channels blocked due to insufficient funds", [
             'contact_id' => $contactId,
             'reference_data' => $this->extractReferenceData($data),
-            'insufficient_funds' => $insufficientFunds
+            'insufficient_funds' => $insufficientFunds,
         ]);
 
         // Qui potresti implementare una strategia di fallback
@@ -310,25 +311,25 @@ class NotificationDispatcherService
     }
 
     /**
-     * Notifica quando ci sono fondi insufficienti
+     * Notifica quando ci sono fondi insufficienti.
      */
     protected function notifyInsufficientFunds(string $contactId, array $insufficientFunds): void
     {
         $totalRequired = collect($insufficientFunds)->sum('required');
         $currentBalance = collect($insufficientFunds)->first()['available'] ?? 0;
-        
+
         Log::info("Insufficient funds notification triggered", [
             'contact_id' => $contactId,
             'total_required' => $totalRequired,
             'current_balance' => $currentBalance,
-            'affected_channels' => array_column($insufficientFunds, 'channel')
+            'affected_channels' => array_column($insufficientFunds, 'channel'),
         ]);
 
         // Potresti triggerare qui un job per notifiche sui fondi bassi
     }
 
     /**
-     * Estrae dati di riferimento per il logging
+     * Estrae dati di riferimento per il logging.
      */
     protected function extractReferenceData(array $data): array
     {
@@ -341,18 +342,18 @@ class NotificationDispatcherService
     }
 
     /**
-     * Verifica fondi disponibili per tutti i canali senza inviare
+     * Verifica fondi disponibili per tutti i canali senza inviare.
      */
     public function checkFundsForAllChannels(array $data, string $reason = 'transactional'): array
     {
         $channels = json_decode($data["channels"], true);
         $contactId = $data["contact_id"];
-        
+
         $fundsCheck = [
             'sufficient_funds' => true,
             'channels' => [],
             'total_required' => 0,
-            'current_balance' => 0
+            'current_balance' => 0,
         ];
 
         $funds = $this->fundsService->getTenantFunds($contactId);
@@ -361,20 +362,20 @@ class NotificationDispatcherService
         foreach (['email', 'whatsapp', 'telegram', 'sms'] as $channel) {
             if ($channels["messages_channels"][$channel] ?? false) {
                 $canSend = $this->messageService->canSendMessage($contactId, $channel, $reason);
-                
+
                 $channelCost = $canSend['cost'];
                 if ($channel === 'sms' && isset($data['sms_body'])) {
                     $chunks = (int) ceil(mb_strlen($data['sms_body']) / 150);
                     $channelCost *= $chunks;
                 }
-                
+
                 $fundsCheck['channels'][$channel] = [
                     'required' => $channelCost,
-                    'can_send' => $canSend['can_send']
+                    'can_send' => $canSend['can_send'],
                 ];
-                
+
                 $fundsCheck['total_required'] += $channelCost;
-                
+
                 if (!$canSend['can_send']) {
                     $fundsCheck['sufficient_funds'] = false;
                 }

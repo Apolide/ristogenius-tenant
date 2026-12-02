@@ -21,11 +21,13 @@ class OrderProposalService
 {
     public function assertEditable(Order $order): void
     {
-        $this->check(! $order->fidelity_reward, __('fidelity.remove_reward_first'));
-        $this->check(in_array($order->fulfillment, ['pickup', 'delivery']) && $order->status === 'open'
-            && in_array($order->fulfillment_status, ['received', 'accepted']) && ! $order->payments()->exists()
-            && ! $order->courses()->whereNotNull('sent_at')->exists(),
-            __('customer_orders.messages.proposals_are_only_available_for_unpaid_orders_not_yet_in'));
+        $this->check(!$order->fidelity_reward, __('fidelity.remove_reward_first'));
+        $this->check(
+            in_array($order->fulfillment, ['pickup', 'delivery']) && $order->status === 'open'
+            && in_array($order->fulfillment_status, ['received', 'accepted']) && !$order->payments()->exists()
+            && !$order->courses()->whereNotNull('sent_at')->exists(),
+            __('customer_orders.messages.proposals_are_only_available_for_unpaid_orders_not_yet_in')
+        );
     }
 
     public function initialLines(Order $order): array
@@ -65,7 +67,7 @@ class OrderProposalService
             } else {
                 $quote = app(OrderPricingService::class)->quote($line, true, $order->fulfillment, $order->customer_language ?: ($order->customer?->lang ?? 'it'));
             }
-            $this->check(! $quote['attributes']['requires_production'] || Department::whereKey($quote['attributes']['department_id'])->where('production', true)->exists(), __('customer_orders.messages.a_production_department_is_no_longer_available'));
+            $this->check(!$quote['attributes']['requires_production'] || Department::whereKey($quote['attributes']['department_id'])->where('production', true)->exists(), __('customer_orders.messages.a_production_department_is_no_longer_available'));
             $quote['original_item_id'] = $item?->id;
             $quotes[] = $quote;
             $subtotal += $quote['attributes']['quantity'] * $quote['attributes']['unit_price_cents'];
@@ -81,7 +83,7 @@ class OrderProposalService
         $this->check(in_array($details['time'], app(AvailabilityService::class)->slots($details['date'], $order->fulfillment), true), __('customer_orders.messages.choose_an_available_time_for_the_service'));
         $fee = $order->fulfillment === 'delivery' ? app(OrderingSettings::class)->deliveryFee($quote['subtotal']) : 0;
         $quote['changes'] = [
-            'requested_at' => Carbon::parse($details['date'].' '.$details['time'])->toDateTimeString(),
+            'requested_at' => Carbon::parse($details['date'] . ' ' . $details['time'])->toDateTimeString(),
             'service_date' => $details['date'], 'customer_notes' => $details['notes'] ?? '',
             'delivery_fee_cents' => $fee, 'delivery_neighborhood' => $order->delivery_neighborhood,
         ];
@@ -113,7 +115,7 @@ class OrderProposalService
         return DB::transaction(function () use ($orderId, $lines, $details, $message, $expectedTotal, $expectedFingerprint) {
             $order = Order::lockForUpdate()->findOrFail($orderId);
             $this->assertEditable($order);
-            $this->check(! $order->pendingProposal()->exists(), __('customer_orders.messages.a_proposal_is_already_pending_withdraw_it_before_sending_another'));
+            $this->check(!$order->pendingProposal()->exists(), __('customer_orders.messages.a_proposal_is_already_pending_withdraw_it_before_sending_another'));
             $this->check(hash_equals($this->fingerprint($order), $expectedFingerprint), __('customer_orders.messages.the_order_changed_reopen_the_proposal_to_use_the_updated'));
             $quote = $this->quote($order, $lines, $details);
             $this->check($quote['total'] === $expectedTotal, __('customer_orders.messages.the_total_changed_check_the_new_summary_before_sending'));
@@ -165,7 +167,7 @@ class OrderProposalService
                 $this->apply($order, $proposal->payload);
             }
             $proposal->update(['status' => $status, 'responded_at' => now()]);
-            $order->events()->create(['action' => 'proposal_'.$status, 'details' => ['proposal' => $proposal->id, 'customer' => $order->customer_name]]);
+            $order->events()->create(['action' => 'proposal_' . $status, 'details' => ['proposal' => $proposal->id, 'customer' => $order->customer_name]]);
             app(OrderNotifications::class)->proposalResponded($proposal, $order->fresh());
 
             return $proposal->fresh();
@@ -179,18 +181,18 @@ class OrderProposalService
         $retained = [];
         foreach ($payload['lines'] as $line) {
             $attributes = $line['attributes'];
-            $this->check(! $attributes['requires_production'] || Department::whereKey($attributes['department_id'])->where('production', true)->exists(), __('customer_orders.messages.a_department_is_no_longer_available_contact_the_restaurant'));
-            if ($attributes['department_id'] && ! Department::whereKey($attributes['department_id'])->exists()) {
+            $this->check(!$attributes['requires_production'] || Department::whereKey($attributes['department_id'])->where('production', true)->exists(), __('customer_orders.messages.a_department_is_no_longer_available_contact_the_restaurant'));
+            if ($attributes['department_id'] && !Department::whereKey($attributes['department_id'])->exists()) {
                 $attributes['department_id'] = null;
             }
-            if ($attributes['product_id'] && ! DigitalMenuProduct::whereKey($attributes['product_id'])->exists()) {
+            if ($attributes['product_id'] && !DigitalMenuProduct::whereKey($attributes['product_id'])->exists()) {
                 $attributes['product_id'] = null;
             }
-            if ($attributes['menu_id'] && ! DigitalMenu::whereKey($attributes['menu_id'])->exists()) {
+            if ($attributes['menu_id'] && !DigitalMenu::whereKey($attributes['menu_id'])->exists()) {
                 $attributes['menu_id'] = null;
             }
             foreach ($line['modifiers'] as &$modifier) {
-                if ($modifier['ingredient_id'] && ! DigitalMenuIngredient::whereKey($modifier['ingredient_id'])->exists()) {
+                if ($modifier['ingredient_id'] && !DigitalMenuIngredient::whereKey($modifier['ingredient_id'])->exists()) {
                     $modifier['ingredient_id'] = null;
                 }
             }
@@ -225,7 +227,7 @@ class OrderProposalService
 
     private function check(bool $ok, string $message): void
     {
-        if (! $ok) {
+        if (!$ok) {
             throw ValidationException::withMessages(['proposal' => $message]);
         }
     }

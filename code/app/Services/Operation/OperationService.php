@@ -3,9 +3,9 @@
 namespace App\Services\Operation;
 
 use App\Models\Operation;
-use Spatie\Permission\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
 
 class OperationService
 {

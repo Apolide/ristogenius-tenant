@@ -144,7 +144,7 @@
                
                         <td class="whitespace-nowrap text-sm text-gray-800 dark:text-gray-200">
                             <?php
-                            $coupons = \App\Models\CustomerCoupon::query()
+                            $coupons = App\Models\CustomerCoupon::query()
                                 ->where('customer_id', $this->customer->id)
                                 ->with([
                                     'contact:id,name,system_name',

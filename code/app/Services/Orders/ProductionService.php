@@ -9,7 +9,7 @@ class ProductionService
 {
     public function send(OrderCourse $course): void
     {
-        $this->check(! $course->rejected_at, __('orders.messages.course_rejected'));
+        $this->check(!$course->rejected_at, __('orders.messages.course_rejected'));
         if ($course->sent_at) {
             return;
         }
@@ -25,7 +25,7 @@ class ProductionService
 
     private function check(bool $condition, string $message): void
     {
-        if (! $condition) {
+        if (!$condition) {
             throw ValidationException::withMessages(['order' => $message]);
         }
     }

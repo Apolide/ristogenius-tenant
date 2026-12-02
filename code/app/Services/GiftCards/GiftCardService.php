@@ -22,7 +22,7 @@ class GiftCardService
             [$euros, $cents] = array_pad(explode('.', $data['amount'], 2), 2, '');
 
             $card = GiftCard::create(Arr::except($data, ['amount', 'privacy', 'send_to_recipient']) + [
-                'reference' => 'RQ-'.strtoupper(bin2hex(random_bytes(8))),
+                'reference' => 'RQ-' . strtoupper(bin2hex(random_bytes(8))),
                 'amount_cents' => (int) $euros * 100 + (int) str_pad($cents, 2, '0'),
                 'language' => $language,
                 'delivery_channel' => $data['send_to_recipient'] ? 'email' : null,
@@ -43,7 +43,7 @@ class GiftCardService
             }
 
             $card->update([
-                'code' => 'GC-'.strtoupper(bin2hex(random_bytes(10))),
+                'code' => 'GC-' . strtoupper(bin2hex(random_bytes(10))),
                 'payment_method' => 'cash',
                 'paid_at' => now(),
             ]);
@@ -61,11 +61,11 @@ class GiftCardService
     {
         DB::transaction(function () use ($card): void {
             $card = GiftCard::lockForUpdate()->findOrFail($card->getKey());
-            if (! $card->paid_at) {
+            if (!$card->paid_at) {
                 throw ValidationException::withMessages(['gift_card' => __('gift_cards.payment_required')]);
             }
 
-            if (! $card->redeemed_at) {
+            if (!$card->redeemed_at) {
                 $card->update(['redeemed_at' => now()]);
             }
         });
@@ -79,14 +79,14 @@ class GiftCardService
             'amount' => $card->formattedAmount($card->language),
             'reference' => $card->reference,
             'code' => $card->code,
-            'sender' => $card->sender_firstname.' '.$card->sender_lastname,
+            'sender' => $card->sender_firstname . ' ' . $card->sender_lastname,
             'recipient' => $card->recipient_firstname,
         ];
         $subject = __("gift_cards.email.{$event}.subject", $data, $card->language);
         $message = __("gift_cards.email.{$event}.body", $data, $card->language);
 
         if (in_array($event, ['gift', 'handover'], true) && filled($card->dedication)) {
-            $message .= "\n\n".__('gift_cards.dedication', [], $card->language)."\n".$card->dedication;
+            $message .= "\n\n" . __('gift_cards.dedication', [], $card->language) . "\n" . $card->dedication;
         }
 
         $this->mailer->enqueue(

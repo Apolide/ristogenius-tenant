@@ -32,7 +32,7 @@ class DepartmentDelete extends Component
 
     public function delete(DepartmentService $departmentService): void
     {
-        if (! $this->departmentId) {
+        if (!$this->departmentId) {
             return;
         }
 

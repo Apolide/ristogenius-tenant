@@ -23,6 +23,7 @@ class OpsbotImportSqlite extends Command
         $path = $this->option('path') ?: env('OPSBOT_SQLITE_PATH');
         if (!$path || !is_file($path)) {
             $this->error("SQLite file not found. Set OPSBOT_SQLITE_PATH or pass --path=/path/to/ops.sqlite");
+
             return self::FAILURE;
         }
 
@@ -56,7 +57,7 @@ class OpsbotImportSqlite extends Command
         // dd($users);
 
         foreach ($users as $u) {
-            $email = strtolower(trim((string)($u['email'] ?? '')));
+            $email = strtolower(trim((string) ($u['email'] ?? '')));
 
             if ($email !== '') {
 
@@ -68,17 +69,17 @@ class OpsbotImportSqlite extends Command
                 $system_name = strtolower($u['name']);
                 $system_name = str_replace(" ", "", $system_name);
                 $system_name = Str::slug($system_name);
-    
-                
+
+
                 $contactId = $this->findOrCreateContact($email, [
                     'id' => $u['id'] ?? null,
                     'name' => $u['name'] ?? null,
                     'telegram_handle' => $u['telegram_handle'] ?? null,
                     'lang' => $u['lang'] ?? null,
                 ]);
-    
-                $userIdToContactId[(int)$u['id']] = $contactId;
-    
+
+                $userIdToContactId[(int) $u['id']] = $contactId;
+
             }
         }
 
@@ -89,16 +90,16 @@ class OpsbotImportSqlite extends Command
         $this->info("Found " . count($threads) . " threads in SQLite");
 
         foreach ($threads as $t) {
-            $externalThreadId = (string)$t['id'];
+            $externalThreadId = (string) $t['id'];
             $existing = DB::table('conversations')->where('external_thread_id', $externalThreadId)->first();
             if ($existing) {
-                $threadToConversationId[$externalThreadId] = (int)$existing->id;
+                $threadToConversationId[$externalThreadId] = (int) $existing->id;
                 continue;
             }
 
             $contactId = null;
             if (isset($t['user_id']) && $t['user_id'] !== null) {
-                $contactId = $userIdToContactId[(int)$t['user_id']] ?? null;
+                $contactId = $userIdToContactId[(int) $t['user_id']] ?? null;
             }
 
             $insert = [
@@ -112,13 +113,13 @@ class OpsbotImportSqlite extends Command
                 'updated_at' => now(),
             ];
 
-            $convId = (int)DB::table('conversations')->insertGetId($insert);
+            $convId = (int) DB::table('conversations')->insertGetId($insert);
             $threadToConversationId[$externalThreadId] = $convId;
         }
 
         // 3) Import interactions -> messages
         $this->section("Importing interactions → messages");
-        $limit = (int)$this->option('limit');
+        $limit = (int) $this->option('limit');
         $sql = "SELECT * FROM interactions ORDER BY id ASC" . ($limit > 0 ? " LIMIT " . $limit : "");
         $interactions = $this->sqliteAll($pdo, $sql);
         $this->info("Found " . count($interactions) . " interactions in SQLite");
@@ -134,24 +135,24 @@ class OpsbotImportSqlite extends Command
         foreach ($interactions as $i) {
             $bar->advance();
 
-            $externalId = (string)($i['external_id'] ?? '');
+            $externalId = (string) ($i['external_id'] ?? '');
             if ($externalId === '') {
                 // fallback (should not happen): stable fallback id
-                $externalId = 'opsbot:interaction:' . (string)$i['id'];
+                $externalId = 'opsbot:interaction:' . (string) $i['id'];
             }
 
             // idempotency
             $existing = DB::table('messages')->where('external_id', $externalId)->first();
             if ($existing) {
-                $interactionIdToMessageId[(int)$i['id']] = (int)$existing->id;
+                $interactionIdToMessageId[(int) $i['id']] = (int) $existing->id;
                 continue;
             }
 
-            $threadId = (string)($i['thread_id'] ?? '');
+            $threadId = (string) ($i['thread_id'] ?? '');
             $conversationId = $threadId !== '' ? ($threadToConversationId[$threadId] ?? null) : null;
             if (!$conversationId) {
                 // Create a placeholder conversation if missing thread
-                $conversationId = (int)DB::table('conversations')->insertGetId([
+                $conversationId = (int) DB::table('conversations')->insertGetId([
                     'contact_id' => null,
                     'channel' => $i['channel'] ?? null,
                     'external_thread_id' => $threadId ?: ('missing-thread:' . $externalId),
@@ -201,7 +202,7 @@ class OpsbotImportSqlite extends Command
 
 
 
-            $msgId = (int)DB::table('messages')->insertGetId($insert);
+            $msgId = (int) DB::table('messages')->insertGetId($insert);
 
             // // Ensure payload is a JSON string for MySQL
             // if (isset($insert['payload']) && is_array($insert['payload'])) {
@@ -215,7 +216,7 @@ class OpsbotImportSqlite extends Command
             // }
 
 
-            $interactionIdToMessageId[(int)$i['id']] = $msgId;
+            $interactionIdToMessageId[(int) $i['id']] = $msgId;
         }
 
         $bar->finish();
@@ -232,14 +233,14 @@ class OpsbotImportSqlite extends Command
         foreach ($logs as $a) {
             $bar2->advance();
 
-            $oldInteractionId = isset($a['interaction_id']) ? (int)$a['interaction_id'] : null;
+            $oldInteractionId = isset($a['interaction_id']) ? (int) $a['interaction_id'] : null;
             $messageId = $oldInteractionId ? ($interactionIdToMessageId[$oldInteractionId] ?? null) : null;
 
             // idempotency-ish: if we already have same (message_id, action, created_at) we skip
             $createdAt = $this->toNullableDateTime($a['created_at'] ?? null);
             $exists = DB::table('activity_logs')
                 ->where('message_id', $messageId)
-                ->where('action', (string)($a['action'] ?? ''))
+                ->where('action', (string) ($a['action'] ?? ''))
                 ->where('created_at', $createdAt ?: now())
                 ->first();
 
@@ -284,23 +285,26 @@ class OpsbotImportSqlite extends Command
             \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
             \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC,
         ]);
+
         return $pdo;
     }
 
     private function sqliteAll(\PDO $pdo, string $sql): array
     {
         $stmt = $pdo->query($sql);
+
         return $stmt ? $stmt->fetchAll() : [];
     }
 
     private function decodeJsonSafe($value): ?array
     {
         if ($value === null) return null;
-        $s = trim((string)$value);
+        $s = trim((string) $value);
         if ($s === '') return null;
 
         try {
             $decoded = json_decode($s, true, 512, JSON_THROW_ON_ERROR);
+
             return is_array($decoded) ? $decoded : null;
         } catch (Throwable) {
             return null;
@@ -310,7 +314,7 @@ class OpsbotImportSqlite extends Command
     private function toNullableDateTime($value): ?string
     {
         if (!$value) return null;
-        $v = trim((string)$value);
+        $v = trim((string) $value);
         if ($v === '') return null;
 
         // opsbot stores ISO strings (now_iso) typically.
@@ -352,7 +356,8 @@ class OpsbotImportSqlite extends Command
                 $updates['updated_at'] = now();
                 DB::table('contacts')->where('id', $contact->id)->update($updates);
             }
-            return (string)$contact->id;
+
+            return (string) $contact->id;
         }
 
         // Create new contact UUID

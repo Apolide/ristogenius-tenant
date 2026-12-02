@@ -40,10 +40,10 @@ class BookingRoomModalTest extends TestCase
         Livewire::test(BookingRoomIndex::class)
             ->set('date', $booking->booking_date->toDateString())
             ->set('roomId', $this->room->id)
-            ->assertSeeHtml('assignable-booking-'.$booking->id)
+            ->assertSeeHtml('assignable-booking-' . $booking->id)
             ->call('assignBookingToTable', $booking->id, $this->table->id)
             ->assertHasNoErrors()
-            ->assertDontSeeHtml('assignable-booking-'.$booking->id);
+            ->assertDontSeeHtml('assignable-booking-' . $booking->id);
 
         $this->assertDatabaseHas('booking_room_table', [
             'booking_id' => $booking->id,
@@ -256,7 +256,7 @@ class BookingRoomModalTest extends TestCase
     {
         $customer = Customer::query()->create([
             'firstname' => 'Cliente',
-            'display_name' => 'Cliente '.$status.' '.Customer::query()->count(),
+            'display_name' => 'Cliente ' . $status . ' ' . Customer::query()->count(),
             'email' => fake()->unique()->safeEmail(),
             'lang' => 'it',
             'registration_source' => 'backoffice',

@@ -20,7 +20,7 @@ class FidelityPdf
         $logo = is_file($path) ? $path : null;
         $writer = new Writer(new ImageRenderer(new RendererStyle(280, 4), new SvgImageBackEnd));
         $url = $card->statusUrl();
-        $qr = 'data:image/svg+xml;base64,'.base64_encode($writer->writeString($url));
+        $qr = 'data:image/svg+xml;base64,' . base64_encode($writer->writeString($url));
 
         $pdf = new Dompdf(new Options([
             'defaultFont' => 'DejaVu Sans', 'isRemoteEnabled' => false,

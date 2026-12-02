@@ -36,9 +36,9 @@ class DepartmentCreate extends Component
 
     public function save(DepartmentService $departmentService): void
     {
-        $attributes = ['name' => __('department_settings.name').' ('.config('locales.it.label').')'];
+        $attributes = ['name' => __('department_settings.name') . ' (' . config('locales.it.label') . ')'];
         foreach ($departmentService->translationLanguages() as $language => $meta) {
-            $attributes['nameTranslations.'.$language] = __('department_settings.name').' ('.$meta['label'].')';
+            $attributes['nameTranslations.' . $language] = __('department_settings.name') . ' (' . $meta['label'] . ')';
         }
         $data = $this->validate($this->rules(), [], $attributes);
 
@@ -53,7 +53,7 @@ class DepartmentCreate extends Component
 
     public function updatedUsePrinter(bool $usePrinter): void
     {
-        if (! $usePrinter) {
+        if (!$usePrinter) {
             $this->printer_number = null;
         }
     }
@@ -69,7 +69,7 @@ class DepartmentCreate extends Component
     {
         return [
             'name' => ['required', 'string', 'max:255', 'unique:departments,name'],
-            'nameTranslations' => ['array:'.implode(',', array_diff(array_keys(config('locales')), ['it']))],
+            'nameTranslations' => ['array:' . implode(',', array_diff(array_keys(config('locales')), ['it']))],
             'nameTranslations.*' => ['nullable', 'string', 'max:255'],
             'production' => ['boolean'],
             'use_printer' => ['boolean'],

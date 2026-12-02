@@ -6,11 +6,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Permission\Models\Role;
 
-
 class Operation extends Model
 {
     use HasFactory;
-
 
     protected $fillable = ['title', 'message', 'url', 'type'];
 
@@ -31,5 +29,4 @@ class Operation extends Model
                     ->withPivot('read_at')
                     ->withTimestamps();
     }
-
 }

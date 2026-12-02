@@ -13,7 +13,7 @@ class QueueFiscalCopies extends Command
 
     public function handle(FiscalCopyService $service): int
     {
-        $this->info('Copie email accodate: '.$service->queueReady());
+        $this->info('Copie email accodate: ' . $service->queueReady());
 
         return self::SUCCESS;
     }

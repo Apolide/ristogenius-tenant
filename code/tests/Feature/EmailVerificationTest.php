@@ -20,7 +20,7 @@ class EmailVerificationTest extends TestCase
             'Unable to locate a class or view for component [authentication-card-logo]'
         );
 
-        if (! Features::enabled(Features::emailVerification())) {
+        if (!Features::enabled(Features::emailVerification())) {
             $this->markTestSkipped('Email verification not enabled.');
         }
 
@@ -37,7 +37,7 @@ class EmailVerificationTest extends TestCase
             'Unable to locate a class or view for component [authentication-card-logo]'
         );
 
-        if (! Features::enabled(Features::emailVerification())) {
+        if (!Features::enabled(Features::emailVerification())) {
             $this->markTestSkipped('Email verification not enabled.');
         }
 
@@ -56,7 +56,7 @@ class EmailVerificationTest extends TestCase
         Event::assertDispatched(Verified::class);
 
         $this->assertTrue($user->fresh()->hasVerifiedEmail());
-        $response->assertRedirect(route('manage', absolute: false).'?verified=1');
+        $response->assertRedirect(route('manage', absolute: false) . '?verified=1');
     }
 
     public function test_email_can_not_verified_with_invalid_hash(): void
@@ -65,7 +65,7 @@ class EmailVerificationTest extends TestCase
             'Unable to locate a class or view for component [authentication-card-logo]'
         );
 
-        if (! Features::enabled(Features::emailVerification())) {
+        if (!Features::enabled(Features::emailVerification())) {
             $this->markTestSkipped('Email verification not enabled.');
         }
 

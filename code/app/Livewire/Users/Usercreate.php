@@ -2,21 +2,26 @@
 
 namespace App\Livewire\Users;
 
-use Livewire\Component;
 use App\Models\User;
-use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Hash;
+use Livewire\Component;
+use Spatie\Permission\Models\Role;
 
 class Usercreate extends Component
 {
+    public $name;
 
-    public $name, $email, $role, $role_list;
+    public $email;
 
-    public function mount(){
+    public $role;
+
+    public $role_list;
+
+    public function mount() {
         $this->role_list = Role::all()->pluck('name');
-        
+
     }
-    
+
     public function render()
     {
         return view('livewire.users.usercreate');
@@ -24,13 +29,13 @@ class Usercreate extends Component
 
     public function submit()
     {
-        
+
         $data = $this->validate([
-            
+
             'name' => 'required',
             'email' => 'required|email',
-            'role' => 'required|string'
-            
+            'role' => 'required|string',
+
         ]);
 
         $user = new User;
@@ -42,6 +47,6 @@ class Usercreate extends Component
 
         $this->redirect('/manage/users');
 
-        
+
     }
 }

@@ -9,6 +9,7 @@ use Livewire\Component;
 class CustomerBookingHistory extends Component
 {
     public string $customerId;
+
     public ?string $excludeBookingId = null;
 
     public function mount(string $customerId, ?string $excludeBookingId = null): void

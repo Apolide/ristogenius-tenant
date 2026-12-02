@@ -44,9 +44,9 @@ class LocationSeeder extends Seeder
         $provincesData = $this->loadJson($provincesPath);
         $comuniData = $this->loadJson($comuniPath);
 
-        $this->command?->info('Regions loaded from JSON: '.count($regionsData));
-        $this->command?->info('Provinces loaded from JSON: '.count($provincesData));
-        $this->command?->info('Comuni loaded from JSON: '.count($comuniData));
+        $this->command?->info('Regions loaded from JSON: ' . count($regionsData));
+        $this->command?->info('Provinces loaded from JSON: ' . count($provincesData));
+        $this->command?->info('Comuni loaded from JSON: ' . count($comuniData));
 
         Schema::disableForeignKeyConstraints();
 
@@ -78,7 +78,7 @@ class LocationSeeder extends Seeder
             $jsonRegionIdToDbRegionId[(string) $regionItem['id']] = $region->id;
         }
 
-        $this->command?->info('Regions inserted: '.count($jsonRegionIdToDbRegionId));
+        $this->command?->info('Regions inserted: ' . count($jsonRegionIdToDbRegionId));
 
         /*
          * Map:
@@ -94,9 +94,9 @@ class LocationSeeder extends Seeder
 
             $jsonRegionId = (string) $provinceItem['region_id'];
 
-            if (! isset($jsonRegionIdToDbRegionId[$jsonRegionId])) {
+            if (!isset($jsonRegionIdToDbRegionId[$jsonRegionId])) {
                 throw new RuntimeException(
-                    "Region not found for province '{$provinceItem['name']}'. ".
+                    "Region not found for province '{$provinceItem['name']}'. " .
                     "JSON region_id: {$jsonRegionId}"
                 );
             }
@@ -109,7 +109,7 @@ class LocationSeeder extends Seeder
             $siglaToDbProvinceId[(string) $provinceItem['sigla']] = $province->id;
         }
 
-        $this->command?->info('Provinces inserted: '.count($siglaToDbProvinceId));
+        $this->command?->info('Provinces inserted: ' . count($siglaToDbProvinceId));
 
         $insertedComuni = 0;
 
@@ -118,9 +118,9 @@ class LocationSeeder extends Seeder
 
             $provinceSigla = (string) $comuneItem['provincia'];
 
-            if (! isset($siglaToDbProvinceId[$provinceSigla])) {
+            if (!isset($siglaToDbProvinceId[$provinceSigla])) {
                 throw new RuntimeException(
-                    "Province not found for comune '{$comuneItem['name']}'. ".
+                    "Province not found for comune '{$comuneItem['name']}'. " .
                     "JSON provincia: {$provinceSigla}"
                 );
             }
@@ -133,7 +133,7 @@ class LocationSeeder extends Seeder
             $insertedComuni++;
         }
 
-        $this->command?->info('Comuni inserted: '.$insertedComuni);
+        $this->command?->info('Comuni inserted: ' . $insertedComuni);
         $this->command?->info('Location seeding completed successfully.');
     }
 
@@ -152,7 +152,7 @@ class LocationSeeder extends Seeder
      */
     private function loadJson(string $path): array
     {
-        if (! is_readable($path)) {
+        if (!is_readable($path)) {
             throw new RuntimeException("JSON file not found or not readable: {$path}");
         }
 
@@ -164,7 +164,7 @@ class LocationSeeder extends Seeder
 
         $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
 
-        if (! is_array($data)) {
+        if (!is_array($data)) {
             throw new RuntimeException("JSON file does not contain an array: {$path}");
         }
 
@@ -177,9 +177,9 @@ class LocationSeeder extends Seeder
     private function requireKeys(array $item, array $keys, string $source): void
     {
         foreach ($keys as $key) {
-            if (! array_key_exists($key, $item) || $item[$key] === null || $item[$key] === '') {
+            if (!array_key_exists($key, $item) || $item[$key] === null || $item[$key] === '') {
                 throw new RuntimeException(
-                    "Missing required key '{$key}' in {$source}. Item: ".json_encode($item)
+                    "Missing required key '{$key}' in {$source}. Item: " . json_encode($item)
                 );
             }
         }

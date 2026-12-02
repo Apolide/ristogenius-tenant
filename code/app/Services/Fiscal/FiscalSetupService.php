@@ -39,7 +39,7 @@ class FiscalSetupService
 
         return DB::transaction(function () use ($valid) {
             $profile = FiscalProfile::where('environment', 'sandbox')->lockForUpdate()->first();
-            $this->check(! FiscalOperation::where('active_key', 'profile:sandbox')->exists(), __('fiscal.messages.verify_configuration_before_editing'));
+            $this->check(!FiscalOperation::where('active_key', 'profile:sandbox')->exists(), __('fiscal.messages.verify_configuration_before_editing'));
             if ($profile?->remote_id) {
                 foreach (['fiscal_id', 'name', 'email', 'address'] as $field) {
                     $this->check($profile->{$field} == $valid[$field], __('fiscal.messages.registered_company_data_locked'));
@@ -55,9 +55,9 @@ class FiscalSetupService
     public function addressRules(string $prefix): array
     {
         return [$prefix => 'required|array:street_address,street_number,zip_code,city,province',
-            $prefix.'.street_address' => 'required|string|max:60', $prefix.'.street_number' => 'required|string|max:10',
-            $prefix.'.zip_code' => ['required', 'regex:/^\d{5}$/'], $prefix.'.city' => 'required|string|max:60',
-            $prefix.'.province' => ['required', 'regex:/^[A-Z]{2}$/']];
+            $prefix . '.street_address' => 'required|string|max:60', $prefix . '.street_number' => 'required|string|max:10',
+            $prefix . '.zip_code' => ['required', 'regex:/^\d{5}$/'], $prefix . '.city' => 'required|string|max:60',
+            $prefix . '.province' => ['required', 'regex:/^[A-Z]{2}$/']];
     }
 
     public function provisionStore(string $label, string $register, array $address): void
@@ -69,7 +69,7 @@ class FiscalSetupService
         $this->runner->run('profile:sandbox', $action, function () use ($profile, $label, $register, $address, $action) {
             $current = $profile->fresh();
             $this->check(($action === 'configure') === ($current->remote_id === null), __('fiscal.messages.configuration_changed_refresh_the_page'));
-            $this->check(! FiscalStore::where('fiscal_profile_id', $current->id)->where('label', $label)->exists(), __('fiscal.messages.location_already_configured'));
+            $this->check(!FiscalStore::where('fiscal_profile_id', $current->id)->where('label', $label)->exists(), __('fiscal.messages.location_already_configured'));
 
             return ['fiscal_id' => $current->fiscal_id, 'name' => $current->name, 'email' => $current->email, 'address' => $current->address,
                 'stores' => [['label' => $label, 'address' => $address, 'cash_registers' => [['label' => $register]]]]];
@@ -130,7 +130,7 @@ class FiscalSetupService
         foreach ($result['stores'] as $store) {
             $this->check(filled($store['store_id'] ?? null), __('fiscal.messages.location_has_no_identifier_in_the_fiscal_response'));
             $local = FiscalStore::firstOrNew(['remote_id' => $store['store_id']]);
-            $this->check(! $local->exists || $local->fiscal_profile_id === $profile->id, __('fiscal.messages.location_belongs_to_another_configuration'));
+            $this->check(!$local->exists || $local->fiscal_profile_id === $profile->id, __('fiscal.messages.location_belongs_to_another_configuration'));
             $local->fill(['fiscal_profile_id' => $profile->id, 'label' => $store['label'], 'address' => $store['address'] ?? [],
                 'status' => $store['status'] ?? 'NEW', 'operational_status' => $store['operational_status'] ?? null, 'pem_serial' => $store['pem_serial'] ?? null,
                 'active' => $store['active'] ?? false, 'registers' => $store['cash_registers'] ?? [], 'synced_at' => now()])->save();
@@ -150,11 +150,11 @@ class FiscalSetupService
         Validator::make(compact('email'), ['email' => 'required|email|max:255'])->validate();
         $this->resolveCashierEmailConflicts();
         try {
-            $this->runner->run('cashier:'.$profile->id.':'.$userId, 'create_cashier', function () use ($user, $profile, $email) {
+            $this->runner->run('cashier:' . $profile->id . ':' . $userId, 'create_cashier', function () use ($user, $profile, $email) {
                 $cashier = FiscalCashier::firstOrCreate(['fiscal_profile_id' => $profile->id, 'user_id' => $user->id], ['name' => $user->name, 'email' => $email]);
                 $this->check($cashier->remote_id === null, __('fiscal.messages.registered_cashier_email_locked'));
                 $this->check($cashier->status !== 'email_conflict' || strcasecmp($cashier->email, $email) !== 0, __('fiscal.messages.cashier_email_previously_rejected'));
-                $this->check(! FiscalCashier::where('fiscal_profile_id', $profile->id)->where('user_id', '!=', $user->id)
+                $this->check(!FiscalCashier::where('fiscal_profile_id', $profile->id)->where('user_id', '!=', $user->id)
                     ->whereRaw('LOWER(email) = ?', [mb_strtolower($email)])->exists(), __('fiscal.messages.fiscal_email_linked_to_another_user'));
                 // This is the provider identity, never User::email (the login identity).
                 $cashier->update(['name' => $user->name, 'email' => $email, 'status' => 'pending']);
@@ -169,7 +169,7 @@ class FiscalSetupService
             // Also update the local status for newly rejected attempts. Historical
             // ambiguous writes remain locked unless their recorded response is conclusive.
             $this->resolveCashierEmailConflicts();
-            $operation = FiscalOperation::where('resource_key', 'cashier:'.$profile->id.':'.$userId)->latest()->first();
+            $operation = FiscalOperation::where('resource_key', 'cashier:' . $profile->id . ':' . $userId)->latest()->first();
             if ($operation && $operation->status === 'unknown') {
                 FiscalCashier::where('fiscal_profile_id', $profile->id)->where('user_id', $userId)->whereNull('remote_id')->update(['status' => 'unknown']);
             }
@@ -186,7 +186,7 @@ class FiscalSetupService
         return DB::transaction(function () use ($profile) {
             $resolved = 0;
             $operations = FiscalOperation::where('action', 'create_cashier')->whereIn('status', ['unknown', 'rejected'])
-                ->where('resource_key', 'like', 'cashier:'.$profile->id.':%')->lockForUpdate()->get();
+                ->where('resource_key', 'like', 'cashier:' . $profile->id . ':%')->lockForUpdate()->get();
             foreach ($operations as $operation) {
                 $request = $operation->request;
                 if (($request['fiscal_id'] ?? null) !== $profile->fiscal_id) {
@@ -194,7 +194,7 @@ class FiscalSetupService
                 }
                 $call = FiscalApiCall::where('fiscal_operation_id', $operation->id)->where('action', 'create_cashier')
                     ->where('http_status', 409)->where('error_code', '652')->first();
-                if (! $call) {
+                if (!$call) {
                     continue;
                 }
                 if ($operation->status === 'unknown') {
@@ -204,7 +204,7 @@ class FiscalSetupService
                 $call->update(['outcome' => 'rejected']);
                 $cashier = FiscalCashier::where('fiscal_profile_id', $profile->id)->whereNull('remote_id')
                     ->whereRaw('LOWER(email) = ?', [mb_strtolower($request['email'] ?? '')])->lockForUpdate()->first();
-                if ($cashier && $operation->resource_key === 'cashier:'.$profile->id.':'.$cashier->user_id) {
+                if ($cashier && $operation->resource_key === 'cashier:' . $profile->id . ':' . $cashier->user_id) {
                     $cashier->update(['status' => 'email_conflict']);
                 }
             }
@@ -231,7 +231,7 @@ class FiscalSetupService
                 continue;
             }
             $remote = $matches->first();
-            if (! isset($remote['fiscal_id']) && is_string($remote['id'] ?? null)) {
+            if (!isset($remote['fiscal_id']) && is_string($remote['id'] ?? null)) {
                 // GET list omits fiscal_id in the official schema. The detail
                 // endpoint must prove company ownership before adopting the identity.
                 $details[$remote['id']] ??= $this->read('cashier', ['id' => $remote['id']]);
@@ -245,7 +245,7 @@ class FiscalSetupService
         DB::transaction(function () use ($locals, $verified, $profile) {
             foreach ($locals as $observed) {
                 // Keep the same operation -> cashier lock order used by creation/repair.
-                $operation = FiscalOperation::where('active_key', 'cashier:'.$profile->id.':'.$observed->user_id)->lockForUpdate()->first();
+                $operation = FiscalOperation::where('active_key', 'cashier:' . $profile->id . ':' . $observed->user_id)->lockForUpdate()->first();
                 $cashier = FiscalCashier::lockForUpdate()->findOrFail($observed->id);
                 if ($cashier->email !== $observed->email || $cashier->remote_id !== $observed->remote_id) {
                     continue;
@@ -254,7 +254,7 @@ class FiscalSetupService
                     continue;
                 }
                 $remote = $verified[$cashier->id] ?? null;
-                if (! $remote) {
+                if (!$remote) {
                     if ($cashier->remote_id) {
                         $cashier->update(['status' => 'unverified']);
                     }
@@ -284,7 +284,7 @@ class FiscalSetupService
 
     public function check(bool $condition, string $message): void
     {
-        if (! $condition) {
+        if (!$condition) {
             throw ValidationException::withMessages(['fiscal' => $message]);
         }
     }

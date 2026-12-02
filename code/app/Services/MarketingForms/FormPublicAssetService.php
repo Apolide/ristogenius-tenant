@@ -28,24 +28,24 @@ class FormPublicAssetService
 
     public function backgroundUrl(MarketingForm $form): ?string
     {
-        $matches = File::glob(public_path($this->relativeDirectory($form)).'/background.*');
+        $matches = File::glob(public_path($this->relativeDirectory($form)) . '/background.*');
         if ($matches) {
-            return asset($this->relativeDirectory($form).'/'.basename($matches[0]));
+            return asset($this->relativeDirectory($form) . '/' . basename($matches[0]));
         }
 
-        if (! $form->image_path) {
+        if (!$form->image_path) {
             return null;
         }
 
         $source = $this->sourcePath($form->image_path);
-        if (! $source) {
+        if (!$source) {
             return null;
         }
 
         $extension = strtolower(pathinfo($source, PATHINFO_EXTENSION));
         $this->publish($form, $source, $extension);
 
-        return asset($this->relativeDirectory($form)."/background.{$extension}");
+        return asset($this->relativeDirectory($form) . "/background.{$extension}");
     }
 
     public function deleteBackground(MarketingForm $form): void
@@ -69,8 +69,8 @@ class FormPublicAssetService
     {
         $directory = public_path($this->relativeDirectory($form));
         File::ensureDirectoryExists($directory, 0775);
-        File::delete(File::glob($directory.'/background.*'));
-        File::copy($source, $directory."/background.{$extension}");
+        File::delete(File::glob($directory . '/background.*'));
+        File::copy($source, $directory . "/background.{$extension}");
     }
 
     private function sourcePath(string $path): ?string

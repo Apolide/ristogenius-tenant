@@ -37,7 +37,7 @@ class CheckoutService
         $access = app(CustomerAccessService::class)->current($tableToken);
         abort_unless($access, 403, __('public_orders.messages.verify_your_email_before_ordering'));
         Validator::make($details, ['type' => 'required|in:dine_in,pickup,delivery', 'notes' => 'nullable|string|max:2000', 'address' => 'nullable|string|max:500', 'date' => 'nullable|date_format:Y-m-d', 'time' => 'nullable|date_format:H:i', 'neighborhood' => 'nullable|integer'])->validate();
-        abort_unless(($tableToken && $details['type'] === 'dine_in') || (! $tableToken && in_array($details['type'], ['pickup', 'delivery'])), 403);
+        abort_unless(($tableToken && $details['type'] === 'dine_in') || (!$tableToken && in_array($details['type'], ['pickup', 'delivery'])), 403);
 
         return DB::transaction(function () use ($access, $cart, $language, $tableToken, $details, $submissionKey, $expectedTotal) {
             $session = CustomerOrderSession::lockForUpdate()->findOrFail($access->id);
@@ -54,7 +54,7 @@ class CheckoutService
             $fulfillment = [];
             if ($tableToken) {
                 $order = Order::lockForUpdate()->findOrFail($access->order_id);
-                $this->check($order->cash_snapshot === null && ! $order->payments()->exists(), __('public_orders.messages.the_bill_is_being_paid_no_more_orders_can_be'));
+                $this->check($order->cash_snapshot === null && !$order->payments()->exists(), __('public_orders.messages.the_bill_is_being_paid_no_more_orders_can_be'));
                 $this->check($order->status === 'open', __('public_orders.messages.this_bill_has_been_closed_scan_the_qr_code_again'));
                 $table = RoomTable::with('room')->whereKey($access->room_table_id)->where('ordering_token', $tableToken)->firstOrFail();
                 $this->check($table->room->active, __('public_orders.messages.room_unavailable'));
@@ -70,11 +70,11 @@ class CheckoutService
                 $fee = $fulfillment['delivery_fee_cents'];
             }
             $this->check($expectedTotal === $quote['subtotal'] + $fee, __('public_orders.messages.the_total_changed_check_the_summary_and_confirm_again'));
-            if (! $tableToken) {
+            if (!$tableToken) {
                 $customer = $access->customer;
                 $order = Order::create($fulfillment + [
                     'source' => 'customer', 'customer_language' => $language, 'fulfillment' => $details['type'], 'fulfillment_status' => 'received', 'service_date' => $details['date'],
-                    'reference' => 'OC'.now()->format('ymd').'-'.strtoupper(Str::random(8)),
+                    'reference' => 'OC' . now()->format('ymd') . '-' . strtoupper(Str::random(8)),
                     'customer_id' => $customer->id, 'customer_name' => $customer->display_name ?: $customer->firstname, 'customer_email' => $customer->email, 'customer_phone' => $customer->phone,
                     'covers' => 0, 'cover_price_cents' => 0, 'payment_method' => 'cash', 'delivery_address' => $details['type'] === 'delivery' ? trim($details['address']) : null, 'customer_notes' => $details['notes'] ?? '',
                 ]);
@@ -85,12 +85,12 @@ class CheckoutService
             }
             $order->events()->create(['action' => 'customer_submitted', 'details' => ['course' => $course->number, 'customer' => $course->customer_name]]);
             $notifications = app(OrderNotifications::class);
-            if (! $tableToken) {
+            if (!$tableToken) {
                 $notifications->status($order, 'received');
                 $notifications->incoming($order);
             } else {
                 $notifications->incomingCourse($course);
-                $notifications->record('table:'.$course->id, $order->id, $access->customer->email, $course->customer_name, 'public_orders.notifications.table_order_received', 'public_orders.notifications.your_request_has_been_received_by_the_restaurant', language: $language);
+                $notifications->record('table:' . $course->id, $order->id, $access->customer->email, $course->customer_name, 'public_orders.notifications.table_order_received', 'public_orders.notifications.your_request_has_been_received_by_the_restaurant', language: $language);
             }
 
             return $course;
@@ -99,7 +99,7 @@ class CheckoutService
 
     private function check(bool $ok, string $message): void
     {
-        if (! $ok) {
+        if (!$ok) {
             throw ValidationException::withMessages(['order' => $message]);
         }
     }

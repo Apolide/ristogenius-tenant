@@ -6,11 +6,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Permission\Models\Role;
 
-
 class Notification extends Model
 {
     use HasFactory;
-
 
     private const LEGACY_ORDER_KEYS = [
         'Nuovo ordine :reference' => 'public_orders.notifications.new_order_reference',
@@ -38,7 +36,7 @@ class Notification extends Model
     {
         $label = config('notifications.types')[$type]['label'] ?? null;
 
-        return $label ? __('notifications.types.'.$label) : __('notifications.other_type', ['type' => $type]);
+        return $label ? __('notifications.types.' . $label) : __('notifications.other_type', ['type' => $type]);
     }
 
     public function translatedTitle(): string
@@ -102,5 +100,4 @@ class Notification extends Model
                     ->withPivot('read_at')
                     ->withTimestamps();
     }
-
 }

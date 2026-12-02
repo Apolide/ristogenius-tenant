@@ -62,7 +62,7 @@ class RoomMap extends Component
     {
         $table = RoomTable::where('room_id', $this->roomId)->findOrFail($id);
         $orderId = DB::table('order_tables')->where('active_table_id', $id)->value('order_id');
-        if (! $orderId && $this->cash()) {
+        if (!$orderId && $this->cash()) {
             $orderId = Order::whereHas('tables', fn ($q) => $q->where('settings_room_tables.id', $id))->whereDate('service_date', $this->date)->where('status', 'paid')->latest('paid_at')->value('id');
         }
         if ($orderId) {

@@ -87,14 +87,14 @@ class BatchDocument extends Component
 
     public function verify(): void
     {
-        $document = FiscalDocument::where('coverage_key', 'batch:'.$this->batchId)->firstOrFail();
+        $document = FiscalDocument::where('coverage_key', 'batch:' . $this->batchId)->firstOrFail();
         app(FiscalDocumentService::class)->refresh($document->id, $this->remoteId ?: null);
         app(\App\Services\Fiscal\FiscalCopyService::class)->queueReady(1, $this->batchId);
     }
 
     public function credit(): void
     {
-        $document = FiscalDocument::where('coverage_key', 'batch:'.$this->batchId)->firstOrFail();
+        $document = FiscalDocument::where('coverage_key', 'batch:' . $this->batchId)->firstOrFail();
         app(FiscalInvoiceService::class)->credit($document->id);
     }
 
@@ -120,12 +120,12 @@ class BatchDocument extends Component
         return view('livewire.cash-desk.batch-document', [
             'copyRequest' => \App\Models\FiscalCopyRequest::where('cash_payment_batch_id', $this->batchId)->first(),
             'refunds' => \App\Models\CashRefund::where('cash_payment_batch_id', $this->batchId)->get(),
-            'document' => FiscalDocument::where('coverage_key', 'batch:'.$this->batchId)->first(),
+            'document' => FiscalDocument::where('coverage_key', 'batch:' . $this->batchId)->first(),
             'wholeDocument' => FiscalDocument::where('sale_order_id', $batch->order_id)->whereNotIn('status', ['draft', 'rejected'])->first(),
             'profile' => $profile, 'stores' => app(FiscalWorkstationService::class)->stores(),
             'canSwitch' => app(FiscalWorkstationService::class)->defaults()['can_switch'],
             'recipients' => $profile ? FiscalRecipient::where('fiscal_profile_id', $profile->id)->orderBy('name')->get() : collect(),
-            'corrections' => FiscalDocument::whereIn('parent_id', FiscalDocument::where('coverage_key', 'batch:'.$this->batchId)->select('id'))->get(),
+            'corrections' => FiscalDocument::whereIn('parent_id', FiscalDocument::where('coverage_key', 'batch:' . $this->batchId)->select('id'))->get(),
         ]);
     }
 }

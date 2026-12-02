@@ -140,7 +140,7 @@ class ProposalEditor extends Component
                 if ($this->search !== '' && mb_stripos($product->translatedName(), $this->search) === false) {
                     continue;
                 }
-                $choices[$category->id.':'.$product->id] = $category->menu->translatedName().' · '.$product->translatedName().' · '.number_format($product->pivot->menu_price ?? $product->price, 2, ',', '.').' €';
+                $choices[$category->id . ':' . $product->id] = $category->menu->translatedName() . ' · ' . $product->translatedName() . ' · ' . number_format($product->pivot->menu_price ?? $product->price, 2, ',', '.') . ' €';
             }
         }
         $ingredientProduct = $this->ingredientLine !== null ? DigitalMenuProduct::with('ingredients')->find($this->lines[$this->ingredientLine]['product_id'] ?? null) : null;
@@ -149,6 +149,6 @@ class ProposalEditor extends Component
             'order' => $order, 'priced' => $priced, 'preview' => $preview, 'previewError' => $previewError ?? null,
             'choices' => $choices, 'slots' => app(AvailabilityService::class)->slots($this->date, $order->fulfillment),
             'ingredientProduct' => $ingredientProduct, 'ingredients' => $ingredientProduct ? DigitalMenuIngredient::all()->sortBy(fn ($i) => $i->translatedName()) : collect(),
-        ])->title(__('customer_orders.messages.propose_change').$order->reference);
+        ])->title(__('customer_orders.messages.propose_change') . $order->reference);
     }
 }

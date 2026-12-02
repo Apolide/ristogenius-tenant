@@ -60,7 +60,7 @@ class StaffOrderCreateTest extends TestCase
             'name' => ['it' => 'Margherita'], 'price' => '9.00', 'vat' => 10, 'is_active' => true, 'department_id' => $department->id,
         ]);
         $category->products()->attach($this->product, ['menu_price' => '10.00', 'is_visible' => true]);
-        $this->selection = $category->id.':'.$this->product->id;
+        $this->selection = $category->id . ':' . $this->product->id;
     }
 
     public function test_operator_creates_pickup_for_an_existing_customer_and_sends_it_to_production(): void
@@ -70,8 +70,8 @@ class StaffOrderCreateTest extends TestCase
             ->assertOk()->assertSee(route('customers-orders.create', ['date' => $date]));
         $this->get(route('customers-orders.create', ['date' => $date]))
             ->assertOk()->assertSeeLivewire(Create::class)
-            ->assertSee('aria-label="'.__('icon_actions.legend').'"', false)
-            ->assertSee('<span class="manage-icon-label">'.__('icon_actions.refresh').'</span>', false);
+            ->assertSee('aria-label="' . __('icon_actions.legend') . '"', false)
+            ->assertSee('<span class="manage-icon-label">' . __('icon_actions.refresh') . '</span>', false);
 
         $extra = DigitalMenuIngredient::create(['name' => ['it' => 'Burrata'], 'add_price' => '2.00']);
         $removed = DigitalMenuIngredient::create(['name' => ['it' => 'Basilico'], 'remove_price' => '0.00']);
@@ -117,7 +117,7 @@ class StaffOrderCreateTest extends TestCase
         $this->assertSame('Ben cotta', $item->notes);
         $this->assertEqualsCanonicalizing(['add', 'remove'], $item->modifiers()->pluck('action')->all());
         $this->assertDatabaseCount('customers', 1);
-        $this->assertDatabaseHas('message_outboxes', ['deduplication_key' => 'order:'.$order->id.':accepted']);
+        $this->assertDatabaseHas('message_outboxes', ['deduplication_key' => 'order:' . $order->id . ':accepted']);
         Livewire::test(Index::class)->set('date', $date)->assertSee($order->reference);
 
         app(CustomerOrderWorkflow::class)->transition($order->id, 'prepare', 'accepted');

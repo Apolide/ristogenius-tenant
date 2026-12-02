@@ -10,8 +10,8 @@ use App\Services\Marketing\CouponService;
 use App\Services\TenantBrandingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
-use Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
 
 class CouponPublicPresentationTest extends TestCase
 {
@@ -132,7 +132,7 @@ class CouponPublicPresentationTest extends TestCase
         $token = basename(parse_url($content['url'], PHP_URL_PATH));
         $assignment = app(CouponService::class)->confirm($token);
         $assignment->uses_count = 2;
-        $path = public_path('coupon-pdf-test-logo.'.$format);
+        $path = public_path('coupon-pdf-test-logo.' . $format);
         $image = imagecreatetruecolor(300, 120);
         imagealphablending($image, false);
         imagesavealpha($image, true);
@@ -148,9 +148,9 @@ class CouponPublicPresentationTest extends TestCase
             foreach (['it', 'en', 'de'] as $language) {
                 $pdf = app(\App\Services\Marketing\CouponPdf::class)->render($assignment, $language, [
                     'name' => 'Test Restaurant', 'address' => 'Via Roma 1',
-                    'logo_url' => url('coupon-pdf-test-logo.'.$format),
+                    'logo_url' => url('coupon-pdf-test-logo.' . $format),
                 ]);
-                $this->assertSame(1, preg_match_all('~/Type\s*/Page\b~', $pdf), $language.' '.$format);
+                $this->assertSame(1, preg_match_all('~/Type\s*/Page\b~', $pdf), $language . ' ' . $format);
                 $this->assertStringContainsString('/Subtype /Image', $pdf);
                 $this->assertNotNull($embeddedLogo);
                 $logo = imagecreatefromstring(base64_decode(explode(',', $embeddedLogo, 2)[1]));

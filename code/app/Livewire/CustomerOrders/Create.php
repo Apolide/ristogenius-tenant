@@ -191,7 +191,7 @@ class Create extends Component
     public function save(StaffOrderService $service): void
     {
         $this->resetValidation();
-        if ($this->customerId === '' && ! $this->newCustomer) {
+        if ($this->customerId === '' && !$this->newCustomer) {
             $this->addError('customer', __('customer_orders.create.choose_customer'));
 
             return;
@@ -235,7 +235,7 @@ class Create extends Component
 
         return view('livewire.customer-orders.create', $catalog + [
             'customer' => $this->customerId !== '' ? Customer::find($this->customerId) : null,
-            'suggestions' => $this->customerId === '' && ! $this->newCustomer
+            'suggestions' => $this->customerId === '' && !$this->newCustomer
                 ? app(BookingService::class)->searchCustomersByTerm(mb_substr($this->customerSearch, 0, 100)) : [],
             'countries' => $this->newCustomer ? app(PhoneCountryService::class)->countries() : [],
             'neighborhoods' => $this->type === 'delivery' ? CustomerOrderNeighborhood::where('active', true)->orderBy('name')->get() : collect(),

@@ -92,13 +92,13 @@ class ProductIndex extends Component
     {
         $this->newTagLabels = array_map(fn ($label) => is_string($label) ? trim($label) : $label, $this->newTagLabels);
         $this->validate([
-            'newTagLabels' => ['array:'.implode(',', array_keys($languages->enabled()))],
+            'newTagLabels' => ['array:' . implode(',', array_keys($languages->enabled()))],
             'newTagLabels.*' => ['nullable', 'string', 'max:60'],
-            'newTagLabels.'.$languages->default() => ['required', 'string', 'max:60'],
+            'newTagLabels.' . $languages->default() => ['required', 'string', 'max:60'],
         ]);
 
         $tag = DigitalMenuTag::fromLabels($this->newTagLabels);
-        if (! in_array($tag->id, $this->tagIds, true)) {
+        if (!in_array($tag->id, $this->tagIds, true)) {
             $this->tagIds[] = $tag->id;
         }
         $this->reset('newTagLabels');
@@ -122,7 +122,7 @@ class ProductIndex extends Component
             return;
         }
         $language = app(CustomerLanguageService::class)->default();
-        $ingredient = DigitalMenuIngredient::firstOrCreate(['name->'.$language => $name], ['name' => [$language => $name], 'unit' => 'kg']);
+        $ingredient = DigitalMenuIngredient::firstOrCreate(['name->' . $language => $name], ['name' => [$language => $name], 'unit' => 'kg']);
         $this->ingredientQuantities[$ingredient->id] = 1;
     }
 
@@ -154,9 +154,9 @@ class ProductIndex extends Component
     public function save(): void
     {
         $defaultLanguage = app(CustomerLanguageService::class)->default();
-        $data = $this->validate(['name' => ['array:'.implode(',', array_keys(config('locales')))], 'name.*' => ['nullable', 'string', 'max:180'],
-            'name.'.$defaultLanguage => ['required', 'string', 'max:180'],
-            'description' => ['array:'.implode(',', array_keys(config('locales')))], 'description.*' => ['nullable', 'string', 'max:10000'], 'price' => ['required', 'numeric', 'min:0'], 'vat' => ['required', 'integer', 'between:0,100'], 'departmentId' => ['nullable', 'exists:departments,id'], 'dailyPieces' => ['nullable', 'integer', 'min:0'], 'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120']]);
+        $data = $this->validate(['name' => ['array:' . implode(',', array_keys(config('locales')))], 'name.*' => ['nullable', 'string', 'max:180'],
+            'name.' . $defaultLanguage => ['required', 'string', 'max:180'],
+            'description' => ['array:' . implode(',', array_keys(config('locales')))], 'description.*' => ['nullable', 'string', 'max:10000'], 'price' => ['required', 'numeric', 'min:0'], 'vat' => ['required', 'integer', 'between:0,100'], 'departmentId' => ['nullable', 'exists:departments,id'], 'dailyPieces' => ['nullable', 'integer', 'min:0'], 'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120']]);
         $this->validate([
             'tagIds' => ['array'],
             'tagIds.*' => ['bail', 'required', 'string', 'uuid', 'distinct', 'exists:digital_menu_tags,id'],

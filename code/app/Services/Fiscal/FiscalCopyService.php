@@ -51,7 +51,7 @@ class FiscalCopyService
                     return 0;
                 }
                 $doc = FiscalDocument::where('cash_payment_batch_id', $request->cash_payment_batch_id)->whereNull('parent_id')->where('status', 'issued')->whereNotNull('remote_id')->first();
-                if (! $doc) {
+                if (!$doc) {
                     return 0;
                 }
                 $url = URL::temporarySignedRoute('fiscal-copy.download', now()->addDays(7), ['copy' => $request->id, 'document' => $doc->id]);
@@ -59,9 +59,9 @@ class FiscalCopyService
                     ?: ($doc->order->customer_language ?: ($doc->order->customer?->lang ?? 'it'));
                 $language = array_key_exists($language, app(CustomerLanguageService::class)->backend()) ? $language : 'it';
                 $label = $doc->document_kind === 'invoice' ? __('fiscal.messages.sandbox_invoice_courtesy_copy', [], $language) : __('fiscal.messages.sandbox_receipt', [], $language);
-                $outbox = MessageOutbox::firstOrCreate(['deduplication_key' => 'fiscal-copy:'.$request->id], ['event_type' => 'fiscal_copy', 'aggregate_type' => 'fiscal_copy', 'aggregate_id' => $request->id, 'status' => 'pending', 'attempts' => 0, 'available_at' => now(),
+                $outbox = MessageOutbox::firstOrCreate(['deduplication_key' => 'fiscal-copy:' . $request->id], ['event_type' => 'fiscal_copy', 'aggregate_type' => 'fiscal_copy', 'aggregate_id' => $request->id, 'status' => 'pending', 'attempts' => 0, 'available_at' => now(),
                     'payload' => ['message_case' => 'fiscal_copy', 'deliveries' => [['recipient' => ['email' => $request->email], 'language' => $language, 'name' => '', 'subject' => $label,
-                        'message' => __('fiscal.messages.fiscal_copy_email_body', [], $language).($doc->document_kind === 'invoice' ? __('fiscal.messages.invoice_courtesy_copy_disclaimer', [], $language) : ''), 'url' => $url]]]]);
+                        'message' => __('fiscal.messages.fiscal_copy_email_body', [], $language) . ($doc->document_kind === 'invoice' ? __('fiscal.messages.invoice_courtesy_copy_disclaimer', [], $language) : ''), 'url' => $url]]]]);
                 $request->update(['message_outbox_id' => $outbox->id, 'queued_at' => now()]);
 
                 return 1;

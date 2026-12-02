@@ -65,7 +65,7 @@ use Illuminate\Support\HtmlString;
 */
 
 Route::domain(env('DOMAIN'))->group(function () {
-    Route::controller(\App\Http\Controllers\ShoppingController::class)
+    Route::controller(App\Http\Controllers\ShoppingController::class)
         ->middleware(['signed', 'throttle:60,1'])->name('shopping.public.')->group(function () {
             Route::get('/supplier-order/{uuid}', 'publicOrder')->whereUuid('uuid')->name('order');
             Route::get('/supplier-receipt/{uuid}', 'publicReceipt')->whereUuid('uuid')->name('receipt');
@@ -78,14 +78,14 @@ Route::domain(env('DOMAIN'))->group(function () {
     //     ->name('welcome-italian');
 
         foreach (['it', 'en', 'de', 'gr'] as $locale) {
-        Route::view('/'.$locale, 'pages.public-home.'.$locale)
+        Route::view('/' . $locale, 'pages.public-home.' . $locale)
             ->defaults('locale', $locale)
-            ->name('public-home.'.$locale);
+            ->name('public-home.' . $locale);
     }
 
-    Route::get('/{locale}/contact', [\App\Http\Controllers\PublicContactController::class, 'show'])
+    Route::get('/{locale}/contact', [App\Http\Controllers\PublicContactController::class, 'show'])
         ->whereIn('locale', ['it', 'en', 'de', 'gr'])->name('contact.show');
-    Route::post('/{locale}/contact', [\App\Http\Controllers\PublicContactController::class, 'store'])
+    Route::post('/{locale}/contact', [App\Http\Controllers\PublicContactController::class, 'store'])
         ->whereIn('locale', ['it', 'en', 'de', 'gr'])->middleware('throttle:5,1')->name('contact.store');
 
     // International homepage and static feature pages.
@@ -145,7 +145,7 @@ Route::domain(env('DOMAIN'))->group(function () {
 
     Route::get('/privacy-policy', function (Request $request) {
         $language = strtolower((string) $request->query('language', app()->getLocale()));
-        if (! array_key_exists($language, config('locales')) || ! view()->exists("legal.privacy-policy-{$language}")) {
+        if (!array_key_exists($language, config('locales')) || !view()->exists("legal.privacy-policy-{$language}")) {
             $language = 'it';
         }
         app()->setLocale($language);
@@ -156,12 +156,12 @@ Route::domain(env('DOMAIN'))->group(function () {
         ]);
     })->name('privacy-policy');
 
-    Route::get('/poll/{invitation}', [\App\Http\Controllers\PublicPollController::class, 'show'])
+    Route::get('/poll/{invitation}', [App\Http\Controllers\PublicPollController::class, 'show'])
         ->middleware(['signed:relative', 'throttle:60,1'])->name('polls.public');
-    Route::post('/poll/{invitation}', [\App\Http\Controllers\PublicPollController::class, 'submit'])
+    Route::post('/poll/{invitation}', [App\Http\Controllers\PublicPollController::class, 'submit'])
         ->middleware(['signed:relative', 'throttle:15,1'])->name('polls.submit');
 
-    Route::prefix('/fidelity')->name('fidelity.')->controller(\App\Http\Controllers\PublicFidelityController::class)->group(function () {
+    Route::prefix('/fidelity')->name('fidelity.')->controller(App\Http\Controllers\PublicFidelityController::class)->group(function () {
         Route::get('/subscribe', 'show')->name('subscribe');
         Route::post('/subscribe', 'subscribe')->middleware('throttle:5,1')->name('request');
         Route::get('/confirm', 'confirm')->middleware(['signed', 'throttle:30,1'])->name('confirm');
@@ -170,28 +170,28 @@ Route::domain(env('DOMAIN'))->group(function () {
         Route::get('/card/{token}/pdf', 'pdf')->whereAlphaNumeric('token')->middleware('throttle:10,1')->name('pdf');
     });
 
-    Route::get('/giftcard/{language?}', [\App\Http\Controllers\PublicGiftCardController::class, 'show'])
+    Route::get('/giftcard/{language?}', [App\Http\Controllers\PublicGiftCardController::class, 'show'])
         ->name('gift-cards.public');
-    Route::post('/giftcard/{language?}', [\App\Http\Controllers\PublicGiftCardController::class, 'store'])
+    Route::post('/giftcard/{language?}', [App\Http\Controllers\PublicGiftCardController::class, 'store'])
         ->middleware('throttle:5,1')->name('gift-cards.store');
 
     Route::get('/form/{language}/{form:slug}', MarketingPublicForm::class)->name('marketing.forms.public');
-    Route::get('/coupons/{language}/{coupon:slug}', \App\Livewire\Marketing\Coupons\PublicCoupon::class)->middleware('throttle:60,1')->name('coupons.public');
-    Route::get('/coupon-verify/{language}/{token}', [\App\Http\Controllers\MarketingPublicController::class, 'verify'])->middleware('throttle:30,1')->name('coupons.verify');
-    Route::post('/coupon-verify/{language}/{token}', [\App\Http\Controllers\MarketingPublicController::class, 'confirm'])->middleware('throttle:10,1')->name('coupons.confirm');
-    Route::get('/coupon/{language}/{token}/pdf', [\App\Http\Controllers\MarketingPublicController::class, 'pdf'])->middleware('throttle:60,1')->name('coupons.pdf');
-    Route::get('/coupon/{language}/{token}/image', [\App\Http\Controllers\MarketingPublicController::class, 'image'])->middleware('throttle:60,1')->name('coupons.image');
-    Route::get('/coupon/{language}/{token}', [\App\Http\Controllers\MarketingPublicController::class, 'card'])->middleware('throttle:60,1')->name('coupons.card');
-    Route::get('/campaign-click/{delivery}', [\App\Http\Controllers\MarketingPublicController::class, 'click'])->middleware(['signed', 'throttle:60,1'])->name('campaigns.click');
-    Route::match(['get', 'post'], '/marketing/unsubscribe/{language}/{token}', [\App\Http\Controllers\MarketingPublicController::class, 'unsubscribe'])->middleware('throttle:30,1')->name('marketing.unsubscribe');
+    Route::get('/coupons/{language}/{coupon:slug}', App\Livewire\Marketing\Coupons\PublicCoupon::class)->middleware('throttle:60,1')->name('coupons.public');
+    Route::get('/coupon-verify/{language}/{token}', [App\Http\Controllers\MarketingPublicController::class, 'verify'])->middleware('throttle:30,1')->name('coupons.verify');
+    Route::post('/coupon-verify/{language}/{token}', [App\Http\Controllers\MarketingPublicController::class, 'confirm'])->middleware('throttle:10,1')->name('coupons.confirm');
+    Route::get('/coupon/{language}/{token}/pdf', [App\Http\Controllers\MarketingPublicController::class, 'pdf'])->middleware('throttle:60,1')->name('coupons.pdf');
+    Route::get('/coupon/{language}/{token}/image', [App\Http\Controllers\MarketingPublicController::class, 'image'])->middleware('throttle:60,1')->name('coupons.image');
+    Route::get('/coupon/{language}/{token}', [App\Http\Controllers\MarketingPublicController::class, 'card'])->middleware('throttle:60,1')->name('coupons.card');
+    Route::get('/campaign-click/{delivery}', [App\Http\Controllers\MarketingPublicController::class, 'click'])->middleware(['signed', 'throttle:60,1'])->name('campaigns.click');
+    Route::match(['get', 'post'], '/marketing/unsubscribe/{language}/{token}', [App\Http\Controllers\MarketingPublicController::class, 'unsubscribe'])->middleware('throttle:30,1')->name('marketing.unsubscribe');
     Route::get('/menu/{language}/{menu:slug}', PublicMenu::class)->name('menu.public');
-    Route::get('/order/{language}/{menu:slug}', \App\Livewire\PublicOrders\Menu::class)->name('public-orders.menu');
-    Route::get('/customer-order/{language}/{tableToken}', [\App\Http\Controllers\CustomerOrderAccessController::class, 'table'])->name('public-orders.table');
-    Route::get('/fiscal-copy/{copy}/{document}', \App\Http\Controllers\FiscalCopyController::class)->middleware(['signed', 'throttle:20,1'])->name('fiscal-copy.download');
-    Route::get('/order-access/{token}', [\App\Http\Controllers\CustomerOrderAccessController::class, 'show'])->middleware('throttle:30,1')->name('public-orders.verify');
-    Route::post('/order-access/{token}', [\App\Http\Controllers\CustomerOrderAccessController::class, 'redeem'])->middleware('throttle:10,1')->name('public-orders.redeem');
-    Route::get('/order-proposals/{token}', [\App\Http\Controllers\CustomerOrderProposalController::class, 'show'])->middleware('throttle:30,1')->name('public-orders.proposal');
-    Route::post('/order-proposals/{token}', [\App\Http\Controllers\CustomerOrderProposalController::class, 'respond'])->middleware('throttle:10,1')->name('public-orders.proposal.respond');
+    Route::get('/order/{language}/{menu:slug}', App\Livewire\PublicOrders\Menu::class)->name('public-orders.menu');
+    Route::get('/customer-order/{language}/{tableToken}', [App\Http\Controllers\CustomerOrderAccessController::class, 'table'])->name('public-orders.table');
+    Route::get('/fiscal-copy/{copy}/{document}', App\Http\Controllers\FiscalCopyController::class)->middleware(['signed', 'throttle:20,1'])->name('fiscal-copy.download');
+    Route::get('/order-access/{token}', [App\Http\Controllers\CustomerOrderAccessController::class, 'show'])->middleware('throttle:30,1')->name('public-orders.verify');
+    Route::post('/order-access/{token}', [App\Http\Controllers\CustomerOrderAccessController::class, 'redeem'])->middleware('throttle:10,1')->name('public-orders.redeem');
+    Route::get('/order-proposals/{token}', [App\Http\Controllers\CustomerOrderProposalController::class, 'show'])->middleware('throttle:30,1')->name('public-orders.proposal');
+    Route::post('/order-proposals/{token}', [App\Http\Controllers\CustomerOrderProposalController::class, 'respond'])->middleware('throttle:10,1')->name('public-orders.proposal.respond');
 
     /*
     |--------------------------------------------------------------------------
@@ -204,7 +204,7 @@ Route::domain(env('DOMAIN'))->group(function () {
     |
     */
     Route::prefix('/customer/bookings')
-        ->middleware(['signed:relative', \App\Http\Middleware\SetCustomerBookingLocale::class])
+        ->middleware(['signed:relative', App\Http\Middleware\SetCustomerBookingLocale::class])
         ->name('public.bookings.')
         ->group(function (): void {
             Route::get('/{customer}/{booking}/{language}', PublicBookingShow::class)->name('show');
@@ -212,9 +212,9 @@ Route::domain(env('DOMAIN'))->group(function () {
         });
 
     Route::group(['middleware' => ['auth:sanctum']], function () {
-        Route::controller(\App\Http\Controllers\ShoppingController::class)
+        Route::controller(App\Http\Controllers\ShoppingController::class)
             ->prefix('manage/supplier')->name('shopping.')
-            ->middleware('personnel.permission:'.PersonnelPermissionsService::SHOPPING)
+            ->middleware('personnel.permission:' . PersonnelPermissionsService::SHOPPING)
             ->group(function () {
                 Route::get('/', 'suppliers')->name('suppliers');
                 Route::get('/create', 'supplierForm')->name('supplier.create');
@@ -247,11 +247,11 @@ Route::domain(env('DOMAIN'))->group(function () {
             ->whereNumber('notification')->name('notifications.show');
 
         Route::get('/manage', BookingIndex::class)
-            ->middleware('personnel.permission:'.PersonnelPermissionsService::BOOKINGS)
+            ->middleware('personnel.permission:' . PersonnelPermissionsService::BOOKINGS)
             ->name('manage');
 
-        Route::middleware('personnel.permission:'.PersonnelPermissionsService::MARKETING)->group(function () {
-            Route::prefix('/manage/fidelity')->name('fidelity.manage.')->controller(\App\Http\Controllers\FidelityController::class)->group(function () {
+        Route::middleware('personnel.permission:' . PersonnelPermissionsService::MARKETING)->group(function () {
+            Route::prefix('/manage/fidelity')->name('fidelity.manage.')->controller(App\Http\Controllers\FidelityController::class)->group(function () {
                 Route::get('/', 'index')->name('index');
                 Route::post('/', 'update')->name('update');
                 Route::post('/rewards', 'reward')->name('rewards.create');
@@ -259,26 +259,26 @@ Route::domain(env('DOMAIN'))->group(function () {
                 Route::delete('/rewards/{reward}', 'deleteReward')->name('rewards.delete');
             });
             Route::prefix('/manage/giftcard')->name('gift-cards.')
-                ->controller(\App\Http\Controllers\GiftCardController::class)->group(function (): void {
+                ->controller(App\Http\Controllers\GiftCardController::class)->group(function (): void {
                     Route::get('/', 'index')->name('index');
                     Route::get('/show/{giftCard}', 'show')->whereUuid('giftCard')->name('show');
                     Route::post('/{giftCard}/pay', 'pay')->whereUuid('giftCard')->name('pay');
                     Route::post('/{giftCard}/redeem', 'redeem')->whereUuid('giftCard')->name('redeem');
                 });
-            Route::get('/manage/coupons', \App\Livewire\Marketing\Coupons\CouponIndex::class)->name('coupons.index');
-            Route::get('/manage/coupons/create', \App\Livewire\Marketing\Coupons\CouponEdit::class)->name('coupons.create');
-            Route::get('/manage/coupons/{coupon}/edit', \App\Livewire\Marketing\Coupons\CouponEdit::class)->name('coupons.edit');
-            Route::get('/manage/marketing/campaigns', \App\Livewire\Marketing\Campaigns\CampaignIndex::class)->name('campaigns.index');
-            Route::get('/manage/marketing/campaigns/create', \App\Livewire\Marketing\Campaigns\CampaignEdit::class)->name('campaigns.create');
-            Route::get('/manage/marketing/campaigns/{campaign}/edit', \App\Livewire\Marketing\Campaigns\CampaignEdit::class)->name('campaigns.edit');
-            Route::get('/manage/marketing/campaigns/{campaign}/send', \App\Livewire\Marketing\Campaigns\CampaignSend::class)->name('campaigns.send');
+            Route::get('/manage/coupons', App\Livewire\Marketing\Coupons\CouponIndex::class)->name('coupons.index');
+            Route::get('/manage/coupons/create', App\Livewire\Marketing\Coupons\CouponEdit::class)->name('coupons.create');
+            Route::get('/manage/coupons/{coupon}/edit', App\Livewire\Marketing\Coupons\CouponEdit::class)->name('coupons.edit');
+            Route::get('/manage/marketing/campaigns', App\Livewire\Marketing\Campaigns\CampaignIndex::class)->name('campaigns.index');
+            Route::get('/manage/marketing/campaigns/create', App\Livewire\Marketing\Campaigns\CampaignEdit::class)->name('campaigns.create');
+            Route::get('/manage/marketing/campaigns/{campaign}/edit', App\Livewire\Marketing\Campaigns\CampaignEdit::class)->name('campaigns.edit');
+            Route::get('/manage/marketing/campaigns/{campaign}/send', App\Livewire\Marketing\Campaigns\CampaignSend::class)->name('campaigns.send');
             Route::get('/manage/contacts', ContactIndex::class);
             Route::get('/manage/leads', [LeadController::class, 'leadslist'])->name('leads.list');
             Route::prefix('/manage/polls')->name('polls.')->group(function (): void {
-                Route::get('/', \App\Livewire\Polls\PollIndex::class)->name('index');
-                Route::get('/create', \App\Livewire\Polls\PollEditor::class)->name('create');
-                Route::get('/{poll}/edit', \App\Livewire\Polls\PollEditor::class)->name('edit');
-                Route::get('/{poll}/responses', \App\Livewire\Polls\PollResponses::class)->name('responses');
+                Route::get('/', App\Livewire\Polls\PollIndex::class)->name('index');
+                Route::get('/create', App\Livewire\Polls\PollEditor::class)->name('create');
+                Route::get('/{poll}/edit', App\Livewire\Polls\PollEditor::class)->name('edit');
+                Route::get('/{poll}/responses', App\Livewire\Polls\PollResponses::class)->name('responses');
             });
             Route::prefix('/manage/marketing/forms')->name('marketing.forms.')->group(function (): void {
                 Route::get('/', MarketingFormIndex::class)->name('index');
@@ -289,13 +289,13 @@ Route::domain(env('DOMAIN'))->group(function () {
             });
         });
 
-        Route::middleware('personnel.permission:'.PersonnelPermissionsService::CUSTOMERS)->group(function () {
+        Route::middleware('personnel.permission:' . PersonnelPermissionsService::CUSTOMERS)->group(function () {
             Route::get('/manage/customers', CustomerIndex::class)->name('customers.index');
             Route::get('/manage/customers/show/{id}', CustomerShow::class)->name('customers.show');
             Route::get('/manage/customers/edit/{id}', CustomerEdit::class)->name('customers.edit');
         });
 
-        Route::middleware('personnel.permission:'.PersonnelPermissionsService::BOOKINGS)->group(function () {
+        Route::middleware('personnel.permission:' . PersonnelPermissionsService::BOOKINGS)->group(function () {
             Route::get('/manage/bookings', BookingIndex::class)->name('bookings.index');
             Route::get('/manage/bookings/rooms', BookingRoomIndex::class)->name('bookings.rooms');
             Route::get('/manage/bookings/create', BookingCreate::class)->name('bookings.create');
@@ -305,41 +305,41 @@ Route::domain(env('DOMAIN'))->group(function () {
             Route::get('/manage/bookings/edit/{booking}', BookingEdit::class)->name('bookings.edit');
         });
 
-        Route::middleware('personnel.permission:'.PersonnelPermissionsService::ORDERS)->group(function () {
-            Route::get('/manage/orders', \App\Livewire\Orders\RoomMap::class)->name('orders.index');
-            Route::get('/manage/orders/{order}', \App\Livewire\Orders\Editor::class)->name('orders.show');
+        Route::middleware('personnel.permission:' . PersonnelPermissionsService::ORDERS)->group(function () {
+            Route::get('/manage/orders', App\Livewire\Orders\RoomMap::class)->name('orders.index');
+            Route::get('/manage/orders/{order}', App\Livewire\Orders\Editor::class)->name('orders.show');
         });
-        Route::middleware('personnel.permission:'.PersonnelPermissionsService::CUSTOMER_ORDERS)->group(function () {
-            Route::get('/manage/customers-orders', \App\Livewire\CustomerOrders\Index::class)->name('customers-orders.index');
-            Route::get('/manage/customers-orders/create', \App\Livewire\CustomerOrders\Create::class)->name('customers-orders.create');
-            Route::get('/manage/customers-orders/{order}/proposal', \App\Livewire\CustomerOrders\ProposalEditor::class)->name('customers-orders.proposal');
-            Route::get('/manage/customers-orders/{order}', \App\Livewire\CustomerOrders\Show::class)->name('customers-orders.show');
-            Route::get('/manage/customers-orders/{order}/print', \App\Http\Controllers\CustomerOrderPrintController::class)->name('customers-orders.print');
+        Route::middleware('personnel.permission:' . PersonnelPermissionsService::CUSTOMER_ORDERS)->group(function () {
+            Route::get('/manage/customers-orders', App\Livewire\CustomerOrders\Index::class)->name('customers-orders.index');
+            Route::get('/manage/customers-orders/create', App\Livewire\CustomerOrders\Create::class)->name('customers-orders.create');
+            Route::get('/manage/customers-orders/{order}/proposal', App\Livewire\CustomerOrders\ProposalEditor::class)->name('customers-orders.proposal');
+            Route::get('/manage/customers-orders/{order}', App\Livewire\CustomerOrders\Show::class)->name('customers-orders.show');
+            Route::get('/manage/customers-orders/{order}/print', App\Http\Controllers\CustomerOrderPrintController::class)->name('customers-orders.print');
         });
-        Route::middleware('personnel.permission:'.PersonnelPermissionsService::CASH_REGISTER)->group(function () {
-            Route::get('/manage/cash-desk/customers-orders', \App\Livewire\CashDesk\CustomerOrders::class)->name('cash-desk.customer-orders');
-            Route::get('/manage/cash-desk', \App\Livewire\CashDesk\RoomMap::class)->name('cash-desk.index');
-            Route::get('/manage/cash-desk/reconciliation', \App\Livewire\CashDesk\Reconciliation::class)->name('cash-desk.reconciliation');
-            Route::get('/manage/cash-desk/shifts', \App\Livewire\CashDesk\Shifts::class)->name('cash-desk.shifts');
-            Route::get('/manage/cash-desk/history', \App\Livewire\CashDesk\History::class)->name('cash-desk.history');
-            Route::get('/manage/cash-desk/orders/{order}', \App\Livewire\CashDesk\Show::class)->name('cash-desk.show');
-            Route::get('/manage/cash-desk/orders/{order}/fiscal', \App\Livewire\CashDesk\FiscalDocuments::class)->name('cash-desk.fiscal');
-            Route::get('/manage/cash-desk/fiscal-documents/{document}/xml', \App\Http\Controllers\FiscalDocumentXmlController::class)->name('cash-desk.fiscal-xml');
-            Route::get('/manage/cash-desk/fiscal-documents/{document}/pdf', \App\Http\Controllers\FiscalDocumentPdfController::class)->name('cash-desk.fiscal-pdf');
-            Route::get('/manage/cash-desk/orders/{order}/print', \App\Http\Controllers\OrderPrintController::class)->name('cash-desk.print');
+        Route::middleware('personnel.permission:' . PersonnelPermissionsService::CASH_REGISTER)->group(function () {
+            Route::get('/manage/cash-desk/customers-orders', App\Livewire\CashDesk\CustomerOrders::class)->name('cash-desk.customer-orders');
+            Route::get('/manage/cash-desk', App\Livewire\CashDesk\RoomMap::class)->name('cash-desk.index');
+            Route::get('/manage/cash-desk/reconciliation', App\Livewire\CashDesk\Reconciliation::class)->name('cash-desk.reconciliation');
+            Route::get('/manage/cash-desk/shifts', App\Livewire\CashDesk\Shifts::class)->name('cash-desk.shifts');
+            Route::get('/manage/cash-desk/history', App\Livewire\CashDesk\History::class)->name('cash-desk.history');
+            Route::get('/manage/cash-desk/orders/{order}', App\Livewire\CashDesk\Show::class)->name('cash-desk.show');
+            Route::get('/manage/cash-desk/orders/{order}/fiscal', App\Livewire\CashDesk\FiscalDocuments::class)->name('cash-desk.fiscal');
+            Route::get('/manage/cash-desk/fiscal-documents/{document}/xml', App\Http\Controllers\FiscalDocumentXmlController::class)->name('cash-desk.fiscal-xml');
+            Route::get('/manage/cash-desk/fiscal-documents/{document}/pdf', App\Http\Controllers\FiscalDocumentPdfController::class)->name('cash-desk.fiscal-pdf');
+            Route::get('/manage/cash-desk/orders/{order}/print', App\Http\Controllers\OrderPrintController::class)->name('cash-desk.print');
         });
-        Route::middleware('personnel.permission:'.PersonnelPermissionsService::KDS)->group(function () {
-            Route::get('/manage/kds', \App\Livewire\Kds\Board::class)->name('kds.index');
-            Route::get('/manage/kds/{department}', \App\Livewire\Kds\Board::class)->name('kds.show');
+        Route::middleware('personnel.permission:' . PersonnelPermissionsService::KDS)->group(function () {
+            Route::get('/manage/kds', App\Livewire\Kds\Board::class)->name('kds.index');
+            Route::get('/manage/kds/{department}', App\Livewire\Kds\Board::class)->name('kds.show');
         });
 
         Route::middleware('role:admin')->group(function () {
-            Route::get('/manage/statistics', \App\Http\Controllers\StatisticsController::class)->name('statistics.index');
+            Route::get('/manage/statistics', App\Http\Controllers\StatisticsController::class)->name('statistics.index');
             Route::get('/manage/menu/products', ProductIndex::class)->name('menu.products');
             Route::get('/manage/menu/ingredients', IngredientIndex::class)->name('menu.ingredients');
             Route::get('/manage/menu/menus', MenuIndex::class)->name('menu.menus');
             Route::get('/manage/profile', ProfileEdit::class)->name('profile.edit');
-            Route::get('/manage/settings/marketing', \App\Livewire\Marketing\Settings::class)->name('settings.marketing');
+            Route::get('/manage/settings/marketing', App\Livewire\Marketing\Settings::class)->name('settings.marketing');
             Route::get('/manage/settings', SettingsIndex::class)->name('settings.index');
             Route::get('/manage/settings/notification-modes', NotificationModesEdit::class)->name('settings.notification-modes');
             Route::get('/manage/settings/booking-remind-hours', BookingRemindHoursEdit::class)->name('settings.booking-remind-hours');
@@ -349,10 +349,10 @@ Route::domain(env('DOMAIN'))->group(function () {
             Route::get('/manage/settings/message-channel-cases', MessageChannelCasesIndex::class)->name('settings.message-channel-cases');
             Route::get('/manage/settings/messages', MessageTemplatesIndex::class)->name('settings.messages');
             Route::get('/manage/settings/rooms', RoomIndex::class)->name('settings.rooms');
-            Route::get('/manage/settings/fiscal', \App\Livewire\Settings\Fiscal\Settings::class)->name('settings.fiscal');
-            Route::get('/manage/settings/customers-orders', \App\Livewire\Settings\CustomerOrders\Settings::class)->name('settings.customer-orders');
-            Route::get('/manage/settings/rooms/orders-tables-qr-codes', \App\Livewire\Settings\Rooms\OrderTableQrCodes::class)->name('settings.rooms.order-qr-codes');
-            Route::get('/manage/settings/rooms/orders-tables-qr-codes/{table}/download', \App\Http\Controllers\OrderTableQrController::class)->name('settings.rooms.order-qr-download');
+            Route::get('/manage/settings/fiscal', App\Livewire\Settings\Fiscal\Settings::class)->name('settings.fiscal');
+            Route::get('/manage/settings/customers-orders', App\Livewire\Settings\CustomerOrders\Settings::class)->name('settings.customer-orders');
+            Route::get('/manage/settings/rooms/orders-tables-qr-codes', App\Livewire\Settings\Rooms\OrderTableQrCodes::class)->name('settings.rooms.order-qr-codes');
+            Route::get('/manage/settings/rooms/orders-tables-qr-codes/{table}/download', App\Http\Controllers\OrderTableQrController::class)->name('settings.rooms.order-qr-download');
             Route::redirect('/manage/settings/rooms/printqr', '/manage/settings/rooms/orders-tables-qr-codes');
 
             Route::get('/manage/settings/room-tables', RoomTableIndex::class)->name('settings.room-tables');

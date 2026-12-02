@@ -33,7 +33,7 @@ class PublicPollController extends Controller
             $attributes = [];
             $scores = [];
             foreach ($invitation->snapshot['questions'] as $id => $question) {
-                $field = 'answers.'.$id;
+                $field = 'answers.' . $id;
                 $required = $question['required'] ? 'required' : 'nullable';
                 $attributes[$field] = $question['label'];
                 $rules[$field] = match ($question['type']) {
@@ -42,22 +42,22 @@ class PublicPollController extends Controller
                     'number' => [$required, 'numeric', 'between:-1000000000,1000000000'],
                     'yes_no' => [$required, Rule::in(['yes', 'no'])],
                     'choice' => [$required, 'integer', Rule::in(array_keys($question['choices']))],
-                    'checkbox' => [$required, 'array', 'list', 'max:'.count($question['choices'])],
+                    'checkbox' => [$required, 'array', 'list', 'max:' . count($question['choices'])],
                 };
                 if ($question['type'] === 'checkbox') {
-                    $rules[$field.'.*'] = ['required', 'integer', 'distinct', Rule::in(array_keys($question['choices']))];
+                    $rules[$field . '.*'] = ['required', 'integer', 'distinct', Rule::in(array_keys($question['choices']))];
                 }
             }
             $answers = $request->validate($rules, [], $attributes)['answers'] ?? [];
             $commentRules = [];
             foreach ($invitation->snapshot['questions'] as $id => $question) {
-                if ($question['type'] !== 'rating' || ! isset($answers[$id])) {
+                if ($question['type'] !== 'rating' || !isset($answers[$id])) {
                     continue;
                 }
                 $scores[] = (int) $answers[$id];
                 if ($question['threshold'] && $answers[$id] < $question['threshold']) {
-                    $commentRules['comments.'.$id] = ['nullable', 'string', 'max:3000'];
-                    $attributes['comments.'.$id] = $question['comment'];
+                    $commentRules['comments.' . $id] = ['nullable', 'string', 'max:3000'];
+                    $attributes['comments.' . $id] = $question['comment'];
                 }
             }
             $comments = $request->validate($commentRules, [], $attributes)['comments'] ?? [];

@@ -36,7 +36,7 @@ class SidebarMenuTest extends TestCase
             route('settings.departments'), route('settings.rooms'),
             route('settings.room-tables'), '/settings/tracking',
         ] as $link) {
-            $this->assertStringContainsString('href="'.$link.'"', $html);
+            $this->assertStringContainsString('href="' . $link . '"', $html);
         }
     }
 
@@ -50,10 +50,10 @@ class SidebarMenuTest extends TestCase
 
         $html = (string) $this->actingAs($operator)->view('layouts.sidebar.base');
 
-        $this->assertStringContainsString('href="'.route('bookings.index').'"', $html);
-        $this->assertStringContainsString('href="'.route('customers.index').'"', $html);
+        $this->assertStringContainsString('href="' . route('bookings.index') . '"', $html);
+        $this->assertStringContainsString('href="' . route('customers.index') . '"', $html);
         foreach (['/manage/personnel', '/manage/contacts', route('settings.index')] as $forbiddenLink) {
-            $this->assertStringNotContainsString('href="'.$forbiddenLink.'"', $html);
+            $this->assertStringNotContainsString('href="' . $forbiddenLink . '"', $html);
         }
     }
 }

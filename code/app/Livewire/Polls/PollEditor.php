@@ -137,7 +137,7 @@ class PollEditor extends Component
             foreach ($fields as $field => $fieldRules) {
                 $key = "translations.$language.$field";
                 $rules[$key] = $fieldRules;
-                $attributes[$key] = __($field === 'title' ? 'polls.title_field' : "polls.$field").' ('.strtoupper($language).')';
+                $attributes[$key] = __($field === 'title' ? 'polls.title_field' : "polls.$field") . ' (' . strtoupper($language) . ')';
             }
         }
         foreach ($this->questions as $index => $question) {
@@ -153,7 +153,7 @@ class PollEditor extends Component
                 foreach ($textRules as $field => $fieldRules) {
                     $key = "questions.$index.texts.$language.$field";
                     $rules[$key] = $fieldRules;
-                    $attributes[$key] = __('polls.question_'.$field).' ('.($index + 1).' · '.strtoupper($language).')';
+                    $attributes[$key] = __('polls.question_' . $field) . ' (' . ($index + 1) . ' · ' . strtoupper($language) . ')';
                 }
             }
         }

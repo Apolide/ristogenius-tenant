@@ -71,8 +71,11 @@ class Settings extends Component
     public function provision(): void
     {
         $this->validate(['sameAddress' => 'boolean']);
-        app(FiscalSetupService::class)->provisionStore($this->storeLabel, $this->registerLabel,
-            $this->sameAddress ? app(FiscalSetupService::class)->profile()->address : $this->storeAddress);
+        app(FiscalSetupService::class)->provisionStore(
+            $this->storeLabel,
+            $this->registerLabel,
+            $this->sameAddress ? app(FiscalSetupService::class)->profile()->address : $this->storeAddress
+        );
         session()->flash('order_notice', __('fiscal.sandbox_configuration_sent'));
     }
 
@@ -99,7 +102,7 @@ class Settings extends Component
     {
         $result = app(FiscalSetupService::class)->syncCashiers();
         $this->loadWorkstations();
-        session()->flash('order_notice', __('fiscal.cashiers_linked').$result['linked'].__('fiscal.emails_already_used_to_replace').$result['email_conflicts'].__('fiscal.links_still_to_verify').$result['unresolved'].'.');
+        session()->flash('order_notice', __('fiscal.cashiers_linked') . $result['linked'] . __('fiscal.emails_already_used_to_replace') . $result['email_conflicts'] . __('fiscal.links_still_to_verify') . $result['unresolved'] . '.');
     }
 
     private function loadWorkstations(): void
@@ -123,9 +126,9 @@ class Settings extends Component
 
     public function saveWorkstation(string $cashierId): void
     {
-        $prefix = 'workstations.'.$cashierId;
-        $this->validate([$prefix.'.store_id' => 'nullable|uuid', $prefix.'.register_id' => 'nullable|string|max:100',
-            $prefix.'.manual_method' => 'in:,cash,card', $prefix.'.allow_switch' => 'required|boolean']);
+        $prefix = 'workstations.' . $cashierId;
+        $this->validate([$prefix . '.store_id' => 'nullable|uuid', $prefix . '.register_id' => 'nullable|string|max:100',
+            $prefix . '.manual_method' => 'in:,cash,card', $prefix . '.allow_switch' => 'required|boolean']);
         $value = $this->workstations[$cashierId];
         app(FiscalWorkstationService::class)->assign($cashierId, $value['store_id'] ?? '', $value['register_id'] ?? '', $value['manual_method'] ?? '', (bool) $value['allow_switch']);
         session()->flash('order_notice', __('fiscal.cashier_workstation_and_preferences_saved'));
@@ -144,7 +147,7 @@ class Settings extends Component
 
     public function reconcileClose(string $operationId): void
     {
-        $this->validate(['eventIds.'.$operationId => 'required|string|max:100']);
+        $this->validate(['eventIds.' . $operationId => 'required|string|max:100']);
         app(FiscalDocumentService::class)->reconcileClose($operationId, $this->eventIds[$operationId]);
         session()->flash('order_notice', __('fiscal.closing_reconciled_with_the_selected_event'));
     }

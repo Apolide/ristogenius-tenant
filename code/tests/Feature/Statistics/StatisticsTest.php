@@ -32,8 +32,8 @@ class StatisticsTest extends TestCase
             'source' => 'walk-in',
         ]);
         $this->actingAs($admin)->get($url)->assertOk()->assertSee('select-subcategory')->assertSee('statistics-chart');
-        $this->get($url.'?category[]=bookings')->assertOk()->assertSee(__('statistics.filter_error'));
-        $this->get($url.'?from=2024-01-01&to=2026-01-01')->assertOk()->assertSee(__('statistics.range_error'));
+        $this->get($url . '?category[]=bookings')->assertOk()->assertSee(__('statistics.filter_error'));
+        $this->get($url . '?from=2024-01-01&to=2026-01-01')->assertOk()->assertSee(__('statistics.range_error'));
     }
 
     public function test_all_statistics_query_the_existing_schema_and_returning_visits_use_history(): void

@@ -79,7 +79,7 @@ class BookingSeeder extends Seeder
             }
         }
 
-        $this->command?->info('Seeded 80 bookings across the last four and next five days in '.implode(', ', $languages).'.');
+        $this->command?->info('Seeded 80 bookings across the last four and next five days in ' . implode(', ', $languages) . '.');
     }
 
     private function statusFor(int $dayOffset, int $index): string

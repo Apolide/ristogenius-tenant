@@ -30,7 +30,7 @@ class FidelityCheckout
         }
 
         $customerId = $order->customer_id ?? $order->booking?->customer_id;
-        if (! $customerId && $order->fulfillment === 'dine_in') {
+        if (!$customerId && $order->fulfillment === 'dine_in') {
             $customers = $order->courses()->whereNull('rejected_at')->whereNotNull('customer_id')
                 ->whereHas('items')->reorder()->distinct()->limit(2)->pluck('customer_id');
             $customerId = $customers->count() === 1 ? $customers->first() : null;
@@ -45,8 +45,8 @@ class FidelityCheckout
         DB::transaction(function () use ($orderId, $customerId, $expectedTotal) {
             $order = Order::lockForUpdate()->findOrFail($orderId);
             $this->assertEditable($order, $expectedTotal);
-            $this->check(! $order->fidelity_reward, 'cannot_associate');
-            $this->check(! $customerId || FidelityProgram::findOrFail(1)->active, 'inactive');
+            $this->check(!$order->fidelity_reward, 'cannot_associate');
+            $this->check(!$customerId || FidelityProgram::findOrFail(1)->active, 'inactive');
             $card = $customerId ? Customer::findOrFail($customerId)->fidelityCard()->firstOrFail() : null;
             $order->update(['fidelity_card_id' => $card?->id]);
             $order->events()->create(['user_id' => auth()->id(), 'action' => 'fidelity_customer_associated', 'details' => ['customer_id' => $customerId]]);
@@ -74,7 +74,7 @@ class FidelityCheckout
         DB::transaction(function () use ($orderId, $rewardId, $expectedTotal) {
             $order = Order::lockForUpdate()->findOrFail($orderId);
             $this->assertEditable($order, $expectedTotal);
-            $this->check(! $order->fidelity_reward && $order->effectiveDiscountCents() === 0 && ! $order->discount_cents, 'existing_discount');
+            $this->check(!$order->fidelity_reward && $order->effectiveDiscountCents() === 0 && !$order->discount_cents, 'existing_discount');
             $this->check(FidelityProgram::findOrFail(1)->active, 'inactive');
             $reward = FidelityReward::findOrFail($rewardId);
             $cardId = $this->card($order)?->id;
@@ -86,7 +86,7 @@ class FidelityCheckout
             $order->fidelity_reward = $selection;
             $this->assertReward($order);
 
-            $this->move($card, 'reserve:'.$selection['reservation'], -$reward->points);
+            $this->move($card, 'reserve:' . $selection['reservation'], -$reward->points);
             $order->save();
         }, 3);
     }
@@ -103,20 +103,20 @@ class FidelityCheckout
 
     public function release(Order $order): void
     {
-        if (! $selection = $order->fidelity_reward) {
+        if (!$selection = $order->fidelity_reward) {
             return;
         }
 
         $card = FidelityCard::lockForUpdate()->find($selection['card']);
         if ($card) {
-            $this->move($card, 'release:'.$selection['reservation'], $selection['points']);
+            $this->move($card, 'release:' . $selection['reservation'], $selection['points']);
         }
         $order->update(['fidelity_reward' => null]);
     }
 
     public function discounts(Order $order, array $lines): array
     {
-        if (! $selection = $order->fidelity_reward) {
+        if (!$selection = $order->fidelity_reward) {
             return [];
         }
 
@@ -142,7 +142,7 @@ class FidelityCheckout
 
     public function assertReward(Order $order): void
     {
-        if (! $selection = $order->fidelity_reward) {
+        if (!$selection = $order->fidelity_reward) {
             return;
         }
         if ($order->cash_snapshot !== null) {
@@ -152,8 +152,8 @@ class FidelityCheckout
         $lines = app(CashTotalsService::class)->lines($order);
         $discount = array_sum($this->discounts($order, $lines));
         $this->check(FidelityCard::whereKey($selection['card'])->exists(), 'no_card');
-        $this->check(! $order->discount_cents && ! array_sum(app(CouponPricing::class)->discounts($order, $lines)), 'existing_discount');
-        $this->check($discount > 0 && (! $selection['discount_cents'] || $selection['discount_cents'] === $discount), 'reward_unavailable');
+        $this->check(!$order->discount_cents && !array_sum(app(CouponPricing::class)->discounts($order, $lines)), 'existing_discount');
+        $this->check($discount > 0 && (!$selection['discount_cents'] || $selection['discount_cents'] === $discount), 'reward_unavailable');
     }
 
     public function preview(Order $order, FidelityProgram $program): int
@@ -166,11 +166,11 @@ class FidelityCheckout
     public function settle(Order $order): void
     {
         $program = FidelityProgram::findOrFail(1);
-        if (! $program->active && ! $order->fidelity_reward) {
+        if (!$program->active && !$order->fidelity_reward) {
             return;
         }
         $cardId = $this->card($order)?->id;
-        if (! $cardId || ! $card = FidelityCard::lockForUpdate()->find($cardId)) {
+        if (!$cardId || !$card = FidelityCard::lockForUpdate()->find($cardId)) {
             return;
         }
 
@@ -178,7 +178,7 @@ class FidelityCheckout
         $total = $order->totalCents();
         $rate = $this->rate($order, $program);
         $earned = $this->points($eligible, $total, $this->refundedCents($order), $rate);
-        $reference = 'paid:'.$order->id;
+        $reference = 'paid:' . $order->id;
         $created = $this->move($card, $reference, $earned, compact('eligible', 'total', 'rate'));
         if ($created && ($earned > 0 || $order->fidelity_reward)) {
             app(FidelityMail::class)->notify($card, $program, 'balance', $reference);
@@ -187,19 +187,19 @@ class FidelityCheckout
 
     public function refund(Order $order, CashRefund $refund): void
     {
-        $settlement = FidelityMovement::where('reference', 'paid:'.$order->id)->first();
-        if (! $settlement || ! $card = FidelityCard::lockForUpdate()->find($settlement->fidelity_card_id)) {
+        $settlement = FidelityMovement::where('reference', 'paid:' . $order->id)->first();
+        if (!$settlement || !$card = FidelityCard::lockForUpdate()->find($settlement->fidelity_card_id)) {
             return;
         }
         ['eligible' => $eligible, 'total' => $total, 'rate' => $rate] = $settlement->details;
         $refunded = $this->refundedCents($order);
         $earned = $this->points($eligible, $total, $refunded, $rate);
-        $previous = $settlement->points + (int) FidelityMovement::where('reference', 'like', 'refund:'.$order->id.':%')->sum('points');
-        $reference = 'refund:'.$order->id.':'.$refund->id;
+        $previous = $settlement->points + (int) FidelityMovement::where('reference', 'like', 'refund:' . $order->id . ':%')->sum('points');
+        $reference = 'refund:' . $order->id . ':' . $refund->id;
         $changed = $previous !== $earned && $this->move($card, $reference, $earned - $previous);
 
         if ($total > 0 && $refunded >= $total && $order->fidelity_reward) {
-            $changed = $this->move($card, 'restore:'.$order->id, $order->fidelity_reward['points']) || $changed;
+            $changed = $this->move($card, 'restore:' . $order->id, $order->fidelity_reward['points']) || $changed;
         }
         if ($changed) {
             app(FidelityMail::class)->notify($card, FidelityProgram::findOrFail(1), 'balance', $reference);
@@ -208,8 +208,8 @@ class FidelityCheckout
 
     private function assertEditable(Order $order, int $expectedTotal): void
     {
-        $this->check($order->status === 'open' && ! $order->cash_snapshot && ! $order->payments()->exists()
-            && ! $order->pendingProposal()->exists() && $order->totalCents() === $expectedTotal, 'order_changed');
+        $this->check($order->status === 'open' && !$order->cash_snapshot && !$order->payments()->exists()
+            && !$order->pendingProposal()->exists() && $order->totalCents() === $expectedTotal, 'order_changed');
     }
 
     private function eligibleCents(Order $order): int
@@ -261,8 +261,8 @@ class FidelityCheckout
 
     private function check(bool $condition, string $key): void
     {
-        if (! $condition) {
-            throw ValidationException::withMessages(['order' => __('fidelity.'.$key)]);
+        if (!$condition) {
+            throw ValidationException::withMessages(['order' => __('fidelity.' . $key)]);
         }
     }
 }

@@ -31,7 +31,7 @@ class GiftCardController extends Controller
                 $query->where(function (Builder $query) use ($term): void {
                     foreach (['code', 'reference', 'sender_firstname', 'sender_lastname', 'sender_email', 'sender_phone',
                         'recipient_firstname', 'recipient_lastname', 'recipient_email', 'recipient_phone'] as $column) {
-                        $query->orWhereLike($column, '%'.$term.'%');
+                        $query->orWhereLike($column, '%' . $term . '%');
                     }
                 });
             }

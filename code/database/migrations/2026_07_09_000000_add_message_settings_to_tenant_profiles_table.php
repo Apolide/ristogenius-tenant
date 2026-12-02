@@ -5,8 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::table('tenant_profiles', function (Blueprint $table) {
@@ -21,7 +20,7 @@ return new class extends Migration
                 $settings = json_decode((string) $profile->settings, true);
                 $templates = $settings['messages']['templates'] ?? null;
 
-                if (! is_array($templates) || $templates === []) {
+                if (!is_array($templates) || $templates === []) {
                     return;
                 }
 

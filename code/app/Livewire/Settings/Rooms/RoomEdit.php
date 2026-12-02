@@ -53,7 +53,7 @@ class RoomEdit extends Component
 
     public function update(RoomService $roomService): void
     {
-        if (! $this->roomId) {
+        if (!$this->roomId) {
             return;
         }
 

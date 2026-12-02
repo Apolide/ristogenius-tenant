@@ -120,9 +120,9 @@ class PersonnelManagementTest extends TestCase
         $url = $invitation->toMail($employee)->actionUrl;
         $this->get($url)
             ->assertOk()
-            ->assertSee('name="token" value="'.$token.'"', false)
+            ->assertSee('name="token" value="' . $token . '"', false)
             ->assertSee('name="password_confirmation"', false)
-            ->assertSee('value="'.$employee->email.'"', false)
+            ->assertSee('value="' . $employee->email . '"', false)
             ->assertSee('Usa almeno 8 caratteri.');
 
         $this->from($url)->post(route('password.update'), [

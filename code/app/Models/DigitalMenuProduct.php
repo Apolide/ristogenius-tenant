@@ -63,7 +63,7 @@ class DigitalMenuProduct extends Model
             $code = is_array($labels) ? array_search($value, $labels, true) : false;
 
             if ($code !== false) {
-                return __('menu.allergens.'.$code, [], $locale);
+                return __('menu.allergens.' . $code, [], $locale);
             }
         }
 

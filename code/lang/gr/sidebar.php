@@ -1,9 +1,10 @@
 <?php
+
 return [
- 'categories'=>['bookings'=>'Κρατήσεις','personnel'=>'Προσωπικό','management'=>'Διαχείριση','settings'=>'Ρυθμίσεις','marketing'=>'Μάρκετινγκ'],
- 'bookings'=>'Κρατήσεις','personnel'=>'Προσωπικό','list'=>'Λίστα','permissions'=>'Δικαιώματα','shifts'=>'Βάρδιες','timesheet'=>'Φύλλο ωρών εργασίας','customers'=>'Πελάτες',
- 'crm'=>'CRM','contacts'=>'Επαφές','leads'=>'Δυνητικοί πελάτες','static_leads'=>'Στατική λίστα δυνητικών πελατών','users'=>'Χρήστες',
- 'settings'=>'Ρυθμίσεις','general'=>'Γενικές ρυθμίσεις','profile'=>'Προφίλ','message_channels'=>'Αποστολή μηνυμάτων','message_texts'=>'Κείμενα μηνυμάτων','departments'=>'Τμήματα','room'=>'Αίθουσα','rooms'=>'Ρυθμίσεις αιθουσών','room_tables'=>'Ρυθμίσεις τραπεζιών','tracking'=>'Παρακολούθηση',
+ 'categories'=>['bookings'=>'Κρατήσεις', 'personnel'=>'Προσωπικό', 'management'=>'Διαχείριση', 'settings'=>'Ρυθμίσεις', 'marketing'=>'Μάρκετινγκ'],
+ 'bookings'=>'Κρατήσεις', 'personnel'=>'Προσωπικό', 'list'=>'Λίστα', 'permissions'=>'Δικαιώματα', 'shifts'=>'Βάρδιες', 'timesheet'=>'Φύλλο ωρών εργασίας', 'customers'=>'Πελάτες',
+ 'crm'=>'CRM', 'contacts'=>'Επαφές', 'leads'=>'Δυνητικοί πελάτες', 'static_leads'=>'Στατική λίστα δυνητικών πελατών', 'users'=>'Χρήστες',
+ 'settings'=>'Ρυθμίσεις', 'general'=>'Γενικές ρυθμίσεις', 'profile'=>'Προφίλ', 'message_channels'=>'Αποστολή μηνυμάτων', 'message_texts'=>'Κείμενα μηνυμάτων', 'departments'=>'Τμήματα', 'room'=>'Αίθουσα', 'rooms'=>'Ρυθμίσεις αιθουσών', 'room_tables'=>'Ρυθμίσεις τραπεζιών', 'tracking'=>'Παρακολούθηση',
  'dining_room'=>'Αίθουσα',
  'orders'=>'Παραγγελίες σάλας',
  'cash_desk'=>'Ταμείο',

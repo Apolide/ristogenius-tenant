@@ -34,7 +34,7 @@ class SidebarMenuLocalizationTests extends TestCase
         $adminHtml = (string) $this->view('layouts.sidebar.base');
         if ($locale !== 'it') {
             foreach (['Sala', 'Comande', 'Cassa', 'Prodotti', 'Campagne', 'Sondaggi', 'Markekting'] as $italian) {
-                $this->assertStringNotContainsString('>'.$italian.'<', $adminHtml);
+                $this->assertStringNotContainsString('>' . $italian . '<', $adminHtml);
             }
         }
         foreach ($adminTexts as $text) {

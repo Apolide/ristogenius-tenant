@@ -17,19 +17,19 @@ class PublicLandingPagesTest extends TestCase
         $this->get($uri)
             ->assertOk()
             ->assertViewIs($view)
-            ->assertSee('lang="'.$htmlLocale.'"', false)
+            ->assertSee('lang="' . $htmlLocale . '"', false)
             ->assertSee('/assets/ristora/logos/logo-primary.svg', false)
             ->assertSee('/assets/ristora/icons/favicon.svg', false)
             ->assertSee('/build/assets/ristora-public-home-', false)
             ->assertSee('class="ph-language-select ph-language-select--full"', false)
             ->assertSee('class="ph-language-select ph-language-select--compact"', false)
             ->assertSee('onchange="window.location.assign(this.value)"', false)
-            ->assertSee('value="'.route('public-home.it').'"', false)
-            ->assertSee('value="'.route('public-home.en').'"', false)
-            ->assertSee('value="'.route('public-home.de').'"', false)
-            ->assertSee('value="'.route('public-home.gr').'"', false)
+            ->assertSee('value="' . route('public-home.it') . '"', false)
+            ->assertSee('value="' . route('public-home.en') . '"', false)
+            ->assertSee('value="' . route('public-home.de') . '"', false)
+            ->assertSee('value="' . route('public-home.gr') . '"', false)
             ->assertSeeInOrder([
-                'value="'.route('public-home.'.ltrim($uri, '/')).'"',
+                'value="' . route('public-home.' . ltrim($uri, '/')) . '"',
                 'selected',
             ], false)
             ->assertSee($expectedText)

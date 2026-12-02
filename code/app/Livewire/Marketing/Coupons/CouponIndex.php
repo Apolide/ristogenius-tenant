@@ -26,11 +26,11 @@ class CouponIndex extends Component
     public function toggle(string $id): void
     {
         $coupon = Coupon::findOrFail($id);
-        $coupon->update(['is_active' => ! $coupon->is_active]);
+        $coupon->update(['is_active' => !$coupon->is_active]);
     }
 
     public function render()
     {
-        return view('livewire.marketing.coupons.index', ['coupons' => Coupon::when($this->search, fn ($q) => $q->where(fn ($q) => $q->where('name', 'like', '%'.$this->search.'%')->orWhere('translations', 'like', '%'.$this->search.'%')))->latest()->paginate(15)])->title(__('marketing.coupons'));
+        return view('livewire.marketing.coupons.index', ['coupons' => Coupon::when($this->search, fn ($q) => $q->where(fn ($q) => $q->where('name', 'like', '%' . $this->search . '%')->orWhere('translations', 'like', '%' . $this->search . '%')))->latest()->paginate(15)])->title(__('marketing.coupons'));
     }
 }

@@ -19,7 +19,7 @@ class ApiTokenPermissionsTest extends TestCase
         $this->markTestSkipped('API token permissions temporarily disabled.');
 
 
-        if (! Features::hasApiFeatures()) {
+        if (!Features::hasApiFeatures()) {
             $this->markTestSkipped('API support is not enabled.');
         }
 

@@ -27,7 +27,7 @@ class CampaignIndex extends Component
     {
         $original = MarketingCampaign::findOrFail($id);
         $copy = $original->replicate();
-        $copy->name .= ' · '.__('marketing.copy');
+        $copy->name .= ' · ' . __('marketing.copy');
         $copy->save();
         $this->redirectRoute('campaigns.edit', ['campaign' => $copy]);
     }
@@ -35,11 +35,11 @@ class CampaignIndex extends Component
     public function archive(string $id): void
     {
         $c = MarketingCampaign::findOrFail($id);
-        $c->update(['archived' => ! $c->archived]);
+        $c->update(['archived' => !$c->archived]);
     }
 
     public function render()
     {
-        return view('livewire.marketing.campaigns.index', ['campaigns' => MarketingCampaign::withCount('recipients')->with(['runs' => fn ($q) => $q->latest()])->when($this->search, fn ($q) => $q->where('name', 'like', '%'.$this->search.'%'))->latest()->paginate(15)])->title(__('marketing.campaigns'));
+        return view('livewire.marketing.campaigns.index', ['campaigns' => MarketingCampaign::withCount('recipients')->with(['runs' => fn ($q) => $q->latest()])->when($this->search, fn ($q) => $q->where('name', 'like', '%' . $this->search . '%'))->latest()->paginate(15)])->title(__('marketing.campaigns'));
     }
 }

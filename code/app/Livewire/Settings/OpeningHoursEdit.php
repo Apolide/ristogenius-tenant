@@ -9,9 +9,13 @@ use Livewire\Component;
 class OpeningHoursEdit extends Component
 {
     public array $value = [];
+
     public ?string $new_range_start = null;
+
     public ?string $new_range_end = null;
+
     public bool $new_special_pranzo = false;
+
     public bool $new_special_cena = false;
 
     public function mount(TenantSettingsService $settingsService): void
@@ -28,8 +32,9 @@ class OpeningHoursEdit extends Component
             'new_special_cena' => ['boolean'],
         ]);
 
-        if (! $validated['new_special_pranzo'] && ! $validated['new_special_cena']) {
+        if (!$validated['new_special_pranzo'] && !$validated['new_special_cena']) {
             $this->addError('new_special_pranzo', __('reservation_settings.opening.service_error'));
+
             return;
         }
 

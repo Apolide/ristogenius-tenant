@@ -91,7 +91,7 @@ class BookingIndex extends Component
         $scheduled = $bookings->scheduledSlots($this->date);
         abort_unless(
             isset($scheduled[$time]) || isset($closures->forDate($this->date)[$time])
-                || Booking::query()->whereDate('booking_date', $this->date)->whereTime('booking_time', $time.':00')
+                || Booking::query()->whereDate('booking_date', $this->date)->whereTime('booking_time', $time . ':00')
                     ->whereNotIn('status', ['denied', 'canceled', 'no-show'])->exists(),
             422,
         );
@@ -146,8 +146,8 @@ class BookingIndex extends Component
         $hours = $this->mealRange($settings);
         $bookings = Booking::query()->with(['customer.fidelityCard', 'tables.room', 'eventFormSubmission.form'])->whereDate('booking_date', $this->date)
             ->when($this->meal !== 'all' && $hours, fn (Builder $q) => $q->whereTime('booking_time', '>=', $hours['start'])->whereTime('booking_time', '<', $hours['end']))
-            ->when(! $this->showHistory, fn (Builder $q) => $q->whereNotIn('status', ['denied', 'canceled', 'no-show', 'finalized']))
-            ->when(trim($this->search), fn (Builder $q) => $q->whereHas('customer', fn (Builder $c) => $c->where('display_name', 'like', '%'.$this->search.'%')->orWhere('firstname', 'like', '%'.$this->search.'%')->orWhere('lastname', 'like', '%'.$this->search.'%')))
+            ->when(!$this->showHistory, fn (Builder $q) => $q->whereNotIn('status', ['denied', 'canceled', 'no-show', 'finalized']))
+            ->when(trim($this->search), fn (Builder $q) => $q->whereHas('customer', fn (Builder $c) => $c->where('display_name', 'like', '%' . $this->search . '%')->orWhere('firstname', 'like', '%' . $this->search . '%')->orWhere('lastname', 'like', '%' . $this->search . '%')))
             ->orderBy('booking_time')->get();
 
         $allDayBookings = Booking::query()
@@ -158,7 +158,7 @@ class BookingIndex extends Component
         $closed = $isToday ? $closures->forDate($this->date) : [];
         $scheduled = $isToday ? $bookingService->scheduledSlots($this->date) : [];
         $dayClosed = isset($closed[BookingClosures::DAY]);
-        $checkCapacity = $this->timeslotAccordionOpen && $scheduled !== [] && ! $dayClosed;
+        $checkCapacity = $this->timeslotAccordionOpen && $scheduled !== [] && !$dayClosed;
         $available = $checkCapacity ? $bookingService->availableSlots($this->date) : [];
         $timeslotStats = array_values(array_filter(
             $this->timeslotStats($settings, $allDayBookings, $closed),
@@ -168,7 +168,7 @@ class BookingIndex extends Component
         $timeslotStats = array_map(fn (array $slot): array => $slot + [
             'can_close' => $isToday && $this->slotHasNotStarted($slot['time']),
             'at_capacity' => $checkCapacity && isset($scheduled[$slot['time']])
-                && ! isset($closed[$slot['time']]) && ! isset($available[$slot['time']]),
+                && !isset($closed[$slot['time']]) && !isset($available[$slot['time']]),
         ], $timeslotStats);
         $selected = $this->modal === 'tables' && $this->selectedBookingId ? Booking::find($this->selectedBookingId) : null;
         $tables = $selected
@@ -201,7 +201,7 @@ class BookingIndex extends Component
 
     private function slotHasNotStarted(string $time): bool
     {
-        return Carbon::parse($this->date.' '.$time)->gte(now());
+        return Carbon::parse($this->date . ' ' . $time)->gte(now());
     }
 
     private function defaultMeal(TenantSettingsService $settings): string
@@ -235,7 +235,7 @@ class BookingIndex extends Component
 
         foreach (array_keys(TenantSettingsService::MEALS) as $meal) {
             $range = $day[$meal] ?? [];
-            if (! ($range['open'] ?? false)) {
+            if (!($range['open'] ?? false)) {
                 continue;
             }
 

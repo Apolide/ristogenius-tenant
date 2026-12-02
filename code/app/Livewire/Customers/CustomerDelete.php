@@ -9,7 +9,9 @@ use Livewire\Component;
 class CustomerDelete extends Component
 {
     public ?string $customerId = null;
+
     public ?string $customerName = null;
+
     public bool $isVisible = false;
 
     public function render()
@@ -23,7 +25,7 @@ class CustomerDelete extends Component
         $customer = $customerService->getCustomerById($id);
 
         $this->customerId = $customer->id;
-        $this->customerName = $customer->display_name ?: trim($customer->firstname.' '.$customer->lastname) ?: $customer->phone;
+        $this->customerName = $customer->display_name ?: trim($customer->firstname . ' ' . $customer->lastname) ?: $customer->phone;
         $this->isVisible = true;
         $this->dispatch('hide-listing');
     }

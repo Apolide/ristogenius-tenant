@@ -50,6 +50,6 @@ class Show extends Component
         $order = Order::with(['courses.items.modifiers', 'courses.items.ticket', 'payments', 'events.user', 'pendingProposal', 'proposals.creator'])->findOrFail($this->orderId);
         $this->displayedTotal = $order->totalCents();
 
-        return view('livewire.customer-orders.show', compact('order'))->title(__('customer_orders.messages.order').$order->reference);
+        return view('livewire.customer-orders.show', compact('order'))->title(__('customer_orders.messages.order') . $order->reference);
     }
 }

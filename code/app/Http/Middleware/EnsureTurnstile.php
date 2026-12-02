@@ -14,8 +14,8 @@ class EnsureTurnstile
         $turnstile = app(TurnstileService::class);
         $action = $turnstile->actionForRoute($request->route()?->getName());
         if ($action && $request->isMethod('post')
-            && ($request->routeIs('password.update') || ! $request->user())
-            && ! $request->is('manage', 'manage/*', 'livewire/*')) {
+            && ($request->routeIs('password.update') || !$request->user())
+            && !$request->is('manage', 'manage/*', 'livewire/*')) {
             $turnstile->verify($request->input('cf-turnstile-response'), $request->ip(), $action);
         }
 

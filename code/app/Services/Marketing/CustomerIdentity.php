@@ -19,25 +19,25 @@ class CustomerIdentity
         }
         $byEmail = $email ? Customer::where('email', $email)->lockForUpdate()->first() : null;
         $byPhone = $phone ? Customer::where('phone', $phone)->lockForUpdate()->first() : null;
-        if ($byEmail && $byPhone && ! $byEmail->is($byPhone) || ! $byEmail && $byPhone && $email) {
+        if ($byEmail && $byPhone && !$byEmail->is($byPhone) || !$byEmail && $byPhone && $email) {
             throw ValidationException::withMessages(['identity' => __('marketing.identity_conflict')]);
         }
         $customer = $byEmail ?? $byPhone;
         $name = trim($data['name'] ?? '');
         $surname = trim($data['lastname'] ?? '');
-        if (! $surname) {
+        if (!$surname) {
             [$name,$surname] = array_pad(preg_split('/\s+/', $name, 2), 2, '');
         }
-        if ($customer && ! array_key_exists('lastname', $data) && $surname === '') {
+        if ($customer && !array_key_exists('lastname', $data) && $surname === '') {
             $surname = $customer->lastname ?? '';
         }
-        $values = ['firstname' => $name, 'lastname' => $surname, 'display_name' => trim($name.' '.$surname), 'lang' => $language];
+        $values = ['firstname' => $name, 'lastname' => $surname, 'display_name' => trim($name . ' ' . $surname), 'lang' => $language];
         foreach (['birthdate', 'province_id', 'comuni_id'] as $field) {
-            if (! empty($data[$field])) {
+            if (!empty($data[$field])) {
                 $values[$field] = $data[$field];
             }
         }
-        if (! $customer) {
+        if (!$customer) {
             $customer = Customer::create($values + ['email' => $email ?: null, 'phone' => $phone ?: null, 'registration_source' => $source]);
         } else {
             $customer->update($values + ['email' => $customer->email ?: ($email ?: null), 'phone' => $customer->phone ?: ($phone ?: null)]);
@@ -49,7 +49,7 @@ class CustomerIdentity
             $consent = (bool) $data['marketing_consent'];
             $customer->update(['consent_marketing' => $consent, 'datetime_consent_marketing' => now(), 'ip_consent_marketing' => request()->ip()]);
             DB::table('marketing_consent_events')->insert(['customer_id' => $customer->id, 'consent' => $consent, 'source' => $source, 'policy_version' => '1', 'recorded_at' => now()]);
-            if (! $consent) {
+            if (!$consent) {
                 MarketingPreference::where('customer_id', $customer->id)->update(['unsubscribed_at' => now()]);
             }
             // Explicit re-subscription requires this new affirmative form submission.

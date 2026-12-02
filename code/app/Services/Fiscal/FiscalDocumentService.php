@@ -48,11 +48,11 @@ class FiscalDocumentService
         app(FiscalWorkstationService::class)->assertSelection($storeId, $register);
         Validator::make(compact('storeId', 'register', 'manualMethod', 'voucherCount'), ['storeId' => 'required|uuid', 'register' => 'required|string|max:100', 'manualMethod' => 'in:,cash,card', 'voucherCount' => 'integer|min:0|max:10000'])->validate();
         $store = $this->store($storeId);
-        $operation = $this->runner->run('store:'.$store->id, 'issue', function (FiscalOperation $operation) use ($orderId, $store, $register, $manualMethod, $voucherCount) {
+        $operation = $this->runner->run('store:' . $store->id, 'issue', function (FiscalOperation $operation) use ($orderId, $store, $register, $manualMethod, $voucherCount) {
             $order = Order::lockForUpdate()->findOrFail($orderId);
             app(FiscalCoverageService::class)->assertWholeAvailable($orderId);
             $document = FiscalDocument::where('sale_order_id', $orderId)->lockForUpdate()->first();
-            $this->setup->check(! $document || in_array($document->status, ['draft', 'rejected'], true), __('fiscal.messages.document_sent_or_pending_verification'));
+            $this->setup->check(!$document || in_array($document->status, ['draft', 'rejected'], true), __('fiscal.messages.document_sent_or_pending_verification'));
             $context = $this->context($store, $register);
             $localId = $document?->id ?? (string) Str::uuid();
             $snapshot = $this->builder->build($order, $this->setup->profile(), $context + ['local_id' => $localId], $manualMethod, $voucherCount);
@@ -62,7 +62,7 @@ class FiscalDocumentService
             }
             $attributes = ['order_id' => $orderId, 'sale_order_id' => $orderId, 'fiscal_store_id' => $store->id, 'user_id' => auth()->id(),
                 'provider' => 'openapi', 'environment' => 'sandbox', 'fiscal_id' => $context['fiscal_id'], 'type' => 'sale', 'status' => 'submitting',
-                'total_cents' => $order->totalCents(), 'snapshot' => $snapshot, 'coverage_key' => 'order:'.$orderId, 'document_kind' => 'receipt'];
+                'total_cents' => $order->totalCents(), 'snapshot' => $snapshot, 'coverage_key' => 'order:' . $orderId, 'document_kind' => 'receipt'];
             if ($document) {
                 $document->update($attributes);
             } else {
@@ -80,13 +80,13 @@ class FiscalDocumentService
     {
         $this->authorize();
         $store = $this->store($storeId);
-        $operation = $this->runner->run('store:'.$store->id, 'issue', function (FiscalOperation $operation) use ($batchId, $store, $register) {
+        $operation = $this->runner->run('store:' . $store->id, 'issue', function (FiscalOperation $operation) use ($batchId, $store, $register) {
             $reference = \App\Models\CashPaymentBatch::findOrFail($batchId);
             $order = Order::lockForUpdate()->findOrFail($reference->order_id);
             $batch = \App\Models\CashPaymentBatch::lockForUpdate()->findOrFail($batchId);
             app(FiscalCoverageService::class)->assertBatchAvailable($batch);
-            $document = FiscalDocument::where('coverage_key', 'batch:'.$batch->id)->lockForUpdate()->first();
-            $this->setup->check(! $document || $document->document_kind === 'receipt' && in_array($document->status, ['draft', 'rejected']), __('fiscal.messages.payment_document_exists_or_needs_verification'));
+            $document = FiscalDocument::where('coverage_key', 'batch:' . $batch->id)->lockForUpdate()->first();
+            $this->setup->check(!$document || $document->document_kind === 'receipt' && in_array($document->status, ['draft', 'rejected']), __('fiscal.messages.payment_document_exists_or_needs_verification'));
             app(FiscalBatchAllocationService::class)->ensure($order);
             $context = $this->context($store, $register);
             if (app(FiscalWorkstationService::class)->defaults()['can_switch']) {
@@ -96,7 +96,7 @@ class FiscalDocumentService
             $snapshot = app(FiscalBatchAllocationService::class)->receipt($batch->fresh(), $this->setup->profile(), $context + ['local_id' => $localId]);
             $attributes = ['order_id' => $order->id, 'cash_payment_batch_id' => $batch->id, 'fiscal_store_id' => $store->id, 'user_id' => auth()->id(),
                 'provider' => 'openapi', 'environment' => 'sandbox', 'fiscal_id' => $context['fiscal_id'], 'type' => 'sale', 'status' => 'submitting',
-                'document_kind' => 'receipt', 'coverage_key' => 'batch:'.$batch->id, 'total_cents' => $batch->amount_cents, 'snapshot' => $snapshot];
+                'document_kind' => 'receipt', 'coverage_key' => 'batch:' . $batch->id, 'total_cents' => $batch->amount_cents, 'snapshot' => $snapshot];
             if ($document) {
                 $document->update($attributes);
             } else {
@@ -167,7 +167,7 @@ class FiscalDocumentService
         $this->setup->check(filled($result['id'] ?? null) && ($result['fiscal_id'] ?? null) === $document->fiscal_id
             && ($result['store_id'] ?? null) === $store->remote_id && ($result['cr_id'] ?? null) === $document->snapshot['register_id']
             && ($result['type'] ?? null) === $document->type, __('fiscal.messages.the_response_does_not_belong_to_the_expected_document'));
-        $this->setup->check(! FiscalDocument::where('remote_id', $result['id'])->where('id', '!=', $document->id)->exists(), __('fiscal.messages.remote_document_already_linked_to_another_operation'));
+        $this->setup->check(!FiscalDocument::where('remote_id', $result['id'])->where('id', '!=', $document->id)->exists(), __('fiscal.messages.remote_document_already_linked_to_another_operation'));
         if ($document->parent_id) {
             $parent = FiscalDocument::findOrFail($document->parent_id);
             $this->setup->check(($result['parent_receipt_id'] ?? null) === $parent->remote_id, __('fiscal.messages.fiscal_document_linked_to_another_sale'));
@@ -212,10 +212,10 @@ class FiscalDocumentService
         $this->setup->check((bool) ($parent->remote_data[$type === 'return' ? 'is_returnable' : 'is_voidable'] ?? false), __('fiscal.messages.provider_does_not_allow_this_operation_on_the_document'));
         $returnable = $type === 'return' ? collect($this->returnable($id))->keyBy('id') : collect();
         $store = $this->store($parent->fiscal_store_id);
-        $operation = $this->runner->run('store:'.$store->id, $type, function (FiscalOperation $operation) use ($parent, $store, $type, $items, $returnable) {
+        $operation = $this->runner->run('store:' . $store->id, $type, function (FiscalOperation $operation) use ($parent, $store, $type, $items, $returnable) {
             $current = FiscalDocument::lockForUpdate()->findOrFail($parent->id);
             $this->setup->check($current->status === 'issued', __('fiscal.messages.the_document_status_changed'));
-            $this->setup->check(! FiscalDocument::where('parent_id', $parent->id)->whereNotIn('status', ['issued', 'rejected'])->exists(), __('fiscal.messages.an_adjustment_still_needs_verification'));
+            $this->setup->check(!FiscalDocument::where('parent_id', $parent->id)->whereNotIn('status', ['issued', 'rejected'])->exists(), __('fiscal.messages.an_adjustment_still_needs_verification'));
             $context = $this->context($store, $current->snapshot['register_id']);
             $total = 0;
             $requested = [];
@@ -250,11 +250,11 @@ class FiscalDocumentService
         $this->authorize();
         $store = $this->store($storeId);
         app(FiscalWorkstationService::class)->assertSelection($store->id);
-        $this->runner->run('store:'.$store->id, 'close', function () use ($store) {
+        $this->runner->run('store:' . $store->id, 'close', function () use ($store) {
             $current = $store->fresh();
             $this->setup->check($current->active && $current->status === 'ONLINE', __('fiscal.messages.location_not_operational'));
             $this->setup->check($current->operational_status !== 'CLOSED', __('fiscal.messages.fiscal_session_already_closed'));
-            $this->setup->check(! FiscalDocument::where('fiscal_store_id', $store->id)->where('document_kind', 'receipt')->whereIn('status', ['submitting', 'unknown', 'pending'])->exists(), __('fiscal.messages.check_pending_documents_before_fiscal_closing'));
+            $this->setup->check(!FiscalDocument::where('fiscal_store_id', $store->id)->where('document_kind', 'receipt')->whereIn('status', ['submitting', 'unknown', 'pending'])->exists(), __('fiscal.messages.check_pending_documents_before_fiscal_closing'));
 
             return ['id' => $store->remote_id];
         }, function ($result) use ($store) {

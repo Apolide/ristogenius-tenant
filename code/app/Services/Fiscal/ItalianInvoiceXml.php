@@ -16,7 +16,7 @@ class ItalianInvoiceXml
             'city' => 'required|string|max:60', 'province' => ['required', 'regex:/^[A-Z]{2}$/'],
             'sdi' => ['required', 'regex:/^[A-Z0-9]{7}$/'], 'pec' => 'nullable|email|max:256',
         ])->validate();
-        if (! filled($result['vat_id'] ?? null) && ! filled($result['tax_code'] ?? null)) {
+        if (!filled($result['vat_id'] ?? null) && !filled($result['tax_code'] ?? null)) {
             throw ValidationException::withMessages(['fiscal' => __('fiscal.messages.invoice_recipient_tax_id_required')]);
         }
         if (filled($result['pec'] ?? null) && $result['sdi'] !== '0000000') {
@@ -29,7 +29,7 @@ class ItalianInvoiceXml
     public function build(FiscalProfile $profile, array $snapshot, array $buyer, string $number, string $date, ?array $creditOf = null): string
     {
         $buyer = $this->recipient($buyer);
-        if (! preg_match('/^RF(0[1-9]|1[0-9])$/', $profile->tax_regime ?? '')) {
+        if (!preg_match('/^RF(0[1-9]|1[0-9])$/', $profile->tax_regime ?? '')) {
             throw ValidationException::withMessages(['fiscal' => __('fiscal.messages.invoice_tax_regime_required')]);
         }
         $doc = new \DOMDocument('1.0', 'UTF-8');
@@ -55,7 +55,7 @@ class ItalianInvoiceXml
         $name = $this->node($details, 'Anagrafica');
         $this->node($name, 'Denominazione', $profile->name);
         $this->node($details, 'RegimeFiscale', $profile->tax_regime);
-        $this->address($this->node($seller, 'Sede'), ['address' => $profile->address['street_address'].' '.$profile->address['street_number'], 'zip' => $profile->address['zip_code'], 'city' => $profile->address['city'], 'province' => $profile->address['province']]);
+        $this->address($this->node($seller, 'Sede'), ['address' => $profile->address['street_address'] . ' ' . $profile->address['street_number'], 'zip' => $profile->address['zip_code'], 'city' => $profile->address['city'], 'province' => $profile->address['province']]);
         $customer = $this->node($header, 'CessionarioCommittente');
         $details = $this->node($customer, 'DatiAnagrafici');
         if (filled($buyer['vat_id'] ?? null)) {
@@ -77,7 +77,7 @@ class ItalianInvoiceXml
         $this->node($document, 'Data', $date);
         $this->node($document, 'Numero', $number);
         $this->node($document, 'ImportoTotaleDocumento', FiscalMoney::decimal($snapshot['total_cents']));
-        $this->node($document, 'Causale', 'RistoPilot incasso '.$snapshot['batch_id']);
+        $this->node($document, 'Causale', 'RistoPilot incasso ' . $snapshot['batch_id']);
         if ($creditOf) {
             $linked = $this->node($general, 'DatiFattureCollegate');
             $this->node($linked, 'IdDocumento', $creditOf['number']);
@@ -88,7 +88,7 @@ class ItalianInvoiceXml
         // Each group is a real monetary part of this payer's frozen scope. One
         // net line per VAT group avoids multiplying rounded net unit prices.
         foreach ($snapshot['groups'] as $rate => $gross) {
-            if (! $gross) {
+            if (!$gross) {
                 continue;
             }
             if ((int) $rate === 0) {

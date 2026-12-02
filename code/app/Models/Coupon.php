@@ -39,6 +39,6 @@ class Coupon extends Model
 
     public function claimable(): bool
     {
-        return $this->is_active && (! $this->claim_until || $this->claim_until->isFuture()) && (! $this->valid_until || $this->valid_until->copy()->endOfDay()->isFuture()) && ($this->max_assignments === null || $this->assigned_count < $this->max_assignments) && ($this->max_total_uses === null || $this->uses_count < $this->max_total_uses);
+        return $this->is_active && (!$this->claim_until || $this->claim_until->isFuture()) && (!$this->valid_until || $this->valid_until->copy()->endOfDay()->isFuture()) && ($this->max_assignments === null || $this->assigned_count < $this->max_assignments) && ($this->max_total_uses === null || $this->uses_count < $this->max_total_uses);
     }
 }

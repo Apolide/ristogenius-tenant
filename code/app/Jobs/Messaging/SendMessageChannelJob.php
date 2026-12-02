@@ -37,7 +37,7 @@ class SendMessageChannelJob implements ShouldQueue
             return;
         }
 
-        if (! $outbox || $outbox->aggregate_type !== 'booking') {
+        if (!$outbox || $outbox->aggregate_type !== 'booking') {
             return;
         }
 

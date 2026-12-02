@@ -63,7 +63,7 @@ class Editor extends Component
     {
         app(OrderService::class)->removeCourse($this->orderId, $id);
         $order = Order::findOrFail($this->orderId);
-        if (! $order->courses()->whereKey($this->courseId)->exists()) {
+        if (!$order->courses()->whereKey($this->courseId)->exists()) {
             $this->courseId = (string) $order->courses()->whereNull('sent_at')->whereNull('submission_key')->reorder('number', 'desc')->value('id');
         }
     }
@@ -128,7 +128,8 @@ class Editor extends Component
     public function render()
     {
         $order = Order::with(['courses.items.modifiers', 'courses.items.ticket', 'courses.tickets'])->findOrFail($this->orderId);
+
         return view('livewire.orders.editor', $this->catalogData() + ['order' => $order])
-            ->title(__('orders.order').$order->table_name);
+            ->title(__('orders.order') . $order->table_name);
     }
 }

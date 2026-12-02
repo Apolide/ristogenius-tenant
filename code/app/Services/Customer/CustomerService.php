@@ -32,12 +32,12 @@ class CustomerService
             })
             ->when($this->filled($filters, 'provinceSelected'), fn (Builder $query) => $query->where('province_id', $filters['provinceSelected']))
             ->when($this->filled($filters, 'comuneSelected'), fn (Builder $query) => $query->where('comuni_id', $filters['comuneSelected']))
-            ->when(! empty($filters['onlyEmail']), fn (Builder $query) => $query->whereNotNull('email')->where('email', '<>', ''))
-            ->when(! empty($filters['onlyWhatsapp']), fn (Builder $query) => $query->whereNotNull('phone')->where('phone', '<>', ''))
-            ->when(! empty($filters['onlyTelegram']), fn (Builder $query) => $query->whereNotNull('telegramid')->where('telegramid', '<>', ''))
-            ->when(! empty($filters['onlyConsentMarketing']), fn (Builder $query) => $query->where('consent_marketing', true))
-            ->when(! empty($filters['onlyBlacklisted']) && Schema::hasColumn('customers', 'blacklisted'), fn (Builder $query) => $query->where('blacklisted', true))
-            ->when(! empty($filters['onlyFidelity']), fn (Builder $query) => $query->whereHas('fidelityCard'))
+            ->when(!empty($filters['onlyEmail']), fn (Builder $query) => $query->whereNotNull('email')->where('email', '<>', ''))
+            ->when(!empty($filters['onlyWhatsapp']), fn (Builder $query) => $query->whereNotNull('phone')->where('phone', '<>', ''))
+            ->when(!empty($filters['onlyTelegram']), fn (Builder $query) => $query->whereNotNull('telegramid')->where('telegramid', '<>', ''))
+            ->when(!empty($filters['onlyConsentMarketing']), fn (Builder $query) => $query->where('consent_marketing', true))
+            ->when(!empty($filters['onlyBlacklisted']) && Schema::hasColumn('customers', 'blacklisted'), fn (Builder $query) => $query->where('blacklisted', true))
+            ->when(!empty($filters['onlyFidelity']), fn (Builder $query) => $query->whereHas('fidelityCard'))
             ->when($this->filled($filters, 'bookingStatus'), fn (Builder $query) => $query->whereHas('bookings', fn (Builder $query) => $query->where('status', $filters['bookingStatus'])))
             ->when($this->filled($filters, 'noShowCount'), fn (Builder $query) => $this->applyNoShowCount($query, (int) $filters['noShowCount']))
             ->when($this->filled($filters, 'lastVisitStart'), fn (Builder $query) => $query->whereDate('last_action_at', '>=', $filters['lastVisitStart']))
@@ -76,7 +76,7 @@ class CustomerService
     {
         $firstname = trim((string) ($data['firstname'] ?? ''));
         $lastname = trim((string) ($data['lastname'] ?? ''));
-        $displayName = trim($firstname.' '.$lastname);
+        $displayName = trim($firstname . ' ' . $lastname);
 
         $data['firstname'] = $firstname ?: null;
         $data['lastname'] = $lastname ?: null;

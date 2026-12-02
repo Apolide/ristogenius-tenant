@@ -32,7 +32,7 @@ class RoomDelete extends Component
 
     public function delete(RoomService $roomService): void
     {
-        if (! $this->roomId) {
+        if (!$this->roomId) {
             return;
         }
 

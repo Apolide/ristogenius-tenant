@@ -8,7 +8,7 @@ final class FiscalErrorDetails
     public static function extract(?array $body, string $token): array
     {
         $code = $body['error'] ?? $body['code'] ?? null;
-        $code = (is_string($code) || is_int($code)) && preg_match('/^[a-zA-Z0-9_.:-]{1,80}$/', (string) $code) && ($token === '' || ! str_contains((string) $code, $token)) ? (string) $code : null;
+        $code = (is_string($code) || is_int($code)) && preg_match('/^[a-zA-Z0-9_.:-]{1,80}$/', (string) $code) && ($token === '' || !str_contains((string) $code, $token)) ? (string) $code : null;
         $parts = [];
         $message = $body['message'] ?? null;
         if (is_string($message) && trim($message) !== '') {
@@ -40,9 +40,9 @@ final class FiscalErrorDetails
             if (preg_match('/(?:^|[._-])(?:authorization|token|api[_ -]?key|password|secret|pin)(?:$|[._-])/i', (string) $key)) {
                 continue;
             }
-            $path = is_int($key) ? $prefix : ltrim($prefix.'.'.$key, '.');
+            $path = is_int($key) ? $prefix : ltrim($prefix . '.' . $key, '.');
             if (is_string($value) && $value !== '') {
-                $parts[] = ($path ? $path.': ' : '').$value;
+                $parts[] = ($path ? $path . ': ' : '') . $value;
             } elseif (is_array($value)) {
                 self::collect($value, $path, $parts, $depth + 1);
             }

@@ -31,7 +31,7 @@ class CouponClaimFlow
         }
         // A phone supplied by a visitor is a lookup hint, never proof of identity.
         // Phone-only matches must receive the token at the existing, undisclosed email.
-        if (! Customer::where('email', $email)->exists() && $phone !== '') {
+        if (!Customer::where('email', $email)->exists() && $phone !== '') {
             $matches = Customer::where('phone', $phone)->limit(2)->get();
             if ($matches->count() === 1 && filter_var($matches->first()->email, FILTER_VALIDATE_EMAIL)) {
                 $email = strtolower(trim($matches->first()->email));
@@ -60,7 +60,7 @@ class CouponClaimFlow
             ]);
             $previous = $claim->coupon->assignments()->where('customer_id', $customer->id)->first();
             foreach ($claim->coupon->fields as $field) {
-                if (! in_array($field['key'], array_column(CouponService::fields(), 'key'), true)
+                if (!in_array($field['key'], array_column(CouponService::fields(), 'key'), true)
                     && isset($previous?->profile[$field['key']])) {
                     $values[$field['key']] = $previous->profile[$field['key']];
                 }
@@ -84,10 +84,10 @@ class CouponClaimFlow
     {
         $rules = [];
         foreach ($coupon->fields as $field) {
-            if (! $field['visible']) {
+            if (!$field['visible']) {
                 continue;
             }
-            $rules['answers.'.$field['key']] = array_merge([$field['required'] ? 'required' : 'nullable'], match ($field['type']) {
+            $rules['answers.' . $field['key']] = array_merge([$field['required'] ? 'required' : 'nullable'], match ($field['type']) {
                 'email' => ['email', 'max:254'],
                 'tel' => ['string', 'max:25', new \App\Rules\ValidPhoneNumber],
                 'date' => ['date', 'before_or_equal:today'],

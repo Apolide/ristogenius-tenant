@@ -30,9 +30,9 @@ class BookingServiceCustomerSearchTest extends TestCase
     {
         foreach (range(1, 20) as $number) {
             Customer::create([
-                'firstname' => 'Test', 'lastname' => 'Customer '.$number,
-                'display_name' => 'Test Customer '.$number, 'email' => "customer{$number}@example.test",
-                'phone' => '+390000'.str_pad((string) $number, 4, '0', STR_PAD_LEFT),
+                'firstname' => 'Test', 'lastname' => 'Customer ' . $number,
+                'display_name' => 'Test Customer ' . $number, 'email' => "customer{$number}@example.test",
+                'phone' => '+390000' . str_pad((string) $number, 4, '0', STR_PAD_LEFT),
                 'lang' => 'it', 'registration_source' => 'backoffice',
             ]);
         }

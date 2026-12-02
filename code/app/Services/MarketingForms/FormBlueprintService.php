@@ -37,7 +37,7 @@ class FormBlueprintService
     public function updateField(MarketingForm $form, int $id, array $values): void
     {
         $field = $form->fields()->findOrFail($id);
-        if ($field->locked && (! ($values['visible'] ?? false) || ! ($values['required'] ?? false))) {
+        if ($field->locked && (!($values['visible'] ?? false) || !($values['required'] ?? false))) {
             throw new \DomainException('A mandatory standard field cannot be hidden or made optional.');
         }
         $field->update($values);

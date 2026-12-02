@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Lead;
 use App\Models\Conversation;
+use App\Models\Lead;
 use App\Models\Message;
+use Illuminate\Http\Request;
 
 class LeadsController extends Controller
 {
@@ -103,12 +103,12 @@ class LeadsController extends Controller
             $activeLead = Lead::query()
                 ->with(['contact', 'conversation'])
                 ->find($leadId);
-        
+
             if ($activeLead && $activeLead->conversation) {
                 $activeConversation = $conversationId
                     ? ($activeLead->conversation->id == $conversationId ? $activeLead->conversation : null)
                     : $activeLead->conversation;
-        
+
                 if ($activeConversation) {
                     $messages = Message::query()
                         ->where('conversation_id', $activeConversation->id)

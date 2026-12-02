@@ -15,7 +15,7 @@ class PublicContactReceived extends Mailable
 
     public function build(): self
     {
-        return $this->subject('Ristora.app · New contact request · '.$this->submission->subject)
+        return $this->subject('Ristora.app · New contact request · ' . $this->submission->subject)
             ->replyTo($this->submission->email, $this->submission->name)
             ->view('emails.public-contact-received');
     }

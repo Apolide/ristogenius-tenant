@@ -53,7 +53,7 @@ class MessageChannelCasesIndex extends Component
 
     public function resetCase(string $key): void
     {
-        if (! isset(TenantSettingsService::MESSAGE_CHANNEL_CASES[$key])) {
+        if (!isset(TenantSettingsService::MESSAGE_CHANNEL_CASES[$key])) {
             return;
         }
 

@@ -222,7 +222,7 @@ class TenantSettingMessageTemplatesService
 
     public function updateMessageTemplate(string $key, array $template): void
     {
-        if (! isset(self::MESSAGE_TEMPLATE_DEFAULTS[$key])) {
+        if (!isset(self::MESSAGE_TEMPLATE_DEFAULTS[$key])) {
             return;
         }
 
@@ -237,7 +237,7 @@ class TenantSettingMessageTemplatesService
 
     public function resetMessageTemplate(string $key): void
     {
-        if (! isset(self::MESSAGE_TEMPLATE_DEFAULTS[$key])) {
+        if (!isset(self::MESSAGE_TEMPLATE_DEFAULTS[$key])) {
             return;
         }
 
@@ -271,7 +271,7 @@ class TenantSettingMessageTemplatesService
         $profile = $this->profile();
         $settings = $profile->settings ?? [];
 
-        if (! isset($settings['messages']['templates'][$key])) {
+        if (!isset($settings['messages']['templates'][$key])) {
             return;
         }
 

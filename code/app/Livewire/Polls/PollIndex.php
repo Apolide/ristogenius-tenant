@@ -26,7 +26,7 @@ class PollIndex extends Component
     public function render()
     {
         return view('livewire.polls.index', [
-            'polls' => Poll::where('label', 'like', '%'.trim($this->search).'%')
+            'polls' => Poll::where('label', 'like', '%' . trim($this->search) . '%')
                 ->withCount(['invitations as responses_count' => fn ($query) => $query->whereNotNull('submitted_at')])
                 ->orderBy('label')->orderBy('id')->paginate(20),
         ])->title(__('polls.title'));

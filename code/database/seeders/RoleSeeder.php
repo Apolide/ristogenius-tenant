@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Services\Personnel\PersonnelService;
+use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 
 class RoleSeeder extends Seeder
@@ -20,7 +20,7 @@ class RoleSeeder extends Seeder
         foreach (PersonnelService::ROLES as $role) {
             Role::findOrCreate($role, 'web');
         }
-    
+
         //$roleSupplier = Role::create(['name' => 'supplier']);
 
         // $permissionManage = Permission::create(['name' => 'manage']);
@@ -29,6 +29,6 @@ class RoleSeeder extends Seeder
         // $roleBackoffice = Role::create(['name' => 'Backoffice']);
         // $permissionManage = Permission::create(['name' => 'manage bookings']);
         // $roleBackoffice->givePermissionTo($permissionManage);
-        
+
     }
 }

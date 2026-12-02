@@ -25,7 +25,7 @@ abstract class TestCase extends BaseTestCase
         $connection = (string) config('database.default');
         $database = (string) config("database.connections.{$connection}.database");
 
-        if (! app()->environment('testing') || $database !== self::TEST_DATABASE) {
+        if (!app()->environment('testing') || $database !== self::TEST_DATABASE) {
             throw new RuntimeException(sprintf(
                 'Unsafe test database configuration: environment [%s], connection [%s], database [%s]. Expected testing/%s. Tests were stopped before migrations.',
                 app()->environment(),

@@ -167,7 +167,7 @@ class FiscalModuleTest extends TestCase
         $order = $this->order();
         $this->rejected(fn () => $this->issue($order));
         $this->assertDatabaseHas('fiscal_documents', ['status' => 'unknown']);
-        $this->assertDatabaseHas('fiscal_operations', ['status' => 'unknown', 'active_key' => 'store:'.$this->store->id]);
+        $this->assertDatabaseHas('fiscal_operations', ['status' => 'unknown', 'active_key' => 'store:' . $this->store->id]);
         $this->assertDatabaseHas('fiscal_api_calls', ['outcome' => 'unknown']);
         $this->rejected(fn () => $this->issue($order));
         $this->assertDatabaseCount('fiscal_api_calls', 1);
@@ -669,7 +669,7 @@ class FiscalModuleTest extends TestCase
     {
         $cashier = FiscalCashier::first();
         $cashier->update(['remote_id' => null, 'status' => 'pending']);
-        $resource = 'cashier:'.$this->profile->id.':'.$this->admin->id;
+        $resource = 'cashier:' . $this->profile->id . ':' . $this->admin->id;
         $operation = FiscalOperation::create(['action' => 'create_cashier', 'status' => 'unknown', 'resource_key' => $resource, 'active_key' => $resource,
             'request' => ['fiscal_id' => $this->profile->fiscal_id, 'email' => $cashier->email, 'name' => $cashier->name]]);
         $this->assertSame(0, app(FiscalSetupService::class)->resolveCashierEmailConflicts());
@@ -714,7 +714,7 @@ class FiscalModuleTest extends TestCase
     {
         $cashier = FiscalCashier::first();
         $cashier->update(['remote_id' => null, 'status' => 'pending']);
-        $resource = 'cashier:'.$this->profile->id.':'.$this->admin->id;
+        $resource = 'cashier:' . $this->profile->id . ':' . $this->admin->id;
         $operation = FiscalOperation::create(['action' => 'create_cashier', 'status' => 'in_flight', 'resource_key' => $resource, 'active_key' => $resource,
             'request' => ['fiscal_id' => $this->profile->fiscal_id, 'email' => $cashier->email, 'name' => $cashier->name]]);
         Http::fake(['*' => Http::response(['success' => true, 'data' => [['id' => 'cashier1', 'fiscal_id' => $this->profile->fiscal_id,

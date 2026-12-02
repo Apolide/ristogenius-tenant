@@ -85,8 +85,8 @@ class CustomerServiceTest extends TestCase
         return Customer::create([
             'firstname' => $name,
             'lastname' => 'Cliente',
-            'display_name' => $name.' Cliente',
-            'email' => strtolower($name).'@example.test',
+            'display_name' => $name . ' Cliente',
+            'email' => strtolower($name) . '@example.test',
             'phone' => $phone,
             'region_id' => $regionId,
             'province_id' => $provinceId,

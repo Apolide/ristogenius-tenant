@@ -22,7 +22,7 @@ class MessageOutboxPublisher
         for ($i = 0; $i < $limit; $i++) {
             $outbox = $this->claimNext();
 
-            if (! $outbox) {
+            if (!$outbox) {
                 break;
             }
 
@@ -60,7 +60,7 @@ class MessageOutboxPublisher
                 ->lockForUpdate()
                 ->first();
 
-            if (! $outbox) {
+            if (!$outbox) {
                 return null;
             }
 

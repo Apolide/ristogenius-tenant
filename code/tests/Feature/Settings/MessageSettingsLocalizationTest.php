@@ -49,16 +49,16 @@ class MessageSettingsLocalizationTest extends TestCase
     {
         return [
             'Italian message settings translations' => ['it',
-                ['Messaggi automatici','Cerca messaggio','Azioni','Messaggio','Prenotazione accettata'],
-                ['MODIFICA MESSAGGIO: Prenotazione accettata','Lingue','Oggetto Italiano','Note aggiuntive Italiano','Testo SMS Italiano (max 160 caratteri)','Salva','Annulla'],
+                ['Messaggi automatici', 'Cerca messaggio', 'Azioni', 'Messaggio', 'Prenotazione accettata'],
+                ['MODIFICA MESSAGGIO: Prenotazione accettata', 'Lingue', 'Oggetto Italiano', 'Note aggiuntive Italiano', 'Testo SMS Italiano (max 160 caratteri)', 'Salva', 'Annulla'],
             ],
             'English message settings translations' => ['en',
-                ['Automatic messages','Search messages','Actions','Message','Booking accepted'],
-                ['EDIT MESSAGE: Booking accepted','Languages','Subject Italiano','Additional notes Italiano','SMS text Italiano (max 160 characters)','Save','Cancel'],
+                ['Automatic messages', 'Search messages', 'Actions', 'Message', 'Booking accepted'],
+                ['EDIT MESSAGE: Booking accepted', 'Languages', 'Subject Italiano', 'Additional notes Italiano', 'SMS text Italiano (max 160 characters)', 'Save', 'Cancel'],
             ],
             'German message settings translations' => ['de',
-                ['Automatische Nachrichten','Nachrichten suchen','Aktionen','Nachricht','Reservierung angenommen'],
-                ['NACHRICHT BEARBEITEN: Reservierung angenommen','Sprachen','Betreff Italiano','Zusätzliche Hinweise Italiano','SMS-Text Italiano (max. 160 Zeichen)','Speichern','Abbrechen'],
+                ['Automatische Nachrichten', 'Nachrichten suchen', 'Aktionen', 'Nachricht', 'Reservierung angenommen'],
+                ['NACHRICHT BEARBEITEN: Reservierung angenommen', 'Sprachen', 'Betreff Italiano', 'Zusätzliche Hinweise Italiano', 'SMS-Text Italiano (max. 160 Zeichen)', 'Speichern', 'Abbrechen'],
             ],
         ];
     }

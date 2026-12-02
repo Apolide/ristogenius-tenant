@@ -11,6 +11,6 @@ class OrderTableQrController extends Controller
     {
         abort_unless(auth()->user()?->hasRole('admin'), 403);
 
-        return response(app(TableQrService::class)->svg($table))->header('Content-Type', 'image/svg+xml')->header('Content-Disposition', 'attachment; filename="tavolo-'.$table->id.'.svg"');
+        return response(app(TableQrService::class)->svg($table))->header('Content-Type', 'image/svg+xml')->header('Content-Disposition', 'attachment; filename="tavolo-' . $table->id . '.svg"');
     }
 }

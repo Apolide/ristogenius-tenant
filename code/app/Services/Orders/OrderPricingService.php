@@ -13,7 +13,7 @@ class OrderPricingService
 {
     public function modifiers(DigitalMenuProduct $product, int $base, array $added, array $removed, ?OrderItem $item = null): array
     {
-        $this->check(! array_intersect($added, $removed), __('orders.messages.conflicting_ingredient_modifiers'));
+        $this->check(!array_intersect($added, $removed), __('orders.messages.conflicting_ingredient_modifiers'));
         $price = $base;
         $modifiers = [];
         $snapshots = $item?->modifiers()->get() ?? collect();
@@ -51,10 +51,10 @@ class OrderPricingService
         ])->validate();
         $category = DigitalMenuCategory::with('menu')->findOrFail($line['category_id']);
         $menu = $category->menu;
-        $this->check($category->is_enabled && $menu->is_visible && (! $public || ($menu->is_published && in_array($language, $menu->enabled_languages, true))), __('orders.messages.menu_unavailable'));
+        $this->check($category->is_enabled && $menu->is_visible && (!$public || ($menu->is_published && in_array($language, $menu->enabled_languages, true))), __('orders.messages.menu_unavailable'));
         $product = $category->products()->with(['ingredients', 'department'])->where('digital_menu_products.id', $line['product_id'])->firstOrFail();
         $this->check($product->is_active && $product->pivot->is_visible, __('orders.messages.product_unavailable'));
-        $this->check($fulfillment === 'dine_in' || ! $product->disallow_takeaway, __('orders.messages.this_product_is_only_available_at_the_table'));
+        $this->check($fulfillment === 'dine_in' || !$product->disallow_takeaway, __('orders.messages.this_product_is_only_available_at_the_table'));
         $base = OrderService::cents((string) ($product->pivot->menu_price ?? $product->price));
         [$price,$modifiers] = $this->modifiers($product, $base, $line['added'] ?? [], $line['removed'] ?? []);
 
@@ -75,7 +75,7 @@ class OrderPricingService
 
     private function check(bool $condition, string $message): void
     {
-        if (! $condition) {
+        if (!$condition) {
             throw ValidationException::withMessages(['order' => $message]);
         }
     }
