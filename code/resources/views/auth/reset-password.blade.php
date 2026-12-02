@@ -39,6 +39,9 @@
                                     <button class="ti-btn ti-btn-light !mb-0 !rounded-tl-none !rounded-bl-none !rounded-tr-sm !rounded-br-sm rtl:!rounded-tr-none rtl:!rounded-br-none  rtl:!rounded-tl-sm rtl:!rounded-bl-sm" type="button" onclick="createpassword('reset-confirmpassword',this)" id="button-addon22"><i class="ri-eye-off-line align-middle"></i></button>
                                 </div>
                             </div>
+                            <div class="col-span-12">
+                                <x-turnstile action="password_reset" />
+                            </div>
                             <div class="xl:col-span-12 col-span-12 grid mt-2">
                                 <button type="submit" class="ti-btn ti-btn-lg bg-primary !border-0 text-white !font-medium">Salva</button>
                             </div>

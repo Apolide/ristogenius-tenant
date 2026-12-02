@@ -9,6 +9,7 @@ use App\Notifications\Mail\User\EmployeeInvitation;
 use App\Services\Personnel\PersonnelService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
 use Livewire\Livewire;
@@ -52,6 +53,55 @@ class PersonnelManagementTest extends TestCase
         $this->assertTrue($employee->receive_whatsapp_notifications);
         $this->assertTrue($employee->hasRole('operator'));
         Notification::assertSentTo($employee, EmployeeInvitation::class);
+    }
+
+    public function test_activation_link_works_in_an_authenticated_browser_with_turnstile(): void
+    {
+        config([
+            'services.turnstile.enabled' => true,
+            'services.turnstile.site_key' => 'test-site-key',
+            'services.turnstile.secret_key' => 'test-secret',
+            'services.turnstile.hostnames' => ['localhost'],
+        ]);
+        Http::fake([
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response([
+                'success' => true,
+                'action' => 'password_reset',
+                'hostname' => 'localhost',
+            ]),
+        ]);
+
+        $signedInUser = User::factory()->create();
+        $employee = User::factory()->create([
+            'enabled' => false,
+            'invited_at' => now(),
+            'activated_at' => null,
+        ]);
+        $token = Password::broker()->createToken($employee);
+        $url = (new EmployeeInvitation($token))->toMail($employee)->actionUrl;
+
+        $this->actingAs($signedInUser)->get($url)
+            ->assertOk()
+            ->assertSee('name="_token"', false)
+            ->assertSee('data-action="password_reset"', false);
+
+        $payload = [
+            'token' => $token,
+            'email' => $employee->email,
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ];
+
+        $this->from($url)->post(route('password.update'), $payload)
+            ->assertRedirect($url)
+            ->assertSessionHasErrors('turnstile');
+        $this->assertFalse($employee->fresh()->enabled);
+
+        $this->post(route('password.update'), $payload + ['cf-turnstile-response' => 'valid-token'])
+            ->assertRedirect(route('login'))
+            ->assertSessionHasNoErrors();
+        $this->assertTrue($employee->fresh()->enabled);
+        $this->assertAuthenticatedAs($signedInUser);
     }
 
     public function test_setting_the_password_activates_an_invited_employee(): void
@@ -114,7 +164,13 @@ class PersonnelManagementTest extends TestCase
             'password' => 'password',
         ])->assertRedirect(config('fortify.home'));
         $this->assertAuthenticatedAs($employee);
-        $this->get($url)->assertRedirect('/');
+        $this->from($url)->post(route('password.update'), [
+            'token' => $token,
+            'email' => $employee->email,
+            'password' => 'another-password',
+            'password_confirmation' => 'another-password',
+        ])->assertRedirect($url)->assertSessionHasErrors('email');
+        $this->assertTrue(Hash::check('password', $employee->fresh()->password));
     }
 
     public function test_admin_can_edit_personnel_data_role_and_notification_preferences(): void
