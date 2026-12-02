@@ -4,6 +4,7 @@
             'waitlist' => ['la-hourglass-half', 'icon_actions.waitlist'],
             'walk_in' => ['la-walking', 'icon_actions.walk_in'],
             'new' => ['la-plus', 'icon_actions.new'],
+            'rooms' => ['la-chair', 'bookings.room_label'],
             'refresh' => ['la-redo-alt', 'icon_actions.refresh'],
             'previous_day' => ['la-arrow-left', 'icon_actions.previous_day'],
             'next_day' => ['la-arrow-right', 'icon_actions.next_day'],
@@ -28,6 +29,8 @@
             <x-manage-icon-action :action="$iconActions['walk_in']" :href="route('bookings.walk-in')" class="ti-btn-success-full text-white" />
             <x-manage-icon-action :action="$iconActions['new']" :href="route('bookings.create')"
                 :description="__('bookings.new')" class="ti-btn-info-full text-white" />
+            <x-manage-icon-action :action="$iconActions['rooms']" :href="route('bookings.rooms', ['date' => $date, 'meal' => $meal])"
+                class="ti-btn-primary" />
             <x-manage-icon-action :action="$iconActions['refresh']" wire:click="$refresh" class="ti-btn-warning-full text-white" />
             <x-manage-icon-legend id="booking-icon-legend" :actions="$iconActions" />
         </div>
@@ -107,9 +110,8 @@
         </div>
 
         <div class="grid grid-cols-5 gap-2 mb-1 mt-2">
-            <input wire:model.live.debounce.300ms="search" class="form-control md:col-span-1 col-span-5 h-12" placeholder="{{ __('bookings.search') }}">
-            <a href="{{ route('bookings.rooms', ['date' => $date, 'meal' => $meal]) }}" class="ti-btn ti-btn-primary col-span-1 h-12">{{ __('bookings.room_label') }}</a>
-            <button wire:click="toggleShowAllToday" class="ti-btn ti-btn-primary col-span-2 md:col-span-1 h-12">{{ __('bookings.all_day') }}</button>
+            <input wire:model.live.debounce.300ms="search" class="form-control md:col-span-2 col-span-5 h-12" placeholder="{{ __('bookings.search') }}">
+            <button wire:click="toggleShowAllToday" class="ti-btn ti-btn-primary col-span-3 md:col-span-1 h-12">{{ __('bookings.all_day') }}</button>
             <button wire:click="selectMeal('pranzo')" class="ti-btn h-12 {{ $meal === 'pranzo' ? 'ti-btn-primary' : 'ti-btn-light' }}">{{ __('bookings.lunch') }}</button>
             <button wire:click="selectMeal('cena')" class="ti-btn h-12 {{ $meal === 'cena' ? 'ti-btn-primary' : 'ti-btn-light' }}">{{ __('bookings.dinner') }}</button>
         </div>
