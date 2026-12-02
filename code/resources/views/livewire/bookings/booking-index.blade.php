@@ -177,8 +177,9 @@
     </div></div>
     @if($modal === 'tables')
         @include('livewire.bookings.partials.table-picker-modal', ['saveAction' => 'saveTables', 'closeAction' => 'closeModal'])
-    @elseif($modal)<div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"><div class="bg-white dark:bg-bodybg dark:text-defaulttextcolor rounded p-5 w-[500px] max-w-[95vw]">
-        @if($modal === 'note')<h2 class="text-xl font-bold mb-3">{{ __('bookings.booking_notes') }}</h2><p>{{ $bookings->firstWhere('id',$selectedBookingId)?->note }}</p>
-        @else<h2 class="text-xl font-bold mb-3">{{ __('bookings.operation_confirm_label') }}</h2><p class="mb-4">{{ __('bookings.status_confirm') }}</p><button wire:click="changeStatus('{{ ['accept'=>'accepted','deny'=>'denied','no-show'=>'no-show','seat'=>'seated','finalize'=>'finalized'][$modal] }}')" class="ti-btn ti-btn-primary">{{ __('bookings.confirm') }}</button>@endif
+    @elseif($modal)<div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50" wire:click.self="closeModal"><div class="relative bg-white dark:bg-bodybg dark:text-defaulttextcolor rounded p-5 w-[500px] max-w-[95vw]">
+        <x-modal-close-button wire:click="closeModal" class="absolute end-2 top-2" />
+        @if($modal === 'note')<h2 class="text-xl font-bold mb-3 pe-10">{{ __('bookings.booking_notes') }}</h2><p>{{ $bookings->firstWhere('id',$selectedBookingId)?->note }}</p>
+        @else<h2 class="text-xl font-bold mb-3 pe-10">{{ __('bookings.operation_confirm_label') }}</h2><p class="mb-4">{{ __('bookings.status_confirm') }}</p><button wire:click="changeStatus('{{ ['accept'=>'accepted','deny'=>'denied','no-show'=>'no-show','seat'=>'seated','finalize'=>'finalized'][$modal] }}')" class="ti-btn ti-btn-primary">{{ __('bookings.confirm') }}</button>@endif
         <button wire:click="closeModal" class="ti-btn ti-btn-secondary dark:bg-gray-300 dark:text-gray-900 dark:hover:bg-gray-200 dark:hover:text-gray-900 mt-4">{{ __('bookings.close') }}</button></div></div>@endif
 </div></div>

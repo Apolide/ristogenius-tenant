@@ -80,9 +80,12 @@
 @endif
 </div>
 @if($selectedTable && !$cash)
-<div class="o-modal">
+<div class="o-modal" wire:click.self="$set('selectedTable',null)">
 <form wire:submit="openOrder" class="o-dialog">
-<h2 class="text-xl font-semibold">{{ __('orders.room_map.open_order_table') }} {{ $tables->firstWhere('id',$selectedTable)?->name }}</h2>
+<div class="flex items-start justify-between gap-3">
+    <h2 class="text-xl font-semibold">{{ __('orders.room_map.open_order_table') }} {{ $tables->firstWhere('id',$selectedTable)?->name }}</h2>
+    <x-modal-close-button wire:click="$set('selectedTable',null)" />
+</div>
 <p class="o-muted mt-2">{{ __('orders.room_map.room_cover_charge') }} {{ number_format(($rooms->firstWhere('id',$roomId)?->service_charge ?? 0),2,',','.') }} {{ __('orders.room_map.euros_per_person') }}</p>
 @include('orders.errors')
 <label class="o-field">

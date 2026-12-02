@@ -1,7 +1,10 @@
 @if($productModal)
-    <div class="o-modal o-product-modal" role="dialog" aria-modal="true" aria-labelledby="order-product-title">
+    <div class="o-modal o-product-modal" wire:click.self="$set('productModal', false)" role="dialog" aria-modal="true" aria-labelledby="order-product-title">
         <form wire:submit="saveItem" class="o-dialog">
-            <h2 id="order-product-title" class="text-xl font-semibold">{{ $editingProduct ? __('orders.editor.edit_product') : $product?->translatedName() }}</h2>
+            <div class="flex items-start justify-between gap-3">
+                <h2 id="order-product-title" class="text-xl font-semibold">{{ $editingProduct ? __('orders.editor.edit_product') : $product?->translatedName() }}</h2>
+                <x-modal-close-button wire:click="$set('productModal', false)" />
+            </div>
             @include('orders.errors')
             <label class="o-field">
                 <span>{{ __('cash_desk.assign_items.quantity') }}</span>

@@ -57,7 +57,7 @@
     @if($cartOpen && $access)
         <div class="po-overlay" wire:click.self="$set('cartOpen',false)">
             <section class="po-drawer" role="dialog" aria-modal="true" aria-label="{{ __('public_orders.menu.your_order') }}">
-                <div class="po-row"><h2 class="po-title">{{ __('public_orders.menu.your_order') }}</h2><button class="po-btn po-secondary" wire:click="$set('cartOpen',false)">{{ __('customer_orders.proposal_editor.close') }}</button></div>
+                <div class="po-row"><h2 class="po-title">{{ __('public_orders.menu.your_order') }}</h2><button type="button" class="po-btn po-secondary" wire:click="$set('cartOpen',false)" aria-label="{{ __('icon_actions.close') }}"><i class="las la-times" aria-hidden="true"></i></button></div>
                 @if($errors->any())<div role="alert" class="po-error">{{ $errors->first() }}</div>@endif
                 @forelse($cart as $index=>$line)
                     @php($quoted=$quote['lines'][$index] ?? null)
@@ -97,8 +97,11 @@
         </div>
     @endif
     @if($productModal && $product && $access)
-        <div class="po-modal"><form class="po-dialog" wire:submit="addLine" role="dialog" aria-modal="true" aria-label="{{ __('public_orders.menu.customize_product') }}">
-            <h2 class="po-title">{{ $product->translatedName($language) }}</h2>
+        <div class="po-modal" wire:click.self="$set('productModal',false)"><form class="po-dialog" wire:submit="addLine" role="dialog" aria-modal="true" aria-label="{{ __('public_orders.menu.customize_product') }}">
+            <div class="po-row">
+                <h2 class="po-title">{{ $product->translatedName($language) }}</h2>
+                <button type="button" class="po-btn po-secondary" wire:click="$set('productModal',false)" aria-label="{{ __('icon_actions.close') }}"><i class="las la-times" aria-hidden="true"></i></button>
+            </div>
             @if($errors->any())<div class="po-error" role="alert">{{ $errors->first() }}</div>@endif
             <label class="po-field"><span>{{ __('orders.details.quantity') }}</span><input type="number" min="1" max="100" class="po-input" wire:model="quantity" required></label>
             @if($product->ingredients->isNotEmpty())<fieldset><legend><strong>{{ __('customer_orders.proposal_editor.remove_from_recipe') }}</strong></legend>@foreach($product->ingredients as $ingredient)<label class="po-check"><input type="checkbox" wire:model="removed" value="{{ $ingredient->id }}"> {{ $ingredient->translatedName($language) }} · {{ number_format($ingredient->remove_price,2,',','.') }} €</label>@endforeach</fieldset>@endif

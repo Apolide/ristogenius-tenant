@@ -1,6 +1,9 @@
-    <div id="search-modal" class="hs-overlay ti-modal hidden mt-[1.75rem]">
+    <div id="search-modal" class="hs-overlay ti-modal hidden mt-[1.75rem]" style="--close-when-click-inside: true">
         <div class="ti-modal-box">
             <div class="ti-modal-content !border !border-defaultborder dark:!border-defaultborder/10 !rounded-[0.5rem]">
+                <div class="flex justify-end px-3 pt-2">
+                  <button type="button" class="ti-modal-close-btn" data-hs-overlay="#search-modal" aria-label="{{ __('interface.close_dialog') }}"><i class="bi bi-x text-xl" aria-hidden="true"></i></button>
+                </div>
                 <div class="ti-modal-body">
 
                     <div class="input-group border-[2px] border-primary rounded-[0.25rem] w-full flex">

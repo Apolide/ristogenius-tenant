@@ -23,9 +23,18 @@
         title="{{ __('icon_actions.legend') }}" x-on:click="$refs.legend.showModal()">
         <i class="las la-info-circle text-2xl" aria-hidden="true"></i>
     </button>
-    <dialog id="{{ $id }}" x-ref="legend" wire:ignore.self aria-labelledby="{{ $id }}-title"
+    <dialog id="{{ $id }}" x-ref="legend" wire:ignore.self
+        x-on:click.self="
+            const bounds = $el.getBoundingClientRect();
+            if ($event.clientX < bounds.left || $event.clientX >= bounds.right ||
+                $event.clientY < bounds.top || $event.clientY >= bounds.bottom) $el.close();
+        "
+        aria-labelledby="{{ $id }}-title"
         class="manage-icon-legend m-auto rounded-md bg-white p-5 text-defaulttextcolor shadow-lg dark:bg-bodybg">
-        <h2 id="{{ $id }}-title" class="mb-3 text-lg font-semibold">{{ __('icon_actions.legend') }}</h2>
+        <div class="mb-3 flex items-start justify-between gap-3">
+            <h2 id="{{ $id }}-title" class="text-lg font-semibold">{{ __('icon_actions.legend') }}</h2>
+            <x-modal-close-button x-on:click="$refs.legend.close()" />
+        </div>
         <ul class="mb-4 grid gap-2">
             @foreach ($actions as [$icon, $label])
                 <li class="flex items-center gap-2">
