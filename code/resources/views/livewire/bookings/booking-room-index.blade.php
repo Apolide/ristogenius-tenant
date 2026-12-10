@@ -3,6 +3,7 @@
         $iconActions = [
             'list_view' => ['la-calendar', 'icon_actions.list_view'],
             'waitlist' => ['la-hourglass-half', 'icon_actions.waitlist'],
+            'walk_in' => ['la-walking', 'icon_actions.walk_in'],
             'new' => ['la-plus', 'icon_actions.new'],
             'refresh' => ['la-redo-alt', 'icon_actions.refresh'],
             'previous_day' => ['la-arrow-left', 'icon_actions.previous_day'],
@@ -71,6 +72,7 @@
             <x-manage-icon-action :action="$iconActions['list_view']" :href="route('bookings.index', ['date' => $date, 'meal' => $meal])"
                 :description="__('bookings.list_view')" class="ti-btn-primary-full text-white" />
             <x-manage-icon-action :action="$iconActions['waitlist']" :href="route('bookings.waitlist')" class="ti-btn-warning-full text-white" />
+            <x-manage-icon-action :action="$iconActions['walk_in']" :href="route('bookings.walk-in')" class="ti-btn-success-full text-white" />
             <x-manage-icon-action :action="$iconActions['new']" :href="route('bookings.create')"
                 :description="__('bookings.new')" class="ti-btn-info-full text-white" />
             <x-manage-icon-action :action="$iconActions['refresh']" wire:click="$refresh" class="ti-btn-warning-full text-white" />

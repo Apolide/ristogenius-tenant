@@ -57,10 +57,12 @@ class FiscalWorkstationService
     public function assertSelection(string $storeId, ?string $registerId = null): void
     {
         $defaults = $this->defaults();
-        if (! $defaults['can_switch']) {
-            $this->setup->check($defaults['store_id'] !== '' && $storeId === $defaults['store_id']
+        if (!$defaults['can_switch']) {
+            $this->setup->check(
+                $defaults['store_id'] !== '' && $storeId === $defaults['store_id']
                 && ($registerId === null || $defaults['register_id'] !== '' && $registerId === $defaults['register_id']),
-                __('fiscal.messages.workstation_missing_or_unauthorized'));
+                __('fiscal.messages.workstation_missing_or_unauthorized')
+            );
         }
     }
 
@@ -116,7 +118,7 @@ class FiscalWorkstationService
 
     private function audit(FiscalCashier $cashier, string $source): void
     {
-        FiscalOperation::create(['resource_key' => 'workstation:'.$cashier->id, 'action' => 'workstation_preferences', 'status' => 'succeeded', 'user_id' => auth()->id(),
+        FiscalOperation::create(['resource_key' => 'workstation:' . $cashier->id, 'action' => 'workstation_preferences', 'status' => 'succeeded', 'user_id' => auth()->id(),
             'request' => $cashier->only(['default_store_id', 'default_register_id', 'default_manual_method', 'allow_workstation_switch']) + ['source' => $source]]);
     }
 }

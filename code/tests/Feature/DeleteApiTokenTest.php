@@ -21,7 +21,7 @@ class DeleteApiTokenTest extends TestCase
             'La gestione autonoma dei token API non è abilitata.'
         );
 
-        if (! Features::hasApiFeatures()) {
+        if (!Features::hasApiFeatures()) {
             $this->markTestSkipped('API support is not enabled.');
         }
 

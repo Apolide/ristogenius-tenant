@@ -40,7 +40,7 @@ class RoomTableSeeder extends Seeder
         foreach ($tables as $table) {
             $room = Room::query()->where('name', $table['room'])->first();
 
-            if (! $room) {
+            if (!$room) {
                 continue;
             }
 

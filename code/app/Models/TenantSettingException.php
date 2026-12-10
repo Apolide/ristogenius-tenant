@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class TenantSettingException extends Model
 {
     public const TYPE_OPENING_HOURS = 'opening_hours';
+
     public const TYPE_PAX_CAPACITY = 'pax_capacity';
 
     protected $fillable = [

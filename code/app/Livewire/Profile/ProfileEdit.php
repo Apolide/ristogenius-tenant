@@ -13,14 +13,23 @@ class ProfileEdit extends Component
     use WithFileUploads;
 
     public ?int $profileId = null;
+
     public ?string $name = null;
+
     public ?string $company_name = null;
+
     public ?string $city = null;
+
     public ?string $province = null;
+
     public ?string $postcode = null;
+
     public ?string $address = null;
+
     public $image = null;
+
     public ?string $profileImage = null;
+
     public bool $isVisible = true;
 
     public function mount(): void
@@ -58,7 +67,7 @@ class ProfileEdit extends Component
 
             $profile
                 ->addMedia($this->image->getRealPath())
-                ->usingFileName('logo.'.strtolower($this->image->getClientOriginalExtension()))
+                ->usingFileName('logo.' . strtolower($this->image->getClientOriginalExtension()))
                 ->toMediaCollection('logo');
         }
 
@@ -99,7 +108,7 @@ class ProfileEdit extends Component
             ? app(TenantPublicAssetService::class)->mirrorMediaIfLocal($media, 'logo') ?: $profile->getFirstMediaUrl('logo')
             : null;
 
-        if ($this->profileImage && ! str_starts_with($this->profileImage, 'http')) {
+        if ($this->profileImage && !str_starts_with($this->profileImage, 'http')) {
             $this->profileImage = URL::to($this->profileImage);
         }
     }

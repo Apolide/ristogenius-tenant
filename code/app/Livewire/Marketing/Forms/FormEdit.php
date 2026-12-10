@@ -181,8 +181,8 @@ class FormEdit extends Component
         $hasOptions = in_array($this->newField['type'] ?? '', ['checkbox', 'radio', 'select'], true);
         $rules = ['newField.key' => ['required', 'alpha_dash', 'max:80', Rule::unique('marketing_form_fields', 'key')->where('marketing_form_id', $this->form->id)], 'newField.type' => ['required', Rule::in(config('marketing_forms.field_types'))], 'newField.required' => ['boolean'], 'newField.visible' => ['boolean'], 'newField.options' => ['array']];
         foreach ($this->form->enabled_languages as $lang) {
-            $rules['newField.label.'.$lang] = ['required', 'string', 'max:255'];
-            $rules['newField.options.'.$lang] = [$hasOptions ? 'required' : 'nullable', 'string'];
+            $rules['newField.label.' . $lang] = ['required', 'string', 'max:255'];
+            $rules['newField.options.' . $lang] = [$hasOptions ? 'required' : 'nullable', 'string'];
         }
         $data = $this->validate($rules)['newField'];
         $data['options'] = $hasOptions ? $this->localizedOptions($data['options']) : null;
@@ -197,7 +197,7 @@ class FormEdit extends Component
         abort_unless(in_array($property, ['required', 'visible'], true), 400);
         $field = $this->form->fields()->findOrFail($id);
         try {
-            $service->updateField($this->form, $id, [$property => ! $field->{$property}]);
+            $service->updateField($this->form, $id, [$property => !$field->{$property}]);
         } catch (\DomainException $e) {
             $this->addError('field', $e->getMessage());
         }
@@ -229,7 +229,7 @@ class FormEdit extends Component
 
     public function updateField(FormBlueprintService $service): void
     {
-        if (! $this->editingFieldId) {
+        if (!$this->editingFieldId) {
             return;
         }
 

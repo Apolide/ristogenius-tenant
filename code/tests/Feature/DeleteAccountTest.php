@@ -21,7 +21,7 @@ class DeleteAccountTest extends TestCase
             'Unable to locate a class or view for component [input]. (View: /var/www/html/resources/views/profile/delete-user-form.blade.php)'
         );
 
-        if (! Features::hasAccountDeletionFeatures()) {
+        if (!Features::hasAccountDeletionFeatures()) {
             $this->markTestSkipped('Account deletion is not enabled.');
         }
 
@@ -40,7 +40,7 @@ class DeleteAccountTest extends TestCase
             'Unable to locate a class or view for component [input]. (View: /var/www/html/resources/views/profile/delete-user-form.blade.php)'
         );
 
-        if (! Features::hasAccountDeletionFeatures()) {
+        if (!Features::hasAccountDeletionFeatures()) {
             $this->markTestSkipped('Account deletion is not enabled.');
         }
 

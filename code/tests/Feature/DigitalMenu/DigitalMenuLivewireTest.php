@@ -135,7 +135,7 @@ class DigitalMenuLivewireTest extends TestCase
         $tag = DigitalMenuTag::sole();
         $editor
             ->assertSet('tagIds', [$tag->id])
-            ->set('placementTagChanges.'.$second->id, 'remove')
+            ->set('placementTagChanges.' . $second->id, 'remove')
             ->call('save')
             ->assertHasNoErrors()
             ->assertSet('showForm', false);
@@ -300,7 +300,7 @@ class DigitalMenuLivewireTest extends TestCase
     public function test_product_catalog_is_paginated_twenty_per_page_and_searchable(): void
     {
         foreach (range(1, 21) as $index) {
-            $this->product('Prodotto '.str_pad((string) $index, 2, '0', STR_PAD_LEFT), $index);
+            $this->product('Prodotto ' . str_pad((string) $index, 2, '0', STR_PAD_LEFT), $index);
         }
         $this->product('Prodotto nascosto', 99)->update(['is_active' => false]);
 

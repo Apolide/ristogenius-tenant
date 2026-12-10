@@ -49,30 +49,30 @@ class FeaturesController extends Controller
     public function moduleLoader(string $locale, string $module, Request $request)
     {
 
-        return view('pages.'.$locale.'.'.$module);
+        return view('pages.' . $locale . '.' . $module);
 
     }
 
     public function featuresHome(string $locale, string $featureshome, Request $request)
     {
-        return view('pages.'.$locale.'.'.$featureshome);
+        return view('pages.' . $locale . '.' . $featureshome);
     }
 
     public function featurePage(string $locale, string $featureshome, ?string $feature, Request $request)
     {
 
-        if ($feature && $locale === 'en' && ! in_array($feature, $this->feature_en)) {
+        if ($feature && $locale === 'en' && !in_array($feature, $this->feature_en)) {
             abort(404);
         }
 
-        if ($feature && $locale === 'de' && ! in_array($feature, $this->feature_de)) {
+        if ($feature && $locale === 'de' && !in_array($feature, $this->feature_de)) {
             abort(404);
         }
 
         if ($feature) {
-            return view('pages.'.$locale.'.modules.'.$feature);
+            return view('pages.' . $locale . '.modules.' . $feature);
         } else {
-            return view('pages.'.$locale.'.'.$featureshome);
+            return view('pages.' . $locale . '.' . $featureshome);
         }
 
     }

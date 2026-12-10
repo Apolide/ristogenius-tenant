@@ -14,8 +14,21 @@ use Illuminate\Validation\ValidationException;
 
 class CashCheckoutService
 {
-    public function pay(string $orderId, string $key, array $amounts, int $expectedTotal, int $expectedBalance, ?string $shareId = null, ?int $planVersion = null,
-        string $payer = '', int $tip = 0, string $tipMethod = 'cash', string $voucherIssuer = '', string $voucherReference = '', int $voucherQuantity = 0): CashPaymentBatch
+    public function pay(
+        string $orderId,
+        string $key,
+        array $amounts,
+        int $expectedTotal,
+        int $expectedBalance,
+        ?string $shareId = null,
+        ?int $planVersion = null,
+        string $payer = '',
+        int $tip = 0,
+        string $tipMethod = 'cash',
+        string $voucherIssuer = '',
+        string $voucherReference = '',
+        int $voucherQuantity = 0
+    ): CashPaymentBatch
     {
         app(OrderService::class)->authorize(Permissions::CASH_REGISTER);
         Validator::make(compact('key', 'amounts', 'payer', 'tip', 'tipMethod', 'voucherIssuer', 'voucherReference', 'voucherQuantity'), [
@@ -37,7 +50,7 @@ class CashCheckoutService
 
                 return $existing;
             }
-            $this->check(! OrderPayment::where('idempotency_key', $key)->exists(), __('cash_desk.messages.identifier_already_used_by_a_previous_payment'));
+            $this->check(!OrderPayment::where('idempotency_key', $key)->exists(), __('cash_desk.messages.identifier_already_used_by_a_previous_payment'));
             app(OrderService::class)->assertPayable($order, $expectedTotal, $expectedBalance);
             $plan = $order->billPlan()->first();
             $share = null;
@@ -45,7 +58,7 @@ class CashCheckoutService
                 app(CashBillService::class)->assertCurrent($order, $plan, $planVersion);
                 $this->check($shareId !== null, __('cash_desk.messages.select_one_of_the_bill_shares'));
                 $share = $plan->shares()->findOrFail($shareId);
-                $this->check(! $share->batches()->exists(), __('cash_desk.messages.this_share_has_already_been_paid'));
+                $this->check(!$share->batches()->exists(), __('cash_desk.messages.this_share_has_already_been_paid'));
             } else {
                 $this->check($shareId === null, __('cash_desk.messages.the_bill_split_is_no_longer_available'));
             }
@@ -90,7 +103,7 @@ class CashCheckoutService
 
     private function check(bool $condition, string $message): void
     {
-        if (! $condition) {
+        if (!$condition) {
             throw ValidationException::withMessages(['order' => $message]);
         }
     }

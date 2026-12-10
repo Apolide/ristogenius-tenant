@@ -55,7 +55,7 @@ class ShoppingController extends Controller
             'schedule.*.lead_days' => 'required_if:schedule.*.enabled,1|nullable|integer|between:0,6',
             'schedule.*.cutoff' => 'required_if:schedule.*.enabled,1|nullable|date_format:H:i',
         ]);
-        $data['schedule'] = collect($data['schedule'] ?? [])->filter(fn ($rule) => ! empty($rule['enabled']))->all();
+        $data['schedule'] = collect($data['schedule'] ?? [])->filter(fn ($rule) => !empty($rule['enabled']))->all();
         $data['departments'] ??= [];
         $data['active'] = $request->boolean('active');
         $data['official'] = $request->boolean('official');
@@ -129,7 +129,7 @@ class ShoppingController extends Controller
 
     public function template()
     {
-        return response(implode(',', [...PriceList::REQUIRED, ...PriceList::OPTIONAL])."\nP001,Pomodori,3.50,Ortofrutta,kg,2.5,1,,4\n", 200, [
+        return response(implode(',', [...PriceList::REQUIRED, ...PriceList::OPTIONAL]) . "\nP001,Pomodori,3.50,Ortofrutta,kg,2.5,1,,4\n", 200, [
             'Content-Type' => 'text/csv; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="modello-listino.csv"',
         ]);
@@ -159,7 +159,7 @@ class ShoppingController extends Controller
     {
         $token = $request->validate(['token' => 'required|uuid'])['token'];
         $preview = $request->session()->get('shopping.import');
-        if (! $preview || ! hash_equals($preview['token'], $token)) {
+        if (!$preview || !hash_equals($preview['token'], $token)) {
             throw ValidationException::withMessages(['file' => 'Carica il listino per generare una nuova anteprima.']);
         }
 
@@ -204,7 +204,7 @@ class ShoppingController extends Controller
         $cart = $request->session()->get('shopping.cart', []);
         if ($quantity > 0) {
             $orders->validateQuantity($product, $quantity);
-            if (! $product->supplier->active) {
+            if (!$product->supplier->active) {
                 throw ValidationException::withMessages(['order' => 'Il fornitore è disattivato.']);
             }
             $cart[$product->id] = $quantity;
@@ -229,7 +229,7 @@ class ShoppingController extends Controller
             $delivery->email($document);
         }
 
-        return to_route('shopping.orders')->with('status', count($documents).' ordini confermati. Lo stato delle email è disponibile nel dettaglio.');
+        return to_route('shopping.orders')->with('status', count($documents) . ' ordini confermati. Lo stato delle email è disponibile nel dettaglio.');
     }
 
     public function orders(Request $request)
@@ -269,7 +269,7 @@ class ShoppingController extends Controller
     public function retry(ShoppingDocument $document, SupplierDelivery $delivery)
     {
         $recipient = $document->order->supplier->email;
-        if (! $recipient) {
+        if (!$recipient) {
             return back()->withErrors(['email' => 'Configura l’email del fornitore prima di ritentare.']);
         }
         $delivery->email($document, $recipient);

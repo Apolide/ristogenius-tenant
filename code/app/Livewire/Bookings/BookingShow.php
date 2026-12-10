@@ -26,10 +26,10 @@ class BookingShow extends Component
         DB::transaction(function () {
             $booking = Booking::lockForUpdate()->findOrFail($this->booking->id);
             $check = app(\App\Services\Marketing\CouponService::class);
-            $check->check(! in_array($booking->status, ['canceled', 'cancelled', 'denied', 'no-show', 'finalized'], true), 'unavailable');
+            $check->check(!in_array($booking->status, ['canceled', 'cancelled', 'denied', 'no-show', 'finalized'], true), 'unavailable');
             $orders = \App\Models\Order::where('booking_id', $booking->id)->lockForUpdate()->get();
             foreach ($orders as $order) {
-                $check->check($order->status === 'open' && ! $order->cash_snapshot && ! $order->payments()->exists() && ! $order->discount_cents && ! $order->fidelity_reward, 'bill_locked');
+                $check->check($order->status === 'open' && !$order->cash_snapshot && !$order->payments()->exists() && !$order->discount_cents && !$order->fidelity_reward, 'bill_locked');
             }
             $assignment = CouponAssignment::where('customer_id', $booking->customer_id)->findOrFail($this->couponAssignmentId);
             $check->consume($assignment, $booking, ['children' => $this->couponChildren]);
@@ -104,7 +104,7 @@ class BookingShow extends Component
             })->values();
 
         $couponUsage = $this->booking->couponUsage;
-        $couponAssignments = $this->booking->customer_id && ! $couponUsage
+        $couponAssignments = $this->booking->customer_id && !$couponUsage
             ? CouponAssignment::where('customer_id', $this->booking->customer_id)
                 ->whereNull('revoked_at')
                 ->get()

@@ -103,7 +103,7 @@ class OpenapiFiscalSettingsSeeder extends Seeder
         foreach ($cashiers as $loginEmail => $settings) {
             $user = User::query()->where('email', $loginEmail)->first();
 
-            if (! $user) {
+            if (!$user) {
                 continue;
             }
 

@@ -21,13 +21,13 @@ class CashBillService
 
         return DB::transaction(function () use ($orderId, $mode, $count, $expectedTotal, $expectedBalance) {
             $order = Order::lockForUpdate()->findOrFail($orderId);
-            $this->check($order->status === 'open' && ! $order->pendingProposal()->exists(), __('cash_desk.messages.bill_unavailable_for_splitting'));
+            $this->check($order->status === 'open' && !$order->pendingProposal()->exists(), __('cash_desk.messages.bill_unavailable_for_splitting'));
             $this->check($order->totalCents() === $expectedTotal && $order->balanceCents() === $expectedBalance, __('cash_desk.messages.the_bill_changed_check_the_balance_before_splitting'));
             $this->check($expectedBalance > 0, __('cash_desk.messages.no_remaining_balance_to_split'));
-            $this->check($mode !== 'items' || ! $order->payments()->exists(), __('cash_desk.messages.item_split_timing_help'));
+            $this->check($mode !== 'items' || !$order->payments()->exists(), __('cash_desk.messages.item_split_timing_help'));
             $plan = $order->billPlan()->first();
             if ($plan) {
-                $this->check(! CashPaymentBatch::whereIn('cash_bill_share_id', $plan->shares()->select('id'))->exists(), __('cash_desk.messages.paid_share_blocks_split_replacement'));
+                $this->check(!CashPaymentBatch::whereIn('cash_bill_share_id', $plan->shares()->select('id'))->exists(), __('cash_desk.messages.paid_share_blocks_split_replacement'));
             }
             $pricing = $this->pricing->snapshot($order);
             $values = ['mode' => $mode, 'version' => ($plan?->version ?? 0) + 1, 'pricing' => $pricing, 'pricing_hash' => $this->pricing->hash($pricing),
@@ -75,9 +75,9 @@ class CashBillService
             $this->assertCurrent($order, $plan, $version);
             $this->check($plan->mode === 'items', __('cash_desk.messages.this_is_not_an_item_based_split'));
             $share = $plan->shares()->findOrFail($shareId);
-            $this->check(! $share->is_remainder && ! $share->batches()->exists(), __('cash_desk.messages.this_share_cannot_be_edited'));
+            $this->check(!$share->is_remainder && !$share->batches()->exists(), __('cash_desk.messages.this_share_cannot_be_edited'));
             $remainder = $plan->shares()->where('is_remainder', true)->firstOrFail();
-            $this->check(! $remainder->batches()->exists(), __('cash_desk.messages.paid_remainder_locks_assignments'));
+            $this->check(!$remainder->batches()->exists(), __('cash_desk.messages.paid_remainder_locks_assignments'));
             $others = $plan->shares()->where('id', '!=', $share->id)->where('is_remainder', false)->get()->flatMap(fn ($row) => $row->units)->all();
             $catalog = collect($plan->pricing['units']);
             $available = $catalog->whereNotIn('id', $others)->groupBy('line_id');
@@ -104,14 +104,14 @@ class CashBillService
             $order = Order::lockForUpdate()->findOrFail($orderId);
             $plan = $order->billPlan()->firstOrFail();
             $this->check($order->status === 'open' && $plan->version === $version, __('cash_desk.messages.the_split_changed_or_the_bill_is_closed'));
-            $this->check(! CashPaymentBatch::whereIn('cash_bill_share_id', $plan->shares()->select('id'))->exists(), __('cash_desk.messages.a_share_has_already_been_paid'));
+            $this->check(!CashPaymentBatch::whereIn('cash_bill_share_id', $plan->shares()->select('id'))->exists(), __('cash_desk.messages.a_share_has_already_been_paid'));
             $plan->delete();
         });
     }
 
     private function check(bool $condition, string $message): void
     {
-        if (! $condition) {
+        if (!$condition) {
             throw ValidationException::withMessages(['order' => $message]);
         }
     }

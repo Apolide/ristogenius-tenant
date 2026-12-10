@@ -109,9 +109,9 @@ class MenuIndex extends Component
     public function saveMenu(): void
     {
         $defaultLanguage = app(CustomerLanguageService::class)->default();
-        $this->validate(['name' => ['array:'.implode(',', array_keys(config('locales')))], 'name.*' => ['nullable', 'string', 'max:180'],
-            'name.'.$defaultLanguage => ['required', 'string', 'max:180'],
-            'description' => ['array:'.implode(',', array_keys(config('locales')))], 'description.*' => ['nullable', 'string', 'max:10000'], 'enabledLanguages' => ['required', 'array', 'min:1'], 'enabledLanguages.*' => [Rule::in(array_keys(app(CustomerLanguageService::class)->enabled()))], 'serviceCharge' => ['numeric', 'min:0'], 'primaryColor' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'accentColor' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'backgroundColor' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'menuImage' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192']]);
+        $this->validate(['name' => ['array:' . implode(',', array_keys(config('locales')))], 'name.*' => ['nullable', 'string', 'max:180'],
+            'name.' . $defaultLanguage => ['required', 'string', 'max:180'],
+            'description' => ['array:' . implode(',', array_keys(config('locales')))], 'description.*' => ['nullable', 'string', 'max:10000'], 'enabledLanguages' => ['required', 'array', 'min:1'], 'enabledLanguages.*' => [Rule::in(array_keys(app(CustomerLanguageService::class)->enabled()))], 'serviceCharge' => ['numeric', 'min:0'], 'primaryColor' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'accentColor' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'backgroundColor' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'], 'menuImage' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192']]);
         $imagePath = $this->existingMenuImagePath;
         if ($this->menuImage) {
             if ($imagePath) {
@@ -119,7 +119,7 @@ class MenuIndex extends Component
             }
             $imagePath = $this->menuImage->store('digital-menu/menus', 'public');
         }
-        $menu = DigitalMenu::updateOrCreate(['id' => $this->menuId], ['slug' => Str::slug($this->name[$defaultLanguage]).($this->menuId ? '' : '-'.Str::lower(Str::random(5))), 'name' => array_filter($this->name, fn ($value) => $value !== null && $value !== ''), 'description' => array_filter($this->description, fn ($value) => $value !== null && $value !== ''), 'enabled_languages' => $this->enabledLanguages, 'theme' => ['primary' => $this->primaryColor, 'accent' => $this->accentColor, 'background' => $this->backgroundColor, 'style' => 'editorial'], 'image_path' => $imagePath, 'service_charge' => $this->serviceCharge, 'is_published' => $this->isPublished, 'is_visible' => $this->isVisible]);
+        $menu = DigitalMenu::updateOrCreate(['id' => $this->menuId], ['slug' => Str::slug($this->name[$defaultLanguage]) . ($this->menuId ? '' : '-' . Str::lower(Str::random(5))), 'name' => array_filter($this->name, fn ($value) => $value !== null && $value !== ''), 'description' => array_filter($this->description, fn ($value) => $value !== null && $value !== ''), 'enabled_languages' => $this->enabledLanguages, 'theme' => ['primary' => $this->primaryColor, 'accent' => $this->accentColor, 'background' => $this->backgroundColor, 'style' => 'editorial'], 'image_path' => $imagePath, 'service_charge' => $this->serviceCharge, 'is_published' => $this->isPublished, 'is_visible' => $this->isVisible]);
         $this->showMenuForm = false;
         $this->openEditor($menu->id);
         session()->flash('success', __('menu.management.menu_saved'));
@@ -148,8 +148,8 @@ class MenuIndex extends Component
     public function createCategory(): void
     {
         $defaultLanguage = app(CustomerLanguageService::class)->default();
-        $this->validate(['newCategory' => ['array:'.implode(',', array_keys(config('locales')))], 'newCategory.*' => ['nullable', 'string', 'max:150'],
-            'newCategory.'.$defaultLanguage => ['required', 'string', 'max:150'], 'newCategoryImage' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120']]);
+        $this->validate(['newCategory' => ['array:' . implode(',', array_keys(config('locales')))], 'newCategory.*' => ['nullable', 'string', 'max:150'],
+            'newCategory.' . $defaultLanguage => ['required', 'string', 'max:150'], 'newCategoryImage' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120']]);
         $category = DigitalMenuCategory::create(['digital_menu_id' => $this->menuId, 'name' => array_filter($this->newCategory, fn ($value) => $value !== null && $value !== ''), 'image_path' => $this->newCategoryImage?->store('digital-menu/categories', 'public'), 'position' => DigitalMenuCategory::where('digital_menu_id', $this->menuId)->max('position') + 1]);
         $this->selectedCategoryId = $category->id;
         $this->reset(['newCategory', 'newCategoryImage']);
@@ -172,9 +172,9 @@ class MenuIndex extends Component
     {
         $defaultLanguage = app(CustomerLanguageService::class)->default();
         $this->validate([
-            'categoryName' => ['array:'.implode(',', array_keys(config('locales')))], 'categoryName.*' => ['nullable', 'string', 'max:150'],
-            'categoryName.'.$defaultLanguage => ['required', 'string', 'max:150'],
-            'categoryDescription' => ['array:'.implode(',', array_keys(config('locales')))], 'categoryDescription.*' => ['nullable', 'string', 'max:1000'],
+            'categoryName' => ['array:' . implode(',', array_keys(config('locales')))], 'categoryName.*' => ['nullable', 'string', 'max:150'],
+            'categoryName.' . $defaultLanguage => ['required', 'string', 'max:150'],
+            'categoryDescription' => ['array:' . implode(',', array_keys(config('locales')))], 'categoryDescription.*' => ['nullable', 'string', 'max:1000'],
             'categoryImage' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
@@ -235,7 +235,7 @@ class MenuIndex extends Component
         $currentIndex = $categories->search(fn (DigitalMenuCategory $category) => $category->id === $categoryId);
         $targetIndex = $direction === 'up' ? $currentIndex - 1 : $currentIndex + 1;
 
-        if ($currentIndex === false || ! isset($categories[$targetIndex])) {
+        if ($currentIndex === false || !isset($categories[$targetIndex])) {
             return;
         }
 
@@ -264,7 +264,7 @@ class MenuIndex extends Component
     public function addProduct(string $productId): void
     {
         $category = DigitalMenuCategory::where('digital_menu_id', $this->menuId)->findOrFail($this->selectedCategoryId);
-        if (! $category->products()->whereKey($productId)->exists()) {
+        if (!$category->products()->whereKey($productId)->exists()) {
             $category->products()->attach($productId, ['position' => $category->products()->count()]);
         }
     }
@@ -280,7 +280,7 @@ class MenuIndex extends Component
         $items = $category->products()->get();
         $index = $items->search(fn ($p) => $p->id === $productId);
         $swap = $direction === 'up' ? $index - 1 : $index + 1;
-        if ($index === false || ! isset($items[$swap])) {
+        if ($index === false || !isset($items[$swap])) {
             return;
         }
         $category->products()->updateExistingPivot($items[$index]->id, ['position' => $swap]);

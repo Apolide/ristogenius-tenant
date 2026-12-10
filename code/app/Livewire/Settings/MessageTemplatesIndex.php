@@ -18,7 +18,7 @@ class MessageTemplatesIndex extends Component
     {
         $template = $messageTemplatesService->messageTemplate($key);
 
-        if (! $template) {
+        if (!$template) {
             return;
         }
 
@@ -36,7 +36,7 @@ class MessageTemplatesIndex extends Component
 
     public function save(TenantSettingMessageTemplatesService $messageTemplatesService): void
     {
-        if (! $this->editingKey) {
+        if (!$this->editingKey) {
             return;
         }
 
@@ -64,7 +64,7 @@ class MessageTemplatesIndex extends Component
 
     public function resetTemplate(TenantSettingMessageTemplatesService $messageTemplatesService): void
     {
-        if (! $this->editingKey) {
+        if (!$this->editingKey) {
             return;
         }
 

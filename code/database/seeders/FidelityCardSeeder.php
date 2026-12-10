@@ -23,7 +23,7 @@ class FidelityCardSeeder extends Seeder
             ];
             foreach (array_keys(config('locales')) as $language) {
                 foreach ($fields as $field => $translation) {
-                    $copy[$language][$field] = $program->copyFor($field, $language) ?? __('fidelity.'.$translation, [], $language);
+                    $copy[$language][$field] = $program->copyFor($field, $language) ?? __('fidelity.' . $translation, [], $language);
                 }
             }
 
@@ -39,7 +39,7 @@ class FidelityCardSeeder extends Seeder
                     'points' => $points,
                     'discount_cents' => $discount,
                     'product_id' => null,
-                ], ['name' => '€ '.intdiv($discount, 100)]);
+                ], ['name' => '€ ' . intdiv($discount, 100)]);
             }
         });
     }

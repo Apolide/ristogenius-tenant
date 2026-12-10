@@ -43,7 +43,7 @@ class PriceList
 
         $rows = $errors = [];
         $seen = [];
-        for ($line = 2; ! $file->eof(); $line++) {
+        for ($line = 2; !$file->eof(); $line++) {
             $values = $file->fgetcsv($delimiter, '"', '');
             if ($values === false || $values === [null]) {
                 continue;
@@ -53,7 +53,7 @@ class PriceList
                 throw ValidationException::withMessages(['file' => 'Il CSV può contenere al massimo 5000 righe.']);
             }
 
-            if (count($values) !== count($header) || ! mb_check_encoding($values, 'UTF-8')) {
+            if (count($values) !== count($header) || !mb_check_encoding($values, 'UTF-8')) {
                 $errors[] = "Riga {$line}: numero di colonne o codifica UTF-8 non validi.";
             } else {
                 $row = array_combine($header, array_map(fn ($value) => trim((string) $value), $values));
@@ -70,7 +70,7 @@ class PriceList
                 $key = mb_strtolower($row['product_id'] ?? '');
                 if ($validator->fails()) {
                     foreach ($validator->errors()->getMessages() as $field => $messages) {
-                        $errors[] = "Riga {$line}, {$field}: ".implode(' ', $messages);
+                        $errors[] = "Riga {$line}, {$field}: " . implode(' ', $messages);
                     }
                 } elseif (isset($seen[$key])) {
                     $errors[] = "Riga {$line}, product_id: codice già presente alla riga {$seen[$key]}.";
@@ -85,7 +85,7 @@ class PriceList
             }
         }
 
-        if ($errors || ! $rows) {
+        if ($errors || !$rows) {
             throw ValidationException::withMessages(['file' => $errors ?: ['Il CSV non contiene prodotti.']]);
         }
 
@@ -99,7 +99,7 @@ class PriceList
         $baseline = [];
         foreach ($rows as $row) {
             $product = $existing->get(mb_strtolower($row['product_id']));
-            if (! $product) {
+            if (!$product) {
                 $changes['create']++;
                 continue;
             }

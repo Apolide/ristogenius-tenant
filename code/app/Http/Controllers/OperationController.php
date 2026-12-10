@@ -14,7 +14,7 @@ class OperationController extends Controller
     {
         $user = Auth::user();
         $operations = $user->operations()->orderBy('operations.created_at', 'desc')->paginate(15);
-       
+
 
         return view('operations.index', compact('operations'));
     }

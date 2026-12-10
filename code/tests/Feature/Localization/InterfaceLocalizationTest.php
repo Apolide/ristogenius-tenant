@@ -42,11 +42,11 @@ class InterfaceLocalizationTest extends TestCase
         $italianKeys = array_keys(Arr::dot($italian));
 
         foreach (['en', 'de'] as $locale) {
-            $translated = require lang_path($locale.'/orders.php');
+            $translated = require lang_path($locale . '/orders.php');
             $this->assertSame($italianKeys, array_keys(Arr::dot($translated)), $locale);
 
             foreach ($italian['events'] as $key => $value) {
-                $this->assertNotSame($value, $translated['events'][$key], $locale.'.events.'.$key);
+                $this->assertNotSame($value, $translated['events'][$key], $locale . '.events.' . $key);
             }
         }
     }

@@ -44,9 +44,9 @@
                 <path
                   d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z">
                 </path>
-              </svg> </a> 
+              </svg> </a>
 
-             
+
               <div class="hs-dropdown-menu ti-dropdown-menu hidden" aria-labelledby="hs-dropdown-auto-close-inside">
                 <div>
                   <div class="input-group w-full p-2"> <input type="text" class="form-control" placeholder="Search....">
@@ -54,7 +54,7 @@
                   </div>
                 </div>
               </div>
-              
+
           </div>
           */ ?>
 
@@ -82,7 +82,7 @@
               </svg>
             </a>
 
-            
+
             <div class="hs-dropdown-menu ti-dropdown-menu min-w-[10rem] hidden !left-[-7rem] !-mt-2"
               aria-labelledby="dropdown-flag">
               <div class="ti-dropdown-divider divide-y divide-gray-200 dark:divide-white/10">

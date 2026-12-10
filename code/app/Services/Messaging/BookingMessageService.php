@@ -47,27 +47,27 @@ class BookingMessageService
     {
         $messageCase = self::STATUS_CASES[$booking->status] ?? null;
 
-        return $messageCase ? $this->record($booking, $messageCase, 'status-'.$booking->status.'-'.$booking->updated_at->getTimestamp()) : null;
+        return $messageCase ? $this->record($booking, $messageCase, 'status-' . $booking->status . '-' . $booking->updated_at->getTimestamp()) : null;
     }
 
     public function bookingProposal(Booking $booking): MessageOutbox
     {
-        return $this->record($booking, 'booking_proposal', 'proposal-'.$booking->updated_at->getTimestamp());
+        return $this->record($booking, 'booking_proposal', 'proposal-' . $booking->updated_at->getTimestamp());
     }
 
     public function customerEdited(Booking $booking): MessageOutbox
     {
-        return $this->record($booking, 'booking_edited_from_customer', 'customer-edit-'.$booking->updated_at->getTimestamp());
+        return $this->record($booking, 'booking_edited_from_customer', 'customer-edit-' . $booking->updated_at->getTimestamp());
     }
 
     public function customerCanceled(Booking $booking): MessageOutbox
     {
-        return $this->record($booking, 'booking_canceled_from_customer', 'customer-cancel-'.$booking->updated_at->getTimestamp());
+        return $this->record($booking, 'booking_canceled_from_customer', 'customer-cancel-' . $booking->updated_at->getTimestamp());
     }
 
     public function record(Booking $booking, string $messageCase, string $event): MessageOutbox
     {
-        if (! str_starts_with($messageCase, 'booking_')) {
+        if (!str_starts_with($messageCase, 'booking_')) {
             throw new \InvalidArgumentException("Unsupported booking message case [{$messageCase}].");
         }
 

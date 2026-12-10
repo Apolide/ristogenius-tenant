@@ -46,7 +46,7 @@ class EventScheduleService
 
     public function availableSlots(MarketingForm $form, string $date, int $guests = 1): array
     {
-        if (! $this->dateIsAvailable($form, $date)) {
+        if (!$this->dateIsAvailable($form, $date)) {
             return [];
         }
 
@@ -82,7 +82,7 @@ class EventScheduleService
         $schedule = $form->schedule ?? [];
         $slotMode = $schedule['slot_mode'] ?? (array_key_exists('slots', $schedule) ? 'custom' : 'standard');
 
-        if (! $this->dateIsAvailable($form, $date)) {
+        if (!$this->dateIsAvailable($form, $date)) {
             throw ValidationException::withMessages(['answers.date' => __('marketing_forms.event_date_unavailable')]);
         }
         if ($slotMode === 'custom') {
@@ -92,7 +92,7 @@ class EventScheduleService
                 throw ValidationException::withMessages(['answers.guests' => "Il numero di persone deve essere compreso tra {$minimum} e {$maximum}."]);
             }
         }
-        if (! isset($this->availableSlots($form, $date, $guests)[$time])) {
+        if (!isset($this->availableSlots($form, $date, $guests)[$time])) {
             throw ValidationException::withMessages(['answers.time' => __('marketing_forms.event_slot_unavailable')]);
         }
     }

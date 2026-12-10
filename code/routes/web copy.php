@@ -1,40 +1,22 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Telegram\Bot\Laravel\Facades\Telegram;
-use Illuminate\Support\Facades\Log;
-use Twilio\Rest\Client;
-use Illuminate\Http\Request;
 use App\Http\Controllers\CustomerController;
-use App\Http\Controllers\ProductController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OperationController;
-use App\Http\Controllers\Telegram\TelegramController;
-use App\Http\Controllers\StripeController;
-use App\Http\Controllers\ContactController;
-use App\Http\Controllers\WhatsappOnboardingController;
+use App\Livewire\Contacts\ContactIndex;
 
 // Livewire
-use App\Livewire\Products\ProductIndex;
-use App\Livewire\Contacts\ContactIndex;
-use App\Livewire\Suppliers\SupplierIndex;
 use App\Livewire\Customers\CustomerIndex;
-
-use App\Livewire\Funnels\FunnelIndex;
-use App\Livewire\Funnels\ManageFunnelEmails;
 use App\Livewire\Emails\EmailIndex;
 use App\Livewire\Funnels\FunnelEmailTracking;
 
+use App\Livewire\Funnels\FunnelIndex;
+use App\Livewire\Funnels\ManageFunnelEmails;
+use App\Livewire\Suppliers\SupplierIndex;
 use App\Livewire\Whatsapp\ConversationBoard;
-use App\Services\Customer\CustomerService;
 
-
-
-
-
-
-
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -50,7 +32,7 @@ use App\Services\Customer\CustomerService;
 
 Route::domain(env('DOMAIN'))
     ->middleware('guest:customer')
-    ->get('/customer/_login_test', fn() => response('OK LOGIN TEST', 200));
+    ->get('/customer/_login_test', fn () => response('OK LOGIN TEST', 200));
 
 Route::domain(env('DOMAIN'))->group(function () {
     Route::get('/', function () {
@@ -103,8 +85,8 @@ Route::domain(env('DOMAIN'))->group(function () {
 
     Route::group(['middleware' => ['auth:sanctum', 'role:admin']], function () {
 
-        
-        #Contacts
+
+        //Contacts
         Route::get('/manage/contacts', ContactIndex::class);
         // Route::get('/manage/customers', CustomerIndex::class);
 
@@ -119,21 +101,21 @@ Route::domain(env('DOMAIN'))->group(function () {
         //         echo "<pre>"; print_r($funds); echo "</pre>";
         //         echo "<pre>"; print_r($stats); echo "</pre>";
         //         die;
-                
+
         //         return view('dashboard', compact('tenantModel', 'funds', 'stats'));
         //     }
-            
+
         //     return view('dashboard');
         // })->name('dashboard');
-    
+
         // Pagina dedicata alla gestione fondi (protetta da auth)
         // Route::get('/my-funds/{tenant}', [App\Http\Controllers\FundsController::class, 'index'])
         //     ->name('my-funds');
 
 
         // Route::get('/manage/suppliers', SupplierIndex::class);
-        
-        #Customers
+
+        //Customers
         //Route::get('/manage/customers', [App\Http\Controllers\CustomerController::class, 'customerslist']);
 
 
@@ -153,7 +135,7 @@ Route::domain(env('DOMAIN'))->group(function () {
         // // Rotta principale per la gestione globale delle email (CRUD all’interno)
         // Route::get('/emails', EmailIndex::class)
         //     ->name('emails.index');
-        
+
         // // Rotta principale per la gestione dei newsletter subscribers (CRUD Livewire)
         // Route::get('/manage/subscribers', \App\Livewire\NewsletterSubscribers\NewsletterSubscriberCrud::class)
         //     ->name('subscribers.index');
@@ -166,7 +148,7 @@ Route::domain(env('DOMAIN'))->group(function () {
 
 
      });
-}); 
+});
 
 
 
@@ -175,7 +157,7 @@ Route::domain(env('SUBDOMAIN_ADMIN'))->group(function () {
     Route::get('/health', function () {
         return response()->json([
             'status' => 'ok',
-            'timestamp' => now()->toISOString()
+            'timestamp' => now()->toISOString(),
         ]);
     });
 

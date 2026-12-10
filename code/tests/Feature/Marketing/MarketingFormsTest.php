@@ -414,7 +414,7 @@ class MarketingFormsTest extends TestCase
             'language' => 'it',
         ]);
         $this->assertDatabaseHas('customers', ['email' => 'mario@example.test']);
-        $booking = \App\Models\Booking::query()->firstOrFail();
+        $booking = Booking::query()->firstOrFail();
         $this->assertDatabaseHas('marketing_form_submissions', [
             'marketing_form_id' => $form->id,
             'booking_id' => $booking->id,

@@ -52,7 +52,7 @@ class FiscalWorkstationTest extends TestCase
     private function newStore(string $remote, string $register): FiscalStore
     {
         return FiscalStore::create(['fiscal_profile_id' => $this->profile->id, 'remote_id' => $remote, 'label' => $remote, 'active' => true,
-            'status' => 'ONLINE', 'pem_serial' => 'PEM-'.$remote, 'operational_status' => 'OPEN',
+            'status' => 'ONLINE', 'pem_serial' => 'PEM-' . $remote, 'operational_status' => 'OPEN',
             'registers' => [['cr_id' => $register, 'label' => $register, 'status' => 'ONLINE']]]);
     }
 
@@ -241,10 +241,10 @@ class FiscalWorkstationTest extends TestCase
     public function test_settings_save_assignment_selects_the_only_register_and_records_permission(): void
     {
         $other = $this->newStore('store2', 'register2');
-        Livewire::test(Settings::class)->set('workstations.'.$this->cashier->id.'.store_id', $other->id)
-            ->assertSet('workstations.'.$this->cashier->id.'.register_id', 'register2')
-            ->set('workstations.'.$this->cashier->id.'.manual_method', 'card')
-            ->set('workstations.'.$this->cashier->id.'.allow_switch', true)->call('saveWorkstation', $this->cashier->id)->assertHasNoErrors();
+        Livewire::test(Settings::class)->set('workstations.' . $this->cashier->id . '.store_id', $other->id)
+            ->assertSet('workstations.' . $this->cashier->id . '.register_id', 'register2')
+            ->set('workstations.' . $this->cashier->id . '.manual_method', 'card')
+            ->set('workstations.' . $this->cashier->id . '.allow_switch', true)->call('saveWorkstation', $this->cashier->id)->assertHasNoErrors();
         $this->assertSame($other->id, $this->cashier->fresh()->default_store_id);
         $this->assertSame('card', $this->cashier->fresh()->default_manual_method);
         $this->assertTrue($this->cashier->fresh()->allow_workstation_switch);

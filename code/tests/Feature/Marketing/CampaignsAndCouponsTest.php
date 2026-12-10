@@ -62,14 +62,14 @@ class CampaignsAndCouponsTest extends TestCase
 
     private function customer(array $values = []): Customer
     {
-        return Customer::create($values + ['firstname' => 'Ada', 'display_name' => 'Ada', 'email' => Str::uuid().'@example.com', 'registration_source' => 'manual', 'lang' => 'en', 'consent_marketing' => true, 'blacklisted' => false]);
+        return Customer::create($values + ['firstname' => 'Ada', 'display_name' => 'Ada', 'email' => Str::uuid() . '@example.com', 'registration_source' => 'manual', 'lang' => 'en', 'consent_marketing' => true, 'blacklisted' => false]);
     }
 
     private function coupon(array $values = []): Coupon
     {
         $translations = [];
         foreach (['it' => 'Offerta famiglia', 'en' => 'Family offer', 'de' => 'Familienangebot'] as $l => $title) {
-            $translations[$l] = ['title' => $title, 'description' => '<p>'.$title.'</p>', 'terms' => '<p>Terms</p>'];
+            $translations[$l] = ['title' => $title, 'description' => '<p>' . $title . '</p>', 'terms' => '<p>Terms</p>'];
         }
 
         return Coupon::create($values + ['name' => 'Family', 'slug' => (string) Str::uuid(), 'translations' => $translations, 'enabled_languages' => ['it', 'en', 'de'], 'rules' => ['weekdays' => [], 'min_pax' => 1, 'max_pax' => null, 'max_uses' => 1], 'benefit' => ['type' => 'percent', 'value' => 1000, 'quantity' => 1, 'quantity_basis' => 'fixed', 'product_ids' => []], 'fields' => CouponService::fields(), 'is_active' => true]);
@@ -792,7 +792,7 @@ class CampaignsAndCouponsTest extends TestCase
         $run = $this->campaignRun();
         $paused = false;
         DB::listen(function ($query) use ($run, &$paused) {
-            if (! $paused && str_starts_with($query->sql, 'select') && str_contains($query->sql, 'from `campaign_runs`') && str_contains($query->sql, '`status` in')) {
+            if (!$paused && str_starts_with($query->sql, 'select') && str_contains($query->sql, 'from `campaign_runs`') && str_contains($query->sql, '`status` in')) {
                 $paused = true;
                 \App\Models\CampaignRun::whereKey($run->id)->update(['status' => 'paused']);
             }

@@ -1,6 +1,6 @@
 <?php
 
-$it = require __DIR__.'/../it/bookings.php';
+$it = require __DIR__ . '/../it/bookings.php';
 
 return array_replace_recursive($it, [
     'closures' => [

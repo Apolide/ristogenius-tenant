@@ -35,11 +35,11 @@ Schedule::command('fiscal:sync-invoices')->everyFiveMinutes()->withoutOverlappin
 Schedule::command('fiscal:queue-copies')->everyMinute()->withoutOverlapping();
 
 Artisan::command('marketing:dispatch-due', function () {
-    $this->info((string) app(\App\Services\Marketing\CampaignService::class)->dispatchDue());
+    $this->info((string) app(App\Services\Marketing\CampaignService::class)->dispatchDue());
 })->purpose('Queue due marketing campaign deliveries');
 Schedule::command('marketing:dispatch-due')->everyMinute()->withoutOverlapping();
 
 Artisan::command('polls:dispatch-due', function () {
-    app(\App\Services\Polls\PollDelivery::class)->dispatchDue();
+    app(App\Services\Polls\PollDelivery::class)->dispatchDue();
 })->purpose('Queue due post-visit poll invitations');
 Schedule::command('polls:dispatch-due')->everyMinute()->withoutOverlapping();

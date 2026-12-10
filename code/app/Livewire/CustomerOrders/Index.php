@@ -85,14 +85,14 @@ class Index extends Component
             }
         })
             ->when($this->type, fn ($q) => $q->where('fulfillment', $this->type))->when($this->status, fn ($q) => $this->status === 'awaiting_customer' ? $q->whereHas('pendingProposal') : $q->where('fulfillment_status', $this->status))
-            ->when(! $this->history, function ($q) {
+            ->when(!$this->history, function ($q) {
                 if ($this->cash()) {
                     $q->where('status', '!=', 'cancelled')->where(fn ($q) => $q->where('status', 'open')->orWhereNotIn('fulfillment_status', ['completed', 'rejected', 'cancelled']));
                 } else {
                     $q->whereNotIn('fulfillment_status', ['completed', 'rejected', 'cancelled']);
                 }
             })
-            ->when($this->search, fn ($q) => $q->where(fn ($q) => $q->where('reference', 'like', '%'.$this->search.'%')->orWhere('customer_name', 'like', '%'.$this->search.'%')->orWhere('customer_phone', 'like', '%'.$this->search.'%')));
+            ->when($this->search, fn ($q) => $q->where(fn ($q) => $q->where('reference', 'like', '%' . $this->search . '%')->orWhere('customer_name', 'like', '%' . $this->search . '%')->orWhere('customer_phone', 'like', '%' . $this->search . '%')));
 
         return view('livewire.customer-orders.index', ['orders' => $query->with(['courses.items', 'payments', 'pendingProposal'])->orderBy('requested_at')->paginate(18), 'cash' => $this->cash()])->title($this->cash() ? __('customer_orders.cash_desk_pickup_and_deliveries') : __('customer_orders.customer_orders'));
     }

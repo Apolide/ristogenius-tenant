@@ -11,7 +11,7 @@ class CustomPathGenerator implements BasePathGenerator
     /**
      * Get the path for the given media, relative to the root storage path.
      *
-     * @param \Spatie\MediaLibrary\MediaCollections\Models\Media $media
+     * @param Media $media
      *
      * @return string
      */
@@ -23,25 +23,25 @@ class CustomPathGenerator implements BasePathGenerator
     /**
      * Get the path for conversions of the given media, relative to the root storage path.
      *
-     * @param \Spatie\MediaLibrary\MediaCollections\Models\Media $media
+     * @param Media $media
      *
      * @return string
      */
     public function getPathForConversions(Media $media): string
     {
-        return $this->basePath($media).'conversions/';
+        return $this->basePath($media) . 'conversions/';
     }
 
     /**
      * Get the path for responsive images of the given media, relative to the root storage path.
      *
-     * @param \Spatie\MediaLibrary\MediaCollections\Models\Media $media
+     * @param Media $media
      *
      * @return string
      */
     public function getPathForResponsiveImages(Media $media): string
     {
-        return $this->basePath($media).'responsive-images/';
+        return $this->basePath($media) . 'responsive-images/';
     }
 
     private function basePath(Media $media): string

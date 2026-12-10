@@ -15,7 +15,7 @@ class EmailMessageChannel implements MessageChannel
 
         foreach ($outbox->payload['deliveries'] ?? [] as $delivery) {
             $email = $delivery['recipient']['email'] ?? null;
-            if (! $email) {
+            if (!$email) {
                 continue;
             }
             $mail = in_array($outbox->aggregate_type, ['customer_order', 'fiscal_copy'], true)

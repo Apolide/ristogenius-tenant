@@ -13,10 +13,10 @@ use App\Services\Personnel\PersonnelPermissionsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Mail\Events\MessageSending;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
-use Illuminate\Support\Collection;
 use Illuminate\Testing\TestResponse;
 use Spatie\Permission\Models\Role;
 use Symfony\Component\Mime\Email;
@@ -141,7 +141,7 @@ class ShoppingWorkflowTest extends TestCase
         $supplier = $this->supplier('Ortofrutta', 'ortofrutta@example.test');
         $product = $this->product($supplier, 'Pomodori');
         $row = 'P001,Pomodori,3.50,Ortofrutta,kg,2.5,1,20,4';
-        $this->preview($supplier, $row."\n".$row)->assertSessionHasErrors('file');
+        $this->preview($supplier, $row . "\n" . $row)->assertSessionHasErrors('file');
         $this->assertStringContainsString('Riga 3, product_id', session('errors')->first('file'));
 
         $this->preview($supplier, $row)->assertSessionHas('shopping.import.changes.update', 1);
@@ -158,8 +158,8 @@ class ShoppingWorkflowTest extends TestCase
         $fish = $this->product($second, 'Polpo riservato');
 
         $this->post(route('shopping.cart.item', $tomatoes), ['quantity' => 1])->assertSessionHasErrors('order');
-        $this->post(route('shopping.cart.item', $tomatoes), ['quantity' => 3])->assertSessionHas('shopping.cart.'.$tomatoes->id, 3);
-        $this->post(route('shopping.cart.item', $fish), ['quantity' => 2])->assertSessionHas('shopping.cart.'.$fish->id, 2);
+        $this->post(route('shopping.cart.item', $tomatoes), ['quantity' => 3])->assertSessionHas('shopping.cart.' . $tomatoes->id, 3);
+        $this->post(route('shopping.cart.item', $fish), ['quantity' => 2])->assertSessionHas('shopping.cart.' . $fish->id, 2);
         $operation = $this->cartOperation();
         $this->post(route('shopping.checkout'), ['operation' => $operation])->assertRedirectToRoute('shopping.orders');
         $this->post(route('shopping.checkout'), ['operation' => $operation])->assertSessionHasErrors('order');
@@ -180,7 +180,7 @@ class ShoppingWorkflowTest extends TestCase
         $this->get($link)->assertOk()->assertSee('Pomodori riservati')->assertSee('Via delle Rose 12')
             ->assertSee($this->admin->email)->assertDontSee('Polpo riservato')->assertDontSee('Listino aggiornato')
             ->assertDontSee('app-sidebar')->assertDontSee('<form', false);
-        $this->get($link.'&extra=1')->assertForbidden();
+        $this->get($link . '&extra=1')->assertForbidden();
         $this->get(route('shopping.public.order', ['uuid' => $order->uuid]))->assertForbidden();
 
         $this->actingAs($this->admin)->post(route('shopping.document.revoke', $order->documents()->sole()))
@@ -245,8 +245,8 @@ class ShoppingWorkflowTest extends TestCase
 
         $this->post(route('shopping.checkout'), ['operation' => $this->cartOperation()])
             ->assertSessionHasErrors('order')
-            ->assertSessionHas('shopping.cart.'.$tomatoes->id, 2)
-            ->assertSessionHas('shopping.cart.'.$fish->id, 2);
+            ->assertSessionHas('shopping.cart.' . $tomatoes->id, 2)
+            ->assertSessionHas('shopping.cart.' . $fish->id, 2);
         $this->assertDatabaseCount('shopping_orders', 0);
         $this->assertCount(0, $this->emails());
     }
@@ -274,7 +274,7 @@ class ShoppingWorkflowTest extends TestCase
     private function preview(ShoppingSupplier $supplier, string $rows): TestResponse
     {
         $header = 'product_id,name,price,category_name,unit_name,pack_quantity,minimum_order_quantity,stock_quantity,vat';
-        $file = UploadedFile::fake()->createWithContent('listino.csv', $header."\n".$rows."\n");
+        $file = UploadedFile::fake()->createWithContent('listino.csv', $header . "\n" . $rows . "\n");
 
         return $this->post(route('shopping.import.preview'), ['supplier_id' => $supplier->id, 'file' => $file]);
     }

@@ -45,7 +45,7 @@ class CampaignSend extends Component
         $this->validate(['testEmail' => 'required|email', 'language' => ['required', Rule::in($allowed)]]);
         app(CampaignService::class)->validateTarget($c->snapshot(), $this->language);
         $content = app(CampaignService::class)->content($c->snapshot(), $this->language, $this->testEmail);
-        app(MarketingMailer::class)->enqueue('campaign-test:'.\Illuminate\Support\Str::uuid(), $this->testEmail, $this->language, $content['subject'], '', $content['url'] ?? '', $content);
+        app(MarketingMailer::class)->enqueue('campaign-test:' . \Illuminate\Support\Str::uuid(), $this->testEmail, $this->language, $content['subject'], '', $content['url'] ?? '', $content);
         session()->flash('success', __('marketing.test_queued'));
     }
 

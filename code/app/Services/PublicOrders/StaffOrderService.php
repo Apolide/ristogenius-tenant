@@ -75,18 +75,18 @@ class StaffOrderService
                     throw ValidationException::withMessages(['order' => __('public_orders.messages.the_total_changed_check_the_summary_and_confirm_again')]);
                 }
                 $customer = $customerId === '' ? $this->createCustomer($newCustomer) : Customer::findOrFail($customerId);
-                $name = $customer->display_name ?: trim($customer->firstname.' '.$customer->lastname);
+                $name = $customer->display_name ?: trim($customer->firstname . ' ' . $customer->lastname);
                 $language = $customer->lang ?: 'it';
                 $order = Order::create([
                     'id' => $id,
-                    'reference' => 'OC'.now()->format('ymd').'-'.strtoupper(Str::random(8)),
+                    'reference' => 'OC' . now()->format('ymd') . '-' . strtoupper(Str::random(8)),
                     'source' => 'staff',
                     'created_by' => auth()->id(),
                     'status' => 'open',
                     'fulfillment' => $data['type'],
                     'fulfillment_status' => 'accepted',
                     'service_date' => $data['date'],
-                    'requested_at' => $data['date'].' '.$data['time'].':00',
+                    'requested_at' => $data['date'] . ' ' . $data['time'] . ':00',
                     'covers' => 0,
                     'cover_price_cents' => 0,
                     'customer_id' => $customer->id,
@@ -127,7 +127,7 @@ class StaffOrderService
     {
         $active = CustomerOrderNeighborhood::where('active', true);
         $neighborhood = $id !== null ? (clone $active)->find($id) : null;
-        if (! $neighborhood && ($id !== null || $active->exists())) {
+        if (!$neighborhood && ($id !== null || $active->exists())) {
             throw ValidationException::withMessages(['neighborhood' => __('customer_orders.messages.select_a_served_neighborhood')]);
         }
 
@@ -139,7 +139,7 @@ class StaffOrderService
         $data = $this->validateCustomer($contact);
 
         return Customer::create($data + [
-            'display_name' => trim($data['firstname'].' '.($data['lastname'] ?? '')),
+            'display_name' => trim($data['firstname'] . ' ' . ($data['lastname'] ?? '')),
             'registration_source' => 'backoffice',
             'lang' => app(CustomerLanguageService::class)->default(),
         ]);

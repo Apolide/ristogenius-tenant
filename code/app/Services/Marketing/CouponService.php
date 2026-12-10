@@ -30,36 +30,42 @@ class CouponService
 
     public function request(Coupon $coupon, array $identity, string $language, ?string $delivery = null): void
     {
-        $this->check($coupon->is_active && (! $coupon->claim_until || $coupon->claim_until->isFuture()) && (! $coupon->valid_until || $coupon->valid_until->copy()->endOfDay()->isFuture()), 'unavailable');
+        $this->check($coupon->is_active && (!$coupon->claim_until || $coupon->claim_until->isFuture()) && (!$coupon->valid_until || $coupon->valid_until->copy()->endOfDay()->isFuture()), 'unavailable');
         $this->check(in_array($language, $coupon->enabled_languages, true), 'language_missing');
-        if ($delivery && ! \App\Models\CampaignDelivery::whereKey($delivery)->whereHas('run', fn ($q) => $q->where('snapshot->coupon_id', $coupon->id))->exists()) {
+        if ($delivery && !\App\Models\CampaignDelivery::whereKey($delivery)->whereHas('run', fn ($q) => $q->where('snapshot->coupon_id', $coupon->id))->exists()) {
             $delivery = null;
         }
-        if (! empty($identity['_profile_required'])) {
+        if (!empty($identity['_profile_required'])) {
             $identity = app(CouponClaimFlow::class)->requestIdentity($identity);
-            $this->check(\Illuminate\Support\Facades\RateLimiter::attempt('coupon-request-ip:'.hash('sha256', request()->ip()), 20, fn () => true, 600) !== false, 'try_later');
+            $this->check(\Illuminate\Support\Facades\RateLimiter::attempt('coupon-request-ip:' . hash('sha256', request()->ip()), 20, fn () => true, 600) !== false, 'try_later');
         }
         $email = strtolower(trim($identity['email']));
-        $key = 'coupon-request:'.hash('sha256', $coupon->id.$email);
+        $key = 'coupon-request:' . hash('sha256', $coupon->id . $email);
         $this->check(\Illuminate\Support\Facades\RateLimiter::attempt($key, 3, fn () => true, 600) !== false, 'try_later');
         $token = Str::random(64);
         DB::transaction(function () use ($coupon, $identity, $language, $delivery, $token, $email) {
             $claim = CouponClaim::create(['coupon_id' => $coupon->id, 'identity' => $identity, 'language' => $language, 'token_hash' => hash('sha256', $token), 'expires_at' => now()->addMinutes(30), 'campaign_delivery_id' => $delivery]);
             $branding = app(\App\Services\TenantBrandingService::class)->branding();
             $title = $coupon->title($language);
-            $message = __('marketing.verify_greeting', ['name' => $identity['name']], $language)."\n\n"
-                .__('marketing.verify_intro', ['coupon' => $title, 'restaurant' => $branding['name']], $language)."\n\n"
-                .__('marketing.verify_next_step', [], $language);
-            app(MarketingMailer::class)->enqueue('coupon-claim:'.$claim->id, $email, $language,
+            $message = __('marketing.verify_greeting', ['name' => $identity['name']], $language) . "\n\n"
+                . __('marketing.verify_intro', ['coupon' => $title, 'restaurant' => $branding['name']], $language) . "\n\n"
+                . __('marketing.verify_next_step', [], $language);
+            app(MarketingMailer::class)->enqueue(
+                'coupon-claim:' . $claim->id,
+                $email,
+                $language,
                 __('marketing.verify_coupon_subject', ['coupon' => $title, 'restaurant' => $branding['name']], $language),
-                $message, route('coupons.verify', ['language' => $language, 'token' => $token]), [
+                $message,
+                route('coupons.verify', ['language' => $language, 'token' => $token]),
+                [
                     'heading' => __('marketing.verify_subject', [], $language),
                     'coupon_title' => $title,
                     'coupon_summary' => app(CouponPresentation::class)->summary($coupon->snapshot(), $language),
                     'branding' => $branding,
                     'button' => __('marketing.confirm_claim', [], $language),
                     'notice' => __('marketing.verify_ignore', [], $language),
-                ]);
+                ]
+            );
         });
     }
 
@@ -96,7 +102,7 @@ class CouponService
     {
         DB::transaction(function () use ($couponId, $customer, $language): void {
             $coupon = Coupon::lockForUpdate()->find($couponId);
-            if (! $coupon?->claimable() || $coupon->assignments()->where('customer_id', $customer->id)->exists()) {
+            if (!$coupon?->claimable() || $coupon->assignments()->where('customer_id', $customer->id)->exists()) {
                 return;
             }
 
@@ -120,7 +126,7 @@ class CouponService
         ]);
         $coupon->increment('assigned_count');
         app(MarketingMailer::class)->enqueue(
-            'coupon-assigned:'.$assignment->id,
+            'coupon-assigned:' . $assignment->id,
             $customer->email,
             $language,
             $coupon->title($language),
@@ -143,11 +149,11 @@ class CouponService
     {
         $snapshot = $assignment->snapshot;
         $rules = $snapshot['rules'];
-        $this->check(! $assignment->revoked_at, 'unavailable');
-        $this->check(! $snapshot['valid_from'] || $date >= substr($snapshot['valid_from'], 0, 10), 'invalid_date');
-        $this->check(! $snapshot['valid_until'] || $date <= substr($snapshot['valid_until'], 0, 10), 'invalid_date');
+        $this->check(!$assignment->revoked_at, 'unavailable');
+        $this->check(!$snapshot['valid_from'] || $date >= substr($snapshot['valid_from'], 0, 10), 'invalid_date');
+        $this->check(!$snapshot['valid_until'] || $date <= substr($snapshot['valid_until'], 0, 10), 'invalid_date');
         $weekdays = $rules['weekdays'] ?? [];
-        $this->check(! $weekdays || in_array(\Carbon\Carbon::parse($date)->dayOfWeekIso, array_map('intval', $weekdays), true), 'invalid_day');
+        $this->check(!$weekdays || in_array(\Carbon\Carbon::parse($date)->dayOfWeekIso, array_map('intval', $weekdays), true), 'invalid_day');
         $this->check($pax >= ($rules['min_pax'] ?? 1) && (empty($rules['max_pax']) || $pax <= $rules['max_pax']), 'invalid_pax');
     }
 
@@ -167,9 +173,9 @@ class CouponService
             $this->check($assignment->hasRemainingUses(), 'uses_exhausted');
             $this->check($coupon->max_total_uses === null || $coupon->uses_count < $coupon->max_total_uses, 'uses_exhausted');
             $this->check((int) ($context['children'] ?? $assignment->profile['children'] ?? 0) <= $booking->pax, 'invalid_pax');
-            $this->check(! in_array($booking->status, ['canceled', 'cancelled', 'denied', 'no-show', 'finalized'], true), 'unavailable');
+            $this->check(!in_array($booking->status, ['canceled', 'cancelled', 'denied', 'no-show', 'finalized'], true), 'unavailable');
             foreach (\App\Models\Order::where('booking_id', $booking->id)->lockForUpdate()->get() as $order) {
-                $this->check($order->status === 'open' && ! $order->cash_snapshot && ! $order->payments()->exists() && ! $order->discount_cents, 'bill_locked');
+                $this->check($order->status === 'open' && !$order->cash_snapshot && !$order->payments()->exists() && !$order->discount_cents, 'bill_locked');
             }
             $usage = CouponUsage::create(['coupon_id' => $coupon->id, 'coupon_assignment_id' => $assignment->id, 'booking_id' => $booking->id, 'snapshot' => $assignment->snapshot + ['context' => ['children' => (int) ($context['children'] ?? $assignment->profile['children'] ?? 0)]], 'consumed_at' => now()]);
             $assignment->increment('uses_count');
@@ -181,8 +187,8 @@ class CouponService
 
     public function check(bool $valid, string $key): void
     {
-        if (! $valid) {
-            throw ValidationException::withMessages(['coupon' => __('marketing.'.$key)]);
+        if (!$valid) {
+            throw ValidationException::withMessages(['coupon' => __('marketing.' . $key)]);
         }
     }
 }

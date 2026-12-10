@@ -8,12 +8,13 @@ use Illuminate\Support\Facades\DB;
 class OpsbotBackfillMessageLeadId extends Command
 {
     protected $signature = 'opsbot:backfill-message-lead-id {--dry-run} {--chunk=5000}';
+
     protected $description = 'Backfill messages.lead_id from conversations.lead_id';
 
     public function handle(): int
     {
-        $dry = (bool)$this->option('dry-run');
-        $chunk = max(100, (int)$this->option('chunk'));
+        $dry = (bool) $this->option('dry-run');
+        $chunk = max(100, (int) $this->option('chunk'));
 
         // Conta quanti messaggi sono da aggiornare (lead_id null + conversation con lead_id)
         // $toFix = DB::table('messages as m')
@@ -36,6 +37,7 @@ class OpsbotBackfillMessageLeadId extends Command
         // Se dry-run, stop qui
         if ($dry) {
             $this->warn("Dry-run enabled: no changes will be written.");
+
             return self::SUCCESS;
         }
 

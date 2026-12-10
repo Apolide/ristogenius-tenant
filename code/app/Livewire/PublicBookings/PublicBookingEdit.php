@@ -54,7 +54,7 @@ class PublicBookingEdit extends Component
             $this->booking->id,
             BookingService::retainedTime($this->booking_date, $this->booking, $this->pax),
         );
-        if (! isset($slots[$this->booking_time])) {
+        if (!isset($slots[$this->booking_time])) {
             $this->booking_time = '';
         }
     }
@@ -66,7 +66,7 @@ class PublicBookingEdit extends Component
 
     public function mount(Customer $customer, Booking $booking, string $language): void
     {
-        abort_unless($booking->customer_id === $customer->id && ! $booking->isWalkIn(), 404);
+        abort_unless($booking->customer_id === $customer->id && !$booking->isWalkIn(), 404);
         if (in_array($booking->status, ['denied', 'canceled', 'finalized', 'no-show'], true)) {
             $this->redirect(app(BookingPublicUrlService::class)->view($booking, $language));
 

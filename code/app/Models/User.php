@@ -18,6 +18,7 @@ class User extends Authenticatable
 
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
+
     use HasProfilePhoto;
     use Notifiable;
     use TwoFactorAuthenticatable;
@@ -79,8 +80,6 @@ class User extends Authenticatable
         ];
     }
 
-
-
     public function messages()
     {
         return $this->hasMany(Message::class);
@@ -95,7 +94,6 @@ class User extends Authenticatable
     {
         return $this->hasMany(Lead::class, 'owner_id');
     }
-
 
     /**
      * Le notifiche ricevute dall'utente.
@@ -129,5 +127,4 @@ class User extends Authenticatable
                     ->withPivot('read_at')
                     ->withTimestamps();
     }
-
 }

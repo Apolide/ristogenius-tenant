@@ -41,7 +41,7 @@ class PublicGiftCardController extends Controller
             'recipient_lastname' => ['required', 'string', 'max:100'],
             'recipient_phone' => ['nullable', 'string', 'max:30', 'regex:/^\+?[0-9 ().-]{5,29}$/D'],
             'send_to_recipient' => ['required', 'boolean'],
-            'recipient_email' => [Rule::excludeIf(fn () => ! $request->boolean('send_to_recipient')), 'required', 'email:rfc', 'max:254'],
+            'recipient_email' => [Rule::excludeIf(fn () => !$request->boolean('send_to_recipient')), 'required', 'email:rfc', 'max:254'],
             'dedication' => ['nullable', 'string', 'max:500'],
             'amount' => ['required', 'numeric', 'between:20,999999.99', 'regex:/^[0-9]{1,6}(?:\.[0-9]{1,2})?$/D'],
             'privacy' => ['accepted'],

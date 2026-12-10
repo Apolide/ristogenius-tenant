@@ -2,14 +2,16 @@
 
 namespace App\Livewire\Whatsapp;
 
-use Livewire\Component;
 use App\Models\WhatsappConversation;
 use App\Services\Whatsapp\WhatsappConversationService;
+use Livewire\Component;
 
 class ConversationBoard extends Component
 {
     public $conversations;
+
     public $currentConversationId;
+
     public $messageText = '';
 
     protected $rules = [
@@ -40,7 +42,7 @@ class ConversationBoard extends Component
     // Proprietà computed: $this->currentConversation nel blade
     public function getCurrentConversationProperty()
     {
-        if (! $this->currentConversationId) {
+        if (!$this->currentConversationId) {
             return null;
         }
 
@@ -49,12 +51,11 @@ class ConversationBoard extends Component
             ->find($this->currentConversationId);
     }
 
-
     public function sendMessage(WhatsappConversationService $service): void
     {
         $this->validate();
 
-        if (! $this->currentConversationId) {
+        if (!$this->currentConversationId) {
             return;
         }
 

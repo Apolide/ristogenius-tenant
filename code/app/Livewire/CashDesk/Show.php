@@ -133,9 +133,18 @@ class Show extends Component
     public function pay(): void
     {
         $this->validate(['amount' => ['nullable', 'regex:/^\d{1,7}([.,]\d{1,2})?$/'], 'tip' => ['required', 'regex:/^\d{1,6}([.,]\d{1,2})?$/']]);
-        app(OrderService::class)->pay($this->orderId, $this->method, $this->displayedTotal,
-            $this->amount === '' ? null : $this->money($this->amount), $this->money($this->tip), $this->paymentKey,
-            $this->payer ?: null, $this->voucherIssuer ?: null, $this->voucherReference ?: null, $this->displayedBalance);
+        app(OrderService::class)->pay(
+            $this->orderId,
+            $this->method,
+            $this->displayedTotal,
+            $this->amount === '' ? null : $this->money($this->amount),
+            $this->money($this->tip),
+            $this->paymentKey,
+            $this->payer ?: null,
+            $this->voucherIssuer ?: null,
+            $this->voucherReference ?: null,
+            $this->displayedBalance
+        );
         $this->paymentKey = (string) \Illuminate\Support\Str::uuid();
         $this->reset('amount', 'tip', 'payer', 'voucherIssuer', 'voucherReference');
         session()->flash('order_notice', __('cash_desk.payment_recorded'));
@@ -169,7 +178,7 @@ class Show extends Component
         if ($plan) {
             app(CashBillService::class)->assertCurrent($order, $plan, $plan->version);
             $share = $plan->shares()->findOrFail($shareId);
-            $this->check(! $share->batches()->exists() && $share->balanceCents() > 0, __('cash_desk.share_already_paid_or_no_amount_to_collect'));
+            $this->check(!$share->batches()->exists() && $share->balanceCents() > 0, __('cash_desk.share_already_paid_or_no_amount_to_collect'));
         } else {
             $this->check($shareId === null, __('cash_desk.the_split_is_no_longer_available'));
         }
@@ -203,7 +212,7 @@ class Show extends Component
     {
         $this->check(in_array($method, ['cash', 'card', 'voucher'], true), __('cash_desk.invalid_method'));
         $this->cashAmount = $this->cardAmount = $this->voucherAmount = '0.00';
-        $field = $method.'Amount';
+        $field = $method . 'Amount';
         $this->{$field} = $this->decimal($this->paymentTargetCents);
         $this->tipMethod = $method === 'card' ? 'card' : 'cash';
     }
@@ -214,11 +223,11 @@ class Show extends Component
         $other = 0;
         foreach (['cash', 'card', 'voucher'] as $candidate) {
             if ($candidate !== $method) {
-                $other += $this->previewMoney($this->{$candidate.'Amount'});
+                $other += $this->previewMoney($this->{$candidate . 'Amount'});
             }
         }
         $this->check($other <= $this->paymentTargetCents, __('cash_desk.the_other_amounts_exceed_the_share'));
-        $this->{$method.'Amount'} = $this->decimal($this->paymentTargetCents - $other);
+        $this->{$method . 'Amount'} = $this->decimal($this->paymentTargetCents - $other);
     }
 
     public function checkout(): void
@@ -246,11 +255,22 @@ class Show extends Component
         [$batch,$repeated] = \Illuminate\Support\Facades\DB::transaction(function () {
             Order::lockForUpdate()->findOrFail($this->orderId);
             $repeated = \App\Models\CashPaymentBatch::whereKey($this->paymentKey)->exists();
-            $batch = app(CashCheckoutService::class)->pay($this->orderId, $this->paymentKey,
+            $batch = app(CashCheckoutService::class)->pay(
+                $this->orderId,
+                $this->paymentKey,
                 ['cash' => $this->money($this->cashAmount), 'card' => $this->money($this->cardAmount), 'voucher' => $this->money($this->voucherAmount)],
-                $this->paymentExpectedTotal, $this->paymentExpectedBalance, $this->payShareId, $this->paymentPlanVersion,
-                $this->payer, $this->money($this->tip), $this->tipMethod, $this->voucherIssuer, $this->voucherReference, $this->voucherQuantity);
-            if (! $repeated && $this->checkoutEmailCopy) {
+                $this->paymentExpectedTotal,
+                $this->paymentExpectedBalance,
+                $this->payShareId,
+                $this->paymentPlanVersion,
+                $this->payer,
+                $this->money($this->tip),
+                $this->tipMethod,
+                $this->voucherIssuer,
+                $this->voucherReference,
+                $this->voucherQuantity
+            );
+            if (!$repeated && $this->checkoutEmailCopy) {
                 app(\App\Services\Fiscal\FiscalCopyService::class)->request($batch->id, $this->checkoutEmail, $this->checkoutAgreement, $this->checkoutCustomerId);
             }
 
@@ -259,7 +279,7 @@ class Show extends Component
         // The money and delivery request are durable before contacting the provider.
         $this->paymentModal = false;
         $notice = __('cash_desk.payment_recorded_the_balance_has_been_updated');
-        if (! $repeated && $this->checkoutDocument !== 'none') {
+        if (!$repeated && $this->checkoutDocument !== 'none') {
             try {
                 $document = $this->checkoutDocument === 'invoice'
                     ? app(\App\Services\Fiscal\FiscalInvoiceService::class)->issue($batch->id, $this->checkoutBuyer, $this->checkoutStoreId, $this->checkoutRegisterId)
@@ -305,9 +325,9 @@ class Show extends Component
 
     public function selectCheckoutCustomer(string $id): void
     {
-        $customer = \App\Models\Customer::findOrFail($id);
+        $customer = Customer::findOrFail($id);
         $this->checkoutCustomerId = $customer->id;
-        $this->checkoutCustomerSearch = $customer->display_name ?: trim($customer->firstname.' '.$customer->lastname);
+        $this->checkoutCustomerSearch = $customer->display_name ?: trim($customer->firstname . ' ' . $customer->lastname);
         $this->checkoutEmail = $customer->email ?? '';
         $this->checkoutBuyer['name'] = mb_substr($this->checkoutCustomerSearch, 0, 80);
         if ($this->payer === '') {
@@ -323,13 +343,15 @@ class Show extends Component
         $plan = $order->billPlan()->firstOrFail();
         app(CashBillService::class)->assertCurrent($order, $plan, $plan->version);
         $share = $plan->shares()->findOrFail($shareId);
-        $this->check($plan->mode === 'items' && ! $share->is_remainder && ! $share->batches()->exists(), __('cash_desk.share_cannot_be_edited'));
+        $this->check($plan->mode === 'items' && !$share->is_remainder && !$share->batches()->exists(), __('cash_desk.share_cannot_be_edited'));
         $this->editShareId = $share->id;
         $this->assignmentVersion = $plan->version;
         $this->shareLabel = $share->displayLabel();
         $catalog = collect($plan->pricing['units']);
-        $this->selectedQuantities = array_replace($catalog->pluck('line_id')->unique()->mapWithKeys(fn ($id) => [$id => 0])->all(),
-            $catalog->whereIn('id', $share->units)->groupBy('line_id')->map->count()->all());
+        $this->selectedQuantities = array_replace(
+            $catalog->pluck('line_id')->unique()->mapWithKeys(fn ($id) => [$id => 0])->all(),
+            $catalog->whereIn('id', $share->units)->groupBy('line_id')->map->count()->all()
+        );
         $this->paymentModal = false;
         $this->assignmentModal = true;
     }
@@ -353,7 +375,7 @@ class Show extends Component
 
     private function check(bool $condition, string $message): void
     {
-        if (! $condition) {
+        if (!$condition) {
             throw ValidationException::withMessages(['order' => $message]);
         }
     }
@@ -397,7 +419,7 @@ class Show extends Component
 
     public function toggleCoupon(): void
     {
-        app(\App\Services\Marketing\CouponPricing::class)->toggle(\App\Models\Order::findOrFail($this->orderId));
+        app(\App\Services\Marketing\CouponPricing::class)->toggle(Order::findOrFail($this->orderId));
     }
 
     public function render()
@@ -419,7 +441,7 @@ class Show extends Component
                     'name' => \App\Support\UiLabels::billItemName($units->first()['line_id'], $units->first()['name']), 'quantity' => $units->count(), 'amount_cents' => (int) $units->sum('amount_cents'),
                 ])->values()->all();
             }
-            $canReplaceSplit = ! \App\Models\CashPaymentBatch::whereIn('cash_bill_share_id', $plan->shares->pluck('id'))->exists();
+            $canReplaceSplit = !\App\Models\CashPaymentBatch::whereIn('cash_bill_share_id', $plan->shares->pluck('id'))->exists();
             if ($this->assignmentModal && $this->editShareId) {
                 $others = $plan->shares->where('id', '!=', $this->editShareId)->where('is_remainder', false)->flatMap(fn ($share) => $share->units)->all();
                 foreach ($catalog->groupBy('line_id') as $lineId => $units) {
@@ -435,19 +457,19 @@ class Show extends Component
 
         $checkoutProfile = \App\Models\FiscalProfile::where('environment', 'sandbox')->first();
         $customerMatches = collect();
-        if ($this->paymentModal && mb_strlen(trim($this->checkoutCustomerSearch)) >= 3 && ! $this->checkoutCustomerId) {
-            $term = '%'.addcslashes(trim($this->checkoutCustomerSearch), '%_\\').'%';
-            $customerMatches = \App\Models\Customer::where(fn ($q) => $q->where('display_name', 'like', $term)->orWhere('firstname', 'like', $term)->orWhere('lastname', 'like', $term)->orWhere('email', 'like', $term)->orWhere('phone', 'like', $term))->limit(8)->get(['id', 'display_name', 'firstname', 'lastname', 'email', 'phone']);
+        if ($this->paymentModal && mb_strlen(trim($this->checkoutCustomerSearch)) >= 3 && !$this->checkoutCustomerId) {
+            $term = '%' . addcslashes(trim($this->checkoutCustomerSearch), '%_\\') . '%';
+            $customerMatches = Customer::where(fn ($q) => $q->where('display_name', 'like', $term)->orWhere('firstname', 'like', $term)->orWhere('lastname', 'like', $term)->orWhere('email', 'like', $term)->orWhere('phone', 'like', $term))->limit(8)->get(['id', 'display_name', 'firstname', 'lastname', 'email', 'phone']);
         }
 
         $fidelity = app(FidelityCheckout::class);
         $fidelityProgram = FidelityProgram::findOrFail(1);
         $fidelityCard = $fidelity->card($order);
-        $fidelityEditable = $order->status === 'open' && ! $order->cash_snapshot && $order->payments->isEmpty() && ! $order->pendingProposal;
-        $fidelityCanAssociate = $fidelityProgram->active && $fidelityEditable && ! $order->fidelity_reward;
+        $fidelityEditable = $order->status === 'open' && !$order->cash_snapshot && $order->payments->isEmpty() && !$order->pendingProposal;
+        $fidelityCanAssociate = $fidelityProgram->active && $fidelityEditable && !$order->fidelity_reward;
         $fidelityMatches = collect();
         if ($fidelityCanAssociate && mb_strlen(trim($this->fidelitySearch)) >= 3) {
-            $term = '%'.addcslashes(mb_substr(trim($this->fidelitySearch), 0, 150), '%_\\').'%';
+            $term = '%' . addcslashes(mb_substr(trim($this->fidelitySearch), 0, 150), '%_\\') . '%';
             $fidelityMatches = Customer::whereHas('fidelityCard')
                 ->where(fn ($query) => $query->where('display_name', 'like', $term)->orWhere('firstname', 'like', $term)
                     ->orWhere('lastname', 'like', $term)->orWhere('email', 'like', $term)->orWhere('phone', 'like', $term))
@@ -470,6 +492,6 @@ class Show extends Component
             'assignmentLines' => $assignmentLines, 'assignmentPreview' => $assignmentPreview, 'paymentPreview' => $paymentPreview,
             'tipPreview' => $this->previewMoney($this->tip),
             'assignmentRemainder' => $this->assignmentModal && $plan ? max(0, ($plan->shares->firstWhere('is_remainder', true)?->amount_cents ?? 0) + ($plan->shares->firstWhere('id', $this->editShareId)?->amount_cents ?? 0) - $assignmentPreview) : 0,
-        ])->title(__('cash_desk.cash_desk_title_prefix').$order->table_name);
+        ])->title(__('cash_desk.cash_desk_title_prefix') . $order->table_name);
     }
 }

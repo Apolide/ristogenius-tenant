@@ -51,8 +51,16 @@ class SplitBillTest extends TestCase
     {
         $order->refresh();
 
-        return app(CashCheckoutService::class)->pay($order->id, $key ?? (string) Str::uuid(), $amounts, $order->totalCents(), $order->balanceCents(),
-            $share?->id, $order->billPlan()->first()?->version, ...$extra);
+        return app(CashCheckoutService::class)->pay(
+            $order->id,
+            $key ?? (string) Str::uuid(),
+            $amounts,
+            $order->totalCents(),
+            $order->balanceCents(),
+            $share?->id,
+            $order->billPlan()->first()?->version,
+            ...$extra
+        );
     }
 
     private function rejected(callable $action): void
@@ -282,7 +290,7 @@ class SplitBillTest extends TestCase
         $plan = $this->plan($order, 'items', 2);
         $share = $plan->shares()->first();
         Livewire::test(Show::class, ['order' => $order])->call('openAssignment', $share->id)->set('shareLabel', 'Mario')
-            ->set('selectedQuantities.'.$pizza->id, 1)->set('selectedQuantities.covers', 1)->assertSee('9,90')->assertSee('14,40')
+            ->set('selectedQuantities.' . $pizza->id, 1)->set('selectedQuantities.covers', 1)->assertSee('9,90')->assertSee('14,40')
             ->call('saveAssignment')->assertHasNoErrors()->assertSet('assignmentModal', false)->assertSee('Mario');
         $this->assertSame(990, $share->fresh()->amount_cents);
     }
@@ -290,7 +298,7 @@ class SplitBillTest extends TestCase
     public function test_a_storage_failure_in_the_second_method_rolls_back_the_whole_mixed_receipt(): void
     {
         $order = $this->order();
-        $event = 'eloquent.creating: '.\App\Models\OrderPayment::class;
+        $event = 'eloquent.creating: ' . \App\Models\OrderPayment::class;
         \Illuminate\Support\Facades\Event::listen($event, function ($payment) use ($order) {
             if ($payment->order_id === $order->id && $payment->method === 'card') {
                 throw new \RuntimeException('Simulated payment storage failure');

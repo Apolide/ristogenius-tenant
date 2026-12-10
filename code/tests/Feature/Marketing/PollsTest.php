@@ -135,7 +135,7 @@ class PollsTest extends TestCase
         $this->assertSame(2, MessageOutbox::where('deduplication_key', 'like', 'poll-invite:%')->count());
 
         [$positive, $negative] = $poll->invitations()->get();
-        $invite = MessageOutbox::where('deduplication_key', 'poll-invite:'.$positive->id)->sole();
+        $invite = MessageOutbox::where('deduplication_key', 'poll-invite:' . $positive->id)->sole();
         $url = $invite->payload['url'];
         $this->assertSame('Visit Ada at Ristorante', $invite->payload['subject']);
         (new SendConfirmation($invite->id))->handle();
@@ -145,7 +145,7 @@ class PollsTest extends TestCase
         $this->post($url, ['answers' => [$first => 6, $second => 5]])->assertSessionHasErrors("answers.$first");
         $this->assertSame(0, $coupon->assignments()->count());
 
-        $negativeUrl = MessageOutbox::where('deduplication_key', 'poll-invite:'.$negative->id)->sole()->payload['url'];
+        $negativeUrl = MessageOutbox::where('deduplication_key', 'poll-invite:' . $negative->id)->sole()->payload['url'];
         $this->post($negativeUrl, [
             'answers' => [$first => 2, $second => 5],
             'comments' => [$first => 'Wait time', $second => 'Outside threshold'],
@@ -155,7 +155,7 @@ class PollsTest extends TestCase
         $this->assertSame(0, MessageOutbox::where('deduplication_key', 'like', 'poll-review:%')->count());
         $assignment = $coupon->assignments()->sole();
         $this->assertSame($customer->id, $assignment->customer_id);
-        $reward = MessageOutbox::where('deduplication_key', 'coupon-assigned:'.$assignment->id)->sole();
+        $reward = MessageOutbox::where('deduplication_key', 'coupon-assigned:' . $assignment->id)->sole();
         $this->assertSame($customer->email, $reward->payload['email']);
 
         $this->post($url, ['answers' => [$first => 5, $second => 5]])->assertRedirect($url);
@@ -197,7 +197,7 @@ class PollsTest extends TestCase
     private function texts(string $title): array
     {
         return [
-            'title' => $title, 'subject' => $title.' @@nomecliente@@ at @@nomelocale@@',
+            'title' => $title, 'subject' => $title . ' @@nomecliente@@ at @@nomelocale@@',
             'message' => 'Come è andata?', 'review_subject' => 'Thank you, @@nomecliente@@',
             'review_message' => 'Share your experience at https://example.test/reviews.',
         ];

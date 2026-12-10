@@ -20,7 +20,7 @@ class FidelityProgram extends Model
 
         $form = MarketingForm::where('slug', MarketingForm::PRIMARY_BOOKING_SLUG)
             ->where('type', 'booking')->where('is_active', true)->first();
-        if (! $form || ! $form->enabled_languages) {
+        if (!$form || !$form->enabled_languages) {
             return null;
         }
 

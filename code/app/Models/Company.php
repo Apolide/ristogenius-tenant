@@ -28,7 +28,7 @@ class Company extends Model
         'postal_code',
         'latitude',
         'longitude',
-        'recipient_code'
+        'recipient_code',
     ];
 
     /**

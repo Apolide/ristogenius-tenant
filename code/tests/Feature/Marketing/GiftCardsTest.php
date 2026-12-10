@@ -57,11 +57,11 @@ class GiftCardsTest extends TestCase
 
         $messages = MessageOutbox::where('aggregate_id', $card->id)->get()->keyBy('deduplication_key');
         $this->assertCount(3, $messages);
-        $giftEmail = $messages['gift-card-gift:'.$card->id];
+        $giftEmail = $messages['gift-card-gift:' . $card->id];
         $this->assertSame($card->recipient_email, $giftEmail->payload['email']);
         $this->assertStringContainsString($card->code, $giftEmail->payload['message']);
         $this->assertStringContainsString('Enjoy dinner!', $giftEmail->payload['message']);
-        $this->assertStringNotContainsString($card->code, $messages['gift-card-paid:'.$card->id]->payload['message']);
+        $this->assertStringNotContainsString($card->code, $messages['gift-card-paid:' . $card->id]->payload['message']);
         (new SendConfirmation($giftEmail->id))->handle();
         Mail::assertSent(MarketingMail::class, fn ($mail) => $mail->hasTo($card->recipient_email));
 
@@ -93,7 +93,7 @@ class GiftCardsTest extends TestCase
 
         app(\App\Services\GiftCards\GiftCardService::class)->confirmCashPayment($card);
         $card->refresh();
-        $message = MessageOutbox::where('deduplication_key', 'gift-card-handover:'.$card->id)->sole();
+        $message = MessageOutbox::where('deduplication_key', 'gift-card-handover:' . $card->id)->sole();
         $this->assertSame($card->sender_email, $message->payload['email']);
         $this->assertStringContainsString($card->code, $message->payload['message']);
         $this->assertSame(2, MessageOutbox::where('aggregate_id', $card->id)->count());

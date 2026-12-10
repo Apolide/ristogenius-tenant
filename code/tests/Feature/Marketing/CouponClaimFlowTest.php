@@ -111,7 +111,7 @@ class CouponClaimFlowTest extends TestCase
         [$token] = $this->requestCoupon($coupon, ['email' => $customer->email]);
         Livewire::test(CompleteCoupon::class, ['token' => $token, 'language' => 'en'])
             ->assertSet('answers.drink', 'Wine')->assertDontSee('PRIVATE HIDDEN NOTE')
-            ->assertSet('answers', fn ($answers) => ! array_key_exists('hidden_note', $answers));
+            ->assertSet('answers', fn ($answers) => !array_key_exists('hidden_note', $answers));
     }
 
     public function test_phone_only_match_sends_token_to_the_existing_email_without_disclosing_profile_to_requester(): void

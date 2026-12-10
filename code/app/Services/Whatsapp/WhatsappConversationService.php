@@ -21,15 +21,15 @@ class WhatsappConversationService
     {
         try {
             $metadata = $value['metadata'] ?? [];
-            $contact  = $value['contacts'][0] ?? [];
-            $message  = $value['messages'][0] ?? [];
+            $contact = $value['contacts'][0] ?? [];
+            $message = $value['messages'][0] ?? [];
 
-            $waId  = $contact['wa_id'] ?? null;
-            $name  = $contact['profile']['name'] ?? null;
-            $phoneNumberId       = $metadata['phone_number_id'] ?? null;
-            $displayPhoneNumber  = $metadata['display_phone_number'] ?? null;
+            $waId = $contact['wa_id'] ?? null;
+            $name = $contact['profile']['name'] ?? null;
+            $phoneNumberId = $metadata['phone_number_id'] ?? null;
+            $displayPhoneNumber = $metadata['display_phone_number'] ?? null;
 
-            if (! $waId || ! $message) {
+            if (!$waId || !$message) {
                 return null;
             }
 
@@ -80,15 +80,13 @@ class WhatsappConversationService
 
             return $whatsappMessage;
         } catch (\Throwable $e) {
-            Log::error('Errore storeIncomingMessage WhatsApp: '.$e->getMessage(), [
+            Log::error('Errore storeIncomingMessage WhatsApp: ' . $e->getMessage(), [
                 'trace' => $e->getTraceAsString(),
             ]);
 
             return null;
         }
     }
-
-
 
     /**
      * Invio di un messaggio di testo verso il contatto,

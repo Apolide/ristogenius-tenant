@@ -52,7 +52,7 @@ class BookingWaitlistIndex extends Component
 
     public function toggleForm(): void
     {
-        $this->showForm = ! $this->showForm;
+        $this->showForm = !$this->showForm;
     }
 
     public function selectCustomer(string $id): void
@@ -65,7 +65,7 @@ class BookingWaitlistIndex extends Component
         $phone = app(PhoneNumberService::class)->split($customer->phone);
         $this->phone = $phone['national'];
         $this->phone_region = $phone['region'];
-        $this->search = $customer->display_name ?: trim($customer->firstname.' '.$customer->lastname);
+        $this->search = $customer->display_name ?: trim($customer->firstname . ' ' . $customer->lastname);
         $this->showForm = true;
         $this->customerSuggestions = [];
         $this->activeSearchField = null;
@@ -99,7 +99,7 @@ class BookingWaitlistIndex extends Component
             $customerData = [
                 'firstname' => $data['firstname'],
                 'lastname' => $data['lastname'],
-                'display_name' => trim($data['firstname'].' '.$data['lastname']),
+                'display_name' => trim($data['firstname'] . ' ' . $data['lastname']),
                 'email' => $data['email'] ?: null,
                 'phone' => $data['phone'] ?: null,
                 'lang' => 'it',

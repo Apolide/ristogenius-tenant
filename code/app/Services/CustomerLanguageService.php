@@ -47,7 +47,7 @@ class CustomerLanguageService
     private function configured(string $setting): array
     {
         $catalog = config('locales');
-        $languages = explode(',', strtolower((string) config('tenant.'.$setting)));
+        $languages = explode(',', strtolower((string) config('tenant.' . $setting)));
         $enabled = [];
 
         foreach ($languages as $language) {

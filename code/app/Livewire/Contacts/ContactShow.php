@@ -2,25 +2,28 @@
 
 namespace App\Livewire\Contacts;
 
-use Livewire\Component;
 use App\Services\Contact\ContactService;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
+use Livewire\Component;
 
 class ContactShow extends Component
 {
     public $contactId;
+
     public $contact;
+
     public $name;
+
     public $capacity;
+
     public $smoking_allowed;
+
     public $isVisible = false;
 
     public function render()
     {
         return view('livewire.contacts.contact-show');
     }
-
 
     #[On('click-show-contact')]
     public function showContact($id, ContactService $contactService)
@@ -37,11 +40,8 @@ class ContactShow extends Component
 
     }
 
-
-    public function back(){
+    public function back() {
         $this->isVisible = false;
         $this->dispatch('show-listing');
     }
-
-   
 }

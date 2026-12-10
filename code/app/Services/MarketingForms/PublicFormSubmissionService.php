@@ -21,7 +21,7 @@ class PublicFormSubmissionService
 
     public function submit(MarketingForm $form, array $payload, string $language, ?\App\Models\CouponAssignment $couponAssignment = null, ?string $idempotencyKey = null): Booking|\App\Models\MarketingFormSubmission
     {
-        if (! in_array($form->type, ['booking', 'event'], true)) {
+        if (!in_array($form->type, ['booking', 'event'], true)) {
             return $form->submissions()->create([
                 'language' => $language,
                 'field_snapshot' => $this->fieldSnapshot($form),
@@ -54,8 +54,8 @@ class PublicFormSubmissionService
             }
 
             if ($couponAssignment) {
-                if (! $customer->phone && ! empty($payload['phone'])) {
-                    app(\App\Services\Marketing\CouponService::class)->check(! Customer::where('phone', $payload['phone'])->whereKeyNot($customer->id)->exists(), 'identity_conflict');
+                if (!$customer->phone && !empty($payload['phone'])) {
+                    app(\App\Services\Marketing\CouponService::class)->check(!Customer::where('phone', $payload['phone'])->whereKeyNot($customer->id)->exists(), 'identity_conflict');
                     $customer->update(['phone' => $payload['phone']]);
                 }
                 $customer->update(['lang' => $language]);
@@ -113,14 +113,14 @@ class PublicFormSubmissionService
 
         $emailCustomer = $email ? Customer::query()->where('email', $email)->first() : null;
         $phoneCustomer = $phone ? Customer::query()->where('phone', $phone)->first() : null;
-        if ($emailCustomer && $phoneCustomer && ! $emailCustomer->is($phoneCustomer)) {
+        if ($emailCustomer && $phoneCustomer && !$emailCustomer->is($phoneCustomer)) {
             throw ValidationException::withMessages([
                 'answers.email' => __('marketing_forms.email_phone_customer_mismatch'),
             ]);
         }
         $customer = $emailCustomer ?? $phoneCustomer;
 
-        if (! $customer) {
+        if (!$customer) {
             $created = Customer::create([
                 'firstname' => $firstname,
                 'lastname' => $lastname,
@@ -151,11 +151,11 @@ class PublicFormSubmissionService
 
     private function consents(Customer $customer, array $payload): void
     {
-        if (! array_key_exists('marketing_consent', $payload) && ! array_key_exists('privacy_consent', $payload)) {
+        if (!array_key_exists('marketing_consent', $payload) && !array_key_exists('privacy_consent', $payload)) {
             return;
         }
         $values = [];
-        if (! empty($payload['privacy_consent'])) {
+        if (!empty($payload['privacy_consent'])) {
             $values += ['consent_privacy' => true, 'datetime_consent_privacy' => now(), 'ip_consent_privacy' => request()->ip()];
         }
         if (array_key_exists('marketing_consent', $payload)) {

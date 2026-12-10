@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
-        
+
 class Contact extends Model
 {
     use HasUuids;
@@ -33,19 +33,18 @@ class Contact extends Model
 
     ];
 
-
     public function conversations()
     {
         return $this->hasMany(Conversation::class);
     }
-    
+
     public function messages()
     {
         return $this->hasMany(Message::class);
     }
-    
+
     public function leads()
     {
         return $this->hasMany(Lead::class);
-    }    
+    }
 }

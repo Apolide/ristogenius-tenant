@@ -15,11 +15,17 @@ use Livewire\Component;
 class PersonnelCreate extends Component
 {
     public string $name = '';
+
     public string $email = '';
+
     public string $phone = '+39';
+
     public string $role = '';
+
     public string $lang = PersonnelService::DEFAULT_LANGUAGE;
+
     public bool $receive_whatsapp_notifications = false;
+
     public bool $receive_telegram_notifications = false;
 
     /** @var list<string> */
@@ -33,7 +39,7 @@ class PersonnelCreate extends Component
         $this->role_list = $personnel->roles();
         $this->language_list = $personnel->languages();
 
-        if (! array_key_exists($this->lang, $this->language_list)) {
+        if (!array_key_exists($this->lang, $this->language_list)) {
             $this->lang = array_key_first($this->language_list) ?? PersonnelService::DEFAULT_LANGUAGE;
         }
     }

@@ -188,7 +188,7 @@ class TenantSettingsService
 
     private function normalizeMessageChannels(mixed $channels): array
     {
-        if (! is_array($channels)) {
+        if (!is_array($channels)) {
             return [];
         }
 
@@ -232,7 +232,7 @@ class TenantSettingsService
         $startAt = strtotime($start);
         $endAt = strtotime($end);
 
-        if (! $startAt || ! $endAt || $endAt <= $startAt || ! in_array($minutes, [15, 30, 60], true)) {
+        if (!$startAt || !$endAt || $endAt <= $startAt || !in_array($minutes, [15, 30, 60], true)) {
             return $slots;
         }
 
@@ -241,7 +241,7 @@ class TenantSettingsService
             $slots[] = [
                 'start' => date('H:i', $current),
                 'end' => date('H:i', $next),
-                'label' => date('H:i', $current).' - '.date('H:i', $next),
+                'label' => date('H:i', $current) . ' - ' . date('H:i', $next),
             ];
         }
 

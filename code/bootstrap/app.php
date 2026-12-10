@@ -6,27 +6,25 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Exceptions\InvalidSignatureException;
 
-use App\Http\Middleware\CheckSystemToken;
-
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__.'/../routes/web.php',
-        api: __DIR__.'/../routes/api.php',
-        commands: __DIR__.'/../routes/console.php',
+        web: __DIR__ . '/../routes/web.php',
+        api: __DIR__ . '/../routes/api.php',
+        commands: __DIR__ . '/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
         // Run after the web authentication/session middleware, so Livewire requests
         // and normal pages always use the authenticated personnel member's language.
-        $middleware->appendToGroup('web', \App\Http\Middleware\SetUserLocale::class);
-        $middleware->appendToGroup('web', \App\Http\Middleware\EnsureTurnstile::class);
+        $middleware->appendToGroup('web', App\Http\Middleware\SetUserLocale::class);
+        $middleware->appendToGroup('web', App\Http\Middleware\EnsureTurnstile::class);
 
         $middleware->alias([
-            'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
-            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
-            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
-            'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
-            'personnel.permission' => \App\Http\Middleware\EnsurePersonnelPermission::class,
+            'guest' => App\Http\Middleware\RedirectIfAuthenticated::class,
+            'role' => Spatie\Permission\Middleware\RoleMiddleware::class,
+            'permission' => Spatie\Permission\Middleware\PermissionMiddleware::class,
+            'role_or_permission' => Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
+            'personnel.permission' => App\Http\Middleware\EnsurePersonnelPermission::class,
         ]);
         // $middleware->appendToGroup('api', \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class);
         // // ✅ quando una rotta usa guest:* e l'utente è già loggato

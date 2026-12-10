@@ -26,7 +26,7 @@ class PurchaseOrders
             if ($existing->isNotEmpty()) {
                 return $existing->pluck('documents')->flatten()->where('kind', 'order')->all();
             }
-            if (! $cart || $products->count() !== count($cart)) {
+            if (!$cart || $products->count() !== count($cart)) {
                 $this->invalid('Il carrello è vuoto o contiene articoli non disponibili.');
             }
 
@@ -38,14 +38,14 @@ class PurchaseOrders
                 'email' => $user->email,
                 'phone' => $user->phone,
             ];
-            if (! $profile?->address) {
+            if (!$profile?->address) {
                 $this->invalid('Completa l’indirizzo del locale nel profilo prima di confermare.');
             }
 
             $documents = [];
             foreach ($products->groupBy('supplier_id') as $supplierId => $group) {
                 $supplier = $suppliers[$supplierId];
-                if (! $supplier->active || ! $supplier->email) {
+                if (!$supplier->active || !$supplier->email) {
                     $this->invalid("Verifica che {$supplier->name} sia attivo e abbia un indirizzo email per gli ordini.");
                 }
 
@@ -77,7 +77,7 @@ class PurchaseOrders
 
     public function validateQuantity(ShoppingProduct $product, int $quantity): void
     {
-        if (! $product->active || $quantity < $product->minimum_order_quantity ||
+        if (!$product->active || $quantity < $product->minimum_order_quantity ||
             ($product->stock_quantity !== null && $quantity > $product->stock_quantity)) {
             $this->invalid("Quantità non disponibile o inferiore al minimo per {$product->name}.");
         }
@@ -104,7 +104,7 @@ class PurchaseOrders
                 return $existing;
             }
             $recipient = $order->supplier->email;
-            if (! $recipient) {
+            if (!$recipient) {
                 $this->invalid('Configura l’email del fornitore prima di registrare lo scarico.');
             }
 
@@ -123,7 +123,7 @@ class PurchaseOrders
                 }
             }
 
-            if (! collect($receipt)->contains(fn ($row) => $row['received'] || $row['missing'])) {
+            if (!collect($receipt)->contains(fn ($row) => $row['received'] || $row['missing'])) {
                 $this->invalid('Indica almeno una quantità ricevuta o mancante.');
             }
 

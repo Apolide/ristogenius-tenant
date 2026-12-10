@@ -11,7 +11,7 @@ final class PhoneNormalizer
     /**
      * Normalizza un input in E.164 o ritorna null se non validabile.
      * - Accetta: "+39 333...", "0039 333...", "333...", "tel:+39..."
-     * - Rimuove estensioni: "int. 123", "ext 123", "#123", "x123"
+     * - Rimuove estensioni: "int. 123", "ext 123", "#123", "x123".
      */
     public static function toE164(?string $raw, string $defaultRegion = 'IT', bool $mobileOnly = false): ?string
     {
@@ -42,14 +42,14 @@ final class PhoneNormalizer
             return null;
         }
 
-        if (! $util->isValidNumber($number)) {
+        if (!$util->isValidNumber($number)) {
             return null;
         }
 
         if ($mobileOnly) {
             $type = $util->getNumberType($number);
             $allowed = in_array($type, [PhoneNumberType::MOBILE, PhoneNumberType::FIXED_LINE_OR_MOBILE], true);
-            if (! $allowed) {
+            if (!$allowed) {
                 return null;
             }
         }
@@ -71,7 +71,7 @@ final class PhoneNormalizer
     public static function toE164FromParts(?string $prefix, ?string $phone, string $defaultRegion = 'IT', bool $mobileOnly = false): ?string
     {
         $prefix = self::keepLeadingPlusAndDigits(self::preClean($prefix));
-        $phone  = self::preClean($phone);
+        $phone = self::preClean($phone);
 
         if ($phone === '') {
             return null;
@@ -95,6 +95,7 @@ final class PhoneNormalizer
         }
 
         $full = '+' . $prefixDigits . preg_replace('/\D/', '', $phoneClean);
+
         return self::toE164($full, $defaultRegion, $mobileOnly);
     }
 

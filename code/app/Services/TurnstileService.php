@@ -20,7 +20,7 @@ class TurnstileService
 
     public function verify(?string $token, ?string $ip, string $expectedAction): void
     {
-        if (! $this->enabled()) {
+        if (!$this->enabled()) {
             return;
         }
         if (blank(config('services.turnstile.secret_key'))) {
@@ -43,9 +43,9 @@ class TurnstileService
             report($exception);
             throw ValidationException::withMessages(['turnstile' => __('turnstile.unavailable')]);
         }
-        if (! ($response['success'] ?? false)
+        if (!($response['success'] ?? false)
             || ($response['action'] ?? null) !== $expectedAction
-            || ! in_array($response['hostname'] ?? null, $expectedHostnames, true)) {
+            || !in_array($response['hostname'] ?? null, $expectedHostnames, true)) {
             Log::notice('Turnstile verification rejected.', [
                 'errors' => $response['error-codes'] ?? [],
                 'hostname' => $response['hostname'] ?? null,

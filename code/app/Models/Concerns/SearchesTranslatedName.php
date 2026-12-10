@@ -18,7 +18,7 @@ trait SearchesTranslatedName
             foreach (array_keys(config('locales')) as $language) {
                 $query->orWhereRaw(
                     "LOWER(JSON_UNQUOTE(JSON_EXTRACT(name, ?))) LIKE ?",
-                    ['$.'.$language, '%'.$term.'%'],
+                    ['$.' . $language, '%' . $term . '%'],
                 );
             }
         });

@@ -41,16 +41,16 @@ class PollDelivery
         DB::transaction(function () use ($pollId, $bookingId): void {
             $poll = Poll::lockForUpdate()->findOrFail($pollId);
             $booking = Booking::with('customer')->find($bookingId);
-            if (! $poll->enabled_at || $booking?->status !== 'finalized' || ! $booking->finalized_at
+            if (!$poll->enabled_at || $booking?->status !== 'finalized' || !$booking->finalized_at
                 || $booking->finalized_at->lt($poll->enabled_at)
                 || $booking->finalized_at->gt(now()->subHours($poll->send_after_hours))
-                || ! $this->canEmail($booking)
+                || !$this->canEmail($booking)
                 || $poll->invitations()->where('booking_id', $bookingId)->exists()) {
                 return;
             }
 
             $language = $booking->language ?: $booking->customer->lang;
-            if (! isset($poll->translations[$language]['title'])) {
+            if (!isset($poll->translations[$language]['title'])) {
                 $language = $poll->default_language;
             }
             $branding = app(TenantBrandingService::class)->branding();
@@ -86,17 +86,22 @@ class PollDelivery
             ]);
 
             $path = URL::temporarySignedRoute('polls.public', now()->addDays(30), ['invitation' => $invitation], absolute: false);
-            $this->mailer->enqueue('poll-invite:'.$invitation->id, $booking->customer->email, $language,
-                $this->subject($texts['subject']), $texts['message'],
-                rtrim(config('app.url'), '/').$path,
-                ['button' => __('polls.fill', [], $language), 'poll_invitation_id' => $invitation->id, 'branding' => $branding]);
+            $this->mailer->enqueue(
+                'poll-invite:' . $invitation->id,
+                $booking->customer->email,
+                $language,
+                $this->subject($texts['subject']),
+                $texts['message'],
+                rtrim(config('app.url'), '/') . $path,
+                ['button' => __('polls.fill', [], $language), 'poll_invitation_id' => $invitation->id, 'branding' => $branding]
+            );
         });
     }
 
     public function awardCoupon(PollInvitation $invitation): void
     {
         $couponId = $invitation->snapshot['reward_coupon_id'] ?? null;
-        if (! $couponId) {
+        if (!$couponId) {
             return;
         }
 
@@ -110,16 +115,23 @@ class PollDelivery
     {
         $booking = $invitation->booking;
         $texts = $invitation->snapshot['texts'];
-        if (! $invitation->snapshot['review_enabled'] || ! $invitation->poll->review_enabled
-            || ! $invitation->poll->enabled_at || $booking?->status !== 'finalized' || ! $this->canEmail($booking)
+        if (!$invitation->snapshot['review_enabled'] || !$invitation->poll->review_enabled
+            || !$invitation->poll->enabled_at || $booking?->status !== 'finalized' || !$this->canEmail($booking)
             || blank($texts['review_subject'] ?? null) || blank($texts['review_message'] ?? null)) {
             return;
         }
 
         $delay = random_int($invitation->snapshot['review_min_minutes'], $invitation->snapshot['review_max_minutes']);
-        $this->mailer->enqueue('poll-review:'.$invitation->id, $booking->customer->email, $invitation->language,
-            $this->subject($texts['review_subject']), $texts['review_message'], '',
-            ['poll_invitation_id' => $invitation->id, 'poll_review' => true, 'linkify_message' => true], now()->addMinutes($delay));
+        $this->mailer->enqueue(
+            'poll-review:' . $invitation->id,
+            $booking->customer->email,
+            $invitation->language,
+            $this->subject($texts['review_subject']),
+            $texts['review_message'],
+            '',
+            ['poll_invitation_id' => $invitation->id, 'poll_review' => true, 'linkify_message' => true],
+            now()->addMinutes($delay)
+        );
     }
 
     public function canSend(array $payload): bool
@@ -137,7 +149,7 @@ class PollDelivery
 
     private function canEmail(Booking $booking): bool
     {
-        return $booking->customer && ! $booking->customer->blacklisted
+        return $booking->customer && !$booking->customer->blacklisted
             && filter_var($booking->customer->email, FILTER_VALIDATE_EMAIL) !== false;
     }
 

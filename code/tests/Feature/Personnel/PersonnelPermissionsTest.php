@@ -38,14 +38,14 @@ class PersonnelPermissionsTest extends TestCase
         $this->actingAs($admin);
 
         Livewire::test(PersonnelPermissions::class)
-            ->set('assigned.'.$employee->id.'.'.PersonnelPermissionsService::BOOKINGS, true)
+            ->set('assigned.' . $employee->id . '.' . PersonnelPermissionsService::BOOKINGS, true)
             ->call('toggle', $employee->id, PersonnelPermissionsService::BOOKINGS)
             ->assertHasNoErrors();
 
         $this->assertTrue($employee->fresh()->hasDirectPermission(PersonnelPermissionsService::BOOKINGS));
 
         Livewire::test(PersonnelPermissions::class)
-            ->set('assigned.'.$employee->id.'.'.PersonnelPermissionsService::BOOKINGS, false)
+            ->set('assigned.' . $employee->id . '.' . PersonnelPermissionsService::BOOKINGS, false)
             ->call('toggle', $employee->id, PersonnelPermissionsService::BOOKINGS)
             ->assertHasNoErrors();
 

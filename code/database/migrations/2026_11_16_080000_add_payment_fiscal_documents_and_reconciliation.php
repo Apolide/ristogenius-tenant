@@ -5,8 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::table('cash_payment_batches', fn (Blueprint $t) => $t->json('fiscal_snapshot')->nullable());
@@ -16,7 +15,7 @@ return new class extends Migration
             $t->string('coverage_key', 100)->nullable()->unique();
         });
         foreach (DB::table('fiscal_documents')->whereNotNull('sale_order_id')->get(['id', 'sale_order_id']) as $document) {
-            DB::table('fiscal_documents')->where('id', $document->id)->update(['coverage_key' => 'order:'.$document->sale_order_id]);
+            DB::table('fiscal_documents')->where('id', $document->id)->update(['coverage_key' => 'order:' . $document->sale_order_id]);
         }
         Schema::table('fiscal_profiles', function (Blueprint $t) {
             $t->boolean('invoice_enabled')->default(false);

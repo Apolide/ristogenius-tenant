@@ -3,9 +3,9 @@
 namespace App\Services\Notification;
 
 use App\Models\Notification;
-use Spatie\Permission\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
 
 class NotificationService
 {
@@ -31,8 +31,12 @@ class NotificationService
     /** Store canonical text for compatibility; translate for each viewer at render time. */
     public function forPermissionTranslated(string $permission, string $type, string $title, string $message, array $parameters, string $url): ?Notification
     {
-        return $this->forPermission($permission, $type,
-            __($title, $parameters, 'it'), __($message, $parameters, 'it'), $url,
+        return $this->forPermission(
+            $permission,
+            $type,
+            __($title, $parameters, 'it'),
+            __($message, $parameters, 'it'),
+            $url,
             ['title' => $title, 'message' => $message, 'parameters' => $parameters]
         );
     }

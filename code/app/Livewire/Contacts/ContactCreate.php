@@ -2,39 +2,52 @@
 
 namespace App\Livewire\Contacts;
 
-use Livewire\Component;
-use Livewire\Attributes\On;
-use App\Services\Contact\ContactService;
-use App\Models\Region;
-use App\Models\Province;
 use App\Models\Comuni;
-use Illuminate\Support\Facades\Auth;
-
+use App\Models\Province;
+use App\Models\Region;
+use App\Services\Contact\ContactService;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
 class ContactCreate extends Component
 {
-
     public $name;
+
     public $system_name;
+
     public $email;
+
     public $phone;
+
     public $company_name;
+
     public $piva;
+
     public $regions = [];
+
     public $provinces = [];
+
     public $comunis = [];
+
     public $region_id;
+
     public $province_id;
+
     public $comuni_id;
+
     public $address;
+
     public $legal_officer;
+
     public $legal_address;
+
     public $legal_phone;
+
     public $legal_email;
+
     public $isVisible = false;
 
-
-    public function mount(){
+    public function mount() {
         $this->regions = Region::all()->toArray();
     }
 
@@ -43,15 +56,13 @@ class ContactCreate extends Component
         return view('livewire.contacts.contact-create');
     }
 
-
     #[On('click-create-contact')]
     public function createContact()
     {
         $this->dispatch('hide-listing');
         $this->isVisible = true;
-        
-    }
 
+    }
 
     public function save(ContactService $contactService)
     {
@@ -72,7 +83,7 @@ class ContactCreate extends Component
             'legal_email' => 'required|email|max:255',
         ]);
 
-      
+
         $contactService->createContact($data);
 
         $this->resetFields();
@@ -80,35 +91,31 @@ class ContactCreate extends Component
         $this->isVisible = false;
         $this->dispatch('content-refresh');
         $this->dispatch('show-listing');
-        
-        
+
+
     }
-
-
 
     public function updatedRegionId($regionId)
     {
-       
+
         $this->province_id = null;
         $this->provinces = [];
 
-       
+
         $this->comuni_id = null;
         $this->comunis = [];
-        
+
         $this->region_id = $regionId;
-     
+
         if ($regionId) {
             $this->provinces = Province::where('region_id', $regionId)->get()->toArray();
         }
     }
 
-
-
     public function updatedProvinceId($provinceId)
     {
         $this->province_id = $provinceId;
- 
+
         $this->comunis = [];
 
         if ($provinceId) {
@@ -116,10 +123,7 @@ class ContactCreate extends Component
         }
     }
 
-
-
-
-    public function abort(){
+    public function abort() {
         $this->isVisible = false;
         $this->dispatch('show-listing');
     }
@@ -127,6 +131,6 @@ class ContactCreate extends Component
     private function resetFields()
     {
         $this->name = '';
-        $this->system_name = ''; 
+        $this->system_name = '';
     }
 }

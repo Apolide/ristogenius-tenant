@@ -22,8 +22,13 @@ http://localhost:8002/order/it/menu-bar
     - carta a garanzia (costi a consumo - messaggi e ai)
     - connect (in caso di commissioni)
 
+TODO in admin.blade.php
+- Manage Calendario
+- Manage CRM
+- Manage Analytics
 
 - supervisord (rimozione da compose dev e prod)
+    - credo rimosso da prod per ora
 
 
 =====================================
@@ -43,6 +48,11 @@ Diego-Cavaliere!
 2
 info@witec.gr
 Roberto-Witec!
+
+
+
+PHP-CS-FIXER
+https://medium.com/@theihasan/how-i-use-php-cs-fixer-in-my-laravel-app-599cb51dc762
 
 
 

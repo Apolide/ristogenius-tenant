@@ -24,7 +24,7 @@ class FormIndex extends Component
     public function render(CustomerLanguageService $languages)
     {
         return view('livewire.marketing.forms.index', [
-            'forms' => MarketingForm::query()->when($this->search, fn ($q) => $q->where('translations', 'like', '%'.$this->search.'%'))->latest()->paginate(15),
+            'forms' => MarketingForm::query()->when($this->search, fn ($q) => $q->where('translations', 'like', '%' . $this->search . '%'))->latest()->paginate(15),
             'languageMeta' => $languages->enabled(),
         ])->title(__('marketing_forms.title'));
     }

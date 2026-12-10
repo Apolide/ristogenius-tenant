@@ -56,7 +56,7 @@ class OrderService
             $this->check($order->courses()->count() > 1, __('orders.messages.order_requires_one_course'));
             $this->check($course->items_count === 0, __('orders.messages.only_empty_courses_can_be_removed'));
             $this->check(
-                ! $course->sent_at && ! $course->submission_key && ! $course->rejected_at && $course->tickets_count === 0,
+                !$course->sent_at && !$course->submission_key && !$course->rejected_at && $course->tickets_count === 0,
                 __('orders.messages.only_draft_courses_can_be_removed')
             );
 
@@ -110,7 +110,7 @@ class OrderService
 
                 return;
             }
-            $this->check(! $course->sent_at && ! $course->submission_key, __('orders.messages.add_products_to_a_new_staff_course'));
+            $this->check(!$course->sent_at && !$course->submission_key, __('orders.messages.add_products_to_a_new_staff_course'));
             $quote = app(OrderPricingService::class)->quote([
                 'category_id' => $categoryId, 'product_id' => $productId, 'quantity' => $quantity, 'notes' => $notes, 'added' => $added, 'removed' => $removed,
             ]);
@@ -129,7 +129,7 @@ class OrderService
             $this->event($order, 'item_removed', ['item' => $item->id, 'product' => $item->product_name, 'quantity' => $item->quantity, 'unit_price_cents' => $item->unit_price_cents, 'snapshot' => $item->load('modifiers')->toArray()]);
             $ticketId = $item->production_ticket_id;
             $item->delete();
-            if ($ticketId && ! OrderItem::where('production_ticket_id', $ticketId)->exists()) {
+            if ($ticketId && !OrderItem::where('production_ticket_id', $ticketId)->exists()) {
                 ProductionTicket::whereKey($ticketId)->update(['status' => 'cancelled']);
             }
         });
@@ -148,7 +148,7 @@ class OrderService
             $this->editable($source);
             $this->editable($target);
             $this->check(
-                ! $source->sent_at && ! $source->submission_key && ! $target->sent_at && ! $target->submission_key && ! $item->production_ticket_id,
+                !$source->sent_at && !$source->submission_key && !$target->sent_at && !$target->submission_key && !$item->production_ticket_id,
                 __('orders.messages.move_item_requires_draft_courses')
             );
 
@@ -177,9 +177,12 @@ class OrderService
                 app(\App\Services\PublicOrders\OrderNotifications::class)->courseAccepted($course);
             } else {
                 app(\App\Services\Notification\NotificationService::class)->forPermissionTranslated(
-                    Permissions::ORDERS, 'staff_order.sent', 'orders.messages.order_sent_by_staff',
+                    Permissions::ORDERS,
+                    'staff_order.sent',
+                    'orders.messages.order_sent_by_staff',
                     'orders.messages.table_table_course_course_sent_to_departments',
-                    ['table' => $order->tables->pluck('name')->implode(', '), 'course' => $course->number], route('orders.show', $order)
+                    ['table' => $order->tables->pluck('name')->implode(', '), 'course' => $course->number],
+                    route('orders.show', $order)
                 );
             }
         });
@@ -191,7 +194,7 @@ class OrderService
         DB::transaction(function () use ($orderId, $courseId) {
             $order = $this->lockedOpen($orderId);
             $course = $order->courses()->findOrFail($courseId);
-            $this->check($course->submission_key && ! $course->sent_at && ! $course->rejected_at, __('orders.messages.this_course_cannot_be_rejected'));
+            $this->check($course->submission_key && !$course->sent_at && !$course->rejected_at, __('orders.messages.this_course_cannot_be_rejected'));
             $course->update(['rejected_at' => now()]);
             $this->event($order, 'course_rejected', ['course' => $course->number]);
             app(\App\Services\PublicOrders\OrderNotifications::class)->courseRejected($course);
@@ -225,19 +228,21 @@ class OrderService
         $this->check($method !== 'voucher' || $tip === 0, 'I buoni pasto non possono coprire le mance.');
         DB::transaction(function () use ($orderId, $method, $expectedTotal, $amount, $tip, $key, $payer, $voucherIssuer, $voucherReference, $expectedBalance) {
             $order = Order::lockForUpdate()->findOrFail($orderId);
-            $this->check($key === null || ! \App\Models\CashPaymentBatch::whereKey($key)->exists(), __('orders.messages.identifier_already_used_for_a_mixed_payment'));
+            $this->check($key === null || !\App\Models\CashPaymentBatch::whereKey($key)->exists(), __('orders.messages.identifier_already_used_for_a_mixed_payment'));
             if ($key && ($existing = \App\Models\OrderPayment::where('idempotency_key', $key)->first())) {
-                $this->check($existing->order_id === $orderId && $existing->method === $method
+                $this->check(
+                    $existing->order_id === $orderId && $existing->method === $method
                     && ($amount === null || (int) $existing->amount_cents === $amount) && (int) $existing->tip_cents === $tip
                     && $existing->payer === $payer && $existing->voucher_issuer === $voucherIssuer && $existing->voucher_reference === $voucherReference,
-                    __('orders.messages.payment_identifier_already_used_for_another_operation'));
+                    __('orders.messages.payment_identifier_already_used_for_another_operation')
+                );
 
                 return;
             }
             if ($order->status === 'paid' && $amount === null) {
                 return;
             }
-            $this->check(! $order->billPlan()->exists(), __('orders.messages.collect_configured_bill_share'));
+            $this->check(!$order->billPlan()->exists(), __('orders.messages.collect_configured_bill_share'));
             $this->assertPayable($order, $expectedTotal, $expectedBalance);
             $balance = $order->balanceCents();
             $amount ??= $balance;
@@ -265,9 +270,9 @@ class OrderService
     {
         $this->authorize(Permissions::CASH_REGISTER);
         $this->check($order->status === 'open', __('orders.messages.order_is_not_open'));
-        $this->check(! $order->pendingProposal()->exists(), __('orders.messages.customer_response_required_before_payment'));
-        $this->check($order->fulfillment === 'dine_in' || ! in_array($order->fulfillment_status, ['received', 'rejected', 'cancelled']), 'L’ordine deve essere accettato prima di incassare.');
-        $this->check($order->fulfillment !== 'dine_in' || ! $order->courses()->whereNull('sent_at')->whereNull('rejected_at')->whereHas('items')->exists(), __('orders.messages.send_or_remove_draft_lines_before_collecting_payment'));
+        $this->check(!$order->pendingProposal()->exists(), __('orders.messages.customer_response_required_before_payment'));
+        $this->check($order->fulfillment === 'dine_in' || !in_array($order->fulfillment_status, ['received', 'rejected', 'cancelled']), 'L’ordine deve essere accettato prima di incassare.');
+        $this->check($order->fulfillment !== 'dine_in' || !$order->courses()->whereNull('sent_at')->whereNull('rejected_at')->whereHas('items')->exists(), __('orders.messages.send_or_remove_draft_lines_before_collecting_payment'));
         $this->check($order->totalCents() === $expectedTotal, __('orders.messages.total_changed_review_amount'));
         app(FidelityCheckout::class)->assertReward($order);
         $balance = $order->balanceCents();
@@ -283,11 +288,11 @@ class OrderService
         DB::transaction(function () use ($orderId, $value, $reason, $expectedTotal, $percentage, $auxiliaryVat) {
             $order = $this->lockedOpen($orderId);
             $this->check($order->totalCents() === $expectedTotal, __('orders.messages.the_total_changed_refresh_the_bill'));
-            $this->check(! $order->pendingProposal()->exists(), __('orders.messages.withdraw_proposal_before_discount_change'));
-            $this->check($value === 0 || $order->coupon_disabled || ! \App\Models\CouponUsage::where('booking_id', $order->booking_id)->exists(), __('marketing.not_stackable'));
-            $this->check(! $order->fidelity_reward || $value === 0, __('fidelity.existing_discount'));
+            $this->check(!$order->pendingProposal()->exists(), __('orders.messages.withdraw_proposal_before_discount_change'));
+            $this->check($value === 0 || $order->coupon_disabled || !\App\Models\CouponUsage::where('booking_id', $order->booking_id)->exists(), __('marketing.not_stackable'));
+            $this->check(!$order->fidelity_reward || $value === 0, __('fidelity.existing_discount'));
             $gross = $order->grossCents();
-            $this->check(! $percentage || $value <= 10000, __('orders.messages.the_percentage_must_be_between_0_and_100'));
+            $this->check(!$percentage || $value <= 10000, __('orders.messages.the_percentage_must_be_between_0_and_100'));
             $discount = $percentage ? intdiv($gross * $value + 5000, 10000) : $value;
             $this->check($discount <= $gross, __('orders.messages.the_discount_exceeds_the_bill_total'));
             $order->update(['discount_cents' => $discount, 'discount_reason' => $reason, 'auxiliary_vat' => $auxiliaryVat]);
@@ -300,7 +305,7 @@ class OrderService
         $this->authorize(Permissions::CASH_REGISTER);
         DB::transaction(function () use ($orderId) {
             $order = $this->lockedOpen($orderId);
-            $this->check(! ProductionTicket::whereHas('course', fn ($q) => $q->where('order_id', $orderId))->whereNotIn('status', ['queued', 'cancelled'])->exists(), __('orders.messages.order_cancellation_blocked_by_preparation'));
+            $this->check(!ProductionTicket::whereHas('course', fn ($q) => $q->where('order_id', $orderId))->whereNotIn('status', ['queued', 'cancelled'])->exists(), __('orders.messages.order_cancellation_blocked_by_preparation'));
             ProductionTicket::whereHas('course', fn ($q) => $q->where('order_id', $orderId))->update(['status' => 'cancelled']);
             app(FidelityCheckout::class)->release($order);
             $order->update(['status' => 'cancelled', 'cancelled_at' => now()]);
@@ -318,20 +323,20 @@ class OrderService
     {
         $order = Order::lockForUpdate()->findOrFail($id);
         $this->check($order->status === 'open', __('orders.messages.the_order_is_closed'));
-        $this->check($order->cash_snapshot === null && ! $order->payments()->exists(), __('orders.messages.bill_locked_after_the_first_payment'));
+        $this->check($order->cash_snapshot === null && !$order->payments()->exists(), __('orders.messages.bill_locked_after_the_first_payment'));
 
         return $order;
     }
 
     private function editable(OrderCourse $course): void
     {
-        $this->check(! $course->rejected_at, __('orders.messages.this_course_was_rejected'));
-        $this->check(! $course->tickets()->whereNotIn('status', ['queued', 'cancelled'])->exists(), __('orders.messages.course_locked_in_preparation'));
+        $this->check(!$course->rejected_at, __('orders.messages.this_course_was_rejected'));
+        $this->check(!$course->tickets()->whereNotIn('status', ['queued', 'cancelled'])->exists(), __('orders.messages.course_locked_in_preparation'));
     }
 
     private function check(bool $condition, string $message): void
     {
-        if (! $condition) {
+        if (!$condition) {
             throw ValidationException::withMessages(['order' => $message]);
         }
     }

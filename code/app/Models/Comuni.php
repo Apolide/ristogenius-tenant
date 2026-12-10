@@ -14,5 +14,4 @@ class Comuni extends Model
     {
         return $this->belongsTo(Province::class);
     }
-    
 }

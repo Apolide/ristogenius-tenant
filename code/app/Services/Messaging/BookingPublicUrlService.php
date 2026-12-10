@@ -34,7 +34,7 @@ class BookingPublicUrlService
             'language' => $language ?: $booking->language ?: 'it',
         ], absolute: false);
 
-        return rtrim((string) config('app.url'), '/').'/'.ltrim($relativeUrl, '/');
+        return rtrim((string) config('app.url'), '/') . '/' . ltrim($relativeUrl, '/');
     }
 
     private function forceAppUrl(): void

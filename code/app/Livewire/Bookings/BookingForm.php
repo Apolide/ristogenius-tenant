@@ -157,7 +157,7 @@ class BookingForm extends Component
         ]);
         $isCreating = $this->booking === null;
         $originalStatus = $this->booking?->status;
-        if (! $isCreating && $data['send_booking_proposal'] && ! $this->hasProposalChanges($data)) {
+        if (!$isCreating && $data['send_booking_proposal'] && !$this->hasProposalChanges($data)) {
             throw ValidationException::withMessages([
                 'send_booking_proposal' => __('bookings.proposal_requires_changes'),
             ]);
@@ -173,7 +173,7 @@ class BookingForm extends Component
 
                 $customerData = [
                     'firstname' => $data['firstname'], 'lastname' => $data['lastname'] ?: null,
-                    'display_name' => trim($data['firstname'].' '.($data['lastname'] ?? '')), 'email' => $email,
+                    'display_name' => trim($data['firstname'] . ' ' . ($data['lastname'] ?? '')), 'email' => $email,
                     'phone' => $phone, 'lang' => $data['lang'], 'registration_source' => 'backoffice',
                 ];
                 $customer = $this->customer_id !== '' ? Customer::findOrFail($this->customer_id) : Customer::create($customerData);
@@ -247,7 +247,7 @@ class BookingForm extends Component
 
     private function hasProposalChanges(array $data): bool
     {
-        if (! $this->booking) {
+        if (!$this->booking) {
             return false;
         }
 
@@ -275,7 +275,7 @@ class BookingForm extends Component
         ?UniqueConstraintViolationException $exception = null,
     ): void {
         foreach (['email' => $email, 'phone' => $phone] as $field => $value) {
-            if (! $value) {
+            if (!$value) {
                 continue;
             }
 
@@ -284,7 +284,7 @@ class BookingForm extends Component
                 ->when($this->customer_id !== '', fn ($query) => $query->whereKeyNot($this->customer_id))
                 ->first(['id']);
 
-            if (! $duplicate) {
+            if (!$duplicate) {
                 continue;
             }
 

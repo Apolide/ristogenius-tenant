@@ -113,7 +113,7 @@ class Settings extends Component
     public function addSchedule(): void
     {
         $this->validate(['weekday' => 'required|integer|between:1,7', 'opens' => 'required|date_format:H:i', 'closes' => 'required|date_format:H:i|different:opens', 'pickup' => 'boolean', 'delivery' => 'boolean']);
-        if (! $this->pickup && ! $this->delivery) {
+        if (!$this->pickup && !$this->delivery) {
             $this->addError('pickup', __('customer_orders.messages.enable_at_least_one_service'));
 
             return;

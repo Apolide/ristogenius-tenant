@@ -36,7 +36,7 @@ class CashReconciliationService
         $issues = [];
         foreach ($batches as $batch) {
             $doc = $coverage->first(fn ($d) => $d->cash_payment_batch_id === $batch->id || $d->sale_order_id === $batch->order_id);
-            if (! $doc || ! in_array($doc->status, ['issued', 'voided'])) {
+            if (!$doc || !in_array($doc->status, ['issued', 'voided'])) {
                 $issues[] = ['order' => $batch->order_id, 'batch' => $batch->id, 'amount' => $batch->amount_cents, 'status' => $doc?->status ?? 'senza_documento'];
             }
         }
@@ -50,7 +50,7 @@ class CashReconciliationService
         $stream = fopen('php://temp', 'r+');
         fwrite($stream, "\xEF\xBB\xBF");
         $write = function (array $row) use ($stream) {
-            $row = array_map(fn ($v) => preg_match('/^[\s]*[=+@-]/u', (string) $v) ? "'".$v : $v, $row);
+            $row = array_map(fn ($v) => preg_match('/^[\s]*[=+@-]/u', (string) $v) ? "'" . $v : $v, $row);
             fputcsv($stream, $row, ';', '"', '');
         };
         $write([__('cash_desk.type'), 'ID', __('cash_desk.date'), __('cash_desk.messages.order_payment'), __('cash_desk.messages.method_status'), __('cash_desk.messages.amount_eur'), __('cash_desk.messages.tip_eur'), __('cash_desk.reference')]);
@@ -61,7 +61,7 @@ class CashReconciliationService
             $write([__('cash_desk.messages.refund'), $r->id, $r->created_at->toDateTimeString(), $r->cash_payment_batch_id, $r->method, $this->decimal($r->amount_cents), '0,00', $r->external_reference]);
         }
         foreach ($report['documents'] as $d) {
-            $write([$d->document_kind.':'.$d->type, $d->id, $d->created_at->toDateTimeString(), $d->order_id, $d->status, $this->decimal($d->total_cents), '0,00', $d->document_number]);
+            $write([$d->document_kind . ':' . $d->type, $d->id, $d->created_at->toDateTimeString(), $d->order_id, $d->status, $this->decimal($d->total_cents), '0,00', $d->document_number]);
         }
         rewind($stream);
         $result = stream_get_contents($stream);

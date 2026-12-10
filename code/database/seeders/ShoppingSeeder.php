@@ -29,7 +29,7 @@ class ShoppingSeeder extends Seeder
 
                     return false;
                 });
-                if (! $items) {
+                if (!$items) {
                     continue;
                 }
 
@@ -74,7 +74,7 @@ class ShoppingSeeder extends Seeder
         });
 
         if ($missing) {
-            $this->command?->warn('Ingredienti demo non presenti nelle ricette: '.implode(', ', $missing).'. Puoi caricarli con DigitalMenuSeeder in ambiente demo.');
+            $this->command?->warn('Ingredienti demo non presenti nelle ricette: ' . implode(', ', $missing) . '. Puoi caricarli con DigitalMenuSeeder in ambiente demo.');
         }
     }
 

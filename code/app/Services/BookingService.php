@@ -34,11 +34,11 @@ class BookingService
         $result = [];
         foreach (TenantSettingsService::MEALS as $meal => $label) {
             $range = $hours['weekly'][$day][$meal] ?? [];
-            if (! ($range['open'] ?? false)) {
+            if (!($range['open'] ?? false)) {
                 continue;
             }
             foreach ($this->settings->slots($range['start'], $range['end'], (int) $hours['timerange']) as $slotIndex => $slot) {
-                if ($bookingDate->isToday() && Carbon::parse($date.' '.$slot['start'])->lt(now())) {
+                if ($bookingDate->isToday() && Carbon::parse($date . ' ' . $slot['start'])->lt(now())) {
                     continue;
                 }
                 $result[$slot['start']] = ['label' => $slot['start'], 'meal' => $meal, 'index' => $slotIndex];
@@ -86,7 +86,7 @@ class BookingService
     public function ensureCapacity(string $date, string $time, int $pax, ?string $ignore = null): void
     {
         $slots = $this->scheduledSlots($date);
-        if (! isset($slots[$time])) {
+        if (!isset($slots[$time])) {
             throw ValidationException::withMessages(['booking_time' => 'Orario non disponibile per questo giorno.']);
         }
         $openSlots = app(BookingClosures::class)->filterSlots([$time => $slots[$time]], $date);
@@ -103,7 +103,7 @@ class BookingService
         $used = Booking::query()->whereDate('booking_date', $date)->where('booking_time', $time)
             ->whereNotIn('status', ['denied', 'canceled', 'no-show'])->when($ignore, fn ($q) => $q->where('id', '!=', $ignore))->sum('pax');
         if ($capacity > 0 && $used + $pax > $capacity) {
-            throw ValidationException::withMessages(['pax' => 'Capienza dello slot superata (disponibili: '.max(0, $capacity - $used).').']);
+            throw ValidationException::withMessages(['pax' => 'Capienza dello slot superata (disponibili: ' . max(0, $capacity - $used) . ').']);
         }
     }
 
@@ -130,16 +130,16 @@ class BookingService
     {
         $allowed = ['phone', 'email', 'firstname', 'lastname'];
         $value = trim($value);
-        if (! in_array($field, $allowed, true) || mb_strlen($value) < self::CUSTOMER_SEARCH_MIN_LENGTH) {
+        if (!in_array($field, $allowed, true) || mb_strlen($value) < self::CUSTOMER_SEARCH_MIN_LENGTH) {
             return [];
         }
 
         return Customer::query()->select(['id', 'firstname', 'lastname', 'display_name', 'email', 'phone', 'lang'])
-            ->where($field, 'like', '%'.$value.'%')
+            ->where($field, 'like', '%' . $value . '%')
             ->orderBy('lastname')->orderBy('firstname')->limit($limit)->get()
             ->map(fn (Customer $customer): array => [
                 'id' => $customer->id,
-                'name' => $customer->display_name ?: trim($customer->firstname.' '.$customer->lastname),
+                'name' => $customer->display_name ?: trim($customer->firstname . ' ' . $customer->lastname),
                 'firstname' => $customer->firstname ?: '', 'lastname' => $customer->lastname ?: '',
                 'email' => $customer->email ?: '', 'phone' => $customer->phone ?: '', 'lang' => $customer->lang ?: 'it',
             ])->all();
@@ -154,15 +154,15 @@ class BookingService
 
         return Customer::query()->select(['id', 'firstname', 'lastname', 'display_name', 'email', 'phone', 'lang'])
             ->where(function (Builder $query) use ($value): void {
-                $query->where('firstname', 'like', '%'.$value.'%')
-                    ->orWhere('lastname', 'like', '%'.$value.'%')
-                    ->orWhere('email', 'like', '%'.$value.'%')
-                    ->orWhere('phone', 'like', '%'.$value.'%');
+                $query->where('firstname', 'like', '%' . $value . '%')
+                    ->orWhere('lastname', 'like', '%' . $value . '%')
+                    ->orWhere('email', 'like', '%' . $value . '%')
+                    ->orWhere('phone', 'like', '%' . $value . '%');
             })
             ->orderBy('lastname')->orderBy('firstname')->limit($limit)->get()
             ->map(fn (Customer $customer): array => [
                 'id' => $customer->id,
-                'name' => $customer->display_name ?: trim($customer->firstname.' '.$customer->lastname),
+                'name' => $customer->display_name ?: trim($customer->firstname . ' ' . $customer->lastname),
                 'firstname' => $customer->firstname ?: '', 'lastname' => $customer->lastname ?: '',
                 'email' => $customer->email ?: '', 'phone' => $customer->phone ?: '', 'lang' => $customer->lang ?: 'it',
             ])->all();
@@ -182,7 +182,7 @@ class BookingService
         $query = RoomTable::query()->with('room')->orderBy('name');
         if ($date !== '' && $time !== '') {
             $stay = (int) $this->settings->settings()['reservations']['table_stay_minutes'];
-            $start = Carbon::parse($date.' '.$time);
+            $start = Carbon::parse($date . ' ' . $time);
             $end = $start->copy()->addMinutes($stay);
             $query->whereDoesntHave('bookings', function (Builder $bookings) use ($ignoreBooking, $start, $end, $stay): void {
                 $bookings->when($ignoreBooking, fn (Builder $q) => $q->where('bookings.id', '!=', $ignoreBooking))
@@ -193,8 +193,8 @@ class BookingService
             });
         }
         if (trim($search) !== '') {
-            $query->where(fn (Builder $q) => $q->where('name', 'like', '%'.$search.'%')
-                ->orWhereHas('room', fn (Builder $room) => $room->where('name', 'like', '%'.$search.'%')));
+            $query->where(fn (Builder $q) => $q->where('name', 'like', '%' . $search . '%')
+                ->orWhereHas('room', fn (Builder $room) => $room->where('name', 'like', '%' . $search . '%')));
         }
 
         return $query->get();

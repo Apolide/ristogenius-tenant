@@ -30,7 +30,7 @@ class PersonnelService
     {
         return collect(app(CustomerLanguageService::class)->backend())
             ->mapWithKeys(fn (array $meta, string $code): array => [
-                $code => trim(($meta['flag'] ?? '').' '.($meta['label'] ?? strtoupper($code))),
+                $code => trim(($meta['flag'] ?? '') . ' ' . ($meta['label'] ?? strtoupper($code))),
             ])
             ->all();
     }

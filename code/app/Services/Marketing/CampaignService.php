@@ -49,7 +49,7 @@ class CampaignService
 
         return DB::transaction(function () use ($campaign, $when) {
             $campaign = MarketingCampaign::lockForUpdate()->findOrFail($campaign->id);
-            app(CouponService::class)->check(! $campaign->archived, 'unavailable');
+            app(CouponService::class)->check(!$campaign->archived, 'unavailable');
             $snapshot = $campaign->snapshot();
             $recipients = app(CampaignAudience::class)->selected($campaign);
             app(CouponService::class)->check((clone $recipients)->exists(), 'no_recipients');
@@ -62,7 +62,7 @@ class CampaignService
                 $seen = [];
                 foreach ($customers as $customer) {
                     $email = strtolower(trim($customer->email ?? ''));
-                    if (! filter_var($email, FILTER_VALIDATE_EMAIL) || isset($seen[$email])) {
+                    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || isset($seen[$email])) {
                         continue;
                     }$seen[$email] = true;
                     $rows[] = ['id' => (string) \Illuminate\Support\Str::uuid(), 'campaign_run_id' => $run->id, 'customer_id' => $customer->id, 'email' => $email, 'language' => strtolower($customer->lang ?: 'it'), 'status' => 'pending', 'created_at' => now(), 'updated_at' => now()];
@@ -92,7 +92,7 @@ class CampaignService
         CampaignRun::whereIn('status', ['scheduled', 'running'])->where('scheduled_at', '<=', now())->orderBy('id')->chunkById(50, function ($runs) use (&$count) {
             foreach ($runs as $run) {
                 // A pause/cancellation may arrive after the scheduler selected this run.
-                if (! CampaignRun::whereKey($run->id)->whereIn('status', ['scheduled', 'running'])->update(['status' => 'running'])) {
+                if (!CampaignRun::whereKey($run->id)->whereIn('status', ['scheduled', 'running'])->update(['status' => 'running'])) {
                     continue;
                 }
                 $ids = $run->deliveries()->where('status', 'pending')->where(fn ($q) => $q->whereNull('queued_at')->orWhere('queued_at', '<', now()->subMinutes(10)))->limit(200)->pluck('id');
@@ -101,7 +101,7 @@ class CampaignService
                     CampaignDelivery::whereKey($id)->where('status', 'pending')->update(['queued_at' => now()]);
                     $count++;
                 }
-                if (! $run->deliveries()->whereIn('status', ['pending', 'processing'])->exists()) {
+                if (!$run->deliveries()->whereIn('status', ['pending', 'processing'])->exists()) {
                     CampaignRun::whereKey($run->id)->where('status', 'running')->update(['status' => 'completed']);
                 }
             }

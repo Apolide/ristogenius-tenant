@@ -63,8 +63,8 @@ class IngredientIndex extends Component
     {
         $defaultLanguage = app(CustomerLanguageService::class)->default();
         $data = $this->validate([
-            'name' => ['array:'.implode(',', array_keys(config('locales')))], 'name.*' => ['nullable', 'string', 'max:150'],
-            'name.'.$defaultLanguage => ['required', 'string', 'max:150'],
+            'name' => ['array:' . implode(',', array_keys(config('locales')))], 'name.*' => ['nullable', 'string', 'max:150'],
+            'name.' . $defaultLanguage => ['required', 'string', 'max:150'],
             'unit' => ['required', 'in:kg,g,l,ml,pz'], 'stockQuantity' => ['required', 'numeric', 'min:0'], 'minimumQuantity' => ['required', 'numeric', 'min:0'],
             'addPrice' => ['required', 'numeric'], 'removePrice' => ['required', 'numeric'], 'tracked' => ['boolean'], 'isFrozen' => ['boolean'],
         ]);

@@ -34,8 +34,8 @@ class FormStyleEdit extends Component
             'style.background_overlay' => ['required', 'integer', 'between:0,100'],
             'style.background_position' => ['required', 'in:left top,center top,right top,left center,center center,right center,left bottom,center bottom,right bottom'],
             'backgroundImage' => [
-                'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.$image['max_size_kb'],
-                'dimensions:min_width='.$image['min_width'].',min_height='.$image['min_height'],
+                'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:' . $image['max_size_kb'],
+                'dimensions:min_width=' . $image['min_width'] . ',min_height=' . $image['min_height'],
             ],
         ]);
 

@@ -210,7 +210,7 @@ class DigitalMenuSeeder extends Seeder
                     ->where('slug', $menuData['slug'])
                     ->orWhere('name->it', $menuData['name']['it'])
                     ->first();
-                if (! $menu) {
+                if (!$menu) {
                     continue;
                 }
                 $menu->update([
@@ -221,7 +221,7 @@ class DigitalMenuSeeder extends Seeder
                 ]);
                 foreach ($categoryDefinitions as [$name]) {
                     $category = $menu->categories()->where('name->it', $name['it'])->first();
-                    if (! $category) {
+                    if (!$category) {
                         continue;
                     }
                     $category->update(['name' => array_replace($category->name ?? [], $name)]);

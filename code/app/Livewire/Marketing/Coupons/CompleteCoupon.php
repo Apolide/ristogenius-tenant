@@ -58,7 +58,7 @@ class CompleteCoupon extends Component
             'verifiedEmail' => $claim->identity['email'],
             'alreadyAssigned' => $claim->coupon_assignment_id ? \App\Models\CouponAssignment::find($claim->coupon_assignment_id) : null,
             'provinces' => Province::orderBy('name')->get(),
-            'cities' => ! empty($this->answers['province_id']) ? Comuni::where('province_id', $this->answers['province_id'])->orderBy('name')->get() : collect(),
+            'cities' => !empty($this->answers['province_id']) ? Comuni::where('province_id', $this->answers['province_id'])->orderBy('name')->get() : collect(),
         ]);
     }
 }

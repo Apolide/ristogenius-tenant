@@ -174,7 +174,7 @@ class CouponEdit extends Component
 
     public function removeField(int $index): void
     {
-        if (isset($this->data['fields'][$index]) && ! in_array($this->data['fields'][$index]['key'], array_column(CouponService::fields(), 'key'), true)) {
+        if (isset($this->data['fields'][$index]) && !in_array($this->data['fields'][$index]['key'], array_column(CouponService::fields(), 'key'), true)) {
             unset($this->data['fields'][$index]);
             $this->data['fields'] = array_values($this->data['fields']);
             $this->cancelEditingField();
@@ -228,7 +228,7 @@ class CouponEdit extends Component
         $values['fields'][$i]['required'] = false;
         if ($values['marketing_form_id']) {
             $form = MarketingForm::findOrFail($values['marketing_form_id']);
-            $check->check($form->accepts_coupons && in_array($form->type, ['booking', 'event'], true) && ! array_diff($values['enabled_languages'], $form->enabled_languages), 'form_incompatible');
+            $check->check($form->accepts_coupons && in_array($form->type, ['booking', 'event'], true) && !array_diff($values['enabled_languages'], $form->enabled_languages), 'form_incompatible');
         }
         $values['translations'] = app(MarketingContent::class)->translations($values['translations']);
         foreach (['marketing_form_id', 'claim_until', 'valid_from', 'valid_until', 'max_assignments', 'max_total_uses'] as $key) {
@@ -257,6 +257,6 @@ class CouponEdit extends Component
 
     public function render(CustomerLanguageService $languages)
     {
-        return view('livewire.marketing.coupons.edit', ['languageMeta' => $languages->enabled(), 'forms' => MarketingForm::whereIn('type', ['booking', 'event'])->where('accepts_coupons', true)->get(), 'menus' => DigitalMenu::all(), 'products' => DigitalMenuProduct::orderBy('id')->get(), 'coupon' => $this->couponId ? Coupon::find($this->couponId) : null, 'assignments' => $this->couponId ? CouponAssignment::with('customer')->where('coupon_id', $this->couponId)->whereHas('customer', fn ($q) => $q->where(fn ($q) => $q->where('display_name', 'like', '%'.$this->assignmentSearch.'%')->orWhere('email', 'like', '%'.$this->assignmentSearch.'%')))->latest()->paginate(15, ['*'], 'assignmentsPage') : collect()])->title(__('marketing.coupon_editor'));
+        return view('livewire.marketing.coupons.edit', ['languageMeta' => $languages->enabled(), 'forms' => MarketingForm::whereIn('type', ['booking', 'event'])->where('accepts_coupons', true)->get(), 'menus' => DigitalMenu::all(), 'products' => DigitalMenuProduct::orderBy('id')->get(), 'coupon' => $this->couponId ? Coupon::find($this->couponId) : null, 'assignments' => $this->couponId ? CouponAssignment::with('customer')->where('coupon_id', $this->couponId)->whereHas('customer', fn ($q) => $q->where(fn ($q) => $q->where('display_name', 'like', '%' . $this->assignmentSearch . '%')->orWhere('email', 'like', '%' . $this->assignmentSearch . '%')))->latest()->paginate(15, ['*'], 'assignmentsPage') : collect()])->title(__('marketing.coupon_editor'));
     }
 }

@@ -16,7 +16,7 @@ class DepartmentService
                     $names->where('name', 'like', "%{$search}%");
                     foreach (array_keys(config('locales')) as $language) {
                         if ($language !== 'it') {
-                            $names->orWhere('name_translations->'.$language, 'like', "%{$search}%");
+                            $names->orWhere('name_translations->' . $language, 'like', "%{$search}%");
                         }
                     }
                 });

@@ -82,7 +82,7 @@ return [
 
 
         // 'rabbitmq' => [
-            
+
         //     'driver' => 'rabbitmq',
         //     'hosts' => [
         //         [
@@ -109,7 +109,7 @@ return [
         //     'worker' => env('RABBITMQ_WORKER', 'default'),
         // ],
 
-        
+
         // 'rabbitmq' => [
         //     'driver' => 'rabbitmq',
         //     'host' => env('RABBITMQ_HOST', '127.0.0.1'),

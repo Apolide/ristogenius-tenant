@@ -52,20 +52,20 @@ class ManagementPagesLocalizationTest extends TestCase
             $response = $this->actingAs($admin)->get(route($route))->assertOk();
             $this->assertSame($locale, app()->getLocale());
             if (in_array($route, ['kds.index', 'customers-orders.index', 'cash-desk.index', 'cash-desk.history', 'cash-desk.shifts', 'cash-desk.reconciliation', 'settings.customer-orders'], true)) {
-                $response->assertSee('title="'.__('bookings.fullscreen').'"', false);
-                $response->assertSee(__('bookings.fullscreen').'</span>', false);
+                $response->assertSee('title="' . __('bookings.fullscreen') . '"', false);
+                $response->assertSee(__('bookings.fullscreen') . '</span>', false);
             }
             if (in_array($route, $legendRoutes, true)) {
-                $response->assertSee('aria-label="'.__('icon_actions.legend').'"', false)
+                $response->assertSee('aria-label="' . __('icon_actions.legend') . '"', false)
                     ->assertSee('aria-haspopup="dialog"', false)
                     ->assertSee('class="manage-icon-label"', false);
             }
             if (in_array($route, ['bookings.rooms', 'customers-orders.index', 'orders.index', 'kds.index'], true)) {
-                $response->assertSee('aria-label="'.__('icon_actions.refresh').'"', false);
+                $response->assertSee('aria-label="' . __('icon_actions.refresh') . '"', false);
             }
             if (in_array($route, ['bookings.rooms', 'customers-orders.index', 'orders.index'], true)) {
-                $response->assertSee('aria-label="'.__('icon_actions.previous_day').'"', false)
-                    ->assertSee('aria-label="'.__('icon_actions.next_day').'"', false);
+                $response->assertSee('aria-label="' . __('icon_actions.previous_day') . '"', false)
+                    ->assertSee('aria-label="' . __('icon_actions.next_day') . '"', false);
             }
             foreach ($labels[$route] ?? [] as $label) {
                 $response->assertSee($label);
@@ -152,6 +152,7 @@ class ManagementPagesLocalizationTest extends TestCase
         $this->assertSame('Salva', $freeText->translatedTitle());
         $this->assertSame('Note del cliente', $freeText->translatedMessage());
     }
+
     public function test_pricing_snapshots_do_not_change_when_staff_language_changes(): void
     {
         $order = Order::create(['service_date' => today(), 'covers' => 2, 'cover_price_cents' => 100]);
@@ -194,7 +195,7 @@ class ManagementPagesLocalizationTest extends TestCase
             'customer_language' => 'de', 'customer_id' => $customer->id, 'customer_email' => $customer->email, 'customer_name' => 'Anna']);
         app()->setLocale('en');
         app(OrderNotifications::class)->status($order, 'ready');
-        $delivery = \App\Models\MessageOutbox::where('deduplication_key', 'order:'.$order->id.':ready')->sole()->payload['deliveries'][0];
+        $delivery = \App\Models\MessageOutbox::where('deduplication_key', 'order:' . $order->id . ':ready')->sole()->payload['deliveries'][0];
         $this->assertSame('de', $delivery['language']);
         $this->assertSame('Bestellung OC-DE', $delivery['subject']);
         $this->assertStringContainsString('Ihre Bestellung OC-DE', $delivery['message']);
@@ -224,5 +225,4 @@ class ManagementPagesLocalizationTest extends TestCase
         $error = \Illuminate\Support\Facades\Validator::make([], ['nameIt' => 'required'])->errors()->first();
         $this->assertStringContainsString('erforderlich', $error);
     }
-
 }

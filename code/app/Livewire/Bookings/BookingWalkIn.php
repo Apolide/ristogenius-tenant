@@ -13,31 +13,43 @@ use Livewire\Component;
 class BookingWalkIn extends Component
 {
     public string $booking_date = '';
+
     public string $booking_time = '';
+
     public int $pax = 1;
+
     public string $note = '';
+
     public string $lang = 'it';
+
     public array $selectedTablesIds = [];
+
     public array $tablePickerSelection = [];
+
     public string $searchTable = '';
+
     public bool $tablePickerOpen = false;
 
     public function mount(): void { $this->booking_date = now()->toDateString(); }
+
     public function updatedBookingDate(): void
     {
         $this->booking_time = '';
         $this->selectedTablesIds = [];
         $this->tablePickerSelection = [];
     }
+
     public function updatedBookingTime(): void
     {
         $this->selectedTablesIds = [];
         $this->tablePickerSelection = [];
     }
+
     public function openTablePicker(): void
     {
         if ($this->booking_time === '') {
             $this->addError('booking_time', __('bookings.messages.select_time'));
+
             return;
         }
 
@@ -45,12 +57,14 @@ class BookingWalkIn extends Component
         $this->tablePickerSelection = $this->selectedTablesIds;
         $this->tablePickerOpen = true;
     }
+
     public function confirmTables(): void
     {
         $this->selectedTablesIds = $this->tablePickerSelection;
         $this->tablePickerOpen = false;
         $this->searchTable = '';
     }
+
     public function closeTablePicker(): void
     {
         $this->tablePickerSelection = $this->selectedTablesIds;
@@ -78,6 +92,7 @@ class BookingWalkIn extends Component
             return $booking;
         });
         session()->flash('success', __('bookings.messages.walkin_saved'));
+
         return redirect()->route('bookings.index', ['date' => $booking->booking_date->toDateString()]);
     }
 

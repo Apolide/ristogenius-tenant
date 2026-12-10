@@ -27,7 +27,7 @@ class MessageDispatcher
             return;
         }
 
-        if ($outbox->aggregate_type !== 'booking' || ! str_starts_with($messageCase, 'booking_')) {
+        if ($outbox->aggregate_type !== 'booking' || !str_starts_with($messageCase, 'booking_')) {
             Log::warning('Evento messaggistica non supportato', ['outbox_id' => $outbox->id]);
 
             return;
@@ -41,7 +41,7 @@ class MessageDispatcher
         foreach ($channels as $channel) {
             $queue = config("messaging.queue.channels.{$channel}");
 
-            if (! $queue) {
+            if (!$queue) {
                 Log::warning('Coda del canale di messaggistica non configurata', [
                     'outbox_id' => $outbox->id,
                     'channel' => $channel,

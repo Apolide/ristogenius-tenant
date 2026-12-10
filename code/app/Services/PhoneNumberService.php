@@ -15,7 +15,7 @@ class PhoneNumberService
         if ($value === '') {
             return null;
         }
-        if (! preg_match('/^\+?[0-9\s().\/-]+$/u', $value)) {
+        if (!preg_match('/^\+?[0-9\s().\/-]+$/u', $value)) {
             throw new InvalidArgumentException('invalid_characters');
         }
 
@@ -26,7 +26,7 @@ class PhoneNumberService
             throw new InvalidArgumentException('invalid_number');
         }
 
-        if (! $phone->isValidNumber($number)) {
+        if (!$phone->isValidNumber($number)) {
             throw new InvalidArgumentException('invalid_number');
         }
 

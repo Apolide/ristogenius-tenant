@@ -2,16 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use App\Models\Contact;
 use App\Services\Contact\ContactService;
 use Illuminate\Support\Facades\Log;
 
-
 class ContactController extends Controller
 {
-
     public $contactService;
 
     public function __construct()
@@ -19,9 +15,8 @@ class ContactController extends Controller
         $this->contactService = new ContactService;
     }
 
-
     // TODO REMOVE
-    public function accountSubscriptionThanks($contact_id){
+    public function accountSubscriptionThanks($contact_id) {
 
         $contact = Contact::findOrFail($contact_id);
 
@@ -30,7 +25,7 @@ class ContactController extends Controller
     }
 
     // TODO REMOVE
-    public function accountSubscriptionIncomplete($contact_id){
+    public function accountSubscriptionIncomplete($contact_id) {
 
         $contact = Contact::findOrFail($contact_id);
 
@@ -49,6 +44,7 @@ class ContactController extends Controller
 
         try {
             $onboardingUrl = $this->contactService->createConnectOnboardingLink($contact);
+
             return redirect($onboardingUrl);
         } catch (\Throwable $e) {
             Log::error('Errore avvio onboarding Stripe Connect', [
@@ -72,6 +68,7 @@ class ContactController extends Controller
 
         try {
             $onboardingUrl = $this->contactService->createConnectOnboardingLink($contact);
+
             return redirect($onboardingUrl);
         } catch (\Throwable $e) {
             Log::error('Errore refresh onboarding Stripe Connect', [

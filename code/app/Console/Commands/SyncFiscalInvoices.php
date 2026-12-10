@@ -14,7 +14,7 @@ class SyncFiscalInvoices extends Command
     public function handle(FiscalInvoiceService $service): int
     {
         $result = $service->synchronizePending((int) $this->option('limit'));
-        $this->info('Fatture sincronizzate: '.$result['synced'].'. Da verificare: '.$result['failed'].'.');
+        $this->info('Fatture sincronizzate: ' . $result['synced'] . '. Da verificare: ' . $result['failed'] . '.');
 
         return $result['failed'] > 0 ? self::FAILURE : self::SUCCESS;
     }

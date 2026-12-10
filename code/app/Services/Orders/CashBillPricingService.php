@@ -37,7 +37,7 @@ class CashBillPricingService
                 $base = intdiv($net, $line['quantity']);
                 $remainder = $net % $line['quantity'];
                 for ($i = 0; $i < $line['quantity']; $i++) {
-                    $units[] = ['id' => $line['id'].':'.$i, 'line_id' => $line['id'], 'name' => $line['name'],
+                    $units[] = ['id' => $line['id'] . ':' . $i, 'line_id' => $line['id'], 'name' => $line['name'],
                         'amount_cents' => $base + ($i < $remainder ? 1 : 0), 'rate' => $line['rate']];
                 }
             }
@@ -56,7 +56,7 @@ class CashBillPricingService
 
     private function check(bool $condition, string $message): void
     {
-        if (! $condition) {
+        if (!$condition) {
             throw ValidationException::withMessages(['order' => $message]);
         }
     }

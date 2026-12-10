@@ -28,9 +28,9 @@ class TenantBrandingService
         if (str_starts_with($url, 'http://') || str_starts_with($url, 'https://')) {
             $path = parse_url($url, PHP_URL_PATH) ?: '/';
 
-            return rtrim(config('app.url'), '/').'/'.ltrim($path, '/');
+            return rtrim(config('app.url'), '/') . '/' . ltrim($path, '/');
         }
 
-        return rtrim(config('app.url'), '/').'/'.ltrim($url, '/');
+        return rtrim(config('app.url'), '/') . '/' . ltrim($url, '/');
     }
 }

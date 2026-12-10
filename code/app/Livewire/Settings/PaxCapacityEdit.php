@@ -9,9 +9,13 @@ use Livewire\Component;
 class PaxCapacityEdit extends Component
 {
     public int $fallback = 20;
+
     public array $weekly = [];
+
     public ?string $new_range_start = null;
+
     public ?string $new_range_end = null;
+
     public array $new_range_pax = [
         'pranzo' => null,
         'cena' => null,
@@ -52,6 +56,7 @@ class PaxCapacityEdit extends Component
 
         if ($validated['new_range_pax']['pranzo'] === null && $validated['new_range_pax']['cena'] === null) {
             $this->addError('new_range_pax.pranzo', __('reservation_settings.pax.value_error'));
+
             return;
         }
 
@@ -123,7 +128,7 @@ class PaxCapacityEdit extends Component
     {
         $meal = $openingHours['weekly'][$dayKey][$mealKey] ?? null;
 
-        if (! $meal || ! filter_var($meal['open'], FILTER_VALIDATE_BOOLEAN)) {
+        if (!$meal || !filter_var($meal['open'], FILTER_VALIDATE_BOOLEAN)) {
             return [];
         }
 

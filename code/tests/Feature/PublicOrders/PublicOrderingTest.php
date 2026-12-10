@@ -89,7 +89,7 @@ class PublicOrderingTest extends TestCase
     private function token(?string $table = null, array $identity = []): string
     {
         $input = $identity ?: $this->identity();
-        RateLimiter::clear('order-access:'.hash('sha256', '127.0.0.1|'.$input['email']));
+        RateLimiter::clear('order-access:' . hash('sha256', '127.0.0.1|' . $input['email']));
         app(CustomerAccessService::class)->request($this->menu, 'it', $input, $table);
         $box = MessageOutbox::latest('created_at')->get()->first(fn ($b) => str_starts_with($b->deduplication_key, 'access:'));
 
@@ -182,7 +182,7 @@ class PublicOrderingTest extends TestCase
         $this->assertSame(1000, $order->totalCents());
         $this->assertSame(0, ProductionTicket::count());
         $this->assertSame(1, Order::count());
-        $this->assertDatabaseHas('message_outboxes', ['aggregate_type' => 'customer_order', 'deduplication_key' => 'order:'.$order->id.':received']);
+        $this->assertDatabaseHas('message_outboxes', ['aggregate_type' => 'customer_order', 'deduplication_key' => 'order:' . $order->id . ':received']);
     }
 
     public function test_delivery_fee_minimum_free_threshold_and_historical_address(): void
@@ -520,7 +520,7 @@ class PublicOrderingTest extends TestCase
         $this->assertSame(400, $course->order->totalCents());
         $this->assertSame(0, $course->order->serviceFeeCents());
         app(OrderService::class)->pay($access->order_id, 'cash', 400);
-        $this->assertDatabaseHas('message_outboxes', ['deduplication_key' => 'course:'.$course->id.':rejected']);
+        $this->assertDatabaseHas('message_outboxes', ['deduplication_key' => 'course:' . $course->id . ':rejected']);
     }
 
     public function test_table_submission_cannot_be_rejected_after_sending_to_production(): void
@@ -535,7 +535,7 @@ class PublicOrderingTest extends TestCase
 
     public function test_email_requests_are_throttled_and_do_not_create_customers_before_verification(): void
     {
-        RateLimiter::clear('order-access:'.hash('sha256', '127.0.0.1|mario@example.test'));
+        RateLimiter::clear('order-access:' . hash('sha256', '127.0.0.1|mario@example.test'));
         for ($i = 0; $i < 3; $i++) {
             app(CustomerAccessService::class)->request($this->menu, 'it', $this->identity());
         }

@@ -17,7 +17,7 @@ class RegistrationTest extends TestCase
             'Route [location.regions] not defined.'
         );
 
-        if (! Features::enabled(Features::registration())) {
+        if (!Features::enabled(Features::registration())) {
             $this->markTestSkipped('Registration support is not enabled.');
         }
 
@@ -47,7 +47,7 @@ class RegistrationTest extends TestCase
             'Route [location.regions] not defined.'
         );
 
-        if (! Features::enabled(Features::registration())) {
+        if (!Features::enabled(Features::registration())) {
             $this->markTestSkipped('Registration support is not enabled.');
         }
 

@@ -41,8 +41,11 @@ class StatisticsService
                 ['total' => 'covers_per_booking'], 'line', 'day',
             ],
             'cancellations' => [
-                $this->groups($bookings->where('source', '!=', 'walk-in')->whereIn('status', ['canceled', 'seated', 'finalized', 'no-show']),
-                    'LEFT(booking_date, 7)', "ROUND(100.0 * SUM(CASE WHEN status = 'canceled' THEN 1 ELSE 0 END) / COUNT(*), 2) AS total"),
+                $this->groups(
+                    $bookings->where('source', '!=', 'walk-in')->whereIn('status', ['canceled', 'seated', 'finalized', 'no-show']),
+                    'LEFT(booking_date, 7)',
+                    "ROUND(100.0 * SUM(CASE WHEN status = 'canceled' THEN 1 ELSE 0 END) / COUNT(*), 2) AS total"
+                ),
                 ['total' => 'percent'], 'line', 'month',
             ],
             'sources' => [
@@ -50,23 +53,32 @@ class StatisticsService
                 ['total' => 'bookings'], 'bar', 'text',
             ],
             'waitlist' => [
-                $this->groups($period(DB::table('booking_waitlist_entries'), 'waitlist_date'), 'waitlist_date',
-                    'COUNT(*) AS total, SUM(CASE WHEN seated_at IS NULL THEN 0 ELSE 1 END) AS seated'),
+                $this->groups(
+                    $period(DB::table('booking_waitlist_entries'), 'waitlist_date'),
+                    'waitlist_date',
+                    'COUNT(*) AS total, SUM(CASE WHEN seated_at IS NULL THEN 0 ELSE 1 END) AS seated'
+                ),
                 ['total' => 'entries', 'seated' => 'seated'], 'bar', 'day',
             ],
             'returning' => [$this->returning($served, $from), ['total' => 'customers'], 'doughnut', 'text'],
             'top_customers' => [$this->topCustomers($served), ['total' => 'visits'], 'horizontal', 'text'],
             'location' => [
-                $this->groups($served->join('customers', 'customers.id', '=', 'bookings.customer_id')
+                $this->groups(
+                    $served->join('customers', 'customers.id', '=', 'bookings.customer_id')
                     ->leftJoin('comunis', 'comunis.id', '=', 'customers.comuni_id'),
-                    'comunis.name', 'COUNT(DISTINCT customers.id) AS total'),
+                    'comunis.name',
+                    'COUNT(DISTINCT customers.id) AS total'
+                ),
                 ['total' => 'customers'], 'horizontal', 'text',
             ],
             'fidelity' => [$this->groups($period(DB::table('fidelity_cards'), 'created_at'), 'DATE(created_at)'), ['total' => 'cards'], 'bar', 'day'],
             'capacity' => [$this->capacity($served), ['total' => 'covers_per_place'], 'line', 'day'],
             'stay' => [
-                $this->groups($served->whereColumn('finalized_at', '>=', 'seated_at'), 'booking_date',
-                    'ROUND(AVG(TIMESTAMPDIFF(SECOND, seated_at, finalized_at)) / 60, 2) AS total'),
+                $this->groups(
+                    $served->whereColumn('finalized_at', '>=', 'seated_at'),
+                    'booking_date',
+                    'ROUND(AVG(TIMESTAMPDIFF(SECOND, seated_at, finalized_at)) / 60, 2) AS total'
+                ),
                 ['total' => 'minutes'], 'line', 'day',
             ],
             'peak_hours' => [
@@ -80,8 +92,11 @@ class StatisticsService
                 ['total' => 'responses'], 'bar', 'text',
             ],
             'consents' => [
-                $this->groups($period(DB::table('marketing_consent_events'), 'recorded_at'), 'DATE(recorded_at)',
-                    'SUM(CASE WHEN consent THEN 1 ELSE 0 END) AS total, SUM(CASE WHEN consent THEN 0 ELSE 1 END) AS revoked'),
+                $this->groups(
+                    $period(DB::table('marketing_consent_events'), 'recorded_at'),
+                    'DATE(recorded_at)',
+                    'SUM(CASE WHEN consent THEN 1 ELSE 0 END) AS total, SUM(CASE WHEN consent THEN 0 ELSE 1 END) AS revoked'
+                ),
                 ['total' => 'granted', 'revoked' => 'revoked'], 'bar', 'day',
             ],
             'coupons' => [$this->coupons($period), ['total' => 'issued', 'used' => 'used'], 'bar', 'day'],
@@ -94,7 +109,7 @@ class StatisticsService
             'type' => $type,
             'labels' => $rows->map(fn ($row) => $this->label($row->label, $labelType, $locale))->values()->all(),
             'datasets' => collect($series)->map(fn ($label, $field) => [
-                'label' => __('statistics.series.'.$label),
+                'label' => __('statistics.series.' . $label),
                 'data' => $rows->map(fn ($row) => isset($row->{$field}) ? (float) $row->{$field} : null)->values()->all(),
             ])->values()->all(),
         ];
@@ -174,7 +189,7 @@ class StatisticsService
 
     private function fillPeriods(Collection $rows, string $type, string $from, string $to, string $metric): Collection
     {
-        if ($rows->isEmpty() || ! in_array($type, ['day', 'month'], true)) {
+        if ($rows->isEmpty() || !in_array($type, ['day', 'month'], true)) {
             return $rows;
         }
 
@@ -201,7 +216,7 @@ class StatisticsService
 
     private function translatedValue(string $namespace, string $value): string
     {
-        $key = $namespace.'.'.$value;
+        $key = $namespace . '.' . $value;
         $translated = __($key);
 
         return $translated === $key ? $value : $translated;
@@ -211,7 +226,7 @@ class StatisticsService
     {
         return match ($type) {
             'day' => CarbonImmutable::parse($value)->locale($locale)->isoFormat('D MMM YYYY'),
-            'month' => CarbonImmutable::parse($value.'-01')->locale($locale)->isoFormat('MMM YYYY'),
+            'month' => CarbonImmutable::parse($value . '-01')->locale($locale)->isoFormat('MMM YYYY'),
             'weekday' => CarbonImmutable::parse('2024-01-01')->addDays($value)->locale($locale)->isoFormat('dddd'),
             'hour' => sprintf('%02d:00', $value),
             default => (string) ($value ?? __('statistics.unknown')),

@@ -26,7 +26,7 @@ class SupplierDelivery
                 ->orWhere(fn ($query) => $query->where('email_status', 'sending')->where('updated_at', '<', now()->subMinutes(15))))
             ->update(['email_status' => 'sending', 'recipient' => $recipient]);
 
-        if (! $claimed) {
+        if (!$claimed) {
             return;
         }
 
@@ -47,9 +47,9 @@ class SupplierDelivery
                 }
             }
 
-            $body .= "\nConsulta il documento:\n".$this->link($document);
+            $body .= "\nConsulta il documento:\n" . $this->link($document);
             $sent = Mail::raw($body, fn ($message) => $message->to($recipient)->subject(str_replace(["\r", "\n"], ' ', $subject)));
-            if (! $sent) {
+            if (!$sent) {
                 $document->update(['email_status' => 'failed']);
 
                 return;

@@ -17,7 +17,7 @@ class WaitlistTableReadyMail extends Mailable
     {
         $restaurant = config('tenant.name', config('app.name'));
 
-        return $this->subject($restaurant.' - Il tuo tavolo è disponibile')
+        return $this->subject($restaurant . ' - Il tuo tavolo è disponibile')
             ->view('emails.waitlist-table-ready', compact('restaurant'));
     }
 }

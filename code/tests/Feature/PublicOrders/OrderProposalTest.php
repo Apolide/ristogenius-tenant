@@ -92,7 +92,7 @@ class OrderProposalTest extends TestCase
 
     private function token(CustomerOrderProposal $proposal): string
     {
-        $delivery = MessageOutbox::where('deduplication_key', 'proposal:'.$proposal->id.':sent')->firstOrFail()->payload['deliveries'][0];
+        $delivery = MessageOutbox::where('deduplication_key', 'proposal:' . $proposal->id . ':sent')->firstOrFail()->payload['deliveries'][0];
 
         return basename(parse_url($delivery['accept_url'], PHP_URL_PATH));
     }
@@ -108,7 +108,7 @@ class OrderProposalTest extends TestCase
         $this->assertSame('20:00', $this->order->fresh()->requested_at->format('H:i'));
         $this->assertSame(1000, $this->order->totalCents());
         $this->assertSame('Margherita', $this->order->items()->first()->product_name);
-        $delivery = MessageOutbox::where('deduplication_key', 'proposal:'.$proposal->id.':sent')->first()->payload['deliveries'][0];
+        $delivery = MessageOutbox::where('deduplication_key', 'proposal:' . $proposal->id . ':sent')->first()->payload['deliveries'][0];
         $html = (new CustomerOrderMail($delivery))->render();
         foreach (['Accetta proposta', 'Rifiuta proposta', 'Ordine originale', 'Ordine proposto', 'Margherita', 'Diavola', 'Burrata', 'Poco piccante', 'Mario Rossi', '20:30', '16,00', 'Contanti', 'Non pagato', 'Chiamare all’arrivo'] as $text) {
             $this->assertStringContainsString($text, $html);
@@ -144,8 +144,8 @@ class OrderProposalTest extends TestCase
         $this->assertSame('Poco piccante', $item->notes);
         $this->assertSame('Burrata', $item->modifiers()->first()->ingredient_name);
         $this->assertSame('Chiamare all’arrivo', $order->customer_notes);
-        $this->assertDatabaseHas('message_outboxes', ['deduplication_key' => 'proposal:'.$proposal->id.':accepted:customer']);
-        $this->assertDatabaseHas('message_outboxes', ['deduplication_key' => 'proposal:'.$proposal->id.':accepted:staff:'.$this->admin->id]);
+        $this->assertDatabaseHas('message_outboxes', ['deduplication_key' => 'proposal:' . $proposal->id . ':accepted:customer']);
+        $this->assertDatabaseHas('message_outboxes', ['deduplication_key' => 'proposal:' . $proposal->id . ':accepted:staff:' . $this->admin->id]);
         $this->assertSame(0, \App\Models\ProductionTicket::count());
         app(CustomerOrderWorkflow::class)->transition($order->id, 'prepare', 'accepted');
         $this->assertSame(1, \App\Models\ProductionTicket::count());
@@ -273,7 +273,7 @@ class OrderProposalTest extends TestCase
         $proposal = $this->create($lines);
         $this->assertSame(2000, $proposal->payload['total']);
         $this->assertSame(0, $proposal->payload['changes']['delivery_fee_cents']);
-        $delivery = MessageOutbox::where('deduplication_key', 'proposal:'.$proposal->id.':sent')->first()->payload['deliveries'][0];
+        $delivery = MessageOutbox::where('deduplication_key', 'proposal:' . $proposal->id . ':sent')->first()->payload['deliveries'][0];
         $html = (new CustomerOrderMail($delivery))->render();
         $this->assertStringContainsString('Via Roma 1', $html);
         $this->assertStringContainsString('Centro', $html);
@@ -321,7 +321,7 @@ class OrderProposalTest extends TestCase
     public function test_acceptance_email_contains_historical_order_data_and_payment_details(): void
     {
         app(CustomerOrderWorkflow::class)->transition($this->order->id, 'accept', 'received');
-        $delivery = MessageOutbox::where('deduplication_key', 'order:'.$this->order->id.':accepted')->first()->payload['deliveries'][0];
+        $delivery = MessageOutbox::where('deduplication_key', 'order:' . $this->order->id . ':accepted')->first()->payload['deliveries'][0];
         $this->product->update(['name' => ['it' => 'Nome cambiato'], 'price' => '99.00']);
         $this->order->update(['customer_notes' => 'Note successive']);
         $html = (new CustomerOrderMail($delivery))->render();
@@ -336,7 +336,7 @@ class OrderProposalTest extends TestCase
     {
         Livewire::test(ProposalEditor::class, ['order' => $this->order])
             ->call('removeLine', 0)
-            ->set('selectedProduct', $this->category->id.':'.$this->replacement->id)
+            ->set('selectedProduct', $this->category->id . ':' . $this->replacement->id)
             ->call('addProduct')->assertHasNoErrors()
             ->call('editIngredients', 0)->set('added', [$this->extra->id])->call('saveIngredients')->assertHasNoErrors()
             ->set('lines.0.quantity', '2')->set('lines.0.notes', 'Senza sale')

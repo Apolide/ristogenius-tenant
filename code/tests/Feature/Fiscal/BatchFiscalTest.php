@@ -87,7 +87,7 @@ class BatchFiscalTest extends TestCase
         Http::fake(['test.invoice.openapi.com/IT-e-receipts' => function ($request) {
             $body = $request->data();
 
-            return Http::response(['success' => true, 'data' => ['id' => 'receipt'.Str::random(8), 'fiscal_id' => $this->profile->fiscal_id, 'store_id' => 'store1', 'cr_id' => 'register1', 'type' => 'sale', 'status' => 'sent',
+            return Http::response(['success' => true, 'data' => ['id' => 'receipt' . Str::random(8), 'fiscal_id' => $this->profile->fiscal_id, 'store_id' => 'store1', 'cr_id' => 'register1', 'type' => 'sale', 'status' => 'sent',
                 'document_number' => '0001-0001', 'document_date' => today()->toDateString(), 'total_amount' => ($body['cash_payment_amount'] ?? 0) + ($body['electronic_payment_amount'] ?? 0) + ($body['ticket_restaurant_payment_amount'] ?? 0)]]);
         }]);
     }
@@ -108,9 +108,9 @@ class BatchFiscalTest extends TestCase
             $dom = new \DOMDocument;
             $dom->loadXML($request->body());
             $xpath = new \DOMXPath($dom);
-            $text = fn ($name) => $xpath->evaluate('string(//*[local-name()="'.$name.'"])');
+            $text = fn ($name) => $xpath->evaluate('string(//*[local-name()="' . $name . '"])');
 
-            return Http::response(['data' => ['id' => 'invoice'.Str::random(8), 'fiscal_id' => $this->profile->fiscal_id, 'direction' => 'outgoing', 'type' => $text('TipoDocumento'),
+            return Http::response(['data' => ['id' => 'invoice' . Str::random(8), 'fiscal_id' => $this->profile->fiscal_id, 'direction' => 'outgoing', 'type' => $text('TipoDocumento'),
                 'document_number' => $text('Numero'), 'issue_date' => $text('Data'), 'total_gross_amount' => (float) $text('ImportoTotaleDocumento'),
                 'recipient' => ['vat_id' => $this->buyer()['vat_id']], 'state' => 'SENT', 'details' => ['sdi_status' => $sdi]]]);
         }]);
@@ -165,12 +165,12 @@ class BatchFiscalTest extends TestCase
         $this->invoices();
         $doc = app(FiscalInvoiceService::class)->issue($batch->id, $this->buyer(), $this->store->id, 'register1');
         $this->assertSame('pending', $doc->status);
-        $this->assertSame('F/'.now()->year.'/1', $doc->document_number);
+        $this->assertSame('F/' . now()->year . '/1', $doc->document_number);
         $dom = new \DOMDocument;
         $this->assertTrue($dom->loadXML($doc->snapshot['xml']));
         $this->assertSame('FPR12', $dom->documentElement->getAttribute('versione'));
         $this->assertStringContainsString('Test &amp; Ristorante', $doc->snapshot['xml']);
-        Http::assertSent(fn ($r) => $r->hasHeader('Content-Type', 'application/xml') && str_starts_with($r->body(), '<?xml') && ! str_contains($r->body(), '"xml":'));
+        Http::assertSent(fn ($r) => $r->hasHeader('Content-Type', 'application/xml') && str_starts_with($r->body(), '<?xml') && !str_contains($r->body(), '"xml":'));
         $this->get(route('cash-desk.fiscal-xml', $doc))->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
         $this->reject(fn () => app(FiscalDocumentService::class)->issueBatch($batch->id, $this->store->id, 'register1'));
     }
@@ -272,7 +272,7 @@ class BatchFiscalTest extends TestCase
         $data['state'] = 'ERROR';
         $data['details'] = ['sdi_status' => 'ERROR', 'sdi_message' => 'Codice fiscale non valido'];
         $this->resetHttp();
-        Http::fake(['test.invoice.openapi.com/IT-invoices/'.$document->remote_id => Http::response(['data' => $data])]);
+        Http::fake(['test.invoice.openapi.com/IT-invoices/' . $document->remote_id => Http::response(['data' => $data])]);
         $this->artisan('fiscal:sync-invoices')->assertSuccessful();
         $this->assertSame('sdi_rejected', $document->fresh()->status);
         Livewire::test(BatchDocument::class, ['batchId' => $batch->id])->assertSee('Codice fiscale non valido')->assertDontSee('Emetti documento commerciale');
@@ -287,7 +287,7 @@ class BatchFiscalTest extends TestCase
         $data = $document->remote_data;
         $data['recipient']['vat_id'] = '99999999999';
         $this->resetHttp();
-        Http::fake(['test.invoice.openapi.com/IT-invoices/'.$document->remote_id => Http::response(['data' => $data])]);
+        Http::fake(['test.invoice.openapi.com/IT-invoices/' . $document->remote_id => Http::response(['data' => $data])]);
         $this->reject(fn () => app(FiscalInvoiceService::class)->refresh($document->id));
         $this->assertSame('pending', $document->fresh()->status);
     }
@@ -296,7 +296,7 @@ class BatchFiscalTest extends TestCase
     {
         $order = $this->order();
         $batch = $this->pay($order, ['card' => 3000]);
-        FiscalDocument::create(['order_id' => $order->id, 'sale_order_id' => $order->id, 'coverage_key' => 'order:'.$order->id, 'fiscal_store_id' => $this->store->id,
+        FiscalDocument::create(['order_id' => $order->id, 'sale_order_id' => $order->id, 'coverage_key' => 'order:' . $order->id, 'fiscal_store_id' => $this->store->id,
             'provider' => 'openapi', 'environment' => 'sandbox', 'fiscal_id' => $this->profile->fiscal_id, 'type' => 'sale', 'status' => 'issued', 'document_kind' => 'receipt', 'total_cents' => 3000, 'snapshot' => []]);
         $this->reject(fn () => app(FiscalDocumentService::class)->issueBatch($batch->id, $this->store->id, 'register1'));
         Livewire::test(BatchDocument::class, ['batchId' => $batch->id])->assertSee('incluso nel documento')->assertDontSee('Emetti documento commerciale');
@@ -321,7 +321,7 @@ class BatchFiscalTest extends TestCase
     public function test_enabling_invoices_changes_only_the_invoice_flag_and_preserves_receipts(): void
     {
         $this->profile->update(['remote_id' => 'configuration1', 'invoice_enabled' => false]);
-        Http::fake(['test.invoice.openapi.com/IT-configurations/'.$this->profile->fiscal_id => Http::response(['success' => true, 'data' => [
+        Http::fake(['test.invoice.openapi.com/IT-configurations/' . $this->profile->fiscal_id => Http::response(['success' => true, 'data' => [
             'id' => 'configuration1', 'fiscal_id' => $this->profile->fiscal_id, 'e_receipts' => true, 'customer_invoice' => true,
             'stores' => [['store_id' => 'store1', 'label' => 'Sede', 'status' => 'ONLINE', 'active' => true, 'pem_serial' => 'XM0J-000001', 'cash_registers' => $this->store->registers]]]])]);
         app(\App\Services\Fiscal\FiscalSetupService::class)->enableInvoices();
@@ -392,7 +392,7 @@ class BatchFiscalTest extends TestCase
         $data = $doc->remote_data;
         $data['details']['sdi_status'] = 'DELIVERED';
         $this->resetHttp();
-        Http::fake(['test.invoice.openapi.com/IT-invoices/'.$doc->remote_id => Http::response(['data' => $data])]);
+        Http::fake(['test.invoice.openapi.com/IT-invoices/' . $doc->remote_id => Http::response(['data' => $data])]);
         app(FiscalInvoiceService::class)->refresh($doc->id);
         $this->assertSame(1, $copies->queueReady());
         $this->assertSame(0, $copies->queueReady());
@@ -432,7 +432,7 @@ class BatchFiscalTest extends TestCase
         $outbox = \App\Models\MessageOutbox::findOrFail($copy->fresh()->message_outbox_id);
         $url = $outbox->payload['deliveries'][0]['url'];
         $this->resetHttp();
-        Http::fake(['test.invoice.openapi.com/IT-e-receipts/'.$doc->remote_id => Http::response('%PDF-1.4 sandbox', 200, ['Content-Type' => 'application/pdf'])]);
+        Http::fake(['test.invoice.openapi.com/IT-e-receipts/' . $doc->remote_id => Http::response('%PDF-1.4 sandbox', 200, ['Content-Type' => 'application/pdf'])]);
         auth()->logout();
         $this->get(route('fiscal-copy.download', ['copy' => $copy->id, 'document' => $doc->id]))->assertForbidden();
         $this->get($url)->assertOk()->assertHeader('Content-Type', 'application/pdf');
@@ -443,7 +443,7 @@ class BatchFiscalTest extends TestCase
 
     public function test_checkout_customer_lookup_uses_email_or_phone_without_changing_customer_consent(): void
     {
-        $customer = \App\Models\Customer::create(['registration_source'=>'test','display_name' => 'Cliente Prova', 'email' => 'copy@example.test', 'phone' => '+393331234567', 'consent_marketing' => false]);
+        $customer = \App\Models\Customer::create(['registration_source'=>'test', 'display_name' => 'Cliente Prova', 'email' => 'copy@example.test', 'phone' => '+393331234567', 'consent_marketing' => false]);
         $screen = Livewire::test(\App\Livewire\CashDesk\Show::class, ['order' => $this->order()])->call('openPayment')->set('checkoutCustomerSearch', '3331234')->assertSee('Cliente Prova')->call('selectCheckoutCustomer', $customer->id)->assertSet('checkoutEmail', 'copy@example.test')->assertSet('checkoutAgreement', false)->assertSet('checkoutCustomerId', $customer->id);
         $this->assertFalse($customer->fresh()->consent_marketing);
         $this->assertSame(0, \App\Models\FiscalCopyRequest::count());

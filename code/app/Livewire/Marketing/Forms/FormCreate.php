@@ -40,17 +40,17 @@ class FormCreate extends Component
     {
         $available = array_keys($languageService->enabled());
         $enabled = $this->multilingual ? $available : [($available[0] ?? 'it')];
-        $rules = ['type' => ['required', 'in:booking,event,generic'], 'translations.'.$enabled[0].'.title' => ['required', 'string', 'max:255'], 'translations.'.$enabled[0].'.description' => ['nullable', 'string'], 'notify_user_ids' => ['array'], 'notify_user_ids.*' => ['integer', 'exists:users,id']];
+        $rules = ['type' => ['required', 'in:booking,event,generic'], 'translations.' . $enabled[0] . '.title' => ['required', 'string', 'max:255'], 'translations.' . $enabled[0] . '.description' => ['nullable', 'string'], 'notify_user_ids' => ['array'], 'notify_user_ids.*' => ['integer', 'exists:users,id']];
         foreach (array_slice($enabled, 1) as $code) {
-            $rules['translations.'.$code.'.title'] = ['required', 'string', 'max:255'];
-            $rules['translations.'.$code.'.description'] = ['nullable', 'string'];
+            $rules['translations.' . $code . '.title'] = ['required', 'string', 'max:255'];
+            $rules['translations.' . $code . '.description'] = ['nullable', 'string'];
         }
         if ($this->type === 'event') {
             $rules['event_mode'] = ['required', 'in:standard,single,dates,range'];
         }
         $this->validate($rules);
         $title = $this->translations[$enabled[0]]['title'];
-        $form = $blueprints->create(['type' => $this->type, 'slug' => Str::slug($title).'-'.Str::lower(Str::random(6)), 'translations' => array_intersect_key($this->translations, array_flip($enabled)), 'enabled_languages' => $enabled, 'schedule' => $this->type === 'event' ? ($this->schedule + ['mode' => $this->event_mode]) : null, 'is_active' => $this->is_active, 'accepts_coupons' => $this->accepts_coupons, 'notify_user_ids' => $this->notify_user_ids]);
+        $form = $blueprints->create(['type' => $this->type, 'slug' => Str::slug($title) . '-' . Str::lower(Str::random(6)), 'translations' => array_intersect_key($this->translations, array_flip($enabled)), 'enabled_languages' => $enabled, 'schedule' => $this->type === 'event' ? ($this->schedule + ['mode' => $this->event_mode]) : null, 'is_active' => $this->is_active, 'accepts_coupons' => $this->accepts_coupons, 'notify_user_ids' => $this->notify_user_ids]);
 
         return $this->redirectRoute('marketing.forms.edit', $form);
     }

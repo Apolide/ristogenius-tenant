@@ -20,11 +20,17 @@ abstract class AccountEditor extends Component
     public bool $enabled = false;
 
     public string $name = '';
+
     public string $email = '';
+
     public string $phone = '';
+
     public string $role = '';
+
     public string $lang = PersonnelService::DEFAULT_LANGUAGE;
+
     public bool $receive_whatsapp_notifications = false;
+
     public bool $receive_telegram_notifications = false;
 
     /** @var list<string> */
@@ -91,7 +97,7 @@ abstract class AccountEditor extends Component
             unset($data['role']);
             $user->update($data);
 
-            if ($role !== null && (! static::SELF_PROFILE || $role !== $user->getRoleNames()->first())) {
+            if ($role !== null && (!static::SELF_PROFILE || $role !== $user->getRoleNames()->first())) {
                 $user->syncRoles([$role]);
             }
         });

@@ -17,7 +17,7 @@ class PublicLandingPagesTest extends TestCase
         $this->get($uri)
             ->assertOk()
             ->assertViewIs($view)
-            ->assertSee('lang="'.$locale.'"', false)
+            ->assertSee('lang="' . $locale . '"', false)
             ->assertSee('id="locale"', false)
             ->assertSee($expectedText);
     }
@@ -41,7 +41,7 @@ class PublicLandingPagesTest extends TestCase
         $this->get($uri)
             ->assertOk()
             ->assertViewIs($view)
-            ->assertSee('lang="'.$locale.'"', false)
+            ->assertSee('lang="' . $locale . '"', false)
             ->assertSee('id="locale"', false)
             ->assertSee($navigationLabel);
     }
@@ -65,7 +65,7 @@ class PublicLandingPagesTest extends TestCase
         $this->get($uri)
             ->assertOk()
             ->assertViewIs($view)
-            ->assertSee('lang="'.$locale.'"', false)
+            ->assertSee('lang="' . $locale . '"', false)
             ->assertSee($expectedText);
     }
 

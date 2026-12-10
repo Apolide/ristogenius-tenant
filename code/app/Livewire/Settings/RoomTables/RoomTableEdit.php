@@ -49,7 +49,7 @@ class RoomTableEdit extends Component
 
     public function update(RoomTableService $roomTableService): void
     {
-        if (! $this->roomTableId) {
+        if (!$this->roomTableId) {
             return;
         }
 

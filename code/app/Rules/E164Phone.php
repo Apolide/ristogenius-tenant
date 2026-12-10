@@ -2,9 +2,9 @@
 
 namespace App\Rules;
 
+use App\Support\Phone\PhoneNormalizer;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
-use App\Support\Phone\PhoneNormalizer;
 
 final class E164Phone implements ValidationRule
 {

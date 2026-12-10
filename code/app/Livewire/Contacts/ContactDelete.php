@@ -2,16 +2,15 @@
 
 namespace App\Livewire\Contacts;
 
-use Livewire\Component;
-use Livewire\Attributes\On;
 use App\Services\Contact\ContactService;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
 class ContactDelete extends Component
 {
     public $contactId;
+
     public $isVisible = false;
-
-
 
     public function render()
     {
@@ -24,9 +23,8 @@ class ContactDelete extends Component
         $this->contactId = $id;
         $this->isVisible = true;
         $this->dispatch('hide-listing');
-      
-    }
 
+    }
 
     public function delete(ContactService $contactService)
     {
@@ -40,7 +38,7 @@ class ContactDelete extends Component
         $this->dispatch('content-refresh');
     }
 
-    public function abort(){
+    public function abort() {
         $this->isVisible = false;
         $this->dispatch('show-listing');
     }

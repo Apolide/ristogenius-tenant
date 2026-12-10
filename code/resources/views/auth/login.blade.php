@@ -51,7 +51,7 @@
                     <div class="text-center">
                         <p class="text-[0.75rem] text-[#8c9097] mt-4">Dont have an account? <a href="sign-up-basic.html" class="text-primary">Sign Up</a></p>
                     </div>
-                    */ 
+                    */
                     ?>
                    
                     

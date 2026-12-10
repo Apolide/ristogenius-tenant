@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Region;
-use App\Models\Province;
 use App\Models\Comuni;
-use Illuminate\Http\Request;
+use App\Models\Province;
+use App\Models\Region;
 
 class LocationController extends Controller
 {
@@ -19,6 +18,7 @@ class LocationController extends Controller
     {
         // Ritorna le province filtrate per regione
         $provinces = Province::where('region_id', $regionId)->orderBy('name')->get();
+
         return response()->json($provinces);
     }
 
@@ -26,6 +26,7 @@ class LocationController extends Controller
     {
         // Ritorna i comuni filtrati per provincia
         $comuni = Comuni::where('province_id', $provinceId)->orderBy('name')->get();
+
         return response()->json($comuni);
     }
 }

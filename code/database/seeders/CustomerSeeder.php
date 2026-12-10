@@ -103,13 +103,13 @@ class CustomerSeeder extends Seeder
         ];
 
         foreach ($customers as $customer) {
-            if (! in_array($customer['lang'], $tenantLanguages, true)) {
+            if (!in_array($customer['lang'], $tenantLanguages, true)) {
                 continue;
             }
 
             $provinceId = $this->provinceId($customer['province'], $pugliaRegionId);
             $comuneId = $this->comuneId($customer['comune'], $provinceId);
-            $displayName = trim($customer['firstname'].' '.$customer['lastname']);
+            $displayName = trim($customer['firstname'] . ' ' . $customer['lastname']);
 
             Customer::query()->updateOrCreate(
                 ['email' => $customer['email']],

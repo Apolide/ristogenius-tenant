@@ -16,8 +16,9 @@ class SubscriberService
     public function unsubscribe(string $token): bool
     {
         $subscriber = NewsletterSubscriber::where('token', $token)->first();
-        if (! $subscriber) {
+        if (!$subscriber) {
             Log::warning("Unsubscribe attempted with invalid token: {$token}");
+
             return false;
         }
         if ($subscriber->unsubscribed) {
@@ -26,6 +27,7 @@ class SubscriberService
         }
         $subscriber->unsubscribed = true;
         $subscriber->save();
+
         return true;
     }
 }

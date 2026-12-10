@@ -1,10 +1,10 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-
-
 use App\Http\Middleware\CheckSystemToken;
+use Illuminate\Http\Request;
+
+
+use Illuminate\Support\Facades\Route;
 
 //use App\Http\Controllers\Api\NotificationController as ApiNotificationController;
 
@@ -23,8 +23,8 @@ Route::group(['middleware' => [CheckSystemToken::class]], function () {
     //   Route::post('companies/getfromvat', [CompanyController::class, 'getfromvat']);
 
     //   Route::get('customers/getbyphone/{phone}', [CustomerController::class, 'getbyphone']);
-  
-    #Customers
+
+    //Customers
     //Route::get('/manage/customers', [App\Http\Controllers\CustomerController::class, 'customerslist']);
 });
 

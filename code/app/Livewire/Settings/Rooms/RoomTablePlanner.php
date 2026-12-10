@@ -51,12 +51,12 @@ class RoomTablePlanner extends Component
     #[On('planner.save-state')]
     public function saveState(array $layout = [], array $tables = []): void
     {
-        if ($this->mode !== 'edit' || ! $this->currentRoom) {
+        if ($this->mode !== 'edit' || !$this->currentRoom) {
             return;
         }
 
         foreach ($tables as $table) {
-            if (! isset($table['id'])) {
+            if (!isset($table['id'])) {
                 continue;
             }
 
@@ -79,7 +79,7 @@ class RoomTablePlanner extends Component
     #[On('planner.add-many')]
     public function addMany(string $type = 'quadrato', int $count = 1, int $cols = 3, string $prefix = ''): void
     {
-        if ($this->mode !== 'edit' || ! $this->currentRoom) {
+        if ($this->mode !== 'edit' || !$this->currentRoom) {
             return;
         }
 
@@ -122,7 +122,7 @@ class RoomTablePlanner extends Component
     #[On('planner.align')]
     public function align(string $mode, array $ids): void
     {
-        if ($this->mode !== 'edit' || ! $this->currentRoom || $ids === []) {
+        if ($this->mode !== 'edit' || !$this->currentRoom || $ids === []) {
             return;
         }
 
@@ -135,7 +135,7 @@ class RoomTablePlanner extends Component
             return;
         }
 
-        if (! in_array($mode, ['left', 'top', 'right', 'bottom'], true)) {
+        if (!in_array($mode, ['left', 'top', 'right', 'bottom'], true)) {
             return;
         }
 

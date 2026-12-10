@@ -18,20 +18,20 @@ class TenantPublicAssetService
 
         File::ensureDirectoryExists($absoluteDirectory, 0775);
 
-        foreach (File::glob($absoluteDirectory.'/'.pathinfo($filename, PATHINFO_FILENAME).'.*') as $existingFile) {
+        foreach (File::glob($absoluteDirectory . '/' . pathinfo($filename, PATHINFO_FILENAME) . '.*') as $existingFile) {
             File::delete($existingFile);
         }
 
-        File::copy($file->getRealPath(), $absoluteDirectory.'/'.$filename);
+        File::copy($file->getRealPath(), $absoluteDirectory . '/' . $filename);
 
-        return $relativeDirectory.'/'.$filename;
+        return $relativeDirectory . '/' . $filename;
     }
 
     public function urlIfExists(string $directory, string $filename): ?string
     {
-        $relativePath = $this->relativeDirectory(trim($directory, '/')).'/'.$filename;
+        $relativePath = $this->relativeDirectory(trim($directory, '/')) . '/' . $filename;
 
-        if (! File::exists(public_path($relativePath))) {
+        if (!File::exists(public_path($relativePath))) {
             return null;
         }
 
@@ -41,44 +41,44 @@ class TenantPublicAssetService
     public function firstUrlForBaseName(string $directory, string $filename): ?string
     {
         $relativeDirectory = $this->relativeDirectory(trim($directory, '/'));
-        $matches = File::glob(public_path($relativeDirectory).'/'.pathinfo($filename, PATHINFO_FILENAME).'.*');
+        $matches = File::glob(public_path($relativeDirectory) . '/' . pathinfo($filename, PATHINFO_FILENAME) . '.*');
 
-        return $matches ? asset($relativeDirectory.'/'.basename($matches[0])) : null;
+        return $matches ? asset($relativeDirectory . '/' . basename($matches[0])) : null;
     }
 
     public function mirrorMediaIfLocal(Media $media, string $directory): ?string
     {
         $relativeDirectory = $this->relativeDirectory(trim($directory, '/'));
         $absoluteDirectory = public_path($relativeDirectory);
-        $absolutePath = $absoluteDirectory.'/'.$media->file_name;
+        $absolutePath = $absoluteDirectory . '/' . $media->file_name;
 
         if (File::exists($absolutePath)) {
-            return asset($relativeDirectory.'/'.$media->file_name);
+            return asset($relativeDirectory . '/' . $media->file_name);
         }
 
-        if (! File::exists($media->getPath())) {
+        if (!File::exists($media->getPath())) {
             return null;
         }
 
         File::ensureDirectoryExists($absoluteDirectory, 0775);
 
-        foreach (File::glob($absoluteDirectory.'/'.pathinfo($media->file_name, PATHINFO_FILENAME).'.*') as $existingFile) {
+        foreach (File::glob($absoluteDirectory . '/' . pathinfo($media->file_name, PATHINFO_FILENAME) . '.*') as $existingFile) {
             File::delete($existingFile);
         }
 
         File::copy($media->getPath(), $absolutePath);
 
-        return asset($relativeDirectory.'/'.$media->file_name);
+        return asset($relativeDirectory . '/' . $media->file_name);
     }
 
     private function relativeDirectory(string $directory): string
     {
-        return 'tenant-assets/'.$this->tenantSlug().'/'.$directory;
+        return 'tenant-assets/' . $this->tenantSlug() . '/' . $directory;
     }
 
     private function filename(string $filename, string $extension): string
     {
-        return pathinfo($filename, PATHINFO_FILENAME).'.'.strtolower($extension);
+        return pathinfo($filename, PATHINFO_FILENAME) . '.' . strtolower($extension);
     }
 
     private function tenantSlug(): string

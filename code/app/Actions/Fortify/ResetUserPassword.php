@@ -26,7 +26,7 @@ class ResetUserPassword implements ResetsUserPasswords
             'password' => Hash::make($input['password']),
         ];
 
-        if ($user->invited_at && ! $user->activated_at) {
+        if ($user->invited_at && !$user->activated_at) {
             $attributes['activated_at'] = now();
             $attributes['email_verified_at'] = $user->email_verified_at ?? now();
             $attributes['enabled'] = true;

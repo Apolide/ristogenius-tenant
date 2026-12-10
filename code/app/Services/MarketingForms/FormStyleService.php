@@ -24,7 +24,7 @@ class FormStyleService
     public function cssVariables(array $style): string
     {
         return collect($style)->mapWithKeys(fn (mixed $value, string $key): array => [
-            '--tenant-form-'.str_replace('_', '-', $key) => (string) $value,
-        ])->map(fn (string $value, string $key): string => $key.': '.$value)->implode('; ');
+            '--tenant-form-' . str_replace('_', '-', $key) => (string) $value,
+        ])->map(fn (string $value, string $key): string => $key . ': ' . $value)->implode('; ');
     }
 }

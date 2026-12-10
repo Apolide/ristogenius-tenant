@@ -47,13 +47,13 @@ class DepartmentEdit extends Component
 
     public function update(DepartmentService $departmentService): void
     {
-        if (! $this->departmentId) {
+        if (!$this->departmentId) {
             return;
         }
 
-        $attributes = ['name' => __('department_settings.name').' ('.config('locales.it.label').')'];
+        $attributes = ['name' => __('department_settings.name') . ' (' . config('locales.it.label') . ')'];
         foreach ($departmentService->translationLanguages() as $language => $meta) {
-            $attributes['nameTranslations.'.$language] = __('department_settings.name').' ('.$meta['label'].')';
+            $attributes['nameTranslations.' . $language] = __('department_settings.name') . ' (' . $meta['label'] . ')';
         }
         $data = $this->validate($this->rules(), [], $attributes);
 
@@ -68,7 +68,7 @@ class DepartmentEdit extends Component
 
     public function updatedUsePrinter(bool $usePrinter): void
     {
-        if (! $usePrinter) {
+        if (!$usePrinter) {
             $this->printer_number = null;
         }
     }
@@ -89,7 +89,7 @@ class DepartmentEdit extends Component
                 'max:255',
                 Rule::unique('departments', 'name')->ignore($this->departmentId),
             ],
-            'nameTranslations' => ['array:'.implode(',', array_diff(array_keys(config('locales')), ['it']))],
+            'nameTranslations' => ['array:' . implode(',', array_diff(array_keys(config('locales')), ['it']))],
             'nameTranslations.*' => ['nullable', 'string', 'max:255'],
             'production' => ['boolean'],
             'use_printer' => ['boolean'],

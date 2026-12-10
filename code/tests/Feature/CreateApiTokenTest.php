@@ -20,7 +20,7 @@ class CreateApiTokenTest extends TestCase
             'Unable to locate a class or view for component [label]. (View: /var/www/html/resources/views/api/api-token-manager.blade.php)'
         );
 
-        if (! Features::hasApiFeatures()) {
+        if (!Features::hasApiFeatures()) {
             $this->markTestSkipped('API support is not enabled.');
         }
 

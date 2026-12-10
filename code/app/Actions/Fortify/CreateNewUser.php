@@ -29,7 +29,7 @@ class CreateNewUser implements CreatesNewUsers
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
 
-        
+
         $user = User::create([
             'name' => $input['name'],
             'email' => $input['email'],
@@ -40,7 +40,7 @@ class CreateNewUser implements CreatesNewUsers
         ]);
 
         $user->assignRole('supplier');
-        
+
         return $user;
     }
 }

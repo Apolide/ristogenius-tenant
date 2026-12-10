@@ -29,17 +29,24 @@ class FidelityMail
     public function notify(FidelityCard $card, FidelityProgram $program, string $event, string $reference): void
     {
         $email = $card->customer?->email;
-        if (! $email) {
+        if (!$email) {
             return;
         }
 
-        $subject = $program->copyFor($event.'_subject', $card->language) ?? __('fidelity.'.$event.'_subject', [], $card->language);
-        $message = $program->copyFor($event.'_body', $card->language) ?? __('fidelity.'.$event.'_body', [], $card->language);
-        app(MarketingMailer::class)->enqueue('fidelity-'.hash('sha256', $reference).':'.$card->id, $email, $card->language,
-            $this->copy($subject, $program, $card), $this->copy($message, $program, $card), $card->statusUrl(), [
+        $subject = $program->copyFor($event . '_subject', $card->language) ?? __('fidelity.' . $event . '_subject', [], $card->language);
+        $message = $program->copyFor($event . '_body', $card->language) ?? __('fidelity.' . $event . '_body', [], $card->language);
+        app(MarketingMailer::class)->enqueue(
+            'fidelity-' . hash('sha256', $reference) . ':' . $card->id,
+            $email,
+            $card->language,
+            $this->copy($subject, $program, $card),
+            $this->copy($message, $program, $card),
+            $card->statusUrl(),
+            [
                 'name' => $card->customer->firstname,
                 'button' => __('fidelity.view_card', [], $card->language),
                 'fidelity_pdf_card_id' => $event === 'activation' ? $card->id : null,
-            ]);
+            ]
+        );
     }
 }
