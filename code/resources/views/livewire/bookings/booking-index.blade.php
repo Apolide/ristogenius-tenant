@@ -1,10 +1,10 @@
 <div class="content ristora-bookings"><div class="main-content">
     @php
         $iconActions = [
+            'rooms' => ['la-chair', 'bookings.room_label'],
             'waitlist' => ['la-hourglass-half', 'icon_actions.waitlist'],
             'walk_in' => ['la-walking', 'icon_actions.walk_in'],
             'new' => ['la-plus', 'icon_actions.new'],
-            'rooms' => ['la-chair', 'bookings.room_label'],
             'refresh' => ['la-redo-alt', 'icon_actions.refresh'],
             'previous_day' => ['la-arrow-left', 'icon_actions.previous_day'],
             'next_day' => ['la-arrow-right', 'icon_actions.next_day'],
@@ -28,12 +28,12 @@
     <div class="flex flex-wrap items-center justify-between gap-2 mb-6 page-header-breadcrumb">
         <div><h5 class="page-title text-[1.3125rem] font-medium">{{ __('bookings.title') }}</h5></div>
         <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+            <x-manage-icon-action :action="$iconActions['rooms']" :href="route('bookings.rooms', ['date' => $date, 'meal' => $meal])"
+                class="ti-btn-info-full text-white" />
             <x-manage-icon-action :action="$iconActions['waitlist']" :href="route('bookings.waitlist')" class="ti-btn-warning-full text-white" />
             <x-manage-icon-action :action="$iconActions['walk_in']" :href="route('bookings.walk-in')" class="ti-btn-success-full text-white" />
             <x-manage-icon-action :action="$iconActions['new']" :href="route('bookings.create')"
                 :description="__('bookings.new')" class="ti-btn-info-full text-white" />
-            <x-manage-icon-action :action="$iconActions['rooms']" :href="route('bookings.rooms', ['date' => $date, 'meal' => $meal])"
-                class="ti-btn-primary" />
             <x-manage-icon-action :action="$iconActions['refresh']" wire:click="$refresh" class="ti-btn-warning-full text-white" />
             <x-manage-icon-legend id="booking-icon-legend" :actions="$iconActions" />
         </div>
