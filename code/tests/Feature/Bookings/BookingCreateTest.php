@@ -145,7 +145,7 @@ class BookingCreateTest extends TestCase
     public function test_it_records_the_outbox_without_sending_synchronously(): void
     {
         TenantProfile::create([
-            'name' => 'Ristopilot',
+            'name' => 'Ristora',
             'settings' => ['messages' => ['message_channel_cases' => [
                 'booking_accepted' => ['channels' => ['whatsapp']],
             ]]],

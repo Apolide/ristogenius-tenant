@@ -37,7 +37,7 @@
                     <div>
                         <div class="py-4 mt-28 pb-4 text-center">
                             <div class="mb-3 flex justify-center">
-                                <a href="https://ristopilot.com"><img src="/assets/images/brand-logos/desktop-white-home.png" /></a>
+                                <a href="https://ristora.app"><img src="/assets/images/brand-logos/desktop-white-home.png" /></a>
                             </div>
                         </div>
                         <div class="py-4 pb-4 text-center">
@@ -61,7 +61,7 @@
             <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background-color: #000;">
                 <iframe
                         src="https://www.youtube.com/embed/videoseries?list=PLkdD53R2TKpv4AaUkRQdyZXbbVTxyKkBS"
-                        title="Playlist Risto Pilot"
+                        title="Playlist Ristora App"
                         frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen
@@ -1077,7 +1077,7 @@
             <div>
                 <div class="xl:col-span-7 col-span-12">
                     <p class="text-white opacity-[0.8] text-[1.125rem] mb-4 font-normal">
-                        Risto Pilot sfrutta tecnologie moderne per offrirti la massima flessibilità: utilizzo multi-dispositivo, menu digitale con QR-code, gestione sala, prenotazioni e integrazioni con i principali
+                        Ristora App sfrutta tecnologie moderne per offrirti la massima flessibilità: utilizzo multi-dispositivo, menu digitale con QR-code, gestione sala, prenotazioni e integrazioni con i principali
                         canali di marketing online.
                     </p>
                 </div>
@@ -1120,7 +1120,7 @@
             <p class="text-[0.75rem] font-semibold text-success mb-1"><span class="landing-section-heading">Missione</span></p>
             <div class="landing-title"></div>
             <h3 class="font-semibold mb-2">Semplificare il tuo lavoro.</h3>
-            <p class="text-textmuted fs-15 mb-3 font-normal text-[1.125rem]">Risto Pilot permette ai ristoratori di concentrarsi su ciò che conta davvero: offrire un’esperienza indimenticabile ai propri clienti.</p>
+            <p class="text-textmuted fs-15 mb-3 font-normal text-[1.125rem]">Ristora App permette ai ristoratori di concentrarsi su ciò che conta davvero: offrire un’esperienza indimenticabile ai propri clienti.</p>
             <div class="flex justify-center items-center mx-0">
 
                     <div class="pt-5 pb-0 px-lg-2 px-5 text-start">
@@ -1129,7 +1129,7 @@
                             <div class="grid grid-cols-12 md:gap-6" id="mission-cards">
                                 <div class="xl:col-span-4 col-span-12">
                                     <div class="box">
-                                        <img src="/assets/images/media/ristopilot-home-spesa.png" class="card-img-top" alt="Lista della spesa Risto Pilot">
+                                        <img src="/assets/images/media/ristopilot-home-spesa.png" class="card-img-top" alt="Lista della spesa Ristora App">
                                         <div class="box-body">
                                             <h6 class="box-title font-semibold !text-[1rem]">Lista della Spesa automatica e condivisa
                                             </h6>
@@ -1141,7 +1141,7 @@
                                 </div>
                                 <div class="xl:col-span-4 col-span-12">
                                     <div class="box">
-                                        <img src="/assets/images/media/ristopilot-home-fornitori.png" class="card-img-top" alt="Fornitori Risto Pilot">
+                                        <img src="/assets/images/media/ristopilot-home-fornitori.png" class="card-img-top" alt="Fornitori Ristora App">
                                         <div class="box-body">
                                             <h6 class="box-title font-semibold !text-[1rem]">Prodotti e fornitori facilmente gestibili
                                             </h6>
@@ -1154,12 +1154,12 @@
                                 </div>
                                 <div class="xl:col-span-4 col-span-12">
                                     <div class="box">
-                                        <img src="/assets/images/media/ristopilot-home-fidelizza.png" class="card-img-top" alt="Risto Pilot Marketing">
+                                        <img src="/assets/images/media/ristopilot-home-fidelizza.png" class="card-img-top" alt="Ristora App Marketing">
                                         <div class="box-body">
                                             <h6 class="box-title font-semibold !text-[1rem]">Fidelizza i tuoi clienti in autonomia
                                             </h6>
                                             <p class="card-text mb-4 text-gray-700 text-[1rem]">Crea e gestisci in maniera intuitiva Coupon e messaggi di Marketing mirando solo ai clienti che ti interessano. Una volta
-                                                creata inviala direttamente tramite Risto Pilot.</p>
+                                                creata inviala direttamente tramite Ristora App.</p>
 
                                         </div>
                                     </div>
@@ -1189,7 +1189,7 @@
                                 <button type="button"
                                         class="hs-accordion-toggle hs-accordion-active:!text-primary hs-accordion-active:border dark:border-defaultborder/10-b hs-accordion-active:bg-primary/10   dark:border-defaultborder/10 dark:hs-accordion-active:border dark:border-defaultborder/10-white/10 justify-between inline-flex items-center w-full font-semibold text-start text-[0.9rem] transition py-3 px-4 dark:hs-accordion-active:!text-primary dark:text-gray-200 dark:hover:text-white/80"
                                         aria-controls="faq-collapse-one">
-                                    È possibile provare Risto Pilot prima di abbonarsi?
+                                    È possibile provare Ristora App prima di abbonarsi?
                                     <svg class="hs-accordion-active:hidden hs-accordion-active:!text-primary hs-accordion-active:group-hover:!text-primary block w-3 h-3 text-gray-600 group-hover:text-defaulttextcolor dark:text-defaulttextcolor/70 "
                                          width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M1.5 8.85999L14.5 8.85998" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
@@ -1203,8 +1203,8 @@
                                 <div id="faq-collapse-one" class="hs-accordion-content w-full overflow-hidden transition-[height] duration-300" aria-labelledby="faq-one" style="height: 0px;">
                                     <div class="p-5 text-start">
                                         <p class="text-defaulttextcolor dark:text-defaulttextcolor/70 ">
-                                            Sì. Per testare le funzionalità di Risto Pilot mettiamo a tua disposizione una demo personalizzata e gratuita.
-                                            <br>Compila il form di contatto per fissare un incontro online: in circa 45 minuti un nostro consulente ti mostrerà tutte le funzionalità di Risto Pilot, risponderà alle tue
+                                            Sì. Per testare le funzionalità di Ristora App mettiamo a tua disposizione una demo personalizzata e gratuita.
+                                            <br>Compila il form di contatto per fissare un incontro online: in circa 45 minuti un nostro consulente ti mostrerà tutte le funzionalità di Ristora App, risponderà alle tue
                                             domande e ti farà vedere come il software si adatta ai processi del tuo ristorante.
                                             <br>Al termine potrai decidere con calma se attivarlo per il tuo ristorante, senza alcun impegno né costi anticipati.
                                         </p>
@@ -1274,7 +1274,7 @@
                 <div class="col-span-12 md:col-span-10">
                     <div class="px-6">
                         <p class="mb-2 opacity-[0.6] font-normal">
-                            Risto Pilot: la soluzione completa per conquistare nuovi clienti, automatizzare il marketing e semplificare l'intera gestione del tuo ristorante.
+                            Ristora App: la soluzione completa per conquistare nuovi clienti, automatizzare il marketing e semplificare l'intera gestione del tuo ristorante.
                         <p class="mb-0 opacity-[0.6] font-normal">
                             Massimizza le tue vendite con un unico strumento.
                         </p>

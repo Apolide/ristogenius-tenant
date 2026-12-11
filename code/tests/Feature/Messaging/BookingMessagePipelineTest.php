@@ -82,7 +82,7 @@ class BookingMessagePipelineTest extends TestCase
         $payload = $outbox->payload;
 
         $this->assertSame('booking_accepted', $payload['template']['key']);
-        $this->assertSame('Ristopilot', $payload['tenant']['name']);
+        $this->assertSame('Ristora', $payload['tenant']['name']);
         $this->assertSame('giulia@example.test', $payload['deliveries'][0]['recipient']['email']);
         $this->assertNotEmpty($payload['deliveries'][0]['content']['subject']);
         foreach ($payload['deliveries'][0]['actions'] as $action) {
@@ -97,7 +97,7 @@ class BookingMessagePipelineTest extends TestCase
     ): MessageOutbox {
         config()->set('tenant.customer_languages', 'it,en');
         TenantProfile::create([
-            'name' => 'Ristopilot',
+            'name' => 'Ristora',
             'settings' => [
                 'reservations' => ['notification_channels' => $channels],
                 'messages' => ['message_channel_cases' => [

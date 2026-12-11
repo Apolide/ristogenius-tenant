@@ -91,9 +91,9 @@ class OpenapiFiscalSettingsSeeder extends Seeder
                 'default_store_id' => null,
                 'default_register_id' => null,
             ],
-            'manager@ristopilot.test' => [
+            'manager@ristora.test' => [
                 'remote_id' => '6afb610e14f27e96e50c8ece',
-                'fiscal_email' => 'manager@ristopilot.test',
+                'fiscal_email' => 'manager@ristora.test',
                 'status' => 'active',
                 'default_store_id' => null,
                 'default_register_id' => null,

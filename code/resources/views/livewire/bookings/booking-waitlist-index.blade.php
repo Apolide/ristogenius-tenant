@@ -1,7 +1,24 @@
 <div class="content"><div class="main-content">
+    @php
+        $iconActions = [
+            'list_view' => ['la-calendar', 'icon_actions.list_view'],
+            'rooms' => ['la-chair', 'bookings.room_label'],
+            'refresh' => ['la-redo-alt', 'icon_actions.refresh'],
+        ];
+    @endphp
+
     <div class="flex items-center justify-between mb-6 page-header-breadcrumb">
         <h5 class="page-title text-[1.3125rem] font-medium">{{ __('bookings.waitlist_page.title') }}</h5>
-        <a href="{{ route('bookings.index') }}" class="ti-btn ti-btn-light"><i class="las la-arrow-left"></i> {{ __('bookings.back') }}</a>
+        <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+            <x-manage-icon-action :action="$iconActions['list_view']" :href="route('bookings.index')"
+                :description="__('bookings.list_view')" class="ti-btn-primary-full text-white" />
+            <x-manage-icon-action :action="$iconActions['rooms']" :href="route('bookings.rooms')"
+                class="ti-btn-info-full text-white" />
+            <x-manage-icon-action :action="$iconActions['refresh']" wire:click="$refresh" class="ti-btn-warning-full text-white" />
+            <x-manage-icon-legend id="booking-room-icon-legend" :actions="$iconActions" />
+        </div>
+
+        {{-- <a href="{{ route('bookings.index') }}" class="ti-btn ti-btn-light"><i class="las la-arrow-left"></i> {{ __('bookings.back') }}</a> --}}
     </div>
 
     @if(session('success'))<div class="alert alert-success mb-5">{{ session('success') }}</div>@endif

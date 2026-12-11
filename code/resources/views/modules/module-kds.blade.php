@@ -142,7 +142,6 @@ kds ristorante, kds per ristoranti, kitchen display system ristorante, monitor c
         </ul>
       </div>
 
-      <!-- SEZIONE: COME FUNZIONA IN RISTOPILOT -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
           Kds per reparti ristorante: come funziona il flusso comande → produzione (in Ristora.app) 🔁

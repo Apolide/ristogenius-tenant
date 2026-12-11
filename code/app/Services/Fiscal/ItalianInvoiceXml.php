@@ -77,7 +77,7 @@ class ItalianInvoiceXml
         $this->node($document, 'Data', $date);
         $this->node($document, 'Numero', $number);
         $this->node($document, 'ImportoTotaleDocumento', FiscalMoney::decimal($snapshot['total_cents']));
-        $this->node($document, 'Causale', 'RistoPilot incasso ' . $snapshot['batch_id']);
+        $this->node($document, 'Causale', 'Ristora incasso ' . $snapshot['batch_id']);
         if ($creditOf) {
             $linked = $this->node($general, 'DatiFattureCollegate');
             $this->node($linked, 'IdDocumento', $creditOf['number']);

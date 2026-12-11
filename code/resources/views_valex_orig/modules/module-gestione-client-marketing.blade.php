@@ -397,7 +397,7 @@ gestione clienti ristorante, marketing ristorante, software marketing ristorante
                         <!-- Immagine -->
                         <img
                             src="assets/images/media/modules/gestione-clienti-marketing/dettaglio-lista-prenotazioni-ristorante-accettate-e-pax-per-slot-orario-del-giorno-ristopilot.jpg"
-                            alt="Dettaglio app risto pilot prenotazioni ristorante, lista prenotazioni ristorante accettate e pax per slot orario"
+                            alt="Dettaglio app ristora prenotazioni ristorante, lista prenotazioni ristorante accettate e pax per slot orario"
                             class="w-auto max-w-sm h-auto object-contain"
                         />
 

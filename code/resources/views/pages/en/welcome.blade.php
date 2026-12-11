@@ -1229,7 +1229,7 @@ restaurant management software, restaurant software, AI restaurant software, res
                                         <p class="text-defaulttextcolor dark:text-defaulttextcolor/70 ">
                                             <strong>Your booking form can be integrated wherever you want</strong>.
                                             <br>You will be able to manage the fields required in the booking form completely independently, beyond the technical fields necessary for the booking to work. The booking forms
-                                            you create, through the "Manage Booking Form" feature, will be available at a public address dedicated to you and clearly visible in your management panel. An example link could be <code class="text-gray-700">https://mio-ristorante.ristopilot.com/form-prenotazione-ristorante</code>.
+                                            you create, through the "Manage Booking Form" feature, will be available at a public address dedicated to you and clearly visible in your management panel. An example link could be <code class="text-gray-700">https://mio-ristorante.ristora.app/form-prenotazione-ristorante</code>.
                                             <br>You can integrate the booking form you created into your company website. You can publish the booking form link in social campaigns, advertising, or marketing campaigns so that it can be reached by your customers.
                                         </p>
                                     </div>

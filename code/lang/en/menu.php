@@ -64,7 +64,7 @@ return [
         'pieces_pcs' => 'Pieces (pcs)',
         'products' => 'products',
         'removal_price' => 'Removal price',
-        'ristopilot_flags_the_ingredient_when_the_quantity_drops_below_this' => 'Ristora flags the ingredient when the quantity drops below this threshold.',
+        'ristora_flags_the_ingredient_when_the_quantity_drops_below_this' => 'Ristora flags the ingredient when the quantity drops below this threshold.',
         'save_ingredient' => 'Save ingredient',
         'search_ingredients' => 'Search ingredients...',
         'show_the_indication_on_the_menu' => 'Show the indication on the menu.',

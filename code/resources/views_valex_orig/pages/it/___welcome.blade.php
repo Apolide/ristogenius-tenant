@@ -37,7 +37,7 @@
                     <div>
                         <div class="py-4 mt-28 pb-4 text-center">
                             <div class="mb-3 flex justify-center">
-                                <a href="https://ristopilot.com"><img src="/assets/images/brand-logos/desktop-white-home.png" /></a>
+                                <a href="https://ristora.app"><img src="/assets/images/brand-logos/desktop-white-home.png" /></a>
                             </div>
                         </div>
                         <div class="py-4 pb-4 text-center">

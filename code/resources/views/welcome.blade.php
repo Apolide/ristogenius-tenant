@@ -1681,7 +1681,7 @@
                                             <strong>Il tuo form di prenotazione è integrabile dove vorrai</strong>.
                                             <br>Potrai gestire in totale autonomia i campi richiesti nel form di prenotazione, al di là dei campi tecnici necessari per il funzionamento della prenotazione. I form di
                                             prenotazione da te creati, tramite la funzionalità "Gestisci Form Prenotazione", saranno disponibili in un indirizzo pubblico a te dedicato chiaramente visibile nel tuo
-                                            pannello di gestione. Un link di esempio potrebbe essere <code class="text-gray-700">https://mio-ristorante.ristopilot.com/form-prenotazione-ristorante</code>.
+                                            pannello di gestione. Un link di esempio potrebbe essere <code class="text-gray-700">https://mio-ristorante.ristora.app/form-prenotazione-ristorante</code>.
                                             <br>Potrai integrare il form di prenotazione da te creato sul tuo sito internet aziendale. Potrai pubblicare il link del form di prenotazione su campagne social, pubblicità o
                                             campagne marketing in modo da essere raggiungible dai tuoi clienti.
                                         </p>
@@ -2103,8 +2103,8 @@
                                     <div class="ms-3 text-start">
                                         <h6 class="mb-1 font-medium">Email</h6>
                                         <p class="mb-4">
-                                            <a href="mailto:info@ristopilot.com?subject=Richiesta informazioni da Ristora.app.com&body=Vorrei avere informazioni riguardo....">
-                                                info@ristopilot.com
+                                            <a href="mailto:info@ristora.app?subject=Richiesta informazioni da Ristora.app.com&body=Vorrei avere informazioni riguardo....">
+                                                info@ristora.app
                                             </a>
                                         </p>
                                     </div>
@@ -2233,8 +2233,8 @@
                             </li>
 
                             <li>
-                                <a href="mailto:info@ristopilot.com?subject=Richiesta informazioni da Ristora.app.com&body=Vorrei avere informazioni riguardo...." class="text-white opacity-[0.6]">
-                                    <i class="ri-mail-line me-1 align-middle"></i> info@ristopilot.com</a>
+                                <a href="mailto:info@ristora.app?subject=Richiesta informazioni da Ristora.app.com&body=Vorrei avere informazioni riguardo...." class="text-white opacity-[0.6]">
+                                    <i class="ri-mail-line me-1 align-middle"></i> info@ristora.app</a>
                             </li>
                             <li>
                                 <a href="javascript:void(0);" class="text-white opacity-[0.6]">

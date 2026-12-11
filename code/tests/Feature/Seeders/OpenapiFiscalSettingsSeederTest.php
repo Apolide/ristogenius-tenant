@@ -18,7 +18,7 @@ class OpenapiFiscalSettingsSeederTest extends TestCase
     {
         $simone = User::factory()->create(['name' => 'Simone', 'email' => 'apolideroma@gmail.com']);
         User::factory()->create(['name' => 'Antonio', 'email' => 'iula.anto@gmail.com']);
-        User::factory()->create(['name' => 'Giulia Romano', 'email' => 'manager@ristopilot.test']);
+        User::factory()->create(['name' => 'Giulia Romano', 'email' => 'manager@ristora.test']);
 
         $this->seed(OpenapiFiscalSettingsSeeder::class);
         $this->seed(OpenapiFiscalSettingsSeeder::class);

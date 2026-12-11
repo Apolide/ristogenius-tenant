@@ -12,10 +12,10 @@ class PersonnelSeeder extends Seeder
     public function run(): void
     {
         $employees = [
-            ['name' => 'Marco Rossi', 'email' => 'operator1@ristopilot.test', 'phone' => '+393331110201', 'role' => 'operator'],
-            ['name' => 'Laura Bianchi', 'email' => 'operator2@ristopilot.test', 'phone' => '+393331110202', 'role' => 'operator'],
-            ['name' => 'Paolo Verdi', 'email' => 'operator3@ristopilot.test', 'phone' => '+393331110203', 'role' => 'operator'],
-            ['name' => 'Giulia Romano', 'email' => 'manager@ristopilot.test', 'phone' => '+393331110204', 'role' => 'manager'],
+            ['name' => 'Marco Rossi', 'email' => 'operator1@ristora.test', 'phone' => '+393331110201', 'role' => 'operator'],
+            ['name' => 'Laura Bianchi', 'email' => 'operator2@ristora.test', 'phone' => '+393331110202', 'role' => 'operator'],
+            ['name' => 'Paolo Verdi', 'email' => 'operator3@ristora.test', 'phone' => '+393331110203', 'role' => 'operator'],
+            ['name' => 'Giulia Romano', 'email' => 'manager@ristora.test', 'phone' => '+393331110204', 'role' => 'manager'],
         ];
 
         foreach ($employees as $employee) {

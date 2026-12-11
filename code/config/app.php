@@ -53,7 +53,7 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
-    'payments_url' => env('APP_PAYMENTS_URL', 'http://payments.ristopilot.local:8002'),
+    'payments_url' => env('APP_PAYMENTS_URL', 'http://payments.ristora.local:8002'),
 
     /*
     |--------------------------------------------------------------------------

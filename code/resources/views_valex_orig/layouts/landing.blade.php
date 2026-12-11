@@ -11,13 +11,13 @@
         <meta name="keywords" content="@yield('meta_keywords', 'dashboard,admin dashboard,template dashboard,html,html dashboard,admin dashboard template,admin template,tailwind ui,admin panel,html and css,html admin template,tailwind framework,html css javascript,tailwind css dashboard,dashboard html css,admin,template admin panel,dashboard html template')">
 
         {{-- OG defaults --}}
-        <meta property="og:image" content="@yield('og_image', 'https://ristopilot.com/assets/images/brand-logos/ristopilot.jpg')">
+        <meta property="og:image" content="@yield('og_image', 'https://ristora.app/assets/images/brand-logos/ristopilot.jpg')">
         <meta property="og:title" content="@yield('og_title', 'Risto Pilot – Gestionale per ristorante con automazione e marketing')">
         <meta property="og:description" content="@yield('og_description', 'Scopri Risto Pilot, gestionale SAAS per ristoratori.')">
 
         {{-- (Opzionale) twitter defaults --}}
         <meta name="twitter:card" content="@yield('twitter_card', 'summary_large_image')">
-        <meta name="twitter:image" content="@yield('twitter_image', 'https://ristopilot.com/assets/images/brand-logos/ristopilot.jpg')">
+        <meta name="twitter:image" content="@yield('twitter_image', 'https://ristora.app/assets/images/brand-logos/ristopilot.jpg')">
 
         <link rel="icon" href="/assets/images/brand-logos/favicon.ico" type="image/x-icon">
 

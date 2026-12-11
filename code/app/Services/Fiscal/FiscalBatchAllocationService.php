@@ -84,7 +84,7 @@ class FiscalBatchAllocationService
         }
 
         return $context + ['items' => $items, 'payments' => $payments, 'voucher_count' => $snapshot['voucher_count'], 'total_cents' => $batch->amount_cents,
-            'reference' => 'RistoPilot ' . $context['local_id'] . __('fiscal.document_text.payment_reference_suffix', [], 'it') . $batch->id];
+            'reference' => 'Ristora ' . $context['local_id'] . __('fiscal.document_text.payment_reference_suffix', [], 'it') . $batch->id];
     }
 
     private function allocate(int $amount, array $weights): array

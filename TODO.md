@@ -30,6 +30,7 @@ TODO in admin.blade.php
 - supervisord (rimozione da compose dev e prod)
     - credo rimosso da prod per ora
 
+- cleanup periodico tabella chiusura slot giornalieri
 
 =====================================
 

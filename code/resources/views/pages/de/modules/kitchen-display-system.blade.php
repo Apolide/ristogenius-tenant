@@ -145,7 +145,6 @@ restaurant kds, kds für restaurants, kitchen display system restaurant, küchen
         </ul>
       </div>
 
-      <!-- SEZIONE: COME FUNZIONA IN RISTOPILOT -->
       <div class="mx-auto mt-10 max-w-4xl sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
           KDS für Restaurantbereiche: So funktioniert der Bestellfluss → Produktion (in Ristora.app) 🔁

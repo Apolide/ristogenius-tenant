@@ -85,7 +85,7 @@
                               <div>
                                   <label for="ingredient-minimum" class="mb-2 block text-sm font-medium">{{ __('menu.ingredients.minimum_stock_threshold') }}</label>
                                   <input id="ingredient-minimum" wire:model="minimumQuantity" type="number" min="0" step=".001" class="form-control">
-                                  <p class="mt-1 text-xs text-textmuted">{{ __('menu.ingredients.ristopilot_flags_the_ingredient_when_the_quantity_drops_below_this') }}</p>
+                                  <p class="mt-1 text-xs text-textmuted">{{ __('menu.ingredients.ristora_flags_the_ingredient_when_the_quantity_drops_below_this') }}</p>
                               </div>
                           </div>
                       </section>

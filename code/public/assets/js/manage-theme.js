@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const storageKey = "ristopilotManageTheme";
+  const storageKey = "ristoraManageTheme";
   const managePath =
     window.location.pathname === "/manage" ||
     window.location.pathname.startsWith("/manage/");

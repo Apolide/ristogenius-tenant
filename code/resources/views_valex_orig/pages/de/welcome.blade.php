@@ -59,7 +59,7 @@ Restaurant-Management-Software, Restaurant Software, KI für Restaurants, Gastro
                     <div>
                         <div class="py-4 mt-28 pb-4 text-center">
                             <div class="mb-3 flex justify-center">
-                                <a href="https://ristopilot.com"><img src="/assets/images/brand-logos/desktop-white-home.png" /></a>
+                                <a href="https://ristora.app"><img src="/assets/images/brand-logos/desktop-white-home.png" /></a>
                             </div>
                         </div>
                         <div class="py-4 pb-4 text-center">
@@ -1231,7 +1231,7 @@ Restaurant-Management-Software, Restaurant Software, KI für Restaurants, Gastro
                                             <strong>Dein Buchungsformular lässt sich überall integrieren, wo du möchtest</strong>.
                                             <br>Du kannst die im Buchungsformular erforderlichen Felder vollständig selbst verwalten – abgesehen von den technischen Feldern, die für die Funktion der Buchung notwendig sind. Die von dir erstellten
                                             Buchungsformulare, über die Funktion "Gestisci Form Prenotazione", werden unter einer öffentlichen, speziell für dich reservierten Adresse verfügbar sein, die in deinem
-                                            Verwaltungsbereich deutlich sichtbar ist. Ein Beispiel-Link könnte sein <code class="text-gray-700">https://mio-ristorante.ristopilot.com/form-prenotazione-ristorante</code>.
+                                            Verwaltungsbereich deutlich sichtbar ist. Ein Beispiel-Link könnte sein <code class="text-gray-700">https://mio-ristorante.ristora.app/form-prenotazione-ristorante</code>.
                                             <br>Du kannst das von dir erstellte Buchungsformular in deine Firmenwebsite integrieren. Du kannst den Link zum Buchungsformular in Social-Media-Kampagnen, Werbung oder
                                             Marketingkampagnen veröffentlichen, damit deine Kunden es erreichen können.
                                         </p>

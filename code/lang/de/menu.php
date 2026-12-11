@@ -64,7 +64,7 @@ return [
         'pieces_pcs' => 'Stück (Stk.)',
         'products' => 'Produkten',
         'removal_price' => 'Preis für Entfernen',
-        'ristopilot_flags_the_ingredient_when_the_quantity_drops_below_this' => 'Ristora markiert die Zutat, wenn die Menge unter diesen Wert fällt.',
+        'ristora_flags_the_ingredient_when_the_quantity_drops_below_this' => 'Ristora markiert die Zutat, wenn die Menge unter diesen Wert fällt.',
         'save_ingredient' => 'Zutat speichern',
         'search_ingredients' => 'Zutaten suchen...',
         'show_the_indication_on_the_menu' => 'Hinweis in der Speisekarte anzeigen.',

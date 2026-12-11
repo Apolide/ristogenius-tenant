@@ -11,7 +11,7 @@
 
                 <div class="max-w-3xl mx-auto">
                     <p class="text-textmuted fs-15 mb-4 font-normal text-center">
-                        Questo è un canale di supporto generico per chi utilizza Risto Pilot.
+                        Questo è un canale di supporto generico per chi utilizza Ristora App.
                     </p>
                     <p class="text-textmuted fs-15 mb-4 font-normal text-center">
                         Puoi scriverci per: problemi di accesso, chiarimenti sul profilo, fidelity card e punti, segnalazioni tecniche o richieste generiche.
@@ -40,7 +40,7 @@
                         </div>
 
                         <div class="flex mb-2">
-                            <img src="https://ristopilot.com/assets/images/media/ristopilot-home-razzo.png" alt="Assistenza Risto Pilot" />
+                            <img src="https://ristora.app/assets/images/media/ristopilot-home-razzo.png" alt="Assistenza Ristora App" />
                         </div>
 
                         <p class="text-sm text-gray-600 mt-4">

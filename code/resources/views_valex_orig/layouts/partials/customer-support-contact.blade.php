@@ -40,7 +40,7 @@
                         </div>
 
                         <div class="flex mb-2">
-                            <img src="https://ristopilot.com/assets/images/media/ristopilot-home-razzo.png" alt="Assistenza Risto Pilot" />
+                            <img src="https://ristora.app/assets/images/media/ristopilot-home-razzo.png" alt="Assistenza Risto Pilot" />
                         </div>
 
                         <p class="text-sm text-gray-600 mt-4">

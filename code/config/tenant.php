@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'name' => env('TENANT_NAME', env('APP_NAME', 'Risto Pilot')),
+    'name' => env('TENANT_NAME', env('APP_NAME', 'Ristora App')),
     'slug' => env('TENANT_SLUG', 'tenant'),
     'id' => env('TENANT_ID'),
     'default_backend_language' => env('TENANT_DEFAULT_BACKEND_LANGUAGE', 'it'),

@@ -172,9 +172,9 @@ Route::domain(env('SUBDOMAIN_ADMIN'))->group(function () {
     //     })->name('dashboard');
     // });
 
-    // https://admin.ristopilot.com/location/regions
-    // https://admin.ristopilot.com/location/provinces/13
-    // https://admin.ristopilot.com/location/comuni/13
+    // https://admin.ristora.app/location/regions
+    // https://admin.ristora.app/location/provinces/13
+    // https://admin.ristora.app/location/comuni/13
 
     Route::get('/location/regions', [LocationController::class, 'getRegions'])->name('location.regions');
     Route::get('/location/provinces/{region}', [LocationController::class, 'getProvincesByRegion'])->name('location.provinces');

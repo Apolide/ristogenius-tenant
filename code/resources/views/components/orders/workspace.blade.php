@@ -18,7 +18,7 @@
          viewMode: 'waiter', mobileOrderOpen: false,
          init() {
              try {
-                 this.viewMode = localStorage.getItem('ristopilot-order-editor-layout') || 'waiter';
+                 this.viewMode = localStorage.getItem('ristora-order-editor-layout') || 'waiter';
              } catch (error) {
                  this.viewMode = 'waiter';
              }
@@ -26,7 +26,7 @@
          setViewMode(value) {
              this.viewMode = value;
              this.mobileOrderOpen = false;
-             try { localStorage.setItem('ristopilot-order-editor-layout', value); } catch (error) {}
+             try { localStorage.setItem('ristora-order-editor-layout', value); } catch (error) {}
          },
          syncFullscreen() { this.isFullscreen = (document.fullscreenElement || document.webkitFullscreenElement) === this.$refs.serviceWorkspace; },
          async toggleFullscreen() {

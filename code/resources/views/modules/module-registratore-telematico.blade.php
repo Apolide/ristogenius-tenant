@@ -229,7 +229,6 @@ registratore telematico ristorante, scontrino elettronico ristorante, scontrino 
         </div>
       </div>
 
-      <!-- SEZIONE: RISTOPILOT + INTEGRAZIONE -->
       <div class="mx-auto mt-10 sm:mt-20">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
           Scontrino Telematico con Ristora: comande, pagamenti e documenti fiscali nello stesso flusso 🧾⚡

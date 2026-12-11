@@ -1,7 +1,7 @@
 <section class="box mt-4" aria-labelledby="fiscal-conservation-title"><div class="box-body">
     <div class="o-toolbar">
         <h2 id="fiscal-conservation-title" class="font-semibold">{{ __('fiscal.archiving.invoice_archiving') }}</h2>
-        <span class="o-badge">{{ __('fiscal.archiving.to_be_configured_in_ristopilot') }}</span>
+        <span class="o-badge">{{ __('fiscal.archiving.to_be_configured_in_ristora') }}</span>
     </div>
     <p>{{ __('fiscal.archiving.archiving_service_placeholder') }}</p>
     <ul class="mt-3 list-disc pl-5">

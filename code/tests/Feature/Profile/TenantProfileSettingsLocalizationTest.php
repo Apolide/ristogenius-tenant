@@ -40,7 +40,7 @@ class TenantProfileSettingsLocalizationTest extends TestCase
 
         Livewire::actingAs($admin)
             ->test(ProfileEdit::class)
-            ->set('company_name', 'Ristopilot GmbH')
+            ->set('company_name', 'Ristora GmbH')
             ->set('city', 'Berlin')
             ->set('province', 'BE')
             ->set('postcode', '10115')
@@ -51,7 +51,7 @@ class TenantProfileSettingsLocalizationTest extends TestCase
 
         $this->assertDatabaseHas('tenant_profiles', [
             'name' => 'Ristorante Test',
-            'company_name' => 'Ristopilot GmbH',
+            'company_name' => 'Ristora GmbH',
             'city' => 'Berlin',
             'province' => 'BE',
             'postcode' => '10115',
