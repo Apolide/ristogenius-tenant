@@ -243,6 +243,7 @@ Route::domain(env('DOMAIN'))->group(function () {
 
         Route::get('/manage/account/profile', AccountProfile::class)->name('account.profile');
         Route::get('/manage/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::get('/manage/public-links', App\Http\Controllers\PublicLinksController::class)->name('public-links.index');
         Route::get('/manage/notifications/{notification}', [NotificationController::class, 'show'])
             ->whereNumber('notification')->name('notifications.show');
 

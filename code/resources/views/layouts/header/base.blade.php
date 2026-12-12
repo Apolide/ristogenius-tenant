@@ -374,6 +374,8 @@
                     <i class="bx bx-user-circle text-[1.125rem] me-2 opacity-[0.7]" aria-hidden="true"></i>{{ __('interface.my_profile') }}</a></li>
                 <li><a class="dropdown-item text-defaulttextcolor flex" href="{{ route('notifications.index') }}">
                     <i class="bx bxs-inbox text-[1.125rem] me-2 opacity-[0.7]" aria-hidden="true"></i>{{ __('interface.inbox') }}</a></li>
+                <li><a class="dropdown-item text-defaulttextcolor flex" href="{{ route('public-links.index') }}">
+                    <i class="bx bx-link-external text-[1.125rem] me-2 opacity-[0.7]" aria-hidden="true"></i>{{ __('interface.public_links') }}</a></li>
                 <li>
                   <button type="button" data-pwa-install class="dropdown-item text-defaulttextcolor border-block-end hidden w-full text-left">
                     <i class="bx bx-download text-[1.125rem] me-2 opacity-[0.7]" aria-hidden="true"></i>{{ __('pwa.install_app') }}
