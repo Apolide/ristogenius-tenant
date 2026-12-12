@@ -145,6 +145,12 @@ class Settings extends Component
         $this->events = app(FiscalDocumentService::class)->storeEvents($storeId);
     }
 
+    public function confirmMissingReceipt(string $operationId): void
+    {
+        app(\App\Services\Fiscal\SandboxReceiptRecovery::class)->confirm($operationId);
+        session()->flash('order_notice', __('fiscal.messages.recovery_done'));
+    }
+
     public function reconcileClose(string $operationId): void
     {
         $this->validate(['eventIds.' . $operationId => 'required|string|max:100']);

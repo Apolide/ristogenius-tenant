@@ -169,8 +169,68 @@ class FiscalModuleTest extends TestCase
         $this->assertDatabaseHas('fiscal_documents', ['status' => 'unknown']);
         $this->assertDatabaseHas('fiscal_operations', ['status' => 'unknown', 'active_key' => 'store:' . $this->store->id]);
         $this->assertDatabaseHas('fiscal_api_calls', ['outcome' => 'unknown']);
+        $document = FiscalDocument::sole();
+        Livewire::test(\App\Livewire\CashDesk\Shifts::class)
+            ->call('closeFiscal', $this->store->id)
+            ->assertHasErrors('fiscal')
+            ->assertSee(__('fiscal.fiscal_closing'))
+            ->assertSee(__('fiscal.outcome_needs_verification'))
+            ->assertSee(number_format($document->total_cents / 100, 2, ',', '.').' €')
+            ->assertSee(route('cash-desk.fiscal', $order).'#document-'.$document->id);
         $this->rejected(fn () => $this->issue($order));
         $this->assertDatabaseCount('fiscal_api_calls', 1);
+    }
+
+    public function test_admin_can_confirm_missing_sandbox_receipt_once_without_reposting(): void
+    {
+        Http::fake(function ($request) {
+            if ($request->method() === 'POST') {
+                throw new ConnectionException('Timeout');
+            }
+
+            return Http::response(['success' => true, 'data' => []]);
+        });
+        $order = $this->order();
+        $this->rejected(fn () => $this->issue($order));
+        $operation = FiscalOperation::where('action', 'issue')->sole();
+        $this->travel(2)->minutes();
+        Livewire::test(Settings::class)
+            ->assertSee(__('fiscal.messages.confirm_missing'))
+            ->call('confirmMissingReceipt', $operation->id)->assertHasNoErrors()
+            ->assertDontSee(__('fiscal.messages.confirm_missing'))
+            ->call('confirmMissingReceipt', $operation->id)->assertHasErrors('fiscal');
+        $this->assertNull($operation->refresh()->active_key);
+        $this->assertSame('not_issued', $operation->status);
+        $this->assertSame($this->admin->id, $operation->response['confirmed_by']);
+        $this->assertSame('rejected', FiscalDocument::sole()->status);
+        $this->assertSame('paid', $order->fresh()->status);
+        $this->assertDatabaseCount('fiscal_api_calls', 2);
+    }
+
+    public function test_recovery_requires_admin_sandbox_and_complete_negative_search(): void
+    {
+        Http::fake(function ($request) {
+            if ($request->method() === 'POST') {
+                $this->sent = $request->data();
+                throw new ConnectionException('Timeout');
+            }
+
+            return Http::response(['success' => true, 'data' => [$this->receipt($this->sent)]]);
+        });
+        $this->rejected(fn () => $this->issue($this->order()));
+        $operation = FiscalOperation::where('action', 'issue')->sole();
+        $this->travel(2)->minutes();
+        $this->actingAs(User::factory()->create());
+        Livewire::test(Settings::class)->assertForbidden();
+        $this->actingAs($this->admin);
+        config(['fiscal.environment' => 'production']);
+        Livewire::test(Settings::class)->assertDontSee(__('fiscal.messages.confirm_missing'))
+            ->call('confirmMissingReceipt', $operation->id)->assertHasErrors('fiscal');
+        config(['fiscal.environment' => 'sandbox']);
+        Livewire::test(Settings::class)->call('confirmMissingReceipt', $operation->id)
+            ->assertHasErrors('fiscal')->assertSee(__('fiscal.messages.receipt_found'));
+        $this->assertNotNull($operation->fresh()->active_key);
+        $this->assertSame('unknown', FiscalDocument::sole()->status);
     }
 
     public function test_timeout_can_be_reconciled_by_exact_remote_reference_without_posting_again(): void

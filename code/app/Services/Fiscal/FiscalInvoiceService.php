@@ -116,7 +116,16 @@ class FiscalInvoiceService
         $total = $result['total_amount_including_tax'] ?? $result['total_gross_amount'] ?? null;
         $this->setup->check(is_numeric($total) && (int) round((float) $total * 100) === $doc->total_cents, __('fiscal.messages.remote_invoice_total_does_not_match'));
         $this->setup->check(!FiscalDocument::where('remote_id', $result['id'])->whereKeyNot($id)->exists(), __('fiscal.messages.remote_invoice_already_linked'));
-        $this->setup->check(($result['issue_date'] ?? null) === $doc->document_date->toDateString(), __('fiscal.messages.remote_invoice_date_does_not_match'));
+        // OpenAPI can return the XML calendar date with a time and UTC offset.
+        // Keep the source calendar day, without converting to the server timezone.
+        $issueDate = $result['issue_date'] ?? null;
+        if (is_string($issueDate) && strlen($issueDate) > 10) {
+            $timestamp = \DateTimeImmutable::createFromFormat('!Y-m-d H:i:s P', $issueDate);
+            if ($timestamp && $timestamp->format('Y-m-d H:i:s P') === $issueDate) {
+                $issueDate = $timestamp->format('Y-m-d');
+            }
+        }
+        $this->setup->check($issueDate === $doc->document_date->toDateString(), __('fiscal.messages.remote_invoice_date_does_not_match'));
         foreach (['vat_id', 'tax_code'] as $field) {
             $expected = $doc->snapshot['buyer'][$field] ?? '';
             if (filled($expected)) {

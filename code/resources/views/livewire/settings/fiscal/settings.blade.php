@@ -52,8 +52,14 @@
 <p class="o-muted mt-3">{{ __('fiscal.settings.administrator_cash_desk_access') }}</p></div></div>
 @endif
 <div class="box mt-4"><div class="box-header"><h2 class="box-title">{{ __('fiscal.settings.operations_to_verify') }}</h2></div><div class="box-body">
-@forelse($operations as $operation)<div class="o-line mt-3"><strong>{{ \App\Support\UiLabels::code($operation->action, 'actions') }}</strong> · {{ \App\Support\UiLabels::code($operation->status, 'statuses') }} · {{ $operation->created_at->format('d/m/Y H:i:s') }}<p>{{ $operation->error }}</p>
-@if($operation->fiscal_document_id)<a class="ti-btn ti-btn-light" href="{{ route('cash-desk.fiscal', \App\Models\FiscalDocument::find($operation->fiscal_document_id)->order_id) }}">{{ __('fiscal.settings.check_bill_document') }}</a>
+@forelse($operations as $operation)<div id="operation-{{ $operation->id }}" class="o-line mt-3"><strong>{{ \App\Support\UiLabels::code($operation->action, 'actions') }}</strong> · {{ \App\Support\UiLabels::code($operation->status, 'statuses') }} · {{ $operation->created_at->format('d/m/Y H:i:s') }}<p>{{ $operation->error }}</p>
+@if($operation->fiscal_document_id)
+    @php($document = \App\Models\FiscalDocument::findOrFail($operation->fiscal_document_id))
+    <a class="ti-btn ti-btn-light" href="{{ route('cash-desk.fiscal', $document->order_id) }}#document-{{ $document->id }}">{{ __('fiscal.settings.check_bill_document') }}</a>
+    @if(\App\Services\Fiscal\SandboxReceiptRecovery::eligible($operation, $document))
+        <strong>{{ number_format($document->total_cents / 100, 2, ',', '.') }} € · Sandbox</strong>
+        <button class="ti-btn ti-btn-warning" wire:click="confirmMissingReceipt('{{ $operation->id }}')" wire:confirm="{{ __('fiscal.messages.recovery_confirm') }}" wire:loading.attr="disabled">{{ __('fiscal.messages.confirm_missing') }}</button>
+    @endif
 @elseif($operation->action === 'close')<label>{{ __('fiscal.settings.verified_closing_event_id') }} <input class="form-control" wire:model="eventIds.{{ $operation->id }}"></label><button class="ti-btn ti-btn-light" wire:click="reconcileClose('{{ $operation->id }}')" wire:confirm="{{ __('fiscal.settings.confirm_this_remote_event_matches_the_pending_closing') }}" wire:loading.attr="disabled">{{ __('fiscal.settings.reconcile_closing') }}</button>
 @else<p class="o-muted">{{ __('fiscal.settings.synchronize_before_retrying_fiscal_setup') }}</p>@endif
 </div>@empty<p class="o-muted mt-3">{{ __('fiscal.settings.no_pending_operations') }}</p>@endforelse

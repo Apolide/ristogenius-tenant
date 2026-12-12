@@ -1,6 +1,6 @@
 <div class="box mt-3" wire:poll.30s.visible><div class="box-body">
 <strong>{{ __('cash_desk.batch_documents.document_for_this_payment_sandbox') }}</strong>
-@foreach($errors->all() as $error)<p class="o-error">{{ $error }}</p>@endforeach
+@include('orders.validation-errors')
 @if($wholeDocument)
 <p class="o-muted">{{ __('cash_desk.batch_documents.payment_included_in_the_document_for_the_entire_order') }} {{ $wholeDocument->document_number ?: $wholeDocument->status }}.</p>
 @elseif($document && !in_array($document->status,['draft','rejected']))

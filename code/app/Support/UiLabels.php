@@ -10,7 +10,7 @@ class UiLabels
         $labels = [
             'statuses' => [
                 'draft' => 'cash_desk.fiscal_documents.draft', 'pending' => 'orders.pending', 'processing' => 'fiscal.processing',
-                'in_flight' => 'cash_desk.sending', 'received' => 'fiscal.received', 'succeeded' => 'orders.completed',
+                'not_issued' => 'fiscal.messages.not_issued', 'in_flight' => 'cash_desk.sending', 'received' => 'fiscal.received', 'succeeded' => 'orders.completed',
                 'issued' => 'cash_desk.issued', 'accepted' => 'orders.accepted', 'rejected' => 'cash_desk.fiscal_documents.rejected',
                 'invalid_format' => 'fiscal.invalid_format', 'unknown' => 'fiscal.outcome_needs_verification', 'failed' => 'fiscal.failed', 'cancelled' => 'cash_desk.cancelled',
                 'active' => 'fiscal.active', 'inactive' => 'fiscal.inactive', 'online' => 'fiscal.online', 'offline' => 'fiscal.offline',

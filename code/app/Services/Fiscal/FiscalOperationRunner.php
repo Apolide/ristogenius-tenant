@@ -5,6 +5,7 @@ namespace App\Services\Fiscal;
 use App\Contracts\Fiscal\FiscalProvider;
 use App\Models\FiscalDocument;
 use App\Models\FiscalOperation;
+use App\Support\UiLabels;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -25,7 +26,7 @@ class FiscalOperationRunner
                 return $operation->fresh();
             });
         } catch (UniqueConstraintViolationException) {
-            throw ValidationException::withMessages(['fiscal' => __('fiscal.messages.resource_operation_already_exists')]);
+            throw ValidationException::withMessages(['fiscal' => $this->conflictMessage($resource, $action)]);
         }
         try {
             $result = $this->provider->execute($action, $operation->request, $operation->id);
@@ -51,6 +52,41 @@ class FiscalOperationRunner
         }
 
         return $operation->fresh();
+    }
+
+    private function conflictMessage(string $resource, string $action): string
+    {
+        $operation = FiscalOperation::where('active_key', $resource)->first();
+        if (! $operation) {
+            return __('fiscal.messages.resource_operation_already_exists');
+        }
+
+        $document = FiscalDocument::find($operation->fiscal_document_id);
+        $details = UiLabels::code($operation->action, 'actions');
+        if ($document) {
+            $type = match ($document->type) {
+                'sale' => $document->document_kind,
+                'credit' => 'credit_note',
+                default => $document->type,
+            };
+            $details = UiLabels::code($type, 'types').' · '.number_format($document->total_cents / 100, 2, ',', '.').' €';
+        }
+
+        $message = __('fiscal.messages.operation_blocked', [
+            'action' => UiLabels::code($action, 'actions'),
+            'details' => $details,
+            'date' => $operation->created_at->format('d/m/Y H:i'),
+            'status' => UiLabels::code($operation->status),
+        ]);
+
+        if ($document?->order_id) {
+            if (auth()->user()?->hasRole('admin') && SandboxReceiptRecovery::eligible($operation, $document)) {
+                request()->attributes->set('fiscalRecoveryLinks', [$message => route('settings.fiscal').'#operation-'.$operation->id]);
+            }
+            request()->attributes->set('fiscalConflictLinks', [$message => route('cash-desk.fiscal', $document->order_id).'#document-'.$document->id]);
+        }
+
+        return $message;
     }
 
     private function failure(FiscalOperation $operation, bool $uncertain, string $message): void

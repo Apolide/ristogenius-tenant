@@ -155,8 +155,44 @@ class BatchFiscalTest extends TestCase
         $this->assertSame('paid', $order->fresh()->status);
         $this->assertSame(3000, (int) $batch->payments()->sum('amount_cents'));
         $this->assertSame('unknown', FiscalDocument::first()->status);
+        $otherBatch = $this->pay($this->order(), ['card' => 3000]);
+        Livewire::test(BatchDocument::class, ['batchId' => $otherBatch->id])
+            ->set('storeId', $this->store->id)
+            ->set('registerId', 'register1')
+            ->set('buyer', $this->buyer())
+            ->call('invoice')
+            ->assertHasErrors('fiscal')
+            ->assertSee(__('fiscal.invoice_submission'))
+            ->assertSee(__('cash_desk.batch_documents.receipt'))
+            ->assertSee(route('cash-desk.fiscal', $order).'#document-'.FiscalDocument::sole()->id);
         $this->reject(fn () => app(FiscalInvoiceService::class)->issue($batch->id, $this->buyer(), $this->store->id, 'register1'));
         $this->assertSame(1, FiscalOperation::where('action', 'issue')->count());
+    }
+
+    public function test_remote_invoice_timestamp_is_compared_to_the_invoice_day_not_the_order_day(): void
+    {
+        $order = $this->order();
+        $order->update(['service_date' => today()->subDays(24)]);
+        $batch = $this->pay($order, ['card' => 3000]);
+        $this->invoices();
+        $service = app(FiscalInvoiceService::class);
+        $doc = $service->issue($batch->id, $this->buyer(), $this->store->id, 'register1');
+        $data = $doc->remote_data;
+        $data['state'] = 'DONE';
+        $data['details']['sdi_status'] = 'DELIVERED';
+        $date = $doc->document_date->toDateString();
+        $this->resetHttp();
+        $responses = Http::sequence();
+        foreach ([$order->service_date->toDateString().' 00:00:00 +00:00', $date.' invalid', $date.' 00:00:00 +00:00'] as $value) {
+            $responses->push(['data' => ['issue_date' => $value] + $data]);
+        }
+        Http::fake(['test.invoice.openapi.com/IT-invoices/*' => $responses]);
+        $this->reject(fn () => $service->refresh($doc->id));
+        $this->reject(fn () => $service->refresh($doc->id));
+        $this->assertSame('pending', $doc->fresh()->status);
+        $service->refresh($doc->id);
+        $this->assertSame('issued', $doc->fresh()->status);
+        Http::assertNotSent(fn ($request) => $request->method() !== 'GET');
     }
 
     public function test_xml_and_invoice_lifecycle_do_not_mark_sent_as_issued(): void

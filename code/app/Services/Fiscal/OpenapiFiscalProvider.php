@@ -162,6 +162,9 @@ class OpenapiFiscalProvider implements FiscalProvider
 
     private function normalize(string $action, array $body): array
     {
+        if ($action === 'receipts' && (!is_array($body['data'] ?? null) || !array_is_list($body['data']))) {
+            throw new \UnexpectedValueException();
+        }
         $data = $body['data'] ?? [];
 
         return match ($action) {

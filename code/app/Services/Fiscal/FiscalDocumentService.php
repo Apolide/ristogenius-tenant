@@ -131,6 +131,10 @@ class FiscalDocumentService
             $this->verifyRecovery($document, $result, $operation);
         }
         DB::transaction(function () use ($document, $result, $operation) {
+            if ($operation) {
+                $operation = FiscalOperation::lockForUpdate()->findOrFail($operation->id);
+                $this->setup->check($operation->active_key !== null, __('fiscal.messages.recovery_unavailable'));
+            }
             $this->apply($document->id, $result, $operation !== null);
             if ($operation) {
                 $operation->update(['active_key' => null, 'status' => 'reconciled', 'response' => $result, 'error' => null]);
