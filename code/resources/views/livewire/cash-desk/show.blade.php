@@ -2,8 +2,11 @@
 <div class="main-content">
 @include('orders.styles')
 @include('orders.workspace-styles')
-<x-orders.workspace :responsive-actions="true" :title="$order->fulfillment === 'dine_in' ? __('cash_desk.table').$order->table_name : $order->reference.' · '.$order->fulfillmentLabel()" icon="la-cash-register">
-    <x-slot:actions><a class="ti-btn ti-btn-light !m-0" href="{{ route('cash-desk.index') }}"><i class="las la-arrow-left" aria-hidden="true"></i> {{ __('cash_desk.cash_desk') }}</a><a class="ti-btn ti-btn-info-full !m-0" href="{{ route('cash-desk.fiscal',$order) }}"><i class="las la-file-invoice" aria-hidden="true"></i> {{ __('cash_desk.receipts_sandbox') }}</a><a class="ti-btn ti-btn-primary-full !m-0" href="{{ route('cash-desk.print',$order) }}" target="_blank" rel="noopener"><i class="las la-print" aria-hidden="true"></i> {{ __('cash_desk.bill.print_preliminary_bill') }}</a></x-slot:actions>
+<x-orders.workspace :cash-navigation="true" :title="$order->fulfillment === 'dine_in' ? __('cash_desk.table').$order->table_name : $order->reference.' · '.$order->fulfillmentLabel()" icon="la-cash-register">
+    <x-slot:actions>
+        <x-manage-icon-action :action="['la-file-invoice', 'cash_desk.receipts_sandbox']" :href="route('cash-desk.fiscal', $order)" class="ti-btn-info-full !m-0" />
+        <x-manage-icon-action :action="['la-print', 'cash_desk.bill.print_preliminary_bill']" :href="route('cash-desk.print', $order)" class="ti-btn-primary-full !m-0" target="_blank" rel="noopener" />
+    </x-slot:actions>
     <x-slot:stats>{{ $order->room_name }} · {{ ['open'=>__('cash_desk.open'),'paid'=>__('cash_desk.paid'),'cancelled'=>__('cash_desk.cancelled')][$order->status] }}</x-slot:stats>
     <x-slot:tabs>@include('orders.cash-tabs')</x-slot:tabs>
 @include('orders.errors')
@@ -13,7 +16,6 @@
 
 <div class="box"><div class="box-body">
 <p class="o-muted mb-4">{{ __('cash_desk.bill.opened_on') }} {{ $order->created_at->format('d/m/Y H:i') }} · {{ $order->customer_name ?: $order->customer?->display_name ?: trim(($order->customer?->firstname ?? '').' '.($order->customer?->lastname ?? '')) ?: __('cash_desk.bill.no_linked_customer') }}</p>
-@include('fidelity.checkout')
 @include('orders.items-table')
 <div class="o-row mt-4"><strong>{{ __('cash_desk.bill.paid_on_this_bill') }} {{ number_format($order->payments->sum('amount_cents')/100,2,',','.') }} €</strong><strong>{{ __('cash_desk.bill.remaining') }} {{ number_format($balance/100,2,',','.') }} €</strong><span>{{ __('cash_desk.bill.tips') }} {{ number_format($order->payments->sum('tip_cents')/100,2,',','.') }} €</span></div>
 @if($order->effectiveDiscountCents())<p>{{ __('cash_desk.bill.discount_label') }} {{ number_format($order->effectiveDiscountCents()/100,2,',','.') }} € · {{ $order->discount_reason }}</p>@endif
@@ -125,6 +127,7 @@
 @endforelse
 </div>
 </div></div>
+@include('fidelity.checkout')
 <details class="box service-details mt-4">
 <summary class="font-semibold cursor-pointer">{{ __('cash_desk.bill.operation_history') }}</summary>@foreach($order->events as $event)<div class="o-line">
 <strong>{{ __('orders.events.'.$event->action) }}</strong>

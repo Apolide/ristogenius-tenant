@@ -367,7 +367,7 @@ return [
         'to' => 'Al',
         'fiscal_reconciliation_totals_help' => 'Totali dei soli documenti con esito finale, per data di creazione locale. Incassi e documenti possono ricadere in giorni diversi; il loro scarto giornaliero non indica da solo un errore. Mance escluse dai documenti.',
     ],
-    'reconciliation_and_export' => 'Riconciliazione ed esportazione',
+    'reconciliation_label' => 'Riconciliazione',
     'reference' => 'Riferimento',
     'register' => 'Registratore',
     'sandbox_cancellation_recorded' => 'Annullamento fiscale sandbox registrato. Gli incassi restano nello storico gestionale.',

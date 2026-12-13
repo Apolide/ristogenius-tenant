@@ -347,6 +347,22 @@ class BatchFiscalTest extends TestCase
         $this->reject(fn () => app(FiscalDocumentService::class)->issueBatch($batch->id, $this->store->id, 'register1'));
     }
 
+    public function test_only_admin_can_export_cash_reconciliation(): void
+    {
+        Livewire::test(Reconciliation::class)
+            ->assertSee('wire:click="export"', false)
+            ->call('export')->assertFileDownloaded('riconciliazione-cassa.csv');
+
+        $cashier = User::factory()->create();
+        $cashier->givePermissionTo(Permissions::CASH_REGISTER);
+        $this->actingAs($cashier);
+        Livewire::test(Reconciliation::class)
+            ->assertSee(route('cash-desk.history'))
+            ->assertDontSee(route('settings.fiscal'))
+            ->assertDontSee('wire:click="export"', false)
+            ->call('export')->assertForbidden();
+    }
+
     public function test_financial_reports_require_cash_permission(): void
     {
         $this->actingAs(User::factory()->create());

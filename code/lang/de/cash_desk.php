@@ -367,7 +367,7 @@ return [
         'to' => 'Bis',
         'fiscal_reconciliation_totals_help' => 'Summen umfassen nur Belege mit endgültigem Ergebnis nach lokalem Erstellungsdatum. Zahlungen und Belege können auf verschiedene Tage fallen; eine Tagesdifferenz allein weist nicht auf einen Fehler hin. Trinkgelder sind ausgeschlossen.',
     ],
-    'reconciliation_and_export' => 'Abgleich und Export',
+    'reconciliation_label' => 'Abgleich',
     'reference' => 'Referenz',
     'register' => 'Registrierkasse',
     'sandbox_cancellation_recorded' => 'Sandbox-Steuerstornierung erfasst. Zahlungen bleiben im internen Verlauf.',

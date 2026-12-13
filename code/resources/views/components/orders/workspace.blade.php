@@ -1,5 +1,16 @@
-@props(['title', 'icon' => 'la-chair', 'summary' => null, 'sidebarOpen' => true, 'responsiveActions' => false, 'dateNavigation' => false, 'additionalLegendActions' => []])
+@props(['cashNavigation' => false, 'title', 'icon' => 'la-chair', 'summary' => null, 'sidebarOpen' => true, 'responsiveActions' => false, 'dateNavigation' => false, 'additionalLegendActions' => []])
 @php
+    $cashActions = [];
+    if ($cashNavigation) {
+        $responsiveActions = true;
+        $cashActions = [
+            'cash-desk.history' => ['la-history', 'cash_desk.payment_history'],
+            'cash-desk.reconciliation' => ['la-balance-scale', 'cash_desk.reconciliation_label'],
+        ];
+        if (auth()->user()->hasRole('admin')) {
+            $cashActions['settings.fiscal'] = ['la-file-invoice-dollar', 'cash_desk.fiscal_configuration'];
+        }
+    }
     $refreshAction = ['la-redo-alt', 'icon_actions.refresh'];
     $legendActions = [
         $refreshAction,
@@ -46,10 +57,15 @@
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6 page-header-breadcrumb">
         <h5 class="page-title text-[1.3125rem] font-medium"><i class="las {{ $icon }}" aria-hidden="true"></i> {{ $title }}</h5>
         <div @class(['flex flex-wrap items-center gap-2', 'ms-auto justify-end' => $responsiveActions])>
+            @foreach ($cashActions as $route => $action)
+                <x-manage-icon-action :action="$action" :href="route($route)"
+                    :aria-current="request()->routeIs($route) ? 'page' : null"
+                    :class="request()->routeIs($route) ? 'ti-btn-primary-full !m-0' : 'ti-btn-light !m-0'" />
+            @endforeach
             {{ $actions ?? '' }}
             @if ($responsiveActions)
                 <x-manage-icon-action :action="$refreshAction" wire:click="$refresh" class="ti-btn-warning-full text-white !m-0" />
-                <x-manage-icon-legend :id="'service-icon-legend-'.md5($title)" :actions="array_merge($legendActions, $additionalLegendActions)" />
+                <x-manage-icon-legend :id="'service-icon-legend-'.md5($title)" :actions="array_merge(array_values($cashActions), $legendActions, $additionalLegendActions)" />
             @else
                 <button type="button" wire:click="$refresh" class="ti-btn ti-btn-warning-full ti-btn-icon text-white !m-0" title="{{ __('cash_desk.reconciliation.refresh') }}" aria-label="{{ __('cash_desk.reconciliation.refresh') }}"><i class="las la-redo-alt text-xl" aria-hidden="true"></i></button>
             @endif

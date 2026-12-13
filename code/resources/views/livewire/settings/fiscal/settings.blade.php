@@ -1,8 +1,7 @@
 <div class="content order-workspace"><div class="main-content">
 @include('orders.styles')
 @include('orders.workspace-styles')
-<x-orders.workspace :title="__('cash_desk.fiscal_configuration')" icon="la-file-invoice-dollar">
-    <x-slot:actions><a class="ti-btn ti-btn-light !m-0" href="{{ route('cash-desk.index') }}"><i class="las la-arrow-left" aria-hidden="true"></i> {{ __('cash_desk.cash_desk') }}</a></x-slot:actions>
+<x-orders.workspace :cash-navigation="true" :title="__('cash_desk.fiscal_configuration')" icon="la-file-invoice-dollar">
     <x-slot:stats>{{ __('cash_desk.fiscal_documents.sandbox_italy') }}</x-slot:stats>
     <x-slot:tabs>@include('orders.cash-tabs')</x-slot:tabs>
 @include('orders.errors')

@@ -1,7 +1,7 @@
 <div class="content order-workspace"><div class="main-content">
     @include('orders.styles')
     @include('orders.workspace-styles')
-    <x-orders.workspace :responsive-actions="!$cash" :date-navigation="!$cash" :title="$cash ? __('customer_orders.cash_desk_pickup_and_deliveries') : __('customer_orders.customer_orders')" icon="la-shopping-bag" :summary="\Carbon\Carbon::parse($date)->format('d/m/Y')">
+    <x-orders.workspace :cash-navigation="$cash" :responsive-actions="true" :date-navigation="!$cash" :title="$cash ? __('customer_orders.cash_desk_pickup_and_deliveries') : __('customer_orders.customer_orders')" icon="la-shopping-bag" :summary="\Carbon\Carbon::parse($date)->format('d/m/Y')">
         <x-slot:actions>
             @unless($cash)
                 <a class="ti-btn ti-btn-primary-full !m-0" href="{{ route('customers-orders.create', ['date' => $date]) }}"><i class="las la-plus" aria-hidden="true"></i> {{ __('customer_orders.create.title') }}</a>
@@ -32,6 +32,9 @@
                 <div class="o-row mt-2"><span class="o-badge">{{ $order->fulfillmentStatusLabel() }}</span><span>{{ $order->status==='paid' ? __('cash_desk.paid') : ($order->status==='cancelled' ? __('cash_desk.cancelled') : __('public_orders.summary.unpaid')) }} {{ __('customer_orders.list.cash') }}</span></div>
                 <div class="o-line"><strong>{{ $order->customer_name }}</strong><p>{{ $order->customer_phone }}</p>@if($order->fulfillment==='delivery')<p>{{ $order->delivery_address }}</p><p class="o-muted">{{ $order->delivery_neighborhood }}</p>@endif</div>
                 <div class="o-row mt-3"><strong class="text-xl">{{ number_format($order->totalCents()/100,2,',','.') }} €</strong><a class="ti-btn ti-btn-primary-full" href="{{ route($cash ? 'cash-desk.show' : 'customers-orders.show',$order) }}">{{ $cash ? __('cash_desk.payment') : __('customer_orders.list.manage') }}</a></div>
+                @if($cash)
+                    <a class="ti-btn ti-btn-light mt-3" href="{{ route('customers-orders.show', $order) }}">{{ __('customer_orders.list.manage') }}</a>
+                @endif
                 <a class="ti-btn ti-btn-light mt-3" target="_blank" rel="noopener" href="{{ route($cash ? 'cash-desk.print' : 'customers-orders.print',$order) }}"><i class="las la-print" aria-hidden="true"></i> {{ __('customer_orders.list.print') }}</a>
                 @if(!$cash && !$order->pendingProposal && in_array($order->fulfillment_status,['received','accepted']))<button class="ti-btn ti-btn-light mt-3" wire:click="transition('{{ $order->id }}','{{ $order->fulfillment_status==='received' ? 'accept' : 'prepare' }}','{{ $order->fulfillment_status }}')" wire:loading.attr="disabled">{{ $order->fulfillment_status==='received' ? __('customer_orders.accept') : __('customer_orders.list.prepare') }}</button>@endif
             </article>

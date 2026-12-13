@@ -14,9 +14,6 @@ class Show extends Component
     #[Locked]
     public string $orderId;
 
-    #[Locked]
-    public int $displayedTotal = 0;
-
     public function boot(): void
     {
         app(OrderService::class)->authorize(Permissions::CUSTOMER_ORDERS);
@@ -39,16 +36,9 @@ class Show extends Component
         session()->flash('order_notice', __('customer_orders.messages.proposal_withdrawn_the_original_order_remains_unchanged'));
     }
 
-    public function pay(): void
-    {
-        app(OrderService::class)->pay($this->orderId, 'cash', $this->displayedTotal);
-        session()->flash('order_notice', __('cash_desk.payment_recorded'));
-    }
-
     public function render()
     {
         $order = Order::with(['courses.items.modifiers', 'courses.items.ticket', 'payments', 'events.user', 'pendingProposal', 'proposals.creator'])->findOrFail($this->orderId);
-        $this->displayedTotal = $order->totalCents();
 
         return view('livewire.customer-orders.show', compact('order'))->title(__('customer_orders.messages.order') . $order->reference);
     }

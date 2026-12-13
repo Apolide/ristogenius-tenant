@@ -2,10 +2,9 @@
 <div class="main-content">
 @include('orders.styles')
 @include('orders.workspace-styles')
-<x-orders.workspace :responsive-actions="true" :date-navigation="true" :sidebar-open="$cash" :title="$cash ? __('cash_desk.cash_desk') : __('orders.orders')" :icon="$cash ? 'la-cash-register' : 'la-utensils'" :summary="\Carbon\Carbon::parse($date)->format('d/m/Y')">
+<x-orders.workspace :cash-navigation="$cash" :responsive-actions="true" :date-navigation="true" :sidebar-open="$cash" :title="$cash ? __('cash_desk.cash_desk') : __('orders.orders')" :icon="$cash ? 'la-cash-register' : 'la-utensils'" :summary="\Carbon\Carbon::parse($date)->format('d/m/Y')">
     <x-slot:actions>
-        @if($cash)<a class="ti-btn ti-btn-primary-full !m-0" href="{{ route('cash-desk.history') }}"><i class="las la-history" aria-hidden="true"></i> {{ __('cash_desk.cash_desk_history') }}</a>
-        @elseif(auth()->user()->can(\App\Services\Personnel\PersonnelPermissionsService::KDS))
+        @if(!$cash && auth()->user()->can(\App\Services\Personnel\PersonnelPermissionsService::KDS))
             @foreach($departments as $department)<a class="ti-btn ti-btn-info-full !m-0" href="{{ route('kds.show', $department) }}"><i class="las la-concierge-bell" aria-hidden="true"></i> {{ $department->translatedName() }}</a>@endforeach
         @endif
     </x-slot:actions>

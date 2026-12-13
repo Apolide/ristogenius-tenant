@@ -18,6 +18,8 @@ class Reconciliation extends Component
 
     public function export()
     {
+        abort_unless(auth()->user()?->hasRole('admin'), 403);
+
         $service = app(CashReconciliationService::class);
         $csv = $service->csv($service->report($this->from, $this->to));
 

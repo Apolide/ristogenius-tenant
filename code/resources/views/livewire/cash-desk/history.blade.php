@@ -2,8 +2,7 @@
 <div class="main-content">
 @include('orders.styles')
 @include('orders.workspace-styles')
-<x-orders.workspace :title="__('cash_desk.history.order_history')" icon="la-history">
-    <x-slot:actions><a class="ti-btn ti-btn-light !m-0" href="{{ route('cash-desk.index') }}"><i class="las la-arrow-left" aria-hidden="true"></i> {{ __('cash_desk.cash_desk') }}</a></x-slot:actions>
+<x-orders.workspace :cash-navigation="true" :title="__('cash_desk.history.order_history')" icon="la-history">
     <x-slot:stats>{{ __('cash_desk.history.orders') }} {{ $orders->total() }}</x-slot:stats>
     <x-slot:tabs>@include('orders.cash-tabs')</x-slot:tabs>
     <x-slot:controls><div class="grid grid-cols-1 md:grid-cols-3 gap-3"><select class="form-control" wire:model.live="type" aria-label="{{ __('cash_desk.history.order_type') }}"><option value="">{{ __('cash_desk.history.all_types') }}</option><option value="dine_in">{{ __('cash_desk.dining_room') }}</option><option value="pickup">{{ __('cash_desk.history.pickup') }}</option><option value="delivery">{{ __('cash_desk.delivery') }}</option></select>

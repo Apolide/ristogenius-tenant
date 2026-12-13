@@ -384,7 +384,7 @@ class PublicOrderingTest extends TestCase
         $this->assertStringContainsString('<svg', app(TableQrService::class)->svg($this->table));
     }
 
-    public function test_staff_permission_separation_and_livewire_action_authorization(): void
+    public function test_staff_permission_separation_and_cash_desk_link(): void
     {
         $this->login();
         $order = $this->submit()->order;
@@ -395,7 +395,14 @@ class PublicOrderingTest extends TestCase
         $this->get(route('customers-orders.index'))->assertOk();
         $this->get(route('settings.customer-orders'))->assertForbidden();
         $this->get(route('cash-desk.customer-orders'))->assertForbidden();
-        Livewire::test(\App\Livewire\CustomerOrders\Show::class, ['order' => $order])->call('pay')->assertForbidden();
+        $order->forceFill(['fulfillment_status' => 'accepted'])->save();
+        $cashUrl = route('cash-desk.show', $order);
+        $this->get($cashUrl)->assertForbidden();
+        $this->get(route('customers-orders.show', $order))->assertOk()->assertDontSee($cashUrl);
+
+        $operator->givePermissionTo(Permissions::CASH_REGISTER);
+        $this->get(route('customers-orders.show', $order))->assertOk()
+            ->assertSee($cashUrl)->assertDontSee('wire:click="pay"', false);
     }
 
     public function test_numeric_string_settings_allow_public_menu_and_correct_slots(): void

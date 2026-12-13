@@ -367,7 +367,7 @@ return [
         'to' => 'To',
         'fiscal_reconciliation_totals_help' => 'Totals include only documents with a final outcome, by local creation date. Payments and documents may fall on different days; a daily difference alone does not indicate an error. Tips are excluded.',
     ],
-    'reconciliation_and_export' => 'Reconciliation and export',
+    'reconciliation_label' => 'Reconciliation',
     'reference' => 'Reference',
     'register' => 'Register',
     'sandbox_cancellation_recorded' => 'Sandbox fiscal cancellation recorded. Payments remain in management history.',
